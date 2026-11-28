@@ -21586,16 +21586,44 @@
 <tr>
 <th>Field</th>
 <th>Type</th>
+<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>is_eligible</code></td>
 <td>boolean</td>
+<td></td>
 </tr>
 <tr>
 <td><code>restrictions</code></td>
 <td>array of strings</td>
+<td>The messages of every failed check; see reasons for which check each comes from.</td>
+</tr>
+<tr>
+<td><code>reasons</code></td>
+<td>array of objects</td>
+<td></td>
+</tr>
+<tr>
+<td><code>reasons.code</code></td>
+<td>any</td>
+<td>Which check failed: the call's user restrictions, or the managing organization's limit on proposals held per applicant.</td>
+</tr>
+<tr>
+<td><code>reasons.message</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>reasons.limit</code></td>
+<td>integer</td>
+<td>applicant_capacity only: how many places an applicant may hold.</td>
+</tr>
+<tr>
+<td><code>reasons.held</code></td>
+<td>integer</td>
+<td>applicant_capacity only: how many places the caller holds.</td>
 </tr>
 </tbody>
 </table>

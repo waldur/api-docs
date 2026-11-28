@@ -703727,16 +703727,44 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <th>Field</th>
 <th>Type</th>
+<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>is_eligible</code></td>
 <td>boolean</td>
+<td></td>
 </tr>
 <tr>
 <td><code>restrictions</code></td>
 <td>array of strings</td>
+<td>The messages of every failed check; see reasons for which check each comes from.</td>
+</tr>
+<tr>
+<td><code>reasons</code></td>
+<td>array of objects</td>
+<td></td>
+</tr>
+<tr>
+<td><code>reasons.code</code></td>
+<td>any</td>
+<td>Which check failed: the call's user restrictions, or the managing organization's limit on proposals held per applicant.</td>
+</tr>
+<tr>
+<td><code>reasons.message</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>reasons.limit</code></td>
+<td>integer</td>
+<td>applicant_capacity only: how many places an applicant may hold.</td>
+</tr>
+<tr>
+<td><code>reasons.held</code></td>
+<td>integer</td>
+<td>applicant_capacity only: how many places the caller holds.</td>
 </tr>
 </tbody>
 </table>
@@ -710256,52 +710284,69 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <th>Field</th>
 <th>Type</th>
+<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>uuid</code></td>
 <td>string (uuid)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>call_uuid</code></td>
 <td>string (uuid)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>call_name</code></td>
 <td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>call_state</code></td>
+<td>any</td>
+<td>The state of the call: an archived call is read-only.</td>
 </tr>
 <tr>
 <td><code>status</code></td>
 <td>string</td>
+<td></td>
 </tr>
 <tr>
 <td><code>status_display</code></td>
 <td>string</td>
+<td></td>
 </tr>
 <tr>
 <td><code>sent_at</code></td>
 <td>string (date-time)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>expires_at</code></td>
 <td>string (date-time)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>is_expired</code></td>
 <td>boolean</td>
+<td></td>
 </tr>
 <tr>
 <td><code>items_count</code></td>
 <td>integer</td>
+<td></td>
 </tr>
 <tr>
 <td><code>items_pending_count</code></td>
 <td>integer</td>
+<td></td>
 </tr>
 <tr>
 <td><code>manager_notes</code></td>
 <td>string</td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -710428,6 +710473,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>call_name</code></td>
 <td>string</td>
 <td></td>
+</tr>
+<tr>
+<td><code>call_state</code></td>
+<td>any</td>
+<td>The state of the call: an archived call is read-only.</td>
 </tr>
 <tr>
 <td><code>status</code></td>
@@ -711446,6 +711496,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
+<td><code>call_state</code></td>
+<td>any</td>
+<td>The state of the proposal's call: an archived call's proposals are read-only.</td>
+</tr>
+<tr>
 <td><code>call_managing_organisation_uuid</code></td>
 <td>string (uuid)</td>
 <td></td>
@@ -712038,6 +712093,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>call_name</code></td>
 <td>string</td>
 <td></td>
+</tr>
+<tr>
+<td><code>call_state</code></td>
+<td>any</td>
+<td>The state of the proposal's call: an archived call's proposals are read-only.</td>
 </tr>
 <tr>
 <td><code>call_managing_organisation_uuid</code></td>
@@ -712676,6 +712736,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>call_name</code></td>
 <td>string</td>
 <td></td>
+</tr>
+<tr>
+<td><code>call_state</code></td>
+<td>any</td>
+<td>The state of the proposal's call: an archived call's proposals are read-only.</td>
 </tr>
 <tr>
 <td><code>call_managing_organisation_uuid</code></td>
@@ -718779,6 +718844,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
+<td><code>call_state</code></td>
+<td>any</td>
+<td>The state of the call: an archived call is read-only.</td>
+</tr>
+<tr>
 <td><code>role_uuid</code></td>
 <td>string (uuid)</td>
 <td></td>
@@ -720680,6 +720750,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>reviews.call_name</code></td>
 <td>string</td>
 <td></td>
+</tr>
+<tr>
+<td><code>reviews.call_state</code></td>
+<td>any</td>
+<td>The state of the call: an archived call is read-only.</td>
 </tr>
 <tr>
 <td><code>reviews.call_uuid</code></td>
@@ -728012,6 +728087,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
+<td><code>call_state</code></td>
+<td>any</td>
+<td>The state of the call: an archived call is read-only.</td>
+</tr>
+<tr>
 <td><code>role_uuid</code></td>
 <td>string (uuid)</td>
 <td></td>
@@ -728313,6 +728393,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>call_name</code></td>
 <td>string</td>
 <td></td>
+</tr>
+<tr>
+<td><code>call_state</code></td>
+<td>any</td>
+<td>The state of the call: an archived call is read-only.</td>
 </tr>
 <tr>
 <td><code>role_uuid</code></td>
@@ -728965,6 +729050,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
+<td><code>call_state</code></td>
+<td>any</td>
+<td>The state of the proposal's call: an archived call's proposals are read-only.</td>
+</tr>
+<tr>
 <td><code>call_managing_organisation_uuid</code></td>
 <td>string (uuid)</td>
 <td></td>
@@ -729386,6 +729476,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>call_name</code></td>
 <td>string</td>
 <td></td>
+</tr>
+<tr>
+<td><code>call_state</code></td>
+<td>any</td>
+<td>The state of the call: an archived call is read-only.</td>
 </tr>
 <tr>
 <td><code>role_uuid</code></td>
@@ -752552,6 +752647,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
+<td><code>call_state</code></td>
+<td>any</td>
+<td>The state of the call: an archived call is read-only.</td>
+</tr>
+<tr>
 <td><code>call_uuid</code></td>
 <td>string (uuid)</td>
 <td></td>
@@ -752899,6 +752999,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>call_name</code></td>
 <td>string</td>
 <td></td>
+</tr>
+<tr>
+<td><code>call_state</code></td>
+<td>any</td>
+<td>The state of the call: an archived call is read-only.</td>
 </tr>
 <tr>
 <td><code>call_uuid</code></td>
@@ -753335,6 +753440,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>call_name</code></td>
 <td>string</td>
 <td></td>
+</tr>
+<tr>
+<td><code>call_state</code></td>
+<td>any</td>
+<td>The state of the call: an archived call is read-only.</td>
 </tr>
 <tr>
 <td><code>call_uuid</code></td>
@@ -753798,6 +753908,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
+<td><code>call_state</code></td>
+<td>any</td>
+<td>The state of the call: an archived call is read-only.</td>
+</tr>
+<tr>
 <td><code>call_uuid</code></td>
 <td>string (uuid)</td>
 <td></td>
@@ -754241,6 +754356,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>call_name</code></td>
 <td>string</td>
 <td></td>
+</tr>
+<tr>
+<td><code>call_state</code></td>
+<td>any</td>
+<td>The state of the call: an archived call is read-only.</td>
 </tr>
 <tr>
 <td><code>call_uuid</code></td>
@@ -866133,6 +866253,11 @@ disabled on this viewset, and the change gets its own audit event.</p>
 <td></td>
 </tr>
 <tr>
+<td><code>call_state</code></td>
+<td>any</td>
+<td>The state of the call: an archived call is read-only.</td>
+</tr>
+<tr>
 <td><code>role_uuid</code></td>
 <td>string (uuid)</td>
 <td></td>
@@ -866375,6 +866500,11 @@ disabled on this viewset, and the change gets its own audit event.</p>
 <td><code>call_name</code></td>
 <td>string</td>
 <td></td>
+</tr>
+<tr>
+<td><code>call_state</code></td>
+<td>any</td>
+<td>The state of the call: an archived call is read-only.</td>
 </tr>
 <tr>
 <td><code>role_uuid</code></td>
@@ -866621,6 +866751,11 @@ disabled on this viewset, and the change gets its own audit event.</p>
 <td><code>call_name</code></td>
 <td>string</td>
 <td></td>
+</tr>
+<tr>
+<td><code>call_state</code></td>
+<td>any</td>
+<td>The state of the call: an archived call is read-only.</td>
 </tr>
 <tr>
 <td><code>role_uuid</code></td>
