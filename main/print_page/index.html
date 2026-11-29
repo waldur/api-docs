@@ -759575,6 +759575,12 @@ would collide with the aggregates below. Visibility comes from
 <td></td>
 <td>UUID of the user message to edit. Required when mode='edit'.</td>
 </tr>
+<tr>
+<td><code>confirmation_token</code></td>
+<td>string</td>
+<td></td>
+<td>The confirmation_token of a preview frame (vm_order with status='preview') the user confirmed, from the thread it was shown in. The server performs the previewed action itself, without the model, and streams its result; <code>input</code> is then ignored and stored as 'Create', and no token quota is used. Requires thread_uuid; not allowed with mode.</td>
+</tr>
 </tbody>
 </table>
 </div>
