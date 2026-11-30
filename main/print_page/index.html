@@ -239948,6 +239948,18 @@ Requires staff permissions.</p>
 <td>integer</td>
 </tr>
 <tr>
+<td><code>OPERATOR_REPORT_EMAILS</code></td>
+<td>string</td>
+</tr>
+<tr>
+<td><code>OPERATOR_REPORT_DAY_OF_WEEK</code></td>
+<td>string</td>
+</tr>
+<tr>
+<td><code>OPERATOR_REPORT_MAX_EMAIL_SIZE_MB</code></td>
+<td>integer</td>
+</tr>
+<tr>
 <td><code>ONBOARDING_NOTIFICATION_EMAILS</code></td>
 <td>string</td>
 </tr>
@@ -241876,6 +241888,21 @@ Requires staff permissions.</p>
 </tr>
 <tr>
 <td><code>ONBOARDING_VERIFICATION_EXPIRY_HOURS</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
+<td><code>OPERATOR_REPORT_EMAILS</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>OPERATOR_REPORT_DAY_OF_WEEK</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>OPERATOR_REPORT_MAX_EMAIL_SIZE_MB</code></td>
 <td>integer</td>
 <td></td>
 </tr>
@@ -553463,6 +553490,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>If set to True, users will be required to upload purchase orders.</td>
 </tr>
 <tr>
+<td><code>plugin_options.include_purchase_orders_in_operator_report</code></td>
+<td>boolean</td>
+<td></td>
+<td>If set to True, the weekly operator report lists this offering's orders with a purchase order and attaches the documents. Only staff can change this option.</td>
+</tr>
+<tr>
 <td><code>plugin_options.conceal_billing_data</code></td>
 <td>boolean</td>
 <td></td>
@@ -566418,6 +566451,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>boolean</td>
 <td></td>
 <td>If set to True, users will be required to upload purchase orders.</td>
+</tr>
+<tr>
+<td><code>plugin_options.include_purchase_orders_in_operator_report</code></td>
+<td>boolean</td>
+<td></td>
+<td>If set to True, the weekly operator report lists this offering's orders with a purchase order and attaches the documents. Only staff can change this option.</td>
 </tr>
 <tr>
 <td><code>plugin_options.conceal_billing_data</code></td>
