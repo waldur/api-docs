@@ -213759,6 +213759,11 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td></td>
 </tr>
 <tr>
+<td><code>show_supplier_details</code></td>
+<td>boolean</td>
+<td>Show the provider organization's contact details (name, address, phone, email, VAT and registration numbers, contact details) to every signed-in user who can see its offerings.</td>
+</tr>
+<tr>
 <td><code>customer</code></td>
 <td>string (uri)</td>
 <td></td>
@@ -486513,6 +486518,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>boolean</td>
 <td></td>
 </tr>
+<tr>
+<td><code>supplier_details</code></td>
+<td>any</td>
+<td>The provider organization's contact details (name, address, phone, email, VAT and registration numbers, contact details), with only the fields that are set. The service provider chooses to show them to every signed-in user who can see its offerings; null when it does not, and for anonymous visitors.</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -487810,6 +487820,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>open_for_proposals</code></td>
 <td>boolean</td>
 <td></td>
+</tr>
+<tr>
+<td><code>supplier_details</code></td>
+<td>any</td>
+<td>The provider organization's contact details (name, address, phone, email, VAT and registration numbers, contact details), with only the fields that are set. The service provider chooses to show them to every signed-in user who can see its offerings; null when it does not, and for anonymous visitors.</td>
 </tr>
 </tbody>
 </table>
@@ -524619,6 +524634,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
+<td><code>supplier_details</code></td>
+<td>any</td>
+<td>The provider organization's contact details (name, address, phone, email, VAT and registration numbers, contact details), with only the fields that are set. The service provider chooses to show them to every signed-in user who can see its offerings; null when it does not, and for anonymous visitors.</td>
+</tr>
+<tr>
 <td><code>config_drive_default</code></td>
 <td>boolean</td>
 <td></td>
@@ -525976,6 +525996,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>open_for_proposals</code></td>
 <td>boolean</td>
 <td></td>
+</tr>
+<tr>
+<td><code>supplier_details</code></td>
+<td>any</td>
+<td>The provider organization's contact details (name, address, phone, email, VAT and registration numbers, contact details), with only the fields that are set. The service provider chooses to show them to every signed-in user who can see its offerings; null when it does not, and for anonymous visitors.</td>
 </tr>
 <tr>
 <td><code>config_drive_default</code></td>
@@ -548300,12 +548325,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>old_cost_estimate</code></td>
 <td>number (double)</td>
-<td>Cost estimate for the old limits, snapshotted when the order was created.</td>
+<td>Cost estimate for the old limits, snapshotted when the order was created. 0 for a limit change of prepaid components quoted on the order, whose new_cost_estimate is what it charges.</td>
 </tr>
 <tr>
 <td><code>new_cost_estimate</code></td>
 <td>string (decimal)</td>
-<td></td>
+<td>Cost estimate for the new limits. For a renewal it is what the order charges. For a limit change of prepaid components quoted on the order (attributes.cost_lines) it is the one-off prepaid charge plus the estimated change of the recurring cost of the other components; old_cost_estimate is then 0.</td>
 </tr>
 <tr>
 <td><code>can_terminate</code></td>
@@ -565314,6 +565339,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
+<td><code>supplier_details</code></td>
+<td>any</td>
+<td>The provider organization's contact details (name, address, phone, email, VAT and registration numbers, contact details), with only the fields that are set. The service provider chooses to show them to every signed-in user who can see its offerings; null when it does not, and for anonymous visitors.</td>
+</tr>
+<tr>
 <td><code>config_drive_default</code></td>
 <td>boolean</td>
 <td></td>
@@ -570410,12 +570440,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>old_cost_estimate</code></td>
 <td>number (double)</td>
-<td>Cost estimate for the old limits, snapshotted when the order was created.</td>
+<td>Cost estimate for the old limits, snapshotted when the order was created. 0 for a limit change of prepaid components quoted on the order, whose new_cost_estimate is what it charges.</td>
 </tr>
 <tr>
 <td><code>new_cost_estimate</code></td>
 <td>string (decimal)</td>
-<td></td>
+<td>Cost estimate for the new limits. For a renewal it is what the order charges. For a limit change of prepaid components quoted on the order (attributes.cost_lines) it is the one-off prepaid charge plus the estimated change of the recurring cost of the other components; old_cost_estimate is then 0.</td>
 </tr>
 <tr>
 <td><code>can_terminate</code></td>
@@ -571047,12 +571077,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>old_cost_estimate</code></td>
 <td>number (double)</td>
-<td>Cost estimate for the old limits, snapshotted when the order was created.</td>
+<td>Cost estimate for the old limits, snapshotted when the order was created. 0 for a limit change of prepaid components quoted on the order, whose new_cost_estimate is what it charges.</td>
 </tr>
 <tr>
 <td><code>new_cost_estimate</code></td>
 <td>string (decimal)</td>
-<td></td>
+<td>Cost estimate for the new limits. For a renewal it is what the order charges. For a limit change of prepaid components quoted on the order (attributes.cost_lines) it is the one-off prepaid charge plus the estimated change of the recurring cost of the other components; old_cost_estimate is then 0.</td>
 </tr>
 <tr>
 <td><code>can_terminate</code></td>
@@ -587365,6 +587395,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
+<td><code>supplier_details</code></td>
+<td>any</td>
+<td>The provider organization's contact details (name, address, phone, email, VAT and registration numbers, contact details), with only the fields that are set. The service provider chooses to show them to every signed-in user who can see its offerings; null when it does not, and for anonymous visitors.</td>
+</tr>
+<tr>
 <td><code>config_drive_default</code></td>
 <td>boolean</td>
 <td></td>
@@ -594543,6 +594578,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
+<td><code>show_supplier_details</code></td>
+<td>boolean</td>
+<td>Show the provider organization's contact details (name, address, phone, email, VAT and registration numbers, contact details) to every signed-in user who can see its offerings.</td>
+</tr>
+<tr>
 <td><code>customer</code></td>
 <td>string (uri)</td>
 <td></td>
@@ -597845,6 +597885,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>enable_notifications</code></td>
 <td>boolean</td>
 <td></td>
+</tr>
+<tr>
+<td><code>show_supplier_details</code></td>
+<td>boolean</td>
+<td>Show the provider organization's contact details (name, address, phone, email, VAT and registration numbers, contact details) to every signed-in user who can see its offerings.</td>
 </tr>
 <tr>
 <td><code>customer</code></td>
@@ -601422,6 +601467,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
+<td><code>show_supplier_details</code></td>
+<td>boolean</td>
+<td></td>
+<td>Show the provider organization's contact details (name, address, phone, email, VAT and registration numbers, contact details) to every signed-in user who can see its offerings.</td>
+</tr>
+<tr>
 <td><code>customer</code></td>
 <td>string (uri)</td>
 <td>✓</td>
@@ -601483,6 +601534,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>enable_notifications</code></td>
 <td>boolean</td>
 <td></td>
+</tr>
+<tr>
+<td><code>show_supplier_details</code></td>
+<td>boolean</td>
+<td>Show the provider organization's contact details (name, address, phone, email, VAT and registration numbers, contact details) to every signed-in user who can see its offerings.</td>
 </tr>
 <tr>
 <td><code>customer</code></td>
@@ -602769,6 +602825,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
+<td><code>show_supplier_details</code></td>
+<td>boolean</td>
+<td></td>
+<td>Show the provider organization's contact details (name, address, phone, email, VAT and registration numbers, contact details) to every signed-in user who can see its offerings.</td>
+</tr>
+<tr>
 <td><code>customer</code></td>
 <td>string (uri)</td>
 <td>✓</td>
@@ -602830,6 +602892,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>enable_notifications</code></td>
 <td>boolean</td>
 <td></td>
+</tr>
+<tr>
+<td><code>show_supplier_details</code></td>
+<td>boolean</td>
+<td>Show the provider organization's contact details (name, address, phone, email, VAT and registration numbers, contact details) to every signed-in user who can see its offerings.</td>
 </tr>
 <tr>
 <td><code>customer</code></td>
@@ -603063,6 +603130,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
+<td><code>show_supplier_details</code></td>
+<td>boolean</td>
+<td></td>
+<td>Show the provider organization's contact details (name, address, phone, email, VAT and registration numbers, contact details) to every signed-in user who can see its offerings.</td>
+</tr>
+<tr>
 <td><code>image</code></td>
 <td>string (binary)</td>
 <td></td>
@@ -603118,6 +603191,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>enable_notifications</code></td>
 <td>boolean</td>
 <td></td>
+</tr>
+<tr>
+<td><code>show_supplier_details</code></td>
+<td>boolean</td>
+<td>Show the provider organization's contact details (name, address, phone, email, VAT and registration numbers, contact details) to every signed-in user who can see its offerings.</td>
 </tr>
 <tr>
 <td><code>customer</code></td>
@@ -604122,12 +604200,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>old_cost_estimate</code></td>
 <td>number (double)</td>
-<td>Cost estimate for the old limits, snapshotted when the order was created.</td>
+<td>Cost estimate for the old limits, snapshotted when the order was created. 0 for a limit change of prepaid components quoted on the order, whose new_cost_estimate is what it charges.</td>
 </tr>
 <tr>
 <td><code>new_cost_estimate</code></td>
 <td>string (decimal)</td>
-<td></td>
+<td>Cost estimate for the new limits. For a renewal it is what the order charges. For a limit change of prepaid components quoted on the order (attributes.cost_lines) it is the one-off prepaid charge plus the estimated change of the recurring cost of the other components; old_cost_estimate is then 0.</td>
 </tr>
 <tr>
 <td><code>can_terminate</code></td>
@@ -604746,12 +604824,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>old_cost_estimate</code></td>
 <td>number (double)</td>
-<td>Cost estimate for the old limits, snapshotted when the order was created.</td>
+<td>Cost estimate for the old limits, snapshotted when the order was created. 0 for a limit change of prepaid components quoted on the order, whose new_cost_estimate is what it charges.</td>
 </tr>
 <tr>
 <td><code>new_cost_estimate</code></td>
 <td>string (decimal)</td>
-<td></td>
+<td>Cost estimate for the new limits. For a renewal it is what the order charges. For a limit change of prepaid components quoted on the order (attributes.cost_lines) it is the one-off prepaid charge plus the estimated change of the recurring cost of the other components; old_cost_estimate is then 0.</td>
 </tr>
 <tr>
 <td><code>can_terminate</code></td>
@@ -605432,12 +605510,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>old_cost_estimate</code></td>
 <td>number (double)</td>
-<td>Cost estimate for the old limits, snapshotted when the order was created.</td>
+<td>Cost estimate for the old limits, snapshotted when the order was created. 0 for a limit change of prepaid components quoted on the order, whose new_cost_estimate is what it charges.</td>
 </tr>
 <tr>
 <td><code>new_cost_estimate</code></td>
 <td>string (decimal)</td>
-<td></td>
+<td>Cost estimate for the new limits. For a renewal it is what the order charges. For a limit change of prepaid components quoted on the order (attributes.cost_lines) it is the one-off prepaid charge plus the estimated change of the recurring cost of the other components; old_cost_estimate is then 0.</td>
 </tr>
 <tr>
 <td><code>can_terminate</code></td>
@@ -608392,6 +608470,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>open_for_proposals</code></td>
 <td>boolean</td>
 <td></td>
+</tr>
+<tr>
+<td><code>supplier_details</code></td>
+<td>any</td>
+<td>The provider organization's contact details (name, address, phone, email, VAT and registration numbers, contact details), with only the fields that are set. The service provider chooses to show them to every signed-in user who can see its offerings; null when it does not, and for anonymous visitors.</td>
 </tr>
 <tr>
 <td><code>config_drive_default</code></td>
@@ -617601,6 +617684,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>open_for_proposals</code></td>
 <td>boolean</td>
 <td></td>
+</tr>
+<tr>
+<td><code>supplier_details</code></td>
+<td>any</td>
+<td>The provider organization's contact details (name, address, phone, email, VAT and registration numbers, contact details), with only the fields that are set. The service provider chooses to show them to every signed-in user who can see its offerings; null when it does not, and for anonymous visitors.</td>
 </tr>
 <tr>
 <td><code>config_drive_default</code></td>
@@ -641878,12 +641966,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>daily.total_cost</code></td>
 <td>string (decimal)</td>
-<td>Total cost of orders</td>
+<td>Total cost of orders. A renewal counts its charge; a limit change of prepaid components quoted on the order counts its one-off prepaid charge (negative for a credit) plus the estimated change of the recurring cost of its other components.</td>
 </tr>
 <tr>
 <td><code>daily.revenue</code></td>
 <td>string (decimal)</td>
-<td>Revenue from create/update orders</td>
+<td>Revenue from create/update orders. A renewal counts its charge; a limit change of prepaid components quoted on the order counts its one-off prepaid charge (negative for a credit) plus the estimated change of the recurring cost of its other components.</td>
 </tr>
 <tr>
 <td><code>daily.by_state</code></td>

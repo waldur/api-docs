@@ -23716,12 +23716,12 @@
 <tr>
 <td><code>daily.total_cost</code></td>
 <td>string (decimal)</td>
-<td>Total cost of orders</td>
+<td>Total cost of orders. A renewal counts its charge; a limit change of prepaid components quoted on the order counts its one-off prepaid charge (negative for a credit) plus the estimated change of the recurring cost of its other components.</td>
 </tr>
 <tr>
 <td><code>daily.revenue</code></td>
 <td>string (decimal)</td>
-<td>Revenue from create/update orders</td>
+<td>Revenue from create/update orders. A renewal counts its charge; a limit change of prepaid components quoted on the order counts its one-off prepaid charge (negative for a credit) plus the estimated change of the recurring cost of its other components.</td>
 </tr>
 <tr>
 <td><code>daily.by_state</code></td>

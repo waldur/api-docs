@@ -21006,12 +21006,12 @@
 <tr>
 <td><code>old_cost_estimate</code></td>
 <td>number (double)</td>
-<td>Cost estimate for the old limits, snapshotted when the order was created.</td>
+<td>Cost estimate for the old limits, snapshotted when the order was created. 0 for a limit change of prepaid components quoted on the order, whose new_cost_estimate is what it charges.</td>
 </tr>
 <tr>
 <td><code>new_cost_estimate</code></td>
 <td>string (decimal)</td>
-<td></td>
+<td>Cost estimate for the new limits. For a renewal it is what the order charges. For a limit change of prepaid components quoted on the order (attributes.cost_lines) it is the one-off prepaid charge plus the estimated change of the recurring cost of the other components; old_cost_estimate is then 0.</td>
 </tr>
 <tr>
 <td><code>can_terminate</code></td>
@@ -21630,12 +21630,12 @@
 <tr>
 <td><code>old_cost_estimate</code></td>
 <td>number (double)</td>
-<td>Cost estimate for the old limits, snapshotted when the order was created.</td>
+<td>Cost estimate for the old limits, snapshotted when the order was created. 0 for a limit change of prepaid components quoted on the order, whose new_cost_estimate is what it charges.</td>
 </tr>
 <tr>
 <td><code>new_cost_estimate</code></td>
 <td>string (decimal)</td>
-<td></td>
+<td>Cost estimate for the new limits. For a renewal it is what the order charges. For a limit change of prepaid components quoted on the order (attributes.cost_lines) it is the one-off prepaid charge plus the estimated change of the recurring cost of the other components; old_cost_estimate is then 0.</td>
 </tr>
 <tr>
 <td><code>can_terminate</code></td>
@@ -22316,12 +22316,12 @@
 <tr>
 <td><code>old_cost_estimate</code></td>
 <td>number (double)</td>
-<td>Cost estimate for the old limits, snapshotted when the order was created.</td>
+<td>Cost estimate for the old limits, snapshotted when the order was created. 0 for a limit change of prepaid components quoted on the order, whose new_cost_estimate is what it charges.</td>
 </tr>
 <tr>
 <td><code>new_cost_estimate</code></td>
 <td>string (decimal)</td>
-<td></td>
+<td>Cost estimate for the new limits. For a renewal it is what the order charges. For a limit change of prepaid components quoted on the order (attributes.cost_lines) it is the one-off prepaid charge plus the estimated change of the recurring cost of the other components; old_cost_estimate is then 0.</td>
 </tr>
 <tr>
 <td><code>can_terminate</code></td>
@@ -25276,6 +25276,11 @@
 <td><code>open_for_proposals</code></td>
 <td>boolean</td>
 <td></td>
+</tr>
+<tr>
+<td><code>supplier_details</code></td>
+<td>any</td>
+<td>The provider organization's contact details (name, address, phone, email, VAT and registration numbers, contact details), with only the fields that are set. The service provider chooses to show them to every signed-in user who can see its offerings; null when it does not, and for anonymous visitors.</td>
 </tr>
 <tr>
 <td><code>config_drive_default</code></td>
