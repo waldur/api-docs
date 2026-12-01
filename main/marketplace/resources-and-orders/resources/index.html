@@ -23383,7 +23383,7 @@
 </table>
 </div>
 <div class="tabbed-block">
-<p>Staff, or who holds the permission to change roles in the scope's type (CALL.UPDATE_PERMISSION, CUSTOMER.UPDATE_PERMISSION, OFFERING.UPDATE_PERMISSION, PROJECT.UPDATE_PERMISSION, PROPOSAL.UPDATE_PERMISSION, RESOURCE.UPDATE_PERMISSION, RESOURCE_PROJECT.UPDATE_PERMISSION) on the scope's organization, on the scope itself or site-wide; a site-wide grant does not reach an organization's or a service provider's team. A view may also let those who oversee the scope do so for some roles. Only staff and holders on the organization or site-wide may change their own role in a scope below the organization.</p>
+<p>Staff, or who holds the permission to change roles in the scope's type (CALL.UPDATE_PERMISSION, CUSTOMER.UPDATE_PERMISSION, OFFERING.UPDATE_PERMISSION, PROJECT.UPDATE_PERMISSION, PROPOSAL.UPDATE_PERMISSION, RESOURCE.UPDATE_PERMISSION, RESOURCE_PROJECT.UPDATE_PERMISSION) on the scope's organization, on the scope itself or site-wide; a site-wide grant does not reach an organization's or a service provider's team. A view may name parents of the scope on which the permission counts too (the project of a resource or of a resource project), and may let those who oversee the scope do so for some roles. Only staff and holders on the organization or site-wide may change their own role in a scope below the organization.</p>
 </div>
 </div>
 </div>
@@ -27885,7 +27885,7 @@
 </div>
 <hr />
 <h3 id="get-resource-team">Get resource team</h3>
-<p>Returns project users for this resource, including project roles and offering-specific usernames. Use has_consent=true to list only users with active Terms of Service consent for the offering.</p>
+<p>Returns the resource's team: project users, and users with a role only on the resource or on one of its resource projects. Each row carries the user's project role, or else their resource or resource-project role, and offering-specific usernames. Use has_consent=true to list only users with active Terms of Service consent for the offering.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="24:7"><input checked="checked" id="__tabbed_24_1" name="__tabbed_24" type="radio" /><input id="__tabbed_24_2" name="__tabbed_24" type="radio" /><input id="__tabbed_24_3" name="__tabbed_24" type="radio" /><input id="__tabbed_24_4" name="__tabbed_24" type="radio" /><input id="__tabbed_24_5" name="__tabbed_24" type="radio" /><input id="__tabbed_24_6" name="__tabbed_24" type="radio" /><input id="__tabbed_24_7" name="__tabbed_24" type="radio" /><div class="tabbed-labels"><label for="__tabbed_24_1">HTTPie</label><label for="__tabbed_24_2">Python</label><label for="__tabbed_24_3">TypeScript</label><label for="__tabbed_24_4">Path Parameters</label><label for="__tabbed_24_5">Query Parameters</label><label for="__tabbed_24_6">Responses</label><label for="__tabbed_24_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -29978,7 +29978,7 @@
 <p><strong><code>400</code></strong> - Validation error, for example when trying to add a user to a terminated project.</p>
 </div>
 <div class="tabbed-block">
-<p>Staff, or who holds the permission to grant roles in the scope's type (CALL.CREATE_PERMISSION, CUSTOMER.CREATE_PERMISSION, OFFERING.CREATE_PERMISSION, PROJECT.CREATE_PERMISSION, PROPOSAL.MANAGE, RESOURCE.CREATE_PERMISSION, RESOURCE_PROJECT.CREATE_PERMISSION) on the scope's organization, on the scope itself or site-wide; a site-wide grant does not reach an organization's or a service provider's team. A view may also let those who oversee the scope do so for some roles. Only staff and holders on the organization or site-wide may change their own role in a scope below the organization.</p>
+<p>Staff, or who holds the permission to grant roles in the scope's type (CALL.CREATE_PERMISSION, CUSTOMER.CREATE_PERMISSION, OFFERING.CREATE_PERMISSION, PROJECT.CREATE_PERMISSION, PROPOSAL.MANAGE, RESOURCE.CREATE_PERMISSION, RESOURCE_PROJECT.CREATE_PERMISSION) on the scope's organization, on the scope itself or site-wide; a site-wide grant does not reach an organization's or a service provider's team. A view may name parents of the scope on which the permission counts too (the project of a resource or of a resource project), and may let those who oversee the scope do so for some roles. Only staff and holders on the organization or site-wide may change their own role in a scope below the organization.</p>
 </div>
 </div>
 </div>
@@ -30302,13 +30302,13 @@
 <p><strong><code>200</code></strong> - Role revoked successfully.</p>
 </div>
 <div class="tabbed-block">
-<p>Staff, or who holds the permission to revoke roles in the scope's type (CALL.DELETE_PERMISSION, CUSTOMER.DELETE_PERMISSION, OFFERING.DELETE_PERMISSION, PROJECT.DELETE_PERMISSION, PROPOSAL.DELETE_PERMISSION, RESOURCE.DELETE_PERMISSION, RESOURCE_PROJECT.DELETE_PERMISSION) on the scope's organization, on the scope itself or site-wide; a site-wide grant does not reach an organization's or a service provider's team. A view may also let those who oversee the scope do so for some roles. Only staff and holders on the organization or site-wide may change their own role in a scope below the organization.</p>
+<p>Staff, or who holds the permission to revoke roles in the scope's type (CALL.DELETE_PERMISSION, CUSTOMER.DELETE_PERMISSION, OFFERING.DELETE_PERMISSION, PROJECT.DELETE_PERMISSION, PROPOSAL.DELETE_PERMISSION, RESOURCE.DELETE_PERMISSION, RESOURCE_PROJECT.DELETE_PERMISSION) on the scope's organization, on the scope itself or site-wide; a site-wide grant does not reach an organization's or a service provider's team. A view may name parents of the scope on which the permission counts too (the project of a resource or of a resource project), and may let those who oversee the scope do so for some roles. Only staff and holders on the organization or site-wide may change their own role in a scope below the organization.</p>
 </div>
 </div>
 </div>
 <hr />
 <h3 id="estimate-the-charge-for-a-prepaid-limit-change">Estimate the charge for a prepaid limit change</h3>
-<p>Prices a change of a prepaid resource's limits outside a renewal as the invoice will: the difference for the months left of the term, with the volume discount known now. A lower limit is a credit.</p>
+<p>Prices a change of a prepaid resource's limits outside a renewal as the invoice will: the difference for the calendar months left of the term, a partial month as the fraction of its own days, with the volume discount known now. A lower limit is a credit.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="34:7"><input checked="checked" id="__tabbed_34_1" name="__tabbed_34" type="radio" /><input id="__tabbed_34_2" name="__tabbed_34" type="radio" /><input id="__tabbed_34_3" name="__tabbed_34" type="radio" /><input id="__tabbed_34_4" name="__tabbed_34" type="radio" /><input id="__tabbed_34_5" name="__tabbed_34" type="radio" /><input id="__tabbed_34_6" name="__tabbed_34" type="radio" /><input id="__tabbed_34_7" name="__tabbed_34" type="radio" /><div class="tabbed-labels"><label for="__tabbed_34_1">HTTPie</label><label for="__tabbed_34_2">Python</label><label for="__tabbed_34_3">TypeScript</label><label for="__tabbed_34_4">Path Parameters</label><label for="__tabbed_34_5">Request Body (required)</label><label for="__tabbed_34_6">Responses</label><label for="__tabbed_34_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -30494,12 +30494,22 @@
 <tr>
 <td><code>lines.months</code></td>
 <td>integer</td>
-<td>The months left of the term, a partial month counted as a whole one.</td>
+<td>The months left of the term, a partial month counted as a whole one. Kept for older clients: the line is priced on months_exact.</td>
+</tr>
+<tr>
+<td><code>lines.months_exact</code></td>
+<td>string (decimal)</td>
+<td>The calendar months left of the term, which the line is priced for: whole months counted back from the end date, and the days left over as the fraction of the month they fall in.</td>
+</tr>
+<tr>
+<td><code>lines.days</code></td>
+<td>integer</td>
+<td>The days left of the term.</td>
 </tr>
 <tr>
 <td><code>lines.quantity</code></td>
 <td>string (decimal)</td>
-<td>The units charged: the limit difference x months.</td>
+<td>The units charged: the limit difference x months_exact; negative for a credit.</td>
 </tr>
 <tr>
 <td><code>lines.total</code></td>
@@ -30524,7 +30534,17 @@
 <tr>
 <td><code>remaining_months</code></td>
 <td>integer</td>
-<td></td>
+<td>The months left of the term, a partial month counted as a whole one. Kept for older clients: the change is priced on remaining_months_exact.</td>
+</tr>
+<tr>
+<td><code>remaining_months_exact</code></td>
+<td>string (decimal)</td>
+<td>The calendar months left of the term, a partial month as the fraction of its own days, which the change is priced for.</td>
+</tr>
+<tr>
+<td><code>remaining_days</code></td>
+<td>integer</td>
+<td>The days left of the term.</td>
 </tr>
 <tr>
 <td><code>end_date</code></td>
@@ -30765,9 +30785,19 @@
 <td></td>
 </tr>
 <tr>
+<td><code>components.days</code></td>
+<td>integer</td>
+<td>For the rest of the current term, the days left to period_end. Null for the extension and for limit-based components.</td>
+</tr>
+<tr>
+<td><code>components.months_exact</code></td>
+<td>string (decimal)</td>
+<td>For a prepaid line, the calendar months it is priced for, a partial month as the fraction of its own days: whole months for the extension. Null for limit-based components.</td>
+</tr>
+<tr>
 <td><code>components.quantity</code></td>
 <td>string (decimal)</td>
-<td>For a prepaid line, the units charged: limit x months.</td>
+<td>For a prepaid line, the units charged: limit x months_exact.</td>
 </tr>
 <tr>
 <td><code>components.total</code></td>
