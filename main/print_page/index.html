@@ -240827,6 +240827,14 @@ Requires staff permissions.</p>
 <td>integer</td>
 </tr>
 <tr>
+<td><code>SLURM_POLICY_COMMAND_HISTORY_RETENTION_DAYS</code></td>
+<td>integer</td>
+</tr>
+<tr>
+<td><code>SLURM_POLICY_COMMAND_HISTORY_MAX_PER_RESOURCE</code></td>
+<td>integer</td>
+</tr>
+<tr>
 <td><code>FIRECREST_ALLOWED_API_URLS</code></td>
 <td>string</td>
 </tr>
@@ -242872,6 +242880,16 @@ Requires staff permissions.</p>
 </tr>
 <tr>
 <td><code>SLURM_POLICY_EVALUATION_LOG_RETENTION_DAYS</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
+<td><code>SLURM_POLICY_COMMAND_HISTORY_RETENTION_DAYS</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
+<td><code>SLURM_POLICY_COMMAND_HISTORY_MAX_PER_RESOURCE</code></td>
 <td>integer</td>
 <td></td>
 </tr>
@@ -554590,7 +554608,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>plugin_options.slurm_periodic_policy_enabled</code></td>
 <td>boolean</td>
 <td></td>
-<td>Enable SLURM periodic usage policy configuration. When enabled, allows configuring QoS-based threshold enforcement, carryover logic, and fairshare decay for site-agent managed SLURM offerings.<br><em>Constraints: default: <code>False</code></em></td>
+<td>Enable SLURM periodic usage policy configuration. When enabled, allows configuring QoS-based threshold enforcement, carryover logic, and raw usage resets for site-agent managed SLURM offerings.<br><em>Constraints: default: <code>False</code></em></td>
 </tr>
 <tr>
 <td><code>plugin_options.slurm_maintenance_sync_enabled</code></td>
@@ -567596,7 +567614,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>plugin_options.slurm_periodic_policy_enabled</code></td>
 <td>boolean</td>
 <td></td>
-<td>Enable SLURM periodic usage policy configuration. When enabled, allows configuring QoS-based threshold enforcement, carryover logic, and fairshare decay for site-agent managed SLURM offerings.<br><em>Constraints: default: <code>False</code></em></td>
+<td>Enable SLURM periodic usage policy configuration. When enabled, allows configuring QoS-based threshold enforcement, carryover logic, and raw usage resets for site-agent managed SLURM offerings.<br><em>Constraints: default: <code>False</code></em></td>
 </tr>
 <tr>
 <td><code>plugin_options.slurm_maintenance_sync_enabled</code></td>
