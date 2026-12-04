@@ -199416,6 +199416,7 @@ On successful completion the task will synchronize quotas with the backend.</p>
 <hr />
 <h2 id="core-notifications-and-logging-events-core-crud">Core CRUD</h2>
 <h3 id="core-notifications-and-logging-events-list-events">List Events</h3>
+<p>Events, newest first. The total in <code>X-Result-Count</code> is exact up to 10,000. Past that it is 10,000, the <code>last</code> link in the <code>Link</code> header carries <code>capped="true"</code>, and pages beyond it are not served: narrow the filter to reach the rest, for example by period with <code>created_from</code> / <code>created_to</code> (Unix seconds; <code>created_to</code> is exclusive).</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:6"><input checked="checked" id="core-notifications-and-logging-events-__tabbed_1_1" name="core-notifications-and-logging-events-__tabbed_1" type="radio" /><input id="core-notifications-and-logging-events-__tabbed_1_2" name="core-notifications-and-logging-events-__tabbed_1" type="radio" /><input id="core-notifications-and-logging-events-__tabbed_1_3" name="core-notifications-and-logging-events-__tabbed_1" type="radio" /><input id="core-notifications-and-logging-events-__tabbed_1_4" name="core-notifications-and-logging-events-__tabbed_1" type="radio" /><input id="core-notifications-and-logging-events-__tabbed_1_5" name="core-notifications-and-logging-events-__tabbed_1" type="radio" /><input id="core-notifications-and-logging-events-__tabbed_1_6" name="core-notifications-and-logging-events-__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="core-notifications-and-logging-events-__tabbed_1_1">HTTPie</label><label for="core-notifications-and-logging-events-__tabbed_1_2">Python</label><label for="core-notifications-and-logging-events-__tabbed_1_3">TypeScript</label><label for="core-notifications-and-logging-events-__tabbed_1_4">Query Parameters</label><label for="core-notifications-and-logging-events-__tabbed_1_5">Responses</label><label for="core-notifications-and-logging-events-__tabbed_1_6">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -619721,7 +619722,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 </table>
 </div>
 <div class="tabbed-block">
-<p>Any signed-in user, for a project they can see and an offering they may order.</p>
+<p>Any signed-in user, for a project they can see and an offering they may order or that the provider offering list shows them: Offerings of organizations where the caller holds a role, of service providers they hold a role on and of projects they hold a role in, and offerings they hold a role on. Staff, support and holders of OFFERING.LIST site-wide see all.</p>
 </div>
 </div>
 </div>

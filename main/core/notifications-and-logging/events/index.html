@@ -20068,6 +20068,7 @@
 <hr />
 <h2 id="core-crud">Core CRUD</h2>
 <h3 id="list-events">List Events</h3>
+<p>Events, newest first. The total in <code>X-Result-Count</code> is exact up to 10,000. Past that it is 10,000, the <code>last</code> link in the <code>Link</code> header carries <code>capped="true"</code>, and pages beyond it are not served: narrow the filter to reach the rest, for example by period with <code>created_from</code> / <code>created_to</code> (Unix seconds; <code>created_to</code> is exclusive).</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:6"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><input id="__tabbed_1_4" name="__tabbed_1" type="radio" /><input id="__tabbed_1_5" name="__tabbed_1" type="radio" /><input id="__tabbed_1_6" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">HTTPie</label><label for="__tabbed_1_2">Python</label><label for="__tabbed_1_3">TypeScript</label><label for="__tabbed_1_4">Query Parameters</label><label for="__tabbed_1_5">Responses</label><label for="__tabbed_1_6">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
