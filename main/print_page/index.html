@@ -233111,6 +233111,11 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td>object (free-form)</td>
 <td>Whether each micro-app with an operator setting is offered to this user. An app that is absent has no setting and follows the user.show_micro_apps feature.</td>
 </tr>
+<tr>
+<td><code>micro_app_config</code></td>
+<td>object (free-form)</td>
+<td>The operator's values for the settings of each micro-app this user may open, by app; a setting left out takes the app's default.</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -863843,6 +863848,11 @@ refused, the answer is 400 with the blockers and nothing is queued.</p>
 <td><br><em>Enum: <code>off</code>, <code>all</code>, <code>audience</code></em></td>
 </tr>
 <tr>
+<td><code>config</code></td>
+<td>object (free-form)</td>
+<td>Values for the settings the app declares, such as the offerings it works with. A setting left out takes the app's default.</td>
+</tr>
+<tr>
 <td><code>feature_key</code></td>
 <td>string</td>
 <td>The feature_key of the rules that pick this app's audience.</td>
@@ -863992,6 +864002,11 @@ refused, the answer is 400 with the blockers and nothing is queued.</p>
 <td><br><em>Enum: <code>off</code>, <code>all</code>, <code>audience</code></em></td>
 </tr>
 <tr>
+<td><code>config</code></td>
+<td>object (free-form)</td>
+<td>Values for the settings the app declares, such as the offerings it works with. A setting left out takes the app's default.</td>
+</tr>
+<tr>
 <td><code>feature_key</code></td>
 <td>string</td>
 <td>The feature_key of the rules that pick this app's audience.</td>
@@ -864127,6 +864142,12 @@ refused, the answer is 400 with the blockers and nothing is queued.</p>
 <td></td>
 <td><br><em>Enum: <code>off</code>, <code>all</code>, <code>audience</code></em></td>
 </tr>
+<tr>
+<td><code>config</code></td>
+<td>object (free-form)</td>
+<td></td>
+<td>Values for the settings the app declares, such as the offerings it works with. A setting left out takes the app's default.</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -864160,6 +864181,11 @@ refused, the answer is 400 with the blockers and nothing is queued.</p>
 <td><code>mode</code></td>
 <td>string</td>
 <td><br><em>Enum: <code>off</code>, <code>all</code>, <code>audience</code></em></td>
+</tr>
+<tr>
+<td><code>config</code></td>
+<td>object (free-form)</td>
+<td>Values for the settings the app declares, such as the offerings it works with. A setting left out takes the app's default.</td>
 </tr>
 <tr>
 <td><code>feature_key</code></td>
@@ -864323,6 +864349,12 @@ refused, the answer is 400 with the blockers and nothing is queued.</p>
 <td></td>
 <td><br><em>Enum: <code>off</code>, <code>all</code>, <code>audience</code></em></td>
 </tr>
+<tr>
+<td><code>config</code></td>
+<td>object (free-form)</td>
+<td></td>
+<td>Values for the settings the app declares, such as the offerings it works with. A setting left out takes the app's default.</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -864356,6 +864388,11 @@ refused, the answer is 400 with the blockers and nothing is queued.</p>
 <td><code>mode</code></td>
 <td>string</td>
 <td><br><em>Enum: <code>off</code>, <code>all</code>, <code>audience</code></em></td>
+</tr>
+<tr>
+<td><code>config</code></td>
+<td>object (free-form)</td>
+<td>Values for the settings the app declares, such as the offerings it works with. A setting left out takes the app's default.</td>
 </tr>
 <tr>
 <td><code>feature_key</code></td>
@@ -864507,6 +864544,12 @@ refused, the answer is 400 with the blockers and nothing is queued.</p>
 <td></td>
 <td><br><em>Enum: <code>off</code>, <code>all</code>, <code>audience</code></em></td>
 </tr>
+<tr>
+<td><code>config</code></td>
+<td>object (free-form)</td>
+<td></td>
+<td>Values for the settings the app declares, such as the offerings it works with. A setting left out takes the app's default.</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -864540,6 +864583,11 @@ refused, the answer is 400 with the blockers and nothing is queued.</p>
 <td><code>mode</code></td>
 <td>string</td>
 <td><br><em>Enum: <code>off</code>, <code>all</code>, <code>audience</code></em></td>
+</tr>
+<tr>
+<td><code>config</code></td>
+<td>object (free-form)</td>
+<td>Values for the settings the app declares, such as the offerings it works with. A setting left out takes the app's default.</td>
 </tr>
 <tr>
 <td><code>feature_key</code></td>
