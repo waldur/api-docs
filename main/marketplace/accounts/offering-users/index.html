@@ -20851,12 +20851,14 @@
 <span class="normal">11</span>
 <span class="normal">12</span>
 <span class="normal">13</span>
-<span class="normal">14</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.client</span><span class="w"> </span><span class="kn">import</span> <span class="n">AuthenticatedClient</span>
+<span class="normal">14</span>
+<span class="normal">15</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.client</span><span class="w"> </span><span class="kn">import</span> <span class="n">AuthenticatedClient</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.models.offering_user_field_enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">OfferingUserFieldEnum</span> <span class="c1"># (1)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.models.offering_user_o_enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">OfferingUserOEnum</span> <span class="c1"># (2)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.models.offering_user_state</span><span class="w"> </span><span class="kn">import</span> <span class="n">OfferingUserState</span> <span class="c1"># (3)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.models.runtime_state_enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">RuntimeStateEnum</span> <span class="c1"># (4)</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.api.marketplace_offering_users</span><span class="w"> </span><span class="kn">import</span> <span class="n">marketplace_offering_users_list</span> <span class="c1"># (5)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.models.warnings_enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">WarningsEnum</span> <span class="c1"># (5)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.api.marketplace_offering_users</span><span class="w"> </span><span class="kn">import</span> <span class="n">marketplace_offering_users_list</span> <span class="c1"># (6)</span>
 
 <span class="n">client</span> <span class="o">=</span> <span class="n">AuthenticatedClient</span><span class="p">(</span>
     <span class="n">base_url</span><span class="o">=</span><span class="s2">&quot;https://api.example.com&quot;</span><span class="p">,</span> <span class="n">token</span><span class="o">=</span><span class="s2">&quot;YOUR_API_TOKEN&quot;</span>
@@ -20871,6 +20873,7 @@
 <li><strong>Model Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/models/offering_user_o_enum.py"><code>OfferingUserOEnum</code></a></li>
 <li><strong>Model Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/models/offering_user_state.py"><code>OfferingUserState</code></a></li>
 <li><strong>Model Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/models/runtime_state_enum.py"><code>RuntimeStateEnum</code></a></li>
+<li><strong>Model Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/models/warnings_enum.py"><code>WarningsEnum</code></a></li>
 <li><strong>API Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/api/marketplace_offering_users/marketplace_offering_users_list.py"><code>marketplace_offering_users_list</code></a></li>
 </ol>
 </div>
@@ -21035,6 +21038,11 @@
 <td><code>username</code></td>
 <td>string</td>
 <td>Username</td>
+</tr>
+<tr>
+<td><code>warning</code></td>
+<td>array</td>
+<td>Has any of these warnings<br><br></td>
 </tr>
 </tbody>
 </table>
@@ -21270,6 +21278,11 @@
 <td><code>runtime_state</code></td>
 <td>any</td>
 <td></td>
+</tr>
+<tr>
+<td><code>warnings</code></td>
+<td>array of strings</td>
+<td>What needs the service provider's attention about this account. Shown to staff, support and the offering's service provider; empty for everyone else.</td>
 </tr>
 <tr>
 <td><code>service_provider_comment</code></td>
@@ -21701,6 +21714,11 @@
 <td></td>
 </tr>
 <tr>
+<td><code>warnings</code></td>
+<td>array of strings</td>
+<td>What needs the service provider's attention about this account. Shown to staff, support and the offering's service provider; empty for everyone else.</td>
+</tr>
+<tr>
 <td><code>service_provider_comment</code></td>
 <td>string</td>
 <td>Additional comment for pending states like validation or account linking</td>
@@ -22130,6 +22148,11 @@
 <td><code>runtime_state</code></td>
 <td>any</td>
 <td></td>
+</tr>
+<tr>
+<td><code>warnings</code></td>
+<td>array of strings</td>
+<td>What needs the service provider's attention about this account. Shown to staff, support and the offering's service provider; empty for everyone else.</td>
 </tr>
 <tr>
 <td><code>service_provider_comment</code></td>
@@ -22880,6 +22903,11 @@
 <td></td>
 </tr>
 <tr>
+<td><code>warnings</code></td>
+<td>array of strings</td>
+<td>What needs the service provider's attention about this account. Shown to staff, support and the offering's service provider; empty for everyone else.</td>
+</tr>
+<tr>
 <td><code>service_provider_comment</code></td>
 <td>string</td>
 <td>Additional comment for pending states like validation or account linking</td>
@@ -23334,6 +23362,11 @@
 <td><code>runtime_state</code></td>
 <td>any</td>
 <td></td>
+</tr>
+<tr>
+<td><code>warnings</code></td>
+<td>array of strings</td>
+<td>What needs the service provider's attention about this account. Shown to staff, support and the offering's service provider; empty for everyone else.</td>
 </tr>
 <tr>
 <td><code>service_provider_comment</code></td>
@@ -24653,11 +24686,13 @@
 <span class="normal">10</span>
 <span class="normal">11</span>
 <span class="normal">12</span>
-<span class="normal">13</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.client</span><span class="w"> </span><span class="kn">import</span> <span class="n">AuthenticatedClient</span>
+<span class="normal">13</span>
+<span class="normal">14</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.client</span><span class="w"> </span><span class="kn">import</span> <span class="n">AuthenticatedClient</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.models.offering_user_o_enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">OfferingUserOEnum</span> <span class="c1"># (1)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.models.offering_user_state</span><span class="w"> </span><span class="kn">import</span> <span class="n">OfferingUserState</span> <span class="c1"># (2)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.models.runtime_state_enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">RuntimeStateEnum</span> <span class="c1"># (3)</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.api.marketplace_offering_users</span><span class="w"> </span><span class="kn">import</span> <span class="n">marketplace_offering_users_facets_list</span> <span class="c1"># (4)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.models.warnings_enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">WarningsEnum</span> <span class="c1"># (4)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.api.marketplace_offering_users</span><span class="w"> </span><span class="kn">import</span> <span class="n">marketplace_offering_users_facets_list</span> <span class="c1"># (5)</span>
 
 <span class="n">client</span> <span class="o">=</span> <span class="n">AuthenticatedClient</span><span class="p">(</span>
     <span class="n">base_url</span><span class="o">=</span><span class="s2">&quot;https://api.example.com&quot;</span><span class="p">,</span> <span class="n">token</span><span class="o">=</span><span class="s2">&quot;YOUR_API_TOKEN&quot;</span>
@@ -24671,6 +24706,7 @@
 <li><strong>Model Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/models/offering_user_o_enum.py"><code>OfferingUserOEnum</code></a></li>
 <li><strong>Model Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/models/offering_user_state.py"><code>OfferingUserState</code></a></li>
 <li><strong>Model Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/models/runtime_state_enum.py"><code>RuntimeStateEnum</code></a></li>
+<li><strong>Model Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/models/warnings_enum.py"><code>WarningsEnum</code></a></li>
 <li><strong>API Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/api/marketplace_offering_users/marketplace_offering_users_facets_list.py"><code>marketplace_offering_users_facets_list</code></a></li>
 </ol>
 </div>
@@ -24836,6 +24872,11 @@
 <td>string</td>
 <td>Username</td>
 </tr>
+<tr>
+<td><code>warning</code></td>
+<td>array</td>
+<td>Has any of these warnings<br><br></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -24921,11 +24962,13 @@
 <span class="normal">13</span>
 <span class="normal">14</span>
 <span class="normal">15</span>
-<span class="normal">16</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.client</span><span class="w"> </span><span class="kn">import</span> <span class="n">AuthenticatedClient</span>
+<span class="normal">16</span>
+<span class="normal">17</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.client</span><span class="w"> </span><span class="kn">import</span> <span class="n">AuthenticatedClient</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.models.offering_user_o_enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">OfferingUserOEnum</span> <span class="c1"># (1)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.models.offering_user_state</span><span class="w"> </span><span class="kn">import</span> <span class="n">OfferingUserState</span> <span class="c1"># (2)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.models.runtime_state_enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">RuntimeStateEnum</span> <span class="c1"># (3)</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.api.marketplace_offering_users</span><span class="w"> </span><span class="kn">import</span> <span class="n">marketplace_offering_users_posix_allocations_list</span> <span class="c1"># (4)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.models.warnings_enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">WarningsEnum</span> <span class="c1"># (4)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.api.marketplace_offering_users</span><span class="w"> </span><span class="kn">import</span> <span class="n">marketplace_offering_users_posix_allocations_list</span> <span class="c1"># (5)</span>
 
 <span class="n">client</span> <span class="o">=</span> <span class="n">AuthenticatedClient</span><span class="p">(</span>
     <span class="n">base_url</span><span class="o">=</span><span class="s2">&quot;https://api.example.com&quot;</span><span class="p">,</span> <span class="n">token</span><span class="o">=</span><span class="s2">&quot;YOUR_API_TOKEN&quot;</span>
@@ -24942,6 +24985,7 @@
 <li><strong>Model Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/models/offering_user_o_enum.py"><code>OfferingUserOEnum</code></a></li>
 <li><strong>Model Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/models/offering_user_state.py"><code>OfferingUserState</code></a></li>
 <li><strong>Model Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/models/runtime_state_enum.py"><code>RuntimeStateEnum</code></a></li>
+<li><strong>Model Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/models/warnings_enum.py"><code>WarningsEnum</code></a></li>
 <li><strong>API Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/api/marketplace_offering_users/marketplace_offering_users_posix_allocations_list.py"><code>marketplace_offering_users_posix_allocations_list</code></a></li>
 </ol>
 </div>
@@ -25126,6 +25170,11 @@
 <td>string</td>
 <td>Username</td>
 </tr>
+<tr>
+<td><code>warning</code></td>
+<td>array</td>
+<td>Has any of these warnings<br><br></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -25211,11 +25260,13 @@
 <span class="normal">13</span>
 <span class="normal">14</span>
 <span class="normal">15</span>
-<span class="normal">16</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.client</span><span class="w"> </span><span class="kn">import</span> <span class="n">AuthenticatedClient</span>
+<span class="normal">16</span>
+<span class="normal">17</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.client</span><span class="w"> </span><span class="kn">import</span> <span class="n">AuthenticatedClient</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.models.offering_user_o_enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">OfferingUserOEnum</span> <span class="c1"># (1)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.models.offering_user_state</span><span class="w"> </span><span class="kn">import</span> <span class="n">OfferingUserState</span> <span class="c1"># (2)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.models.runtime_state_enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">RuntimeStateEnum</span> <span class="c1"># (3)</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.api.marketplace_offering_users</span><span class="w"> </span><span class="kn">import</span> <span class="n">marketplace_offering_users_posix_groups_list</span> <span class="c1"># (4)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.models.warnings_enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">WarningsEnum</span> <span class="c1"># (4)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.api.marketplace_offering_users</span><span class="w"> </span><span class="kn">import</span> <span class="n">marketplace_offering_users_posix_groups_list</span> <span class="c1"># (5)</span>
 
 <span class="n">client</span> <span class="o">=</span> <span class="n">AuthenticatedClient</span><span class="p">(</span>
     <span class="n">base_url</span><span class="o">=</span><span class="s2">&quot;https://api.example.com&quot;</span><span class="p">,</span> <span class="n">token</span><span class="o">=</span><span class="s2">&quot;YOUR_API_TOKEN&quot;</span>
@@ -25232,6 +25283,7 @@
 <li><strong>Model Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/models/offering_user_o_enum.py"><code>OfferingUserOEnum</code></a></li>
 <li><strong>Model Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/models/offering_user_state.py"><code>OfferingUserState</code></a></li>
 <li><strong>Model Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/models/runtime_state_enum.py"><code>RuntimeStateEnum</code></a></li>
+<li><strong>Model Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/models/warnings_enum.py"><code>WarningsEnum</code></a></li>
 <li><strong>API Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/api/marketplace_offering_users/marketplace_offering_users_posix_groups_list.py"><code>marketplace_offering_users_posix_groups_list</code></a></li>
 </ol>
 </div>
@@ -25416,6 +25468,11 @@
 <td>string</td>
 <td>Username</td>
 </tr>
+<tr>
+<td><code>warning</code></td>
+<td>array</td>
+<td>Has any of these warnings<br><br></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -25520,11 +25577,13 @@
 <span class="normal">13</span>
 <span class="normal">14</span>
 <span class="normal">15</span>
-<span class="normal">16</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.client</span><span class="w"> </span><span class="kn">import</span> <span class="n">AuthenticatedClient</span>
+<span class="normal">16</span>
+<span class="normal">17</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.client</span><span class="w"> </span><span class="kn">import</span> <span class="n">AuthenticatedClient</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.models.offering_user_o_enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">OfferingUserOEnum</span> <span class="c1"># (1)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.models.offering_user_state</span><span class="w"> </span><span class="kn">import</span> <span class="n">OfferingUserState</span> <span class="c1"># (2)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.models.runtime_state_enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">RuntimeStateEnum</span> <span class="c1"># (3)</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.api.marketplace_offering_users</span><span class="w"> </span><span class="kn">import</span> <span class="n">marketplace_offering_users_posix_identities_list</span> <span class="c1"># (4)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.models.warnings_enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">WarningsEnum</span> <span class="c1"># (4)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.api.marketplace_offering_users</span><span class="w"> </span><span class="kn">import</span> <span class="n">marketplace_offering_users_posix_identities_list</span> <span class="c1"># (5)</span>
 
 <span class="n">client</span> <span class="o">=</span> <span class="n">AuthenticatedClient</span><span class="p">(</span>
     <span class="n">base_url</span><span class="o">=</span><span class="s2">&quot;https://api.example.com&quot;</span><span class="p">,</span> <span class="n">token</span><span class="o">=</span><span class="s2">&quot;YOUR_API_TOKEN&quot;</span>
@@ -25541,6 +25600,7 @@
 <li><strong>Model Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/models/offering_user_o_enum.py"><code>OfferingUserOEnum</code></a></li>
 <li><strong>Model Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/models/offering_user_state.py"><code>OfferingUserState</code></a></li>
 <li><strong>Model Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/models/runtime_state_enum.py"><code>RuntimeStateEnum</code></a></li>
+<li><strong>Model Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/models/warnings_enum.py"><code>WarningsEnum</code></a></li>
 <li><strong>API Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/api/marketplace_offering_users/marketplace_offering_users_posix_identities_list.py"><code>marketplace_offering_users_posix_identities_list</code></a></li>
 </ol>
 </div>
@@ -25732,6 +25792,12 @@
 <td>string</td>
 <td></td>
 <td>Username</td>
+</tr>
+<tr>
+<td><code>warning</code></td>
+<td>array</td>
+<td></td>
+<td>Has any of these warnings<br><br></td>
 </tr>
 </tbody>
 </table>
