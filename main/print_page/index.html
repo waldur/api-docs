@@ -166424,7 +166424,7 @@ On successful completion the task will synchronize quotas with the backend.</p>
 <tr>
 <td><code>limit_type</code></td>
 <td>any</td>
-<td>SLURM limit type to apply</td>
+<td>SLURM limit type the periodic sync writes. With 'none' it writes no TRES limit; fairshare, raw usage reset and QoS actions still apply, and SLURM still enforces the limit the site agent sets when a resource is created or its limits change, without grace or carryover.</td>
 </tr>
 <tr>
 <td><code>tres_billing_enabled</code></td>
@@ -166678,7 +166678,7 @@ On successful completion the task will synchronize quotas with the backend.</p>
 <tr>
 <td><code>limit_type</code></td>
 <td>any</td>
-<td>SLURM limit type to apply</td>
+<td>SLURM limit type the periodic sync writes. With 'none' it writes no TRES limit; fairshare, raw usage reset and QoS actions still apply, and SLURM still enforces the limit the site agent sets when a resource is created or its limits change, without grace or carryover.</td>
 </tr>
 <tr>
 <td><code>tres_billing_enabled</code></td>
@@ -166894,7 +166894,7 @@ On successful completion the task will synchronize quotas with the backend.</p>
 <td><code>limit_type</code></td>
 <td>any</td>
 <td></td>
-<td>SLURM limit type to apply</td>
+<td>SLURM limit type the periodic sync writes. With 'none' it writes no TRES limit; fairshare, raw usage reset and QoS actions still apply, and SLURM still enforces the limit the site agent sets when a resource is created or its limits change, without grace or carryover.</td>
 </tr>
 <tr>
 <td><code>tres_billing_enabled</code></td>
@@ -167055,7 +167055,7 @@ On successful completion the task will synchronize quotas with the backend.</p>
 <tr>
 <td><code>limit_type</code></td>
 <td>any</td>
-<td>SLURM limit type to apply</td>
+<td>SLURM limit type the periodic sync writes. With 'none' it writes no TRES limit; fairshare, raw usage reset and QoS actions still apply, and SLURM still enforces the limit the site agent sets when a resource is created or its limits change, without grace or carryover.</td>
 </tr>
 <tr>
 <td><code>tres_billing_enabled</code></td>
@@ -167297,7 +167297,7 @@ On successful completion the task will synchronize quotas with the backend.</p>
 <td><code>limit_type</code></td>
 <td>any</td>
 <td></td>
-<td>SLURM limit type to apply</td>
+<td>SLURM limit type the periodic sync writes. With 'none' it writes no TRES limit; fairshare, raw usage reset and QoS actions still apply, and SLURM still enforces the limit the site agent sets when a resource is created or its limits change, without grace or carryover.</td>
 </tr>
 <tr>
 <td><code>tres_billing_enabled</code></td>
@@ -167458,7 +167458,7 @@ On successful completion the task will synchronize quotas with the backend.</p>
 <tr>
 <td><code>limit_type</code></td>
 <td>any</td>
-<td>SLURM limit type to apply</td>
+<td>SLURM limit type the periodic sync writes. With 'none' it writes no TRES limit; fairshare, raw usage reset and QoS actions still apply, and SLURM still enforces the limit the site agent sets when a resource is created or its limits change, without grace or carryover.</td>
 </tr>
 <tr>
 <td><code>tres_billing_enabled</code></td>
@@ -167676,7 +167676,7 @@ On successful completion the task will synchronize quotas with the backend.</p>
 <td><code>limit_type</code></td>
 <td>any</td>
 <td></td>
-<td>SLURM limit type to apply</td>
+<td>SLURM limit type the periodic sync writes. With 'none' it writes no TRES limit; fairshare, raw usage reset and QoS actions still apply, and SLURM still enforces the limit the site agent sets when a resource is created or its limits change, without grace or carryover.</td>
 </tr>
 <tr>
 <td><code>tres_billing_enabled</code></td>
@@ -167837,7 +167837,7 @@ On successful completion the task will synchronize quotas with the backend.</p>
 <tr>
 <td><code>limit_type</code></td>
 <td>any</td>
-<td>SLURM limit type to apply</td>
+<td>SLURM limit type the periodic sync writes. With 'none' it writes no TRES limit; fairshare, raw usage reset and QoS actions still apply, and SLURM still enforces the limit the site agent sets when a resource is created or its limits change, without grace or carryover.</td>
 </tr>
 <tr>
 <td><code>tres_billing_enabled</code></td>
@@ -169094,6 +169094,12 @@ On successful completion the task will synchronize quotas with the backend.</p>
 <td>boolean</td>
 <td></td>
 <td>Whether unused allocation carries over to next period<br><em>Constraints: default: <code>True</code></em></td>
+</tr>
+<tr>
+<td><code>limit_type</code></td>
+<td>any</td>
+<td></td>
+<td>SLURM limit type the command preview uses; 'none' previews no limit command. Defaults to the limit type of the offering's saved policy, else GrpTRESMins.</td>
 </tr>
 <tr>
 <td><code>resource_uuid</code></td>
