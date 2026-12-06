@@ -233116,6 +233116,11 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td>object (free-form)</td>
 <td>The operator's values for the settings of each micro-app this user may open, by app; a setting left out takes the app's default.</td>
 </tr>
+<tr>
+<td><code>micro_app_feedback</code></td>
+<td>array of strings</td>
+<td>The micro-apps this user may open that collect feedback.</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -637466,6 +637471,21 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>integer</td>
 <td></td>
 </tr>
+<tr>
+<td><code>plan_period_uuid</code></td>
+<td>string (uuid)</td>
+<td>Plan period this usage is billed under.</td>
+</tr>
+<tr>
+<td><code>plan_uuid</code></td>
+<td>string (uuid)</td>
+<td>Plan this usage is billed under.</td>
+</tr>
+<tr>
+<td><code>plan_name</code></td>
+<td>string</td>
+<td>Name of the plan this usage is billed under.</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -637694,6 +637714,21 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>modified_by</code></td>
 <td>integer</td>
 <td></td>
+</tr>
+<tr>
+<td><code>plan_period_uuid</code></td>
+<td>string (uuid)</td>
+<td>Plan period this usage is billed under.</td>
+</tr>
+<tr>
+<td><code>plan_uuid</code></td>
+<td>string (uuid)</td>
+<td>Plan this usage is billed under.</td>
+</tr>
+<tr>
+<td><code>plan_name</code></td>
+<td>string</td>
+<td>Name of the plan this usage is billed under.</td>
 </tr>
 </tbody>
 </table>
@@ -801863,6 +801898,11 @@ is loaded.</p>
 <td></td>
 </tr>
 <tr>
+<td><code>micro_app</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
 <td><code>o</code></td>
 <td>array</td>
 <td>Ordering<br><br></td>
@@ -863853,6 +863893,11 @@ refused, the answer is 400 with the blockers and nothing is queued.</p>
 <td>Values for the settings the app declares, such as the offerings it works with. A setting left out takes the app's default.</td>
 </tr>
 <tr>
+<td><code>feedback_enabled</code></td>
+<td>boolean</td>
+<td>Whether the app offers its users the feedback launcher, when an open feedback collector targets them.</td>
+</tr>
+<tr>
 <td><code>feature_key</code></td>
 <td>string</td>
 <td>The feature_key of the rules that pick this app's audience.</td>
@@ -864007,6 +864052,11 @@ refused, the answer is 400 with the blockers and nothing is queued.</p>
 <td>Values for the settings the app declares, such as the offerings it works with. A setting left out takes the app's default.</td>
 </tr>
 <tr>
+<td><code>feedback_enabled</code></td>
+<td>boolean</td>
+<td>Whether the app offers its users the feedback launcher, when an open feedback collector targets them.</td>
+</tr>
+<tr>
 <td><code>feature_key</code></td>
 <td>string</td>
 <td>The feature_key of the rules that pick this app's audience.</td>
@@ -864148,6 +864198,12 @@ refused, the answer is 400 with the blockers and nothing is queued.</p>
 <td></td>
 <td>Values for the settings the app declares, such as the offerings it works with. A setting left out takes the app's default.</td>
 </tr>
+<tr>
+<td><code>feedback_enabled</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether the app offers its users the feedback launcher, when an open feedback collector targets them.</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -864186,6 +864242,11 @@ refused, the answer is 400 with the blockers and nothing is queued.</p>
 <td><code>config</code></td>
 <td>object (free-form)</td>
 <td>Values for the settings the app declares, such as the offerings it works with. A setting left out takes the app's default.</td>
+</tr>
+<tr>
+<td><code>feedback_enabled</code></td>
+<td>boolean</td>
+<td>Whether the app offers its users the feedback launcher, when an open feedback collector targets them.</td>
 </tr>
 <tr>
 <td><code>feature_key</code></td>
@@ -864355,6 +864416,12 @@ refused, the answer is 400 with the blockers and nothing is queued.</p>
 <td></td>
 <td>Values for the settings the app declares, such as the offerings it works with. A setting left out takes the app's default.</td>
 </tr>
+<tr>
+<td><code>feedback_enabled</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether the app offers its users the feedback launcher, when an open feedback collector targets them.</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -864393,6 +864460,11 @@ refused, the answer is 400 with the blockers and nothing is queued.</p>
 <td><code>config</code></td>
 <td>object (free-form)</td>
 <td>Values for the settings the app declares, such as the offerings it works with. A setting left out takes the app's default.</td>
+</tr>
+<tr>
+<td><code>feedback_enabled</code></td>
+<td>boolean</td>
+<td>Whether the app offers its users the feedback launcher, when an open feedback collector targets them.</td>
 </tr>
 <tr>
 <td><code>feature_key</code></td>
@@ -864550,6 +864622,12 @@ refused, the answer is 400 with the blockers and nothing is queued.</p>
 <td></td>
 <td>Values for the settings the app declares, such as the offerings it works with. A setting left out takes the app's default.</td>
 </tr>
+<tr>
+<td><code>feedback_enabled</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether the app offers its users the feedback launcher, when an open feedback collector targets them.</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -864588,6 +864666,11 @@ refused, the answer is 400 with the blockers and nothing is queued.</p>
 <td><code>config</code></td>
 <td>object (free-form)</td>
 <td>Values for the settings the app declares, such as the offerings it works with. A setting left out takes the app's default.</td>
+</tr>
+<tr>
+<td><code>feedback_enabled</code></td>
+<td>boolean</td>
+<td>Whether the app offers its users the feedback launcher, when an open feedback collector targets them.</td>
 </tr>
 <tr>
 <td><code>feature_key</code></td>
