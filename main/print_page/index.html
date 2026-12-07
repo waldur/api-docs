@@ -805814,12 +805814,12 @@ is loaded.</p>
 <tr>
 <td><code>questions.conditions.operator</code></td>
 <td>string</td>
-<td><br><em>Enum: <code>equals</code>, <code>not_equals</code>, <code>contains</code>, <code>in</code>, <code>not_in</code></em></td>
+<td><br><em>Enum: <code>equals</code>, <code>not_equals</code>, <code>contains</code>, <code>in</code>, <code>not_in</code>, <code>not_empty</code></em></td>
 </tr>
 <tr>
 <td><code>questions.conditions.required_answer_value</code></td>
 <td>any</td>
-<td>For a select question, option keys instead of option UUIDs.</td>
+<td>For a select question, option keys instead of option UUIDs. Not needed for the not_empty operator.</td>
 </tr>
 </tbody>
 </table>
@@ -806204,13 +806204,13 @@ is loaded.</p>
 <td><code>questions.conditions.operator</code></td>
 <td>string</td>
 <td>✓</td>
-<td><br><em>Enum: <code>equals</code>, <code>not_equals</code>, <code>contains</code>, <code>in</code>, <code>not_in</code></em></td>
+<td><br><em>Enum: <code>equals</code>, <code>not_equals</code>, <code>contains</code>, <code>in</code>, <code>not_in</code>, <code>not_empty</code></em></td>
 </tr>
 <tr>
 <td><code>questions.conditions.required_answer_value</code></td>
 <td>any</td>
-<td>✓</td>
-<td>For a select question, option keys instead of option UUIDs.</td>
+<td></td>
+<td>For a select question, option keys instead of option UUIDs. Not needed for the not_empty operator.</td>
 </tr>
 </tbody>
 </table>
@@ -806489,12 +806489,12 @@ is loaded.</p>
 <tr>
 <td><code>questions.conditions.operator</code></td>
 <td>string</td>
-<td><br><em>Enum: <code>equals</code>, <code>not_equals</code>, <code>contains</code>, <code>in</code>, <code>not_in</code></em></td>
+<td><br><em>Enum: <code>equals</code>, <code>not_equals</code>, <code>contains</code>, <code>in</code>, <code>not_in</code>, <code>not_empty</code></em></td>
 </tr>
 <tr>
 <td><code>questions.conditions.required_answer_value</code></td>
 <td>any</td>
-<td>For a select question, option keys instead of option UUIDs.</td>
+<td>For a select question, option keys instead of option UUIDs. Not needed for the not_empty operator.</td>
 </tr>
 </tbody>
 </table>
@@ -806905,13 +806905,13 @@ is loaded.</p>
 <td><code>questions.conditions.operator</code></td>
 <td>string</td>
 <td>✓</td>
-<td><br><em>Enum: <code>equals</code>, <code>not_equals</code>, <code>contains</code>, <code>in</code>, <code>not_in</code></em></td>
+<td><br><em>Enum: <code>equals</code>, <code>not_equals</code>, <code>contains</code>, <code>in</code>, <code>not_in</code>, <code>not_empty</code></em></td>
 </tr>
 <tr>
 <td><code>questions.conditions.required_answer_value</code></td>
 <td>any</td>
-<td>✓</td>
-<td>For a select question, option keys instead of option UUIDs.</td>
+<td></td>
+<td>For a select question, option keys instead of option UUIDs. Not needed for the not_empty operator.</td>
 </tr>
 </tbody>
 </table>
@@ -807190,12 +807190,12 @@ is loaded.</p>
 <tr>
 <td><code>questions.conditions.operator</code></td>
 <td>string</td>
-<td><br><em>Enum: <code>equals</code>, <code>not_equals</code>, <code>contains</code>, <code>in</code>, <code>not_in</code></em></td>
+<td><br><em>Enum: <code>equals</code>, <code>not_equals</code>, <code>contains</code>, <code>in</code>, <code>not_in</code>, <code>not_empty</code></em></td>
 </tr>
 <tr>
 <td><code>questions.conditions.required_answer_value</code></td>
 <td>any</td>
-<td>For a select question, option keys instead of option UUIDs.</td>
+<td>For a select question, option keys instead of option UUIDs. Not needed for the not_empty operator.</td>
 </tr>
 </tbody>
 </table>
@@ -807582,13 +807582,13 @@ is loaded.</p>
 <td><code>questions.conditions.operator</code></td>
 <td>string</td>
 <td>✓</td>
-<td><br><em>Enum: <code>equals</code>, <code>not_equals</code>, <code>contains</code>, <code>in</code>, <code>not_in</code></em></td>
+<td><br><em>Enum: <code>equals</code>, <code>not_equals</code>, <code>contains</code>, <code>in</code>, <code>not_in</code>, <code>not_empty</code></em></td>
 </tr>
 <tr>
 <td><code>questions.conditions.required_answer_value</code></td>
 <td>any</td>
-<td>✓</td>
-<td>For a select question, option keys instead of option UUIDs.</td>
+<td></td>
+<td>For a select question, option keys instead of option UUIDs. Not needed for the not_empty operator.</td>
 </tr>
 </tbody>
 </table>
@@ -807867,12 +807867,12 @@ is loaded.</p>
 <tr>
 <td><code>questions.conditions.operator</code></td>
 <td>string</td>
-<td><br><em>Enum: <code>equals</code>, <code>not_equals</code>, <code>contains</code>, <code>in</code>, <code>not_in</code></em></td>
+<td><br><em>Enum: <code>equals</code>, <code>not_equals</code>, <code>contains</code>, <code>in</code>, <code>not_in</code>, <code>not_empty</code></em></td>
 </tr>
 <tr>
 <td><code>questions.conditions.required_answer_value</code></td>
 <td>any</td>
-<td>For a select question, option keys instead of option UUIDs.</td>
+<td>For a select question, option keys instead of option UUIDs. Not needed for the not_empty operator.</td>
 </tr>
 </tbody>
 </table>
@@ -864532,7 +864532,7 @@ refused, the answer is 400 with the blockers and nothing is queued.</p>
 <tr>
 <td><code>config</code></td>
 <td>object (free-form)</td>
-<td>Values for the settings the app declares, such as the offerings it works with. A setting left out takes the app's default.</td>
+<td>Values for the settings the app declares, such as the offerings it works with. A setting left out takes the app's default. The app's users can read these values, so they must not hold secrets.</td>
 </tr>
 <tr>
 <td><code>feedback_enabled</code></td>
@@ -864691,7 +864691,7 @@ refused, the answer is 400 with the blockers and nothing is queued.</p>
 <tr>
 <td><code>config</code></td>
 <td>object (free-form)</td>
-<td>Values for the settings the app declares, such as the offerings it works with. A setting left out takes the app's default.</td>
+<td>Values for the settings the app declares, such as the offerings it works with. A setting left out takes the app's default. The app's users can read these values, so they must not hold secrets.</td>
 </tr>
 <tr>
 <td><code>feedback_enabled</code></td>
@@ -864838,7 +864838,7 @@ refused, the answer is 400 with the blockers and nothing is queued.</p>
 <td><code>config</code></td>
 <td>object (free-form)</td>
 <td></td>
-<td>Values for the settings the app declares, such as the offerings it works with. A setting left out takes the app's default.</td>
+<td>Values for the settings the app declares, such as the offerings it works with. A setting left out takes the app's default. The app's users can read these values, so they must not hold secrets.</td>
 </tr>
 <tr>
 <td><code>feedback_enabled</code></td>
@@ -864883,7 +864883,7 @@ refused, the answer is 400 with the blockers and nothing is queued.</p>
 <tr>
 <td><code>config</code></td>
 <td>object (free-form)</td>
-<td>Values for the settings the app declares, such as the offerings it works with. A setting left out takes the app's default.</td>
+<td>Values for the settings the app declares, such as the offerings it works with. A setting left out takes the app's default. The app's users can read these values, so they must not hold secrets.</td>
 </tr>
 <tr>
 <td><code>feedback_enabled</code></td>
@@ -865056,7 +865056,7 @@ refused, the answer is 400 with the blockers and nothing is queued.</p>
 <td><code>config</code></td>
 <td>object (free-form)</td>
 <td></td>
-<td>Values for the settings the app declares, such as the offerings it works with. A setting left out takes the app's default.</td>
+<td>Values for the settings the app declares, such as the offerings it works with. A setting left out takes the app's default. The app's users can read these values, so they must not hold secrets.</td>
 </tr>
 <tr>
 <td><code>feedback_enabled</code></td>
@@ -865101,7 +865101,7 @@ refused, the answer is 400 with the blockers and nothing is queued.</p>
 <tr>
 <td><code>config</code></td>
 <td>object (free-form)</td>
-<td>Values for the settings the app declares, such as the offerings it works with. A setting left out takes the app's default.</td>
+<td>Values for the settings the app declares, such as the offerings it works with. A setting left out takes the app's default. The app's users can read these values, so they must not hold secrets.</td>
 </tr>
 <tr>
 <td><code>feedback_enabled</code></td>
@@ -865262,7 +865262,7 @@ refused, the answer is 400 with the blockers and nothing is queued.</p>
 <td><code>config</code></td>
 <td>object (free-form)</td>
 <td></td>
-<td>Values for the settings the app declares, such as the offerings it works with. A setting left out takes the app's default.</td>
+<td>Values for the settings the app declares, such as the offerings it works with. A setting left out takes the app's default. The app's users can read these values, so they must not hold secrets.</td>
 </tr>
 <tr>
 <td><code>feedback_enabled</code></td>
@@ -865307,7 +865307,7 @@ refused, the answer is 400 with the blockers and nothing is queued.</p>
 <tr>
 <td><code>config</code></td>
 <td>object (free-form)</td>
-<td>Values for the settings the app declares, such as the offerings it works with. A setting left out takes the app's default.</td>
+<td>Values for the settings the app declares, such as the offerings it works with. A setting left out takes the app's default. The app's users can read these values, so they must not hold secrets.</td>
 </tr>
 <tr>
 <td><code>feedback_enabled</code></td>
