@@ -22504,6 +22504,16 @@
 <td>Only proposals with a run in this state<br><br><br><em>Enum: <code>open</code>, <code>approved</code>, <code>rejected</code>, <code>withdrawn</code>, <code>expired</code></em></td>
 </tr>
 <tr>
+<td><code>science_domain_uuid</code></td>
+<td>string (uuid)</td>
+<td>Only proposals naming a science field in this domain</td>
+</tr>
+<tr>
+<td><code>science_sub_domain_uuid</code></td>
+<td>string (uuid)</td>
+<td>Only proposals naming this science sub-domain as one of their fields</td>
+</tr>
+<tr>
 <td><code>slug</code></td>
 <td>string</td>
 <td>Slug</td>
@@ -22809,24 +22819,44 @@
 <td></td>
 </tr>
 <tr>
-<td><code>science_sub_domain</code></td>
+<td><code>science_fields</code></td>
+<td>array of objects</td>
+<td>The research fields the proposal names, each a science sub-domain with a share, in the applicant's order.</td>
+</tr>
+<tr>
+<td><code>science_fields.sub_domain</code></td>
 <td>string (uuid)</td>
 <td></td>
 </tr>
 <tr>
-<td><code>science_sub_domain_name</code></td>
+<td><code>science_fields.share</code></td>
+<td>integer</td>
+<td>Share of the proposal in this field, in whole percent. The shares of a submitted proposal total 100.</td>
+</tr>
+<tr>
+<td><code>science_fields.sub_domain_name</code></td>
 <td>string</td>
 <td></td>
 </tr>
 <tr>
-<td><code>science_domain_uuid</code></td>
+<td><code>science_fields.sub_domain_code</code></td>
+<td>string</td>
+<td>Sub-domain code (e.g. '1.1'). Auto-derived from domain code if left blank.</td>
+</tr>
+<tr>
+<td><code>science_fields.domain_uuid</code></td>
 <td>string (uuid)</td>
 <td></td>
 </tr>
 <tr>
-<td><code>science_domain_name</code></td>
+<td><code>science_fields.domain_name</code></td>
 <td>string</td>
 <td></td>
+</tr>
+<tr>
+<td><code>science_fields.is_primary</code></td>
+<td>boolean</td>
+<td>The field with the largest share, the first listed on a tie: its sub-domain routes the proposal to a panel.</td>
 </tr>
 <tr>
 <td><code>panel_uuid</code></td>
@@ -23408,24 +23438,44 @@
 <td></td>
 </tr>
 <tr>
-<td><code>science_sub_domain</code></td>
+<td><code>science_fields</code></td>
+<td>array of objects</td>
+<td>The research fields the proposal names, each a science sub-domain with a share, in the applicant's order.</td>
+</tr>
+<tr>
+<td><code>science_fields.sub_domain</code></td>
 <td>string (uuid)</td>
 <td></td>
 </tr>
 <tr>
-<td><code>science_sub_domain_name</code></td>
+<td><code>science_fields.share</code></td>
+<td>integer</td>
+<td>Share of the proposal in this field, in whole percent. The shares of a submitted proposal total 100.</td>
+</tr>
+<tr>
+<td><code>science_fields.sub_domain_name</code></td>
 <td>string</td>
 <td></td>
 </tr>
 <tr>
-<td><code>science_domain_uuid</code></td>
+<td><code>science_fields.sub_domain_code</code></td>
+<td>string</td>
+<td>Sub-domain code (e.g. '1.1'). Auto-derived from domain code if left blank.</td>
+</tr>
+<tr>
+<td><code>science_fields.domain_uuid</code></td>
 <td>string (uuid)</td>
 <td></td>
 </tr>
 <tr>
-<td><code>science_domain_name</code></td>
+<td><code>science_fields.domain_name</code></td>
 <td>string</td>
 <td></td>
+</tr>
+<tr>
+<td><code>science_fields.is_primary</code></td>
+<td>boolean</td>
+<td>The field with the largest share, the first listed on a tie: its sub-domain routes the proposal to a panel.</td>
 </tr>
 <tr>
 <td><code>panel_uuid</code></td>
@@ -23728,6 +23778,7 @@
 <th>Field</th>
 <th>Type</th>
 <th>Required</th>
+<th>Description</th>
 </tr>
 </thead>
 <tbody>
@@ -23735,31 +23786,49 @@
 <td><code>name</code></td>
 <td>string</td>
 <td>✓</td>
+<td></td>
 </tr>
 <tr>
 <td><code>description</code></td>
 <td>string</td>
+<td></td>
 <td></td>
 </tr>
 <tr>
 <td><code>project_summary</code></td>
 <td>string</td>
 <td></td>
+<td></td>
 </tr>
 <tr>
 <td><code>round_uuid</code></td>
 <td>string (uuid)</td>
 <td>✓</td>
+<td><br><em>Constraints: write-only</em></td>
 </tr>
 <tr>
 <td><code>oecd_fos_2007_code</code></td>
 <td>any</td>
 <td></td>
+<td></td>
 </tr>
 <tr>
-<td><code>science_sub_domain</code></td>
-<td>string (uuid)</td>
+<td><code>science_fields</code></td>
+<td>array of objects</td>
 <td></td>
+<td>The research fields the proposal names, each a science sub-domain with a share, in the applicant's order.</td>
+</tr>
+<tr>
+<td><code>science_fields.sub_domain</code></td>
+<td>string (uuid)</td>
+<td>✓</td>
+<td></td>
+</tr>
+<tr>
+<td><code>science_fields.share</code></td>
+<td>integer</td>
+<td>✓</td>
+<td>Share of the proposal in this field, in whole percent. The shares of a submitted proposal total 100.</td>
 </tr>
 </tbody>
 </table>
@@ -24051,24 +24120,44 @@
 <td></td>
 </tr>
 <tr>
-<td><code>science_sub_domain</code></td>
+<td><code>science_fields</code></td>
+<td>array of objects</td>
+<td>The research fields the proposal names, each a science sub-domain with a share, in the applicant's order.</td>
+</tr>
+<tr>
+<td><code>science_fields.sub_domain</code></td>
 <td>string (uuid)</td>
 <td></td>
 </tr>
 <tr>
-<td><code>science_sub_domain_name</code></td>
+<td><code>science_fields.share</code></td>
+<td>integer</td>
+<td>Share of the proposal in this field, in whole percent. The shares of a submitted proposal total 100.</td>
+</tr>
+<tr>
+<td><code>science_fields.sub_domain_name</code></td>
 <td>string</td>
 <td></td>
 </tr>
 <tr>
-<td><code>science_domain_uuid</code></td>
+<td><code>science_fields.sub_domain_code</code></td>
+<td>string</td>
+<td>Sub-domain code (e.g. '1.1'). Auto-derived from domain code if left blank.</td>
+</tr>
+<tr>
+<td><code>science_fields.domain_uuid</code></td>
 <td>string (uuid)</td>
 <td></td>
 </tr>
 <tr>
-<td><code>science_domain_name</code></td>
+<td><code>science_fields.domain_name</code></td>
 <td>string</td>
 <td></td>
+</tr>
+<tr>
+<td><code>science_fields.is_primary</code></td>
+<td>boolean</td>
+<td>The field with the largest share, the first listed on a tie: its sub-domain routes the proposal to a panel.</td>
 </tr>
 <tr>
 <td><code>panel_uuid</code></td>
@@ -24414,10 +24503,22 @@
 <td></td>
 </tr>
 <tr>
-<td><code>science_sub_domain</code></td>
+<td><code>science_fields</code></td>
+<td>array of objects</td>
+<td></td>
+<td>The proposal's science fields, in order. Replaces those it has; left out, they are kept.</td>
+</tr>
+<tr>
+<td><code>science_fields.sub_domain</code></td>
 <td>string (uuid)</td>
+<td>✓</td>
 <td></td>
-<td></td>
+</tr>
+<tr>
+<td><code>science_fields.share</code></td>
+<td>integer</td>
+<td>✓</td>
+<td>Share of the proposal in this field, in whole percent. The shares of a submitted proposal total 100.</td>
 </tr>
 <tr>
 <td><code>requested_duration_months</code></td>
@@ -26108,6 +26209,16 @@
 <td>Only proposals with a run in this state<br><br><br><em>Enum: <code>open</code>, <code>approved</code>, <code>rejected</code>, <code>withdrawn</code>, <code>expired</code></em></td>
 </tr>
 <tr>
+<td><code>science_domain_uuid</code></td>
+<td>string (uuid)</td>
+<td>Only proposals naming a science field in this domain</td>
+</tr>
+<tr>
+<td><code>science_sub_domain_uuid</code></td>
+<td>string (uuid)</td>
+<td>Only proposals naming this science sub-domain as one of their fields</td>
+</tr>
+<tr>
 <td><code>slug</code></td>
 <td>string</td>
 <td>Slug</td>
@@ -27545,6 +27656,16 @@
 <td>Only proposals with a run in this state<br><br><br><em>Enum: <code>open</code>, <code>approved</code>, <code>rejected</code>, <code>withdrawn</code>, <code>expired</code></em></td>
 </tr>
 <tr>
+<td><code>science_domain_uuid</code></td>
+<td>string (uuid)</td>
+<td>Only proposals naming a science field in this domain</td>
+</tr>
+<tr>
+<td><code>science_sub_domain_uuid</code></td>
+<td>string (uuid)</td>
+<td>Only proposals naming this science sub-domain as one of their fields</td>
+</tr>
+<tr>
 <td><code>slug</code></td>
 <td>string</td>
 <td>Slug</td>
@@ -28030,6 +28151,16 @@
 <td>Only proposals with a run in this state<br><br><br><em>Enum: <code>open</code>, <code>approved</code>, <code>rejected</code>, <code>withdrawn</code>, <code>expired</code></em></td>
 </tr>
 <tr>
+<td><code>science_domain_uuid</code></td>
+<td>string (uuid)</td>
+<td>Only proposals naming a science field in this domain</td>
+</tr>
+<tr>
+<td><code>science_sub_domain_uuid</code></td>
+<td>string (uuid)</td>
+<td>Only proposals naming this science sub-domain as one of their fields</td>
+</tr>
+<tr>
 <td><code>slug</code></td>
 <td>string</td>
 <td>Slug</td>
@@ -28502,6 +28633,16 @@
 <td><code>run_state</code></td>
 <td>string</td>
 <td>Only proposals with a run in this state<br><br><br><em>Enum: <code>open</code>, <code>approved</code>, <code>rejected</code>, <code>withdrawn</code>, <code>expired</code></em></td>
+</tr>
+<tr>
+<td><code>science_domain_uuid</code></td>
+<td>string (uuid)</td>
+<td>Only proposals naming a science field in this domain</td>
+</tr>
+<tr>
+<td><code>science_sub_domain_uuid</code></td>
+<td>string (uuid)</td>
+<td>Only proposals naming this science sub-domain as one of their fields</td>
 </tr>
 <tr>
 <td><code>slug</code></td>
@@ -29043,6 +29184,16 @@
 <td><code>run_state</code></td>
 <td>string</td>
 <td>Only proposals with a run in this state<br><br><br><em>Enum: <code>open</code>, <code>approved</code>, <code>rejected</code>, <code>withdrawn</code>, <code>expired</code></em></td>
+</tr>
+<tr>
+<td><code>science_domain_uuid</code></td>
+<td>string (uuid)</td>
+<td>Only proposals naming a science field in this domain</td>
+</tr>
+<tr>
+<td><code>science_sub_domain_uuid</code></td>
+<td>string (uuid)</td>
+<td>Only proposals naming this science sub-domain as one of their fields</td>
 </tr>
 <tr>
 <td><code>slug</code></td>
@@ -31013,6 +31164,16 @@
 <td>Only proposals with a run in this state<br><br><br><em>Enum: <code>open</code>, <code>approved</code>, <code>rejected</code>, <code>withdrawn</code>, <code>expired</code></em></td>
 </tr>
 <tr>
+<td><code>science_domain_uuid</code></td>
+<td>string (uuid)</td>
+<td>Only proposals naming a science field in this domain</td>
+</tr>
+<tr>
+<td><code>science_sub_domain_uuid</code></td>
+<td>string (uuid)</td>
+<td>Only proposals naming this science sub-domain as one of their fields</td>
+</tr>
+<tr>
 <td><code>slug</code></td>
 <td>string</td>
 <td>Slug</td>
@@ -31884,6 +32045,18 @@
 <td>string</td>
 <td></td>
 <td>Only proposals with a run in this state<br><br><br><em>Enum: <code>open</code>, <code>approved</code>, <code>rejected</code>, <code>withdrawn</code>, <code>expired</code></em></td>
+</tr>
+<tr>
+<td><code>science_domain_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+<td>Only proposals naming a science field in this domain</td>
+</tr>
+<tr>
+<td><code>science_sub_domain_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+<td>Only proposals naming this science sub-domain as one of their fields</td>
 </tr>
 <tr>
 <td><code>slug</code></td>
@@ -33170,6 +33343,16 @@
 <td><code>run_state</code></td>
 <td>string</td>
 <td>Only proposals with a run in this state<br><br><br><em>Enum: <code>open</code>, <code>approved</code>, <code>rejected</code>, <code>withdrawn</code>, <code>expired</code></em></td>
+</tr>
+<tr>
+<td><code>science_domain_uuid</code></td>
+<td>string (uuid)</td>
+<td>Only proposals naming a science field in this domain</td>
+</tr>
+<tr>
+<td><code>science_sub_domain_uuid</code></td>
+<td>string (uuid)</td>
+<td>Only proposals naming this science sub-domain as one of their fields</td>
 </tr>
 <tr>
 <td><code>slug</code></td>
@@ -35961,6 +36144,16 @@
 <td><code>run_state</code></td>
 <td>string</td>
 <td>Only proposals with a run in this state<br><br><br><em>Enum: <code>open</code>, <code>approved</code>, <code>rejected</code>, <code>withdrawn</code>, <code>expired</code></em></td>
+</tr>
+<tr>
+<td><code>science_domain_uuid</code></td>
+<td>string (uuid)</td>
+<td>Only proposals naming a science field in this domain</td>
+</tr>
+<tr>
+<td><code>science_sub_domain_uuid</code></td>
+<td>string (uuid)</td>
+<td>Only proposals naming this science sub-domain as one of their fields</td>
 </tr>
 <tr>
 <td><code>slug</code></td>
@@ -40623,24 +40816,44 @@
 <td></td>
 </tr>
 <tr>
-<td><code>science_sub_domain</code></td>
+<td><code>science_fields</code></td>
+<td>array of objects</td>
+<td>The research fields the proposal names, each a science sub-domain with a share, in the applicant's order.</td>
+</tr>
+<tr>
+<td><code>science_fields.sub_domain</code></td>
 <td>string (uuid)</td>
 <td></td>
 </tr>
 <tr>
-<td><code>science_sub_domain_name</code></td>
+<td><code>science_fields.share</code></td>
+<td>integer</td>
+<td>Share of the proposal in this field, in whole percent. The shares of a submitted proposal total 100.</td>
+</tr>
+<tr>
+<td><code>science_fields.sub_domain_name</code></td>
 <td>string</td>
 <td></td>
 </tr>
 <tr>
-<td><code>science_domain_uuid</code></td>
+<td><code>science_fields.sub_domain_code</code></td>
+<td>string</td>
+<td>Sub-domain code (e.g. '1.1'). Auto-derived from domain code if left blank.</td>
+</tr>
+<tr>
+<td><code>science_fields.domain_uuid</code></td>
 <td>string (uuid)</td>
 <td></td>
 </tr>
 <tr>
-<td><code>science_domain_name</code></td>
+<td><code>science_fields.domain_name</code></td>
 <td>string</td>
 <td></td>
+</tr>
+<tr>
+<td><code>science_fields.is_primary</code></td>
+<td>boolean</td>
+<td>The field with the largest share, the first listed on a tie: its sub-domain routes the proposal to a panel.</td>
 </tr>
 <tr>
 <td><code>panel_uuid</code></td>
@@ -41659,6 +41872,16 @@
 <td><code>run_state</code></td>
 <td>string</td>
 <td>Only proposals with a run in this state<br><br><br><em>Enum: <code>open</code>, <code>approved</code>, <code>rejected</code>, <code>withdrawn</code>, <code>expired</code></em></td>
+</tr>
+<tr>
+<td><code>science_domain_uuid</code></td>
+<td>string (uuid)</td>
+<td>Only proposals naming a science field in this domain</td>
+</tr>
+<tr>
+<td><code>science_sub_domain_uuid</code></td>
+<td>string (uuid)</td>
+<td>Only proposals naming this science sub-domain as one of their fields</td>
 </tr>
 <tr>
 <td><code>slug</code></td>
