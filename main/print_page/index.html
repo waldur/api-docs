@@ -650671,7 +650671,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>totals.mean_score</code></td>
 <td>number (double)</td>
-<td>Mean overall score of the submitted reviews, 1-5.</td>
+<td>Mean overall score of the submitted reviews, in points. Null when they were scored on calls with different scales.</td>
+</tr>
+<tr>
+<td><code>totals.mean_score_percent</code></td>
+<td>number (double)</td>
+<td>Mean overall score of the submitted reviews, as a percentage of each review's call scale: 0 for the lowest score, 100 for the highest.</td>
 </tr>
 <tr>
 <td><code>totals.active_rounds</code></td>
@@ -650741,7 +650746,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>calls.mean_score</code></td>
 <td>number (double)</td>
-<td>Mean overall score of the submitted reviews, 1-5.</td>
+<td>Mean overall score of the submitted reviews, in points. Null when they were scored on calls with different scales.</td>
+</tr>
+<tr>
+<td><code>calls.mean_score_percent</code></td>
+<td>number (double)</td>
+<td>Mean overall score of the submitted reviews, as a percentage of each review's call scale: 0 for the lowest score, 100 for the highest.</td>
 </tr>
 <tr>
 <td><code>calls.active_rounds</code></td>
@@ -650841,7 +650851,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>calls.rounds.mean_score</code></td>
 <td>number (double)</td>
-<td>Mean overall score of the submitted reviews, 1-5.</td>
+<td>Mean overall score of the submitted reviews, in points. Null when they were scored on calls with different scales.</td>
+</tr>
+<tr>
+<td><code>calls.rounds.mean_score_percent</code></td>
+<td>number (double)</td>
+<td>Mean overall score of the submitted reviews, as a percentage of each review's call scale: 0 for the lowest score, 100 for the highest.</td>
 </tr>
 <tr>
 <td><code>calls.rounds.active_rounds</code></td>
@@ -651102,7 +651117,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>totals.mean_score</code></td>
 <td>number (double)</td>
-<td>Mean overall score of the submitted reviews, 1-5.</td>
+<td>Mean overall score of the submitted reviews, in points. Null when they were scored on calls with different scales.</td>
+</tr>
+<tr>
+<td><code>totals.mean_score_percent</code></td>
+<td>number (double)</td>
+<td>Mean overall score of the submitted reviews, as a percentage of each review's call scale: 0 for the lowest score, 100 for the highest.</td>
 </tr>
 <tr>
 <td><code>totals.active_rounds</code></td>
@@ -651172,7 +651192,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>calls.mean_score</code></td>
 <td>number (double)</td>
-<td>Mean overall score of the submitted reviews, 1-5.</td>
+<td>Mean overall score of the submitted reviews, in points. Null when they were scored on calls with different scales.</td>
+</tr>
+<tr>
+<td><code>calls.mean_score_percent</code></td>
+<td>number (double)</td>
+<td>Mean overall score of the submitted reviews, as a percentage of each review's call scale: 0 for the lowest score, 100 for the highest.</td>
 </tr>
 <tr>
 <td><code>calls.active_rounds</code></td>
@@ -651272,7 +651297,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>calls.rounds.mean_score</code></td>
 <td>number (double)</td>
-<td>Mean overall score of the submitted reviews, 1-5.</td>
+<td>Mean overall score of the submitted reviews, in points. Null when they were scored on calls with different scales.</td>
+</tr>
+<tr>
+<td><code>calls.rounds.mean_score_percent</code></td>
+<td>number (double)</td>
+<td>Mean overall score of the submitted reviews, as a percentage of each review's call scale: 0 for the lowest score, 100 for the highest.</td>
 </tr>
 <tr>
 <td><code>calls.rounds.active_rounds</code></td>
@@ -651665,7 +651695,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>reviewers.mean_score</code></td>
 <td>number (double)</td>
-<td>Mean overall score of the submitted reviews, 1-5.</td>
+<td>Mean overall score of the submitted reviews, in points. Null when the report covers calls with different scales.</td>
+</tr>
+<tr>
+<td><code>reviewers.mean_score_percent</code></td>
+<td>number (double)</td>
+<td>Mean overall score of the submitted reviews, as a percentage of each review's call scale: 0 for the lowest score, 100 for the highest.</td>
 </tr>
 <tr>
 <td><code>reviewers.last_submitted_at</code></td>
@@ -652036,7 +652071,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>reviewers.mean_score</code></td>
 <td>number (double)</td>
-<td>Mean overall score of the submitted reviews, 1-5.</td>
+<td>Mean overall score of the submitted reviews, in points. Null when the report covers calls with different scales.</td>
+</tr>
+<tr>
+<td><code>reviewers.mean_score_percent</code></td>
+<td>number (double)</td>
+<td>Mean overall score of the submitted reviews, as a percentage of each review's call scale: 0 for the lowest score, 100 for the highest.</td>
 </tr>
 <tr>
 <td><code>reviewers.last_submitted_at</code></td>
@@ -656273,6 +656313,26 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Days from a round's cut-off to its decision the workflow is planned for, when the round has no allocation date. The workflow check compares the steps' durations with it.</td>
 </tr>
 <tr>
+<td><code>review_score_min</code></td>
+<td>number (double)</td>
+<td>The lowest score of the call's review scale. Cannot be changed once a review of the call is scored.</td>
+</tr>
+<tr>
+<td><code>review_score_max</code></td>
+<td>number (double)</td>
+<td>The highest score of the call's review scale. Cannot be changed once a review of the call is scored.</td>
+</tr>
+<tr>
+<td><code>review_score_step</code></td>
+<td>number (double)</td>
+<td>The step between two scores of the call's review scale: 1 for whole points, 0.5 for half points. It divides the range from the lowest to the highest score. Cannot be changed once a review of the call is scored.</td>
+</tr>
+<tr>
+<td><code>has_scored_reviews</code></td>
+<td>boolean</td>
+<td>Whether a review of the call is scored: the review scale can no longer be changed.</td>
+</tr>
+<tr>
 <td><code>template_uuid</code></td>
 <td>string (uuid)</td>
 <td></td>
@@ -657396,6 +657456,26 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Days from a round's cut-off to its decision the workflow is planned for, when the round has no allocation date. The workflow check compares the steps' durations with it.</td>
 </tr>
 <tr>
+<td><code>review_score_min</code></td>
+<td>number (double)</td>
+<td>The lowest score of the call's review scale. Cannot be changed once a review of the call is scored.</td>
+</tr>
+<tr>
+<td><code>review_score_max</code></td>
+<td>number (double)</td>
+<td>The highest score of the call's review scale. Cannot be changed once a review of the call is scored.</td>
+</tr>
+<tr>
+<td><code>review_score_step</code></td>
+<td>number (double)</td>
+<td>The step between two scores of the call's review scale: 1 for whole points, 0.5 for half points. It divides the range from the lowest to the highest score. Cannot be changed once a review of the call is scored.</td>
+</tr>
+<tr>
+<td><code>has_scored_reviews</code></td>
+<td>boolean</td>
+<td>Whether a review of the call is scored: the review scale can no longer be changed.</td>
+</tr>
+<tr>
 <td><code>template_uuid</code></td>
 <td>string (uuid)</td>
 <td></td>
@@ -657794,6 +657874,24 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>integer</td>
 <td></td>
 <td>Days from a round's cut-off to its decision the workflow is planned for, when the round has no allocation date. The workflow check compares the steps' durations with it.</td>
+</tr>
+<tr>
+<td><code>review_score_min</code></td>
+<td>number (double)</td>
+<td></td>
+<td>The lowest score of the call's review scale. Cannot be changed once a review of the call is scored.</td>
+</tr>
+<tr>
+<td><code>review_score_max</code></td>
+<td>number (double)</td>
+<td></td>
+<td>The highest score of the call's review scale. Cannot be changed once a review of the call is scored.</td>
+</tr>
+<tr>
+<td><code>review_score_step</code></td>
+<td>number (double)</td>
+<td></td>
+<td>The step between two scores of the call's review scale: 1 for whole points, 0.5 for half points. It divides the range from the lowest to the highest score. Cannot be changed once a review of the call is scored.</td>
 </tr>
 </tbody>
 </table>
@@ -658785,6 +658883,26 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Days from a round's cut-off to its decision the workflow is planned for, when the round has no allocation date. The workflow check compares the steps' durations with it.</td>
 </tr>
 <tr>
+<td><code>review_score_min</code></td>
+<td>number (double)</td>
+<td>The lowest score of the call's review scale. Cannot be changed once a review of the call is scored.</td>
+</tr>
+<tr>
+<td><code>review_score_max</code></td>
+<td>number (double)</td>
+<td>The highest score of the call's review scale. Cannot be changed once a review of the call is scored.</td>
+</tr>
+<tr>
+<td><code>review_score_step</code></td>
+<td>number (double)</td>
+<td>The step between two scores of the call's review scale: 1 for whole points, 0.5 for half points. It divides the range from the lowest to the highest score. Cannot be changed once a review of the call is scored.</td>
+</tr>
+<tr>
+<td><code>has_scored_reviews</code></td>
+<td>boolean</td>
+<td>Whether a review of the call is scored: the review scale can no longer be changed.</td>
+</tr>
+<tr>
 <td><code>template_uuid</code></td>
 <td>string (uuid)</td>
 <td></td>
@@ -659414,6 +659532,24 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 <td>Days from a round's cut-off to its decision the workflow is planned for, when the round has no allocation date. The workflow check compares the steps' durations with it.</td>
 </tr>
+<tr>
+<td><code>review_score_min</code></td>
+<td>number (double)</td>
+<td></td>
+<td>The lowest score of the call's review scale. Cannot be changed once a review of the call is scored.</td>
+</tr>
+<tr>
+<td><code>review_score_max</code></td>
+<td>number (double)</td>
+<td></td>
+<td>The highest score of the call's review scale. Cannot be changed once a review of the call is scored.</td>
+</tr>
+<tr>
+<td><code>review_score_step</code></td>
+<td>number (double)</td>
+<td></td>
+<td>The step between two scores of the call's review scale: 1 for whole points, 0.5 for half points. It divides the range from the lowest to the highest score. Cannot be changed once a review of the call is scored.</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -660402,6 +660538,26 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>target_decision_days</code></td>
 <td>integer</td>
 <td>Days from a round's cut-off to its decision the workflow is planned for, when the round has no allocation date. The workflow check compares the steps' durations with it.</td>
+</tr>
+<tr>
+<td><code>review_score_min</code></td>
+<td>number (double)</td>
+<td>The lowest score of the call's review scale. Cannot be changed once a review of the call is scored.</td>
+</tr>
+<tr>
+<td><code>review_score_max</code></td>
+<td>number (double)</td>
+<td>The highest score of the call's review scale. Cannot be changed once a review of the call is scored.</td>
+</tr>
+<tr>
+<td><code>review_score_step</code></td>
+<td>number (double)</td>
+<td>The step between two scores of the call's review scale: 1 for whole points, 0.5 for half points. It divides the range from the lowest to the highest score. Cannot be changed once a review of the call is scored.</td>
+</tr>
+<tr>
+<td><code>has_scored_reviews</code></td>
+<td>boolean</td>
+<td>Whether a review of the call is scored: the review scale can no longer be changed.</td>
 </tr>
 <tr>
 <td><code>template_uuid</code></td>
@@ -660805,6 +660961,24 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 <td>Days from a round's cut-off to its decision the workflow is planned for, when the round has no allocation date. The workflow check compares the steps' durations with it.</td>
 </tr>
+<tr>
+<td><code>review_score_min</code></td>
+<td>number (double)</td>
+<td></td>
+<td>The lowest score of the call's review scale. Cannot be changed once a review of the call is scored.</td>
+</tr>
+<tr>
+<td><code>review_score_max</code></td>
+<td>number (double)</td>
+<td></td>
+<td>The highest score of the call's review scale. Cannot be changed once a review of the call is scored.</td>
+</tr>
+<tr>
+<td><code>review_score_step</code></td>
+<td>number (double)</td>
+<td></td>
+<td>The step between two scores of the call's review scale: 1 for whole points, 0.5 for half points. It divides the range from the lowest to the highest score. Cannot be changed once a review of the call is scored.</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -661793,6 +661967,26 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>target_decision_days</code></td>
 <td>integer</td>
 <td>Days from a round's cut-off to its decision the workflow is planned for, when the round has no allocation date. The workflow check compares the steps' durations with it.</td>
+</tr>
+<tr>
+<td><code>review_score_min</code></td>
+<td>number (double)</td>
+<td>The lowest score of the call's review scale. Cannot be changed once a review of the call is scored.</td>
+</tr>
+<tr>
+<td><code>review_score_max</code></td>
+<td>number (double)</td>
+<td>The highest score of the call's review scale. Cannot be changed once a review of the call is scored.</td>
+</tr>
+<tr>
+<td><code>review_score_step</code></td>
+<td>number (double)</td>
+<td>The step between two scores of the call's review scale: 1 for whole points, 0.5 for half points. It divides the range from the lowest to the highest score. Cannot be changed once a review of the call is scored.</td>
+</tr>
+<tr>
+<td><code>has_scored_reviews</code></td>
+<td>boolean</td>
+<td>Whether a review of the call is scored: the review scale can no longer be changed.</td>
 </tr>
 <tr>
 <td><code>template_uuid</code></td>
@@ -669065,7 +669259,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>totals.mean_score</code></td>
 <td>number (double)</td>
-<td>Mean overall score of the submitted reviews, 1-5.</td>
+<td>Mean overall score of the submitted reviews, in points. Null when they were scored on calls with different scales.</td>
+</tr>
+<tr>
+<td><code>totals.mean_score_percent</code></td>
+<td>number (double)</td>
+<td>Mean overall score of the submitted reviews, as a percentage of each review's call scale: 0 for the lowest score, 100 for the highest.</td>
 </tr>
 <tr>
 <td><code>totals.active_rounds</code></td>
@@ -669135,7 +669334,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>calls.mean_score</code></td>
 <td>number (double)</td>
-<td>Mean overall score of the submitted reviews, 1-5.</td>
+<td>Mean overall score of the submitted reviews, in points. Null when they were scored on calls with different scales.</td>
+</tr>
+<tr>
+<td><code>calls.mean_score_percent</code></td>
+<td>number (double)</td>
+<td>Mean overall score of the submitted reviews, as a percentage of each review's call scale: 0 for the lowest score, 100 for the highest.</td>
 </tr>
 <tr>
 <td><code>calls.active_rounds</code></td>
@@ -669235,7 +669439,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>calls.rounds.mean_score</code></td>
 <td>number (double)</td>
-<td>Mean overall score of the submitted reviews, 1-5.</td>
+<td>Mean overall score of the submitted reviews, in points. Null when they were scored on calls with different scales.</td>
+</tr>
+<tr>
+<td><code>calls.rounds.mean_score_percent</code></td>
+<td>number (double)</td>
+<td>Mean overall score of the submitted reviews, as a percentage of each review's call scale: 0 for the lowest score, 100 for the highest.</td>
 </tr>
 <tr>
 <td><code>calls.rounds.active_rounds</code></td>
@@ -669647,7 +669856,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>reviewers.mean_score</code></td>
 <td>number (double)</td>
-<td>Mean overall score of the submitted reviews, 1-5.</td>
+<td>Mean overall score of the submitted reviews, in points. Null when the report covers calls with different scales.</td>
+</tr>
+<tr>
+<td><code>reviewers.mean_score_percent</code></td>
+<td>number (double)</td>
+<td>Mean overall score of the submitted reviews, as a percentage of each review's call scale: 0 for the lowest score, 100 for the highest.</td>
 </tr>
 <tr>
 <td><code>reviewers.last_submitted_at</code></td>
@@ -680827,6 +681041,26 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Days from a round's cut-off to its decision the workflow is planned for, when the round has no allocation date. The workflow check compares the steps' durations with it.</td>
 </tr>
 <tr>
+<td><code>review_score_min</code></td>
+<td>number (double)</td>
+<td>The lowest score of the call's review scale. Cannot be changed once a review of the call is scored.</td>
+</tr>
+<tr>
+<td><code>review_score_max</code></td>
+<td>number (double)</td>
+<td>The highest score of the call's review scale. Cannot be changed once a review of the call is scored.</td>
+</tr>
+<tr>
+<td><code>review_score_step</code></td>
+<td>number (double)</td>
+<td>The step between two scores of the call's review scale: 1 for whole points, 0.5 for half points. It divides the range from the lowest to the highest score. Cannot be changed once a review of the call is scored.</td>
+</tr>
+<tr>
+<td><code>has_scored_reviews</code></td>
+<td>boolean</td>
+<td>Whether a review of the call is scored: the review scale can no longer be changed.</td>
+</tr>
+<tr>
 <td><code>template_uuid</code></td>
 <td>string (uuid)</td>
 <td></td>
@@ -687018,6 +687252,24 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>integer</td>
 <td></td>
 <td>Days from a round's cut-off to its decision the workflow is planned for, when the round has no allocation date. The workflow check compares the steps' durations with it.</td>
+</tr>
+<tr>
+<td><code>review_score_min</code></td>
+<td>number (double)</td>
+<td></td>
+<td>The lowest score of the call's review scale. Cannot be changed once a review of the call is scored.</td>
+</tr>
+<tr>
+<td><code>review_score_max</code></td>
+<td>number (double)</td>
+<td></td>
+<td>The highest score of the call's review scale. Cannot be changed once a review of the call is scored.</td>
+</tr>
+<tr>
+<td><code>review_score_step</code></td>
+<td>number (double)</td>
+<td></td>
+<td>The step between two scores of the call's review scale: 1 for whole points, 0.5 for half points. It divides the range from the lowest to the highest score. Cannot be changed once a review of the call is scored.</td>
 </tr>
 </tbody>
 </table>
@@ -722379,13 +722631,18 @@ PUT /api/user-invitations/{uuid}/  </p>
 </tr>
 <tr>
 <td><code>reviews.summary_score</code></td>
-<td>integer</td>
-<td>The review's overall score, 1-5 (0 until rated). When the step has criteria, it is their weighted average.</td>
+<td>number (double)</td>
+<td>The review's overall score, on score_scale; null until rated. When the step has criteria, it is their weighted average.</td>
+</tr>
+<tr>
+<td><code>reviews.score_scale</code></td>
+<td>any</td>
+<td>The scale the review is scored on, its call's: every score is a number from min to max in steps of step.</td>
 </tr>
 <tr>
 <td><code>reviews.criteria</code></td>
 <td>array of objects</td>
-<td>The criteria of the step the review is given in, each rated 1-5 in criteria_scores and weighted in the summary_score. Empty when the step has none, and the review is then rated by its summary_score alone.</td>
+<td>The criteria of the step the review is given in, each rated on score_scale in criteria_scores and weighted in the summary_score. Empty when the step has none, and the review is then rated by its summary_score alone.</td>
 </tr>
 <tr>
 <td><code>reviews.criteria.uuid</code></td>
@@ -722410,7 +722667,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>reviews.criteria_scores</code></td>
 <td>object (free-form)</td>
-<td>Score per criterion, 1-5, keyed by criterion UUID. Writing it replaces the scores, and summary_score becomes their weighted average, rounded half up.</td>
+<td>Score per criterion, on score_scale, keyed by criterion UUID. Writing it replaces the scores, and summary_score becomes their weighted average, rounded half up to the nearest score of the scale.</td>
 </tr>
 <tr>
 <td><code>reviews.summary_public_comment</code></td>
@@ -754274,13 +754531,18 @@ PUT /api/user-invitations/{uuid}/  </p>
 </tr>
 <tr>
 <td><code>summary_score</code></td>
-<td>integer</td>
-<td>The review's overall score, 1-5 (0 until rated). When the step has criteria, it is their weighted average.</td>
+<td>number (double)</td>
+<td>The review's overall score, on score_scale; null until rated. When the step has criteria, it is their weighted average.</td>
+</tr>
+<tr>
+<td><code>score_scale</code></td>
+<td>any</td>
+<td>The scale the review is scored on, its call's: every score is a number from min to max in steps of step.</td>
 </tr>
 <tr>
 <td><code>criteria</code></td>
 <td>array of objects</td>
-<td>The criteria of the step the review is given in, each rated 1-5 in criteria_scores and weighted in the summary_score. Empty when the step has none, and the review is then rated by its summary_score alone.</td>
+<td>The criteria of the step the review is given in, each rated on score_scale in criteria_scores and weighted in the summary_score. Empty when the step has none, and the review is then rated by its summary_score alone.</td>
 </tr>
 <tr>
 <td><code>criteria.uuid</code></td>
@@ -754305,7 +754567,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>criteria_scores</code></td>
 <td>object (free-form)</td>
-<td>Score per criterion, 1-5, keyed by criterion UUID. Writing it replaces the scores, and summary_score becomes their weighted average, rounded half up.</td>
+<td>Score per criterion, on score_scale, keyed by criterion UUID. Writing it replaces the scores, and summary_score becomes their weighted average, rounded half up to the nearest score of the scale.</td>
 </tr>
 <tr>
 <td><code>summary_public_comment</code></td>
@@ -754628,13 +754890,18 @@ PUT /api/user-invitations/{uuid}/  </p>
 </tr>
 <tr>
 <td><code>summary_score</code></td>
-<td>integer</td>
-<td>The review's overall score, 1-5 (0 until rated). When the step has criteria, it is their weighted average.</td>
+<td>number (double)</td>
+<td>The review's overall score, on score_scale; null until rated. When the step has criteria, it is their weighted average.</td>
+</tr>
+<tr>
+<td><code>score_scale</code></td>
+<td>any</td>
+<td>The scale the review is scored on, its call's: every score is a number from min to max in steps of step.</td>
 </tr>
 <tr>
 <td><code>criteria</code></td>
 <td>array of objects</td>
-<td>The criteria of the step the review is given in, each rated 1-5 in criteria_scores and weighted in the summary_score. Empty when the step has none, and the review is then rated by its summary_score alone.</td>
+<td>The criteria of the step the review is given in, each rated on score_scale in criteria_scores and weighted in the summary_score. Empty when the step has none, and the review is then rated by its summary_score alone.</td>
 </tr>
 <tr>
 <td><code>criteria.uuid</code></td>
@@ -754659,7 +754926,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>criteria_scores</code></td>
 <td>object (free-form)</td>
-<td>Score per criterion, 1-5, keyed by criterion UUID. Writing it replaces the scores, and summary_score becomes their weighted average, rounded half up.</td>
+<td>Score per criterion, on score_scale, keyed by criterion UUID. Writing it replaces the scores, and summary_score becomes their weighted average, rounded half up to the nearest score of the scale.</td>
 </tr>
 <tr>
 <td><code>summary_public_comment</code></td>
@@ -754909,15 +755176,15 @@ PUT /api/user-invitations/{uuid}/  </p>
 </tr>
 <tr>
 <td><code>summary_score</code></td>
-<td>integer</td>
+<td>number (double)</td>
 <td></td>
-<td>The review's overall score, 1-5 (0 until rated). When the step has criteria, it is their weighted average.</td>
+<td>The review's overall score, on score_scale; null until rated. When the step has criteria, it is their weighted average.</td>
 </tr>
 <tr>
 <td><code>criteria_scores</code></td>
 <td>object (free-form)</td>
 <td></td>
-<td>Score per criterion, 1-5, keyed by criterion UUID. Writing it replaces the scores, and summary_score becomes their weighted average, rounded half up.</td>
+<td>Score per criterion, on score_scale, keyed by criterion UUID. Writing it replaces the scores, and summary_score becomes their weighted average, rounded half up to the nearest score of the scale.</td>
 </tr>
 <tr>
 <td><code>summary_public_comment</code></td>
@@ -755069,13 +755336,18 @@ PUT /api/user-invitations/{uuid}/  </p>
 </tr>
 <tr>
 <td><code>summary_score</code></td>
-<td>integer</td>
-<td>The review's overall score, 1-5 (0 until rated). When the step has criteria, it is their weighted average.</td>
+<td>number (double)</td>
+<td>The review's overall score, on score_scale; null until rated. When the step has criteria, it is their weighted average.</td>
+</tr>
+<tr>
+<td><code>score_scale</code></td>
+<td>any</td>
+<td>The scale the review is scored on, its call's: every score is a number from min to max in steps of step.</td>
 </tr>
 <tr>
 <td><code>criteria</code></td>
 <td>array of objects</td>
-<td>The criteria of the step the review is given in, each rated 1-5 in criteria_scores and weighted in the summary_score. Empty when the step has none, and the review is then rated by its summary_score alone.</td>
+<td>The criteria of the step the review is given in, each rated on score_scale in criteria_scores and weighted in the summary_score. Empty when the step has none, and the review is then rated by its summary_score alone.</td>
 </tr>
 <tr>
 <td><code>criteria.uuid</code></td>
@@ -755100,7 +755372,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>criteria_scores</code></td>
 <td>object (free-form)</td>
-<td>Score per criterion, 1-5, keyed by criterion UUID. Writing it replaces the scores, and summary_score becomes their weighted average, rounded half up.</td>
+<td>Score per criterion, on score_scale, keyed by criterion UUID. Writing it replaces the scores, and summary_score becomes their weighted average, rounded half up to the nearest score of the scale.</td>
 </tr>
 <tr>
 <td><code>summary_public_comment</code></td>
@@ -755375,15 +755647,15 @@ PUT /api/user-invitations/{uuid}/  </p>
 </tr>
 <tr>
 <td><code>summary_score</code></td>
-<td>integer</td>
+<td>number (double)</td>
 <td></td>
-<td>The review's overall score, 1-5 (0 until rated). When the step has criteria, it is their weighted average.</td>
+<td>The review's overall score, on score_scale; null until rated. When the step has criteria, it is their weighted average.</td>
 </tr>
 <tr>
 <td><code>criteria_scores</code></td>
 <td>object (free-form)</td>
 <td></td>
-<td>Score per criterion, 1-5, keyed by criterion UUID. Writing it replaces the scores, and summary_score becomes their weighted average, rounded half up.</td>
+<td>Score per criterion, on score_scale, keyed by criterion UUID. Writing it replaces the scores, and summary_score becomes their weighted average, rounded half up to the nearest score of the scale.</td>
 </tr>
 <tr>
 <td><code>summary_public_comment</code></td>
@@ -755535,13 +755807,18 @@ PUT /api/user-invitations/{uuid}/  </p>
 </tr>
 <tr>
 <td><code>summary_score</code></td>
-<td>integer</td>
-<td>The review's overall score, 1-5 (0 until rated). When the step has criteria, it is their weighted average.</td>
+<td>number (double)</td>
+<td>The review's overall score, on score_scale; null until rated. When the step has criteria, it is their weighted average.</td>
+</tr>
+<tr>
+<td><code>score_scale</code></td>
+<td>any</td>
+<td>The scale the review is scored on, its call's: every score is a number from min to max in steps of step.</td>
 </tr>
 <tr>
 <td><code>criteria</code></td>
 <td>array of objects</td>
-<td>The criteria of the step the review is given in, each rated 1-5 in criteria_scores and weighted in the summary_score. Empty when the step has none, and the review is then rated by its summary_score alone.</td>
+<td>The criteria of the step the review is given in, each rated on score_scale in criteria_scores and weighted in the summary_score. Empty when the step has none, and the review is then rated by its summary_score alone.</td>
 </tr>
 <tr>
 <td><code>criteria.uuid</code></td>
@@ -755566,7 +755843,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>criteria_scores</code></td>
 <td>object (free-form)</td>
-<td>Score per criterion, 1-5, keyed by criterion UUID. Writing it replaces the scores, and summary_score becomes their weighted average, rounded half up.</td>
+<td>Score per criterion, on score_scale, keyed by criterion UUID. Writing it replaces the scores, and summary_score becomes their weighted average, rounded half up to the nearest score of the scale.</td>
 </tr>
 <tr>
 <td><code>summary_public_comment</code></td>
@@ -755825,15 +756102,15 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tbody>
 <tr>
 <td><code>summary_score</code></td>
-<td>integer</td>
+<td>number (double)</td>
 <td></td>
-<td>The review's overall score, 1-5 (0 until rated). When the step has criteria, it is their weighted average.</td>
+<td>The review's overall score, on score_scale; null until rated. When the step has criteria, it is their weighted average.</td>
 </tr>
 <tr>
 <td><code>criteria_scores</code></td>
 <td>object (free-form)</td>
 <td></td>
-<td>Score per criterion, 1-5, keyed by criterion UUID. Writing it replaces the scores, and summary_score becomes their weighted average, rounded half up.</td>
+<td>Score per criterion, on score_scale, keyed by criterion UUID. Writing it replaces the scores, and summary_score becomes their weighted average, rounded half up to the nearest score of the scale.</td>
 </tr>
 <tr>
 <td><code>summary_public_comment</code></td>
@@ -755985,13 +756262,18 @@ PUT /api/user-invitations/{uuid}/  </p>
 </tr>
 <tr>
 <td><code>summary_score</code></td>
-<td>integer</td>
-<td>The review's overall score, 1-5 (0 until rated). When the step has criteria, it is their weighted average.</td>
+<td>number (double)</td>
+<td>The review's overall score, on score_scale; null until rated. When the step has criteria, it is their weighted average.</td>
+</tr>
+<tr>
+<td><code>score_scale</code></td>
+<td>any</td>
+<td>The scale the review is scored on, its call's: every score is a number from min to max in steps of step.</td>
 </tr>
 <tr>
 <td><code>criteria</code></td>
 <td>array of objects</td>
-<td>The criteria of the step the review is given in, each rated 1-5 in criteria_scores and weighted in the summary_score. Empty when the step has none, and the review is then rated by its summary_score alone.</td>
+<td>The criteria of the step the review is given in, each rated on score_scale in criteria_scores and weighted in the summary_score. Empty when the step has none, and the review is then rated by its summary_score alone.</td>
 </tr>
 <tr>
 <td><code>criteria.uuid</code></td>
@@ -756016,7 +756298,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>criteria_scores</code></td>
 <td>object (free-form)</td>
-<td>Score per criterion, 1-5, keyed by criterion UUID. Writing it replaces the scores, and summary_score becomes their weighted average, rounded half up.</td>
+<td>Score per criterion, on score_scale, keyed by criterion UUID. Writing it replaces the scores, and summary_score becomes their weighted average, rounded half up to the nearest score of the scale.</td>
 </tr>
 <tr>
 <td><code>summary_public_comment</code></td>
@@ -756829,9 +757111,9 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tbody>
 <tr>
 <td><code>summary_score</code></td>
-<td>integer</td>
+<td>number (double)</td>
 <td></td>
-<td>The review's overall score, 1-5 (0 until rated). When the step has criteria, it is their weighted average.</td>
+<td>The review's overall score, on the review's score_scale.</td>
 </tr>
 <tr>
 <td><code>criteria_scores</code></td>
