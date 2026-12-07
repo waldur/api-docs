@@ -21474,6 +21474,91 @@
 <td></td>
 </tr>
 <tr>
+<td><code>questions.min_items</code></td>
+<td>integer</td>
+<td>Fewest rows a REPEATING_GROUP answer may have. A required group needs at least one row either way.</td>
+</tr>
+<tr>
+<td><code>questions.max_items</code></td>
+<td>integer</td>
+<td>Most rows a REPEATING_GROUP answer may have.</td>
+</tr>
+<tr>
+<td><code>questions.children</code></td>
+<td>array of objects</td>
+<td>The questions of a repeating group, one column each. Empty for any other question.</td>
+</tr>
+<tr>
+<td><code>questions.children.uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>questions.children.description</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>questions.children.user_guidance</code></td>
+<td>string</td>
+<td>Additional guidance text visible to users when answering and reviewing</td>
+</tr>
+<tr>
+<td><code>questions.children.question_type</code></td>
+<td>any</td>
+<td>Type of question and expected answer format</td>
+</tr>
+<tr>
+<td><code>questions.children.required</code></td>
+<td>boolean</td>
+<td></td>
+</tr>
+<tr>
+<td><code>questions.children.order</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
+<td><code>questions.children.question_options</code></td>
+<td>array of objects</td>
+<td></td>
+</tr>
+<tr>
+<td><code>questions.children.question_options.uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>questions.children.question_options.label</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>questions.children.question_options.order</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
+<td><code>questions.children.min_value</code></td>
+<td>string (decimal)</td>
+<td>Minimum value allowed for NUMBER, YEAR, and RATING type questions</td>
+</tr>
+<tr>
+<td><code>questions.children.max_value</code></td>
+<td>string (decimal)</td>
+<td>Maximum value allowed for NUMBER, YEAR, and RATING type questions</td>
+</tr>
+<tr>
+<td><code>questions.children.rich_text_char_limit</code></td>
+<td>integer</td>
+<td>Maximum number of characters allowed in RICH_TEXT type answers. If not set, no limit is enforced.</td>
+</tr>
+<tr>
+<td><code>questions.children.rich_text_toolbar_level</code></td>
+<td>any</td>
+<td>Toolbar level for the rich text editor: 'minimal', 'standard', or 'extended'.</td>
+</tr>
+<tr>
 <td><code>questions.min_value</code></td>
 <td>string (decimal)</td>
 <td>Minimum value allowed for NUMBER, YEAR, and RATING type questions</td>
