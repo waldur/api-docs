@@ -21737,6 +21737,7 @@
 <th>Field</th>
 <th>Type</th>
 <th>Required</th>
+<th>Description</th>
 </tr>
 </thead>
 <tbody>
@@ -21744,6 +21745,19 @@
 <td><code>port</code></td>
 <td>string (uri)</td>
 <td>✓</td>
+<td></td>
+</tr>
+<tr>
+<td><code>fixed_ip_address</code></td>
+<td>string (ipv4)</td>
+<td></td>
+<td>IPv4 address among the port's fixed IPs to map the floating IP to. Required when the port has more than one IPv4 fixed IP; defaults to the port's only IPv4 fixed IP otherwise.</td>
+</tr>
+<tr>
+<td><code>replace_existing</code></td>
+<td>boolean</td>
+<td></td>
+<td>If the target fixed IP already has a floating IP, detach that one first. The detached floating IP stays allocated in the tenant. If the attachment then fails, it is re-attached.<br><em>Constraints: default: <code>False</code></em></td>
 </tr>
 </tbody>
 </table>
@@ -21766,7 +21780,11 @@
 </table>
 </div>
 <div class="tabbed-block">
-<p>One of these roles: <code>CUSTOMER.OWNER</code> on the customer; <code>PROJECT.MANAGER</code> or <code>PROJECT.ADMIN</code> on the project.</p>
+<p>All of:</p>
+<ul>
+<li>One of these roles: <code>CUSTOMER.OWNER</code> on the customer; <code>PROJECT.MANAGER</code> or <code>PROJECT.ADMIN</code> on the project.</li>
+<li>Staff, or who is an owner of the organization or an administrator or manager of the project of the target port, or of the project of the instance the port belongs to; and, with replace_existing, of the project of every floating IP on that port. A personal access token passes only within its bindings.</li>
+</ul>
 <p>A request acting as staff always meets the permission and role requirements.</p>
 </div>
 </div>
