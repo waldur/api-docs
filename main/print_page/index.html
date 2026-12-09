@@ -191546,7 +191546,7 @@ On successful completion the task will synchronize quotas with the backend.</p>
 </div>
 <hr />
 <h3 id="core-invitations-and-permissions-user-invitations-resend-an-invitation">Resend an invitation</h3>
-<p>Resends an email for a pending, expired, or canceled invitation. If the invitation was expired or canceled, its state is reset to 'pending' and its creation time is updated.</p>
+<p>Resends an email for a pending, expired, or canceled invitation. A pending invitation is emailed again and stays pending. An expired or canceled invitation is revived: its creation time is refreshed, and if the project is still waiting for its start date the invitation is held and no email is sent. An invitation already held for a future project start is sent when the organization allows acceptance before the start date, or once that date has arrived.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="15:6"><input checked="checked" id="core-invitations-and-permissions-user-invitations-__tabbed_15_1" name="core-invitations-and-permissions-user-invitations-__tabbed_15" type="radio" /><input id="core-invitations-and-permissions-user-invitations-__tabbed_15_2" name="core-invitations-and-permissions-user-invitations-__tabbed_15" type="radio" /><input id="core-invitations-and-permissions-user-invitations-__tabbed_15_3" name="core-invitations-and-permissions-user-invitations-__tabbed_15" type="radio" /><input id="core-invitations-and-permissions-user-invitations-__tabbed_15_4" name="core-invitations-and-permissions-user-invitations-__tabbed_15" type="radio" /><input id="core-invitations-and-permissions-user-invitations-__tabbed_15_5" name="core-invitations-and-permissions-user-invitations-__tabbed_15" type="radio" /><input id="core-invitations-and-permissions-user-invitations-__tabbed_15_6" name="core-invitations-and-permissions-user-invitations-__tabbed_15" type="radio" /><div class="tabbed-labels"><label for="core-invitations-and-permissions-user-invitations-__tabbed_15_1">HTTPie</label><label for="core-invitations-and-permissions-user-invitations-__tabbed_15_2">Python</label><label for="core-invitations-and-permissions-user-invitations-__tabbed_15_3">TypeScript</label><label for="core-invitations-and-permissions-user-invitations-__tabbed_15_4">Path Parameters</label><label for="core-invitations-and-permissions-user-invitations-__tabbed_15_5">Responses</label><label for="core-invitations-and-permissions-user-invitations-__tabbed_15_6">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -206767,6 +206767,11 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td>Number of extra days after project end date before resources are terminated</td>
 </tr>
 <tr>
+<td><code>allow_project_invitations_before_start</code></td>
+<td>boolean</td>
+<td>When enabled, project invitations are sent and can be accepted before the project's start date. Turning this on sends invitations that are already waiting. Turning it off does not withdraw invitations already sent. Resource orders still wait for the start date. An invitation sent early stays valid until the invitation lifetime has passed after the start date.</td>
+</tr>
+<tr>
 <td><code>user_email_patterns</code></td>
 <td>array of strings</td>
 <td></td>
@@ -207416,6 +207421,11 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td>Number of extra days after project end date before resources are terminated</td>
 </tr>
 <tr>
+<td><code>allow_project_invitations_before_start</code></td>
+<td>boolean</td>
+<td>When enabled, project invitations are sent and can be accepted before the project's start date. Turning this on sends invitations that are already waiting. Turning it off does not withdraw invitations already sent. Resource orders still wait for the start date. An invitation sent early stays valid until the invitation lifetime has passed after the start date.</td>
+</tr>
+<tr>
 <td><code>user_email_patterns</code></td>
 <td>array of strings</td>
 <td></td>
@@ -207963,6 +207973,12 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td>Number of extra days after project end date before resources are terminated</td>
 </tr>
 <tr>
+<td><code>allow_project_invitations_before_start</code></td>
+<td>boolean</td>
+<td></td>
+<td>When enabled, project invitations are sent and can be accepted before the project's start date. Turning this on sends invitations that are already waiting. Turning it off does not withdraw invitations already sent. Resource orders still wait for the start date. An invitation sent early stays valid until the invitation lifetime has passed after the start date.</td>
+</tr>
+<tr>
 <td><code>user_email_patterns</code></td>
 <td>array of strings</td>
 <td></td>
@@ -208347,6 +208363,11 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td><code>grace_period_days</code></td>
 <td>integer</td>
 <td>Number of extra days after project end date before resources are terminated</td>
+</tr>
+<tr>
+<td><code>allow_project_invitations_before_start</code></td>
+<td>boolean</td>
+<td>When enabled, project invitations are sent and can be accepted before the project's start date. Turning this on sends invitations that are already waiting. Turning it off does not withdraw invitations already sent. Resource orders still wait for the start date. An invitation sent early stays valid until the invitation lifetime has passed after the start date.</td>
 </tr>
 <tr>
 <td><code>user_email_patterns</code></td>
@@ -209046,6 +209067,12 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td>Number of extra days after project end date before resources are terminated</td>
 </tr>
 <tr>
+<td><code>allow_project_invitations_before_start</code></td>
+<td>boolean</td>
+<td></td>
+<td>When enabled, project invitations are sent and can be accepted before the project's start date. Turning this on sends invitations that are already waiting. Turning it off does not withdraw invitations already sent. Resource orders still wait for the start date. An invitation sent early stays valid until the invitation lifetime has passed after the start date.</td>
+</tr>
+<tr>
 <td><code>user_email_patterns</code></td>
 <td>array of strings</td>
 <td></td>
@@ -209430,6 +209457,11 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td><code>grace_period_days</code></td>
 <td>integer</td>
 <td>Number of extra days after project end date before resources are terminated</td>
+</tr>
+<tr>
+<td><code>allow_project_invitations_before_start</code></td>
+<td>boolean</td>
+<td>When enabled, project invitations are sent and can be accepted before the project's start date. Turning this on sends invitations that are already waiting. Turning it off does not withdraw invitations already sent. Resource orders still wait for the start date. An invitation sent early stays valid until the invitation lifetime has passed after the start date.</td>
 </tr>
 <tr>
 <td><code>user_email_patterns</code></td>
@@ -210206,6 +210238,12 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td>Number of extra days after project end date before resources are terminated</td>
 </tr>
 <tr>
+<td><code>allow_project_invitations_before_start</code></td>
+<td>boolean</td>
+<td></td>
+<td>When enabled, project invitations are sent and can be accepted before the project's start date. Turning this on sends invitations that are already waiting. Turning it off does not withdraw invitations already sent. Resource orders still wait for the start date. An invitation sent early stays valid until the invitation lifetime has passed after the start date.</td>
+</tr>
+<tr>
 <td><code>user_email_patterns</code></td>
 <td>array of strings</td>
 <td></td>
@@ -210590,6 +210628,11 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td><code>grace_period_days</code></td>
 <td>integer</td>
 <td>Number of extra days after project end date before resources are terminated</td>
+</tr>
+<tr>
+<td><code>allow_project_invitations_before_start</code></td>
+<td>boolean</td>
+<td>When enabled, project invitations are sent and can be accepted before the project's start date. Turning this on sends invitations that are already waiting. Turning it off does not withdraw invitations already sent. Resource orders still wait for the start date. An invitation sent early stays valid until the invitation lifetime has passed after the start date.</td>
 </tr>
 <tr>
 <td><code>user_email_patterns</code></td>
@@ -535639,6 +535682,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>grace_period_days</code></td>
 <td>integer</td>
 <td>Number of extra days after project end date before resources are terminated</td>
+</tr>
+<tr>
+<td><code>allow_project_invitations_before_start</code></td>
+<td>boolean</td>
+<td>When enabled, project invitations are sent and can be accepted before the project's start date. Turning this on sends invitations that are already waiting. Turning it off does not withdraw invitations already sent. Resource orders still wait for the start date. An invitation sent early stays valid until the invitation lifetime has passed after the start date.</td>
 </tr>
 <tr>
 <td><code>user_email_patterns</code></td>
