@@ -11302,10 +11302,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#send-invitations-to-all-confirmed-suggestions" class="md-nav__link">
+  <a href="#send-invitations" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Send invitations to all confirmed suggestions
+        Send invitations
       
     </span>
   </a>
@@ -22745,10 +22745,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#send-invitations-to-all-confirmed-suggestions" class="md-nav__link">
+  <a href="#send-invitations" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Send invitations to all confirmed suggestions
+        Send invitations
       
     </span>
   </a>
@@ -23698,7 +23698,7 @@
 <tr>
 <td style="text-align: left;"><span class="http-badge http-post">POST</span></td>
 <td style="text-align: left;"><code>/api/proposal-protected-calls/{uuid}/send-invitations/</code></td>
-<td style="text-align: left;"><a href="#send-invitations-to-all-confirmed-suggestions">Send invitations to all confirmed suggestions</a></td>
+<td style="text-align: left;"><a href="#send-invitations">Send invitations</a></td>
 </tr>
 <tr>
 <td style="text-align: left;"><span class="http-badge http-post">POST</span></td>
@@ -24869,6 +24869,11 @@
 <td></td>
 </tr>
 <tr>
+<td><code>team_scope</code></td>
+<td>any</td>
+<td>Where the call's panel members and reviewers are named: on the call, the same for every round, or on each round, its own. Changing it to per round moves them to the rounds named in team_rounds only, and to no round when none is named: access to a round's proposals is given round by round. Changing it back to the call gathers every round's team on the call. Cannot be changed once a round has begun evaluation, nor set to per round while the call has no round.</td>
+</tr>
+<tr>
 <td><code>proposal_slug_template</code></td>
 <td>string</td>
 <td>Template for proposal slugs. Supports: {call_slug}, {round_slug}, {org_slug}, {year}, {month}, {counter}, {counter_padded}. Default: {round_slug}-{counter_padded}</td>
@@ -26017,6 +26022,11 @@
 <td></td>
 </tr>
 <tr>
+<td><code>team_scope</code></td>
+<td>any</td>
+<td>Where the call's panel members and reviewers are named: on the call, the same for every round, or on each round, its own. Changing it to per round moves them to the rounds named in team_rounds only, and to no round when none is named: access to a round's proposals is given round by round. Changing it back to the call gathers every round's team on the call. Cannot be changed once a round has begun evaluation, nor set to per round while the call has no round.</td>
+</tr>
+<tr>
 <td><code>proposal_slug_template</code></td>
 <td>string</td>
 <td>Template for proposal slugs. Supports: {call_slug}, {round_slug}, {org_slug}, {year}, {month}, {counter}, {counter_padded}. Default: {round_slug}-{counter_padded}</td>
@@ -26467,6 +26477,18 @@
 <td>string (uuid)</td>
 <td></td>
 <td></td>
+</tr>
+<tr>
+<td><code>team_scope</code></td>
+<td>any</td>
+<td></td>
+<td>Where the call's panel members and reviewers are named: on the call, the same for every round, or on each round, its own. Changing it to per round moves them to the rounds named in team_rounds only, and to no round when none is named: access to a round's proposals is given round by round. Changing it back to the call gathers every round's team on the call. Cannot be changed once a round has begun evaluation, nor set to per round while the call has no round.</td>
+</tr>
+<tr>
+<td><code>team_rounds</code></td>
+<td>array of string (uuid)s</td>
+<td></td>
+<td>With team_scope changed to per round: the UUIDs of the call's rounds that get the call's panel members, reviewers, reviewer pool and panel chair seats. The other rounds start with no team.<br><em>Constraints: write-only</em></td>
 </tr>
 <tr>
 <td><code>proposal_slug_template</code></td>
@@ -27455,6 +27477,11 @@
 <td></td>
 </tr>
 <tr>
+<td><code>team_scope</code></td>
+<td>any</td>
+<td>Where the call's panel members and reviewers are named: on the call, the same for every round, or on each round, its own. Changing it to per round moves them to the rounds named in team_rounds only, and to no round when none is named: access to a round's proposals is given round by round. Changing it back to the call gathers every round's team on the call. Cannot be changed once a round has begun evaluation, nor set to per round while the call has no round.</td>
+</tr>
+<tr>
 <td><code>proposal_slug_template</code></td>
 <td>string</td>
 <td>Template for proposal slugs. Supports: {call_slug}, {round_slug}, {org_slug}, {year}, {month}, {counter}, {counter_padded}. Default: {round_slug}-{counter_padded}</td>
@@ -28137,6 +28164,18 @@
 <td></td>
 </tr>
 <tr>
+<td><code>team_scope</code></td>
+<td>any</td>
+<td></td>
+<td>Where the call's panel members and reviewers are named: on the call, the same for every round, or on each round, its own. Changing it to per round moves them to the rounds named in team_rounds only, and to no round when none is named: access to a round's proposals is given round by round. Changing it back to the call gathers every round's team on the call. Cannot be changed once a round has begun evaluation, nor set to per round while the call has no round.</td>
+</tr>
+<tr>
+<td><code>team_rounds</code></td>
+<td>array of string (uuid)s</td>
+<td></td>
+<td>With team_scope changed to per round: the UUIDs of the call's rounds that get the call's panel members, reviewers, reviewer pool and panel chair seats. The other rounds start with no team.<br><em>Constraints: write-only</em></td>
+</tr>
+<tr>
 <td><code>proposal_slug_template</code></td>
 <td>string</td>
 <td></td>
@@ -29121,6 +29160,11 @@
 <td><code>panel_vice_chair_name</code></td>
 <td>string</td>
 <td></td>
+</tr>
+<tr>
+<td><code>team_scope</code></td>
+<td>any</td>
+<td>Where the call's panel members and reviewers are named: on the call, the same for every round, or on each round, its own. Changing it to per round moves them to the rounds named in team_rounds only, and to no round when none is named: access to a round's proposals is given round by round. Changing it back to the call gathers every round's team on the call. Cannot be changed once a round has begun evaluation, nor set to per round while the call has no round.</td>
 </tr>
 <tr>
 <td><code>proposal_slug_template</code></td>
@@ -29577,6 +29621,18 @@
 <td></td>
 </tr>
 <tr>
+<td><code>team_scope</code></td>
+<td>any</td>
+<td></td>
+<td>Where the call's panel members and reviewers are named: on the call, the same for every round, or on each round, its own. Changing it to per round moves them to the rounds named in team_rounds only, and to no round when none is named: access to a round's proposals is given round by round. Changing it back to the call gathers every round's team on the call. Cannot be changed once a round has begun evaluation, nor set to per round while the call has no round.</td>
+</tr>
+<tr>
+<td><code>team_rounds</code></td>
+<td>array of string (uuid)s</td>
+<td></td>
+<td>With team_scope changed to per round: the UUIDs of the call's rounds that get the call's panel members, reviewers, reviewer pool and panel chair seats. The other rounds start with no team.<br><em>Constraints: write-only</em></td>
+</tr>
+<tr>
 <td><code>proposal_slug_template</code></td>
 <td>string</td>
 <td></td>
@@ -30561,6 +30617,11 @@
 <td><code>panel_vice_chair_name</code></td>
 <td>string</td>
 <td></td>
+</tr>
+<tr>
+<td><code>team_scope</code></td>
+<td>any</td>
+<td>Where the call's panel members and reviewers are named: on the call, the same for every round, or on each round, its own. Changing it to per round moves them to the rounds named in team_rounds only, and to no round when none is named: access to a round's proposals is given round by round. Changing it back to the call gathers every round's team on the call. Cannot be changed once a round has begun evaluation, nor set to per round while the call has no round.</td>
 </tr>
 <tr>
 <td><code>proposal_slug_template</code></td>
@@ -34693,7 +34754,7 @@
 <tr>
 <td><code>trigger</code></td>
 <td>string</td>
-<td><em>Enum: <code>step_started</code>, <code>step_completed</code>, <code>step_rejected</code>, <code>step_expired</code>, <code>deadline_approaching</code>, <code>changes_requested</code>, <code>changes_submitted</code>, <code>contribution_reopened</code>, <code>contribution_submitted</code></em></td>
+<td><em>Enum: <code>step_started</code>, <code>step_completed</code>, <code>step_rejected</code>, <code>step_expired</code>, <code>deadline_approaching</code>, <code>changes_requested</code>, <code>changes_submitted</code>, <code>contribution_reopened</code>, <code>contribution_submitted</code>, <code>contribution_declined</code></em></td>
 </tr>
 <tr>
 <td><code>variant</code></td>
@@ -40785,6 +40846,16 @@
 <td></td>
 </tr>
 <tr>
+<td><code>round_uuid</code></td>
+<td>string (uuid)</td>
+<td>The round the reviewer is invited for, on a call whose team is per round; null for every round.</td>
+</tr>
+<tr>
+<td><code>round_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
 <td><code>reviewer</code></td>
 <td>string (uri)</td>
 <td></td>
@@ -41200,6 +41271,26 @@
 <td></td>
 </tr>
 <tr>
+<td><code>panel_chair_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>panel_chair_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>panel_vice_chair_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>panel_vice_chair_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
 <td><code>results_published_by_name</code></td>
 <td>string</td>
 <td></td>
@@ -41585,6 +41676,26 @@
 <tr>
 <td><code>proposals.created</code></td>
 <td>string (date-time)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>panel_chair_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>panel_chair_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>panel_vice_chair_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>panel_vice_chair_name</code></td>
+<td>string</td>
 <td></td>
 </tr>
 <tr>
@@ -49752,6 +49863,11 @@
 <td></td>
 </tr>
 <tr>
+<td><code>team_scope</code></td>
+<td>any</td>
+<td>Where the call's panel members and reviewers are named: on the call, the same for every round, or on each round, its own. Changing it to per round moves them to the rounds named in team_rounds only, and to no round when none is named: access to a round's proposals is given round by round. Changing it back to the call gathers every round's team on the call. Cannot be changed once a round has begun evaluation, nor set to per round while the call has no round.</td>
+</tr>
+<tr>
 <td><code>proposal_slug_template</code></td>
 <td>string</td>
 <td>Template for proposal slugs. Supports: {call_slug}, {round_slug}, {org_slug}, {year}, {month}, {counter}, {counter_padded}. Default: {round_slug}-{counter_padded}</td>
@@ -51027,6 +51143,12 @@
 </thead>
 <tbody>
 <tr>
+<td><code>round</code></td>
+<td>string (uuid)</td>
+<td></td>
+<td>The round the reviewers are invited for, on a call whose team is per round. Left out on a call whose team is the same for every round.</td>
+</tr>
+<tr>
 <td><code>email</code></td>
 <td>string (email)</td>
 <td>✓</td>
@@ -51080,6 +51202,16 @@
 </tr>
 <tr>
 <td><code>call_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>round_uuid</code></td>
+<td>string (uuid)</td>
+<td>The round the reviewer is invited for, on a call whose team is per round; null for every round.</td>
+</tr>
+<tr>
+<td><code>round_name</code></td>
 <td>string</td>
 <td></td>
 </tr>
@@ -51456,6 +51588,12 @@
 </thead>
 <tbody>
 <tr>
+<td><code>round</code></td>
+<td>string (uuid)</td>
+<td></td>
+<td>The round the reviewers are invited for, on a call whose team is per round. Left out on a call whose team is the same for every round.</td>
+</tr>
+<tr>
 <td><code>reviewer_uuids</code></td>
 <td>array of string (uuid)s</td>
 <td>✓</td>
@@ -51510,6 +51648,16 @@
 </tr>
 <tr>
 <td><code>call_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>round_uuid</code></td>
+<td>string (uuid)</td>
+<td>The round the reviewer is invited for, on a call whose team is per round; null for every round.</td>
+</tr>
+<tr>
+<td><code>round_name</code></td>
 <td>string</td>
 <td></td>
 </tr>
@@ -52082,7 +52230,7 @@
 <td><code>trigger</code></td>
 <td>string</td>
 <td></td>
-<td><br><em>Enum: <code>step_started</code>, <code>step_completed</code>, <code>step_rejected</code>, <code>step_expired</code>, <code>deadline_approaching</code>, <code>changes_requested</code>, <code>changes_submitted</code>, <code>contribution_reopened</code>, <code>contribution_submitted</code></em></td>
+<td><br><em>Enum: <code>step_started</code>, <code>step_completed</code>, <code>step_rejected</code>, <code>step_expired</code>, <code>deadline_approaching</code>, <code>changes_requested</code>, <code>changes_submitted</code>, <code>contribution_reopened</code>, <code>contribution_submitted</code>, <code>contribution_declined</code></em></td>
 </tr>
 <tr>
 <td><code>recipient</code></td>
@@ -52345,7 +52493,7 @@
 <td><code>trigger</code></td>
 <td>string</td>
 <td></td>
-<td><br><em>Enum: <code>step_started</code>, <code>step_completed</code>, <code>step_rejected</code>, <code>step_expired</code>, <code>deadline_approaching</code>, <code>changes_requested</code>, <code>changes_submitted</code>, <code>contribution_reopened</code>, <code>contribution_submitted</code></em></td>
+<td><br><em>Enum: <code>step_started</code>, <code>step_completed</code>, <code>step_rejected</code>, <code>step_expired</code>, <code>deadline_approaching</code>, <code>changes_requested</code>, <code>changes_submitted</code>, <code>contribution_reopened</code>, <code>contribution_submitted</code>, <code>contribution_declined</code></em></td>
 </tr>
 <tr>
 <td><code>recipient</code></td>
@@ -55798,6 +55946,26 @@
 <td></td>
 </tr>
 <tr>
+<td><code>panel_chair_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>panel_chair_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>panel_vice_chair_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>panel_vice_chair_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
 <td><code>results_published_by_name</code></td>
 <td>string</td>
 <td></td>
@@ -56255,6 +56423,18 @@
 <td></td>
 </tr>
 <tr>
+<td><code>team_scope</code></td>
+<td>any</td>
+<td></td>
+<td>Where the call's panel members and reviewers are named: on the call, the same for every round, or on each round, its own. Changing it to per round moves them to the rounds named in team_rounds only, and to no round when none is named: access to a round's proposals is given round by round. Changing it back to the call gathers every round's team on the call. Cannot be changed once a round has begun evaluation, nor set to per round while the call has no round.</td>
+</tr>
+<tr>
+<td><code>team_rounds</code></td>
+<td>array of string (uuid)s</td>
+<td></td>
+<td>With team_scope changed to per round: the UUIDs of the call's rounds that get the call's panel members, reviewers, reviewer pool and panel chair seats. The other rounds start with no team.<br><em>Constraints: write-only</em></td>
+</tr>
+<tr>
 <td><code>proposal_slug_template</code></td>
 <td>string</td>
 <td></td>
@@ -56626,6 +56806,26 @@
 <tr>
 <td><code>proposals.created</code></td>
 <td>string (date-time)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>panel_chair_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>panel_chair_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>panel_vice_chair_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>panel_vice_chair_name</code></td>
+<td>string</td>
 <td></td>
 </tr>
 <tr>
@@ -57666,6 +57866,26 @@
 <td></td>
 </tr>
 <tr>
+<td><code>panel_chair_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>panel_chair_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>panel_vice_chair_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>panel_vice_chair_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
 <td><code>results_published_by_name</code></td>
 <td>string</td>
 <td></td>
@@ -58090,6 +58310,26 @@
 <tr>
 <td><code>proposals.created</code></td>
 <td>string (date-time)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>panel_chair_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>panel_chair_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>panel_vice_chair_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>panel_vice_chair_name</code></td>
+<td>string</td>
 <td></td>
 </tr>
 <tr>
@@ -58535,6 +58775,26 @@
 <tr>
 <td><code>proposals.created</code></td>
 <td>string (date-time)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>panel_chair_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>panel_chair_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>panel_vice_chair_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>panel_vice_chair_name</code></td>
+<td>string</td>
 <td></td>
 </tr>
 <tr>
@@ -59293,6 +59553,26 @@
 <tr>
 <td><code>proposals.created</code></td>
 <td>string (date-time)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>panel_chair_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>panel_chair_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>panel_vice_chair_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>panel_vice_chair_name</code></td>
+<td>string</td>
 <td></td>
 </tr>
 <tr>
@@ -60090,9 +60370,9 @@
 </div>
 </div>
 <hr />
-<h3 id="send-invitations-to-all-confirmed-suggestions">Send invitations to all confirmed suggestions</h3>
-<p>Send invitations to all confirmed suggestions.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="109:6"><input checked="checked" id="__tabbed_109_1" name="__tabbed_109" type="radio" /><input id="__tabbed_109_2" name="__tabbed_109" type="radio" /><input id="__tabbed_109_3" name="__tabbed_109" type="radio" /><input id="__tabbed_109_4" name="__tabbed_109" type="radio" /><input id="__tabbed_109_5" name="__tabbed_109" type="radio" /><input id="__tabbed_109_6" name="__tabbed_109" type="radio" /><div class="tabbed-labels"><label for="__tabbed_109_1">HTTPie</label><label for="__tabbed_109_2">Python</label><label for="__tabbed_109_3">TypeScript</label><label for="__tabbed_109_4">Path Parameters</label><label for="__tabbed_109_5">Responses</label><label for="__tabbed_109_6">Authorization</label></div>
+<h3 id="send-invitations">Send invitations</h3>
+<p>Send invitations to all confirmed suggestions: to the round named, on a call whose team is per round.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="109:7"><input checked="checked" id="__tabbed_109_1" name="__tabbed_109" type="radio" /><input id="__tabbed_109_2" name="__tabbed_109" type="radio" /><input id="__tabbed_109_3" name="__tabbed_109" type="radio" /><input id="__tabbed_109_4" name="__tabbed_109" type="radio" /><input id="__tabbed_109_5" name="__tabbed_109" type="radio" /><input id="__tabbed_109_6" name="__tabbed_109" type="radio" /><input id="__tabbed_109_7" name="__tabbed_109" type="radio" /><div class="tabbed-labels"><label for="__tabbed_109_1">HTTPie</label><label for="__tabbed_109_2">Python</label><label for="__tabbed_109_3">TypeScript</label><label for="__tabbed_109_4">Path Parameters</label><label for="__tabbed_109_5">Request Body</label><label for="__tabbed_109_6">Responses</label><label for="__tabbed_109_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -60116,20 +60396,29 @@
 <span class="normal"> 9</span>
 <span class="normal">10</span>
 <span class="normal">11</span>
-<span class="normal">12</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.client</span><span class="w"> </span><span class="kn">import</span> <span class="n">AuthenticatedClient</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.api.proposal_protected_calls</span><span class="w"> </span><span class="kn">import</span> <span class="n">proposal_protected_calls_send_invitations</span> <span class="c1"># (1)</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.client</span><span class="w"> </span><span class="kn">import</span> <span class="n">AuthenticatedClient</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.models.pool_round_request</span><span class="w"> </span><span class="kn">import</span> <span class="n">PoolRoundRequest</span> <span class="c1"># (1)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.api.proposal_protected_calls</span><span class="w"> </span><span class="kn">import</span> <span class="n">proposal_protected_calls_send_invitations</span> <span class="c1"># (2)</span>
 
 <span class="n">client</span> <span class="o">=</span> <span class="n">AuthenticatedClient</span><span class="p">(</span>
     <span class="n">base_url</span><span class="o">=</span><span class="s2">&quot;https://api.example.com&quot;</span><span class="p">,</span> <span class="n">token</span><span class="o">=</span><span class="s2">&quot;YOUR_API_TOKEN&quot;</span>
 <span class="p">)</span>
+
+<span class="n">body_data</span> <span class="o">=</span> <span class="n">PoolRoundRequest</span><span class="p">()</span>
 <span class="n">response</span> <span class="o">=</span> <span class="n">proposal_protected_calls_send_invitations</span><span class="o">.</span><span class="n">sync</span><span class="p">(</span>
     <span class="n">uuid</span><span class="o">=</span><span class="s2">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span><span class="p">,</span>
-    <span class="n">client</span><span class="o">=</span><span class="n">client</span>
+    <span class="n">client</span><span class="o">=</span><span class="n">client</span><span class="p">,</span>
+    <span class="n">body</span><span class="o">=</span><span class="n">body_data</span>
 <span class="p">)</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="n">response</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
 <ol>
+<li><strong>Model Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/models/pool_round_request.py"><code>PoolRoundRequest</code></a></li>
 <li><strong>API Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/api/proposal_protected_calls/proposal_protected_calls_send_invitations.py"><code>proposal_protected_calls_send_invitations</code></a></li>
 </ol>
 </div>
@@ -60175,6 +60464,26 @@
 <td><code>uuid</code></td>
 <td>string (uuid)</td>
 <td>✓</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tabbed-block">
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>round</code></td>
+<td>string (uuid)</td>
+<td></td>
+<td>The round the reviewers are invited for, on a call whose team is per round. Left out on a call whose team is the same for every round.</td>
 </tr>
 </tbody>
 </table>
@@ -64596,6 +64905,26 @@
 <td></td>
 </tr>
 <tr>
+<td><code>panel_chair_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>panel_chair_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>panel_vice_chair_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>panel_vice_chair_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
 <td><code>results_published_by_name</code></td>
 <td>string</td>
 <td></td>
@@ -69004,6 +69333,26 @@
 <td></td>
 </tr>
 <tr>
+<td><code>panel_chair_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>panel_chair_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>panel_vice_chair_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>panel_vice_chair_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
 <td><code>results_published_by_name</code></td>
 <td>string</td>
 <td></td>
@@ -72148,6 +72497,26 @@
 <tr>
 <td><code>proposals.created</code></td>
 <td>string (date-time)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>panel_chair_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>panel_chair_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>panel_vice_chair_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>panel_vice_chair_name</code></td>
+<td>string</td>
 <td></td>
 </tr>
 <tr>

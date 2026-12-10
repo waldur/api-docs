@@ -20450,6 +20450,11 @@
 <td>array of strings</td>
 <td>The methods this user can obtain a grant with.</td>
 </tr>
+<tr>
+<td><code>reuse_seconds</code></td>
+<td>integer</td>
+<td>How long, in seconds from its first use, a grant for this action keeps working for further requests of the same action. 0 means the grant is used up by its first use. A client may keep a reusable grant for that long and send it again instead of asking the user to confirm once more.</td>
+</tr>
 </tbody>
 </table>
 </div>
