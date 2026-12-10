@@ -637358,6 +637358,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 </thead>
 <tbody>
 <tr>
+<td style="text-align: left;"><strong>Core CRUD</strong></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
 <td style="text-align: left;"><span class="http-badge http-get">GET</span></td>
 <td style="text-align: left;"><code>/api/marketplace-software-versions/</code></td>
 <td style="text-align: left;"><a href="#marketplace-software-management-software-versions-list-software-versions">List software versions</a></td>
@@ -637387,9 +637392,20 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td style="text-align: left;"><code>/api/marketplace-software-versions/{uuid}/</code></td>
 <td style="text-align: left;"><a href="#marketplace-software-management-software-versions-delete-a-software-version">Delete a software version</a></td>
 </tr>
+<tr>
+<td style="text-align: left;"><strong>Other Actions</strong></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="http-badge http-post">POST</span></td>
+<td style="text-align: left;"><code>/api/marketplace-software-versions/resolve/</code></td>
+<td style="text-align: left;"><a href="#marketplace-software-management-software-versions-resolve-software-module-names-against-an-offerings-catalogs">Resolve software module names against an offering's catalogs</a></td>
+</tr>
 </tbody>
 </table>
 <hr />
+<h2 id="marketplace-software-management-software-versions-core-crud">Core CRUD</h2>
 <h3 id="marketplace-software-management-software-versions-list-software-versions">List software versions</h3>
 <p>Returns a paginated list of software versions. Can be filtered by package, catalog, offering, or CPU architecture.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:6"><input checked="checked" id="marketplace-software-management-software-versions-__tabbed_1_1" name="marketplace-software-management-software-versions-__tabbed_1" type="radio" /><input id="marketplace-software-management-software-versions-__tabbed_1_2" name="marketplace-software-management-software-versions-__tabbed_1" type="radio" /><input id="marketplace-software-management-software-versions-__tabbed_1_3" name="marketplace-software-management-software-versions-__tabbed_1" type="radio" /><input id="marketplace-software-management-software-versions-__tabbed_1_4" name="marketplace-software-management-software-versions-__tabbed_1" type="radio" /><input id="marketplace-software-management-software-versions-__tabbed_1_5" name="marketplace-software-management-software-versions-__tabbed_1" type="radio" /><input id="marketplace-software-management-software-versions-__tabbed_1_6" name="marketplace-software-management-software-versions-__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="marketplace-software-management-software-versions-__tabbed_1_1">HTTPie</label><label for="marketplace-software-management-software-versions-__tabbed_1_2">Python</label><label for="marketplace-software-management-software-versions-__tabbed_1_3">TypeScript</label><label for="marketplace-software-management-software-versions-__tabbed_1_4">Query Parameters</label><label for="marketplace-software-management-software-versions-__tabbed_1_5">Responses</label><label for="marketplace-software-management-software-versions-__tabbed_1_6">Authorization</label></div>
@@ -638519,6 +638535,166 @@ PUT /api/user-invitations/{uuid}/  </p>
 </div>
 <div class="tabbed-block">
 <p>Staff only.</p>
+</div>
+</div>
+</div>
+<hr />
+<h2 id="marketplace-software-management-software-versions-other-actions">Other Actions</h2>
+<h3 id="marketplace-software-management-software-versions-resolve-software-module-names-against-an-offerings-catalogs">Resolve software module names against an offering's catalogs</h3>
+<p>For each module name (Name/Version, e.g. GROMACS/2024.1-foss-2023b), returns the matching version among the software catalogs linked to the offering: matched on package name and module_version, falling back to version. Extension packages are not matched. When several versions match, an exact module_version match wins, then a version without a module_version, then one with a target for build, then the newest catalog. With build, the target whose location is or ends with it is returned too. Names without a match come back with version null. At most 200 modules per request; duplicates are returned once. A read-only lookup: it is a POST only because that many module names do not fit in a URL.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="7:6"><input checked="checked" id="marketplace-software-management-software-versions-__tabbed_7_1" name="marketplace-software-management-software-versions-__tabbed_7" type="radio" /><input id="marketplace-software-management-software-versions-__tabbed_7_2" name="marketplace-software-management-software-versions-__tabbed_7" type="radio" /><input id="marketplace-software-management-software-versions-__tabbed_7_3" name="marketplace-software-management-software-versions-__tabbed_7" type="radio" /><input id="marketplace-software-management-software-versions-__tabbed_7_4" name="marketplace-software-management-software-versions-__tabbed_7" type="radio" /><input id="marketplace-software-management-software-versions-__tabbed_7_5" name="marketplace-software-management-software-versions-__tabbed_7" type="radio" /><input id="marketplace-software-management-software-versions-__tabbed_7_6" name="marketplace-software-management-software-versions-__tabbed_7" type="radio" /><div class="tabbed-labels"><label for="marketplace-software-management-software-versions-__tabbed_7_1">HTTPie</label><label for="marketplace-software-management-software-versions-__tabbed_7_2">Python</label><label for="marketplace-software-management-software-versions-__tabbed_7_3">TypeScript</label><label for="marketplace-software-management-software-versions-__tabbed_7_4">Request Body (required)</label><label for="marketplace-software-management-software-versions-__tabbed_7_5">Responses</label><label for="marketplace-software-management-software-versions-__tabbed_7_6">Authorization</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code>http<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>POST<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>https://api.example.com/api/marketplace-software-versions/resolve/<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>Authorization:<span class="s2">&quot;Token YOUR_API_TOKEN&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nv">offering_uuid</span><span class="o">=</span><span class="s2">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>modules:<span class="o">=</span><span class="s1">&#39;[]&#39;</span>
+</code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.client</span><span class="w"> </span><span class="kn">import</span> <span class="n">AuthenticatedClient</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.models.software_module_resolve_request</span><span class="w"> </span><span class="kn">import</span> <span class="n">SoftwareModuleResolveRequest</span> <span class="c1"># (1)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.api.marketplace_software_versions</span><span class="w"> </span><span class="kn">import</span> <span class="n">marketplace_software_versions_resolve</span> <span class="c1"># (2)</span>
+
+<span class="n">client</span> <span class="o">=</span> <span class="n">AuthenticatedClient</span><span class="p">(</span>
+    <span class="n">base_url</span><span class="o">=</span><span class="s2">&quot;https://api.example.com&quot;</span><span class="p">,</span> <span class="n">token</span><span class="o">=</span><span class="s2">&quot;YOUR_API_TOKEN&quot;</span>
+<span class="p">)</span>
+
+<span class="n">body_data</span> <span class="o">=</span> <span class="n">SoftwareModuleResolveRequest</span><span class="p">(</span>
+    <span class="n">offering_uuid</span><span class="o">=</span><span class="s2">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span><span class="p">,</span>
+    <span class="n">modules</span><span class="o">=</span><span class="p">[]</span>
+<span class="p">)</span>
+<span class="n">response</span> <span class="o">=</span> <span class="n">marketplace_software_versions_resolve</span><span class="o">.</span><span class="n">sync</span><span class="p">(</span>
+    <span class="n">client</span><span class="o">=</span><span class="n">client</span><span class="p">,</span>
+    <span class="n">body</span><span class="o">=</span><span class="n">body_data</span>
+<span class="p">)</span>
+
+<span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">response</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<ol>
+<li><strong>Model Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/models/software_module_resolve_request.py"><code>SoftwareModuleResolveRequest</code></a></li>
+<li><strong>API Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/api/marketplace_software_versions/marketplace_software_versions_resolve.py"><code>marketplace_software_versions_resolve</code></a></li>
+</ol>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">marketplaceSoftwareVersionsResolve</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">&#39;waldur-js-client&#39;</span><span class="p">;</span>
+
+<span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">response</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">marketplaceSoftwareVersionsResolve</span><span class="p">({</span>
+<span class="w">  </span><span class="nx">auth</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Token YOUR_API_TOKEN&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">body</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="s2">&quot;offering_uuid&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">&quot;modules&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">});</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Success:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">response</span><span class="p">);</span>
+<span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s1">&#39;Error:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">error</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>offering_uuid</code></td>
+<td>string (uuid)</td>
+<td>✓</td>
+<td>Offering whose linked software catalogs are searched</td>
+</tr>
+<tr>
+<td><code>modules</code></td>
+<td>array of strings</td>
+<td>✓</td>
+<td>Module names in Name/Version form, e.g. GROMACS/2024.1-foss-2023b</td>
+</tr>
+<tr>
+<td><code>build</code></td>
+<td>string</td>
+<td></td>
+<td>Build the modules ran from: a target location or its trailing part, such as the EESSI software subdirectory x86_64/amd/zen3</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tabbed-block">
+<p><strong><code>200</code></strong> - </p>
+<p>The response body is an array of objects, where each object has the following structure:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>module</code></td>
+<td>string</td>
+<td>Module name as requested, without surrounding whitespace</td>
+</tr>
+<tr>
+<td><code>version</code></td>
+<td>any</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tabbed-block">
+<p>Any of:</p>
+<ul>
+<li>Any signed-in user.</li>
+<li>Anonymous callers too, while ANONYMOUS_USER_CAN_VIEW_OFFERINGS is on.</li>
+</ul>
 </div>
 </div>
 </div>
@@ -657512,6 +657688,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>How many supporting documents a proposal needs before it can be submitted, while supporting documentation is required. Ignored when it is optional or hidden.</td>
 </tr>
 <tr>
+<td><code>proposal_field_config.supporting_documentation_types</code></td>
+<td>array of strings</td>
+<td>The document formats a supporting document may have. Empty accepts every format.</td>
+</tr>
+<tr>
 <td><code>evaluation_start</code></td>
 <td>any</td>
 <td>When a submitted proposal's evaluation starts: on submission, or for all proposals of a round together at its cut-off. Cannot be changed while the call has proposals submitted or in review.</td>
@@ -658655,6 +658836,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>How many supporting documents a proposal needs before it can be submitted, while supporting documentation is required. Ignored when it is optional or hidden.</td>
 </tr>
 <tr>
+<td><code>proposal_field_config.supporting_documentation_types</code></td>
+<td>array of strings</td>
+<td>The document formats a supporting document may have. Empty accepts every format.</td>
+</tr>
+<tr>
 <td><code>evaluation_start</code></td>
 <td>any</td>
 <td>When a submitted proposal's evaluation starts: on submission, or for all proposals of a round together at its cut-off. Cannot be changed while the call has proposals submitted or in review.</td>
@@ -659115,6 +659301,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>integer</td>
 <td></td>
 <td>How many supporting documents a proposal needs before it can be submitted, while supporting documentation is required. Ignored when it is optional or hidden.</td>
+</tr>
+<tr>
+<td><code>proposal_field_config.supporting_documentation_types</code></td>
+<td>array of strings</td>
+<td></td>
+<td>The document formats a supporting document may have. Empty accepts every format.</td>
 </tr>
 <tr>
 <td><code>evaluation_start</code></td>
@@ -660082,6 +660274,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>How many supporting documents a proposal needs before it can be submitted, while supporting documentation is required. Ignored when it is optional or hidden.</td>
 </tr>
 <tr>
+<td><code>proposal_field_config.supporting_documentation_types</code></td>
+<td>array of strings</td>
+<td>The document formats a supporting document may have. Empty accepts every format.</td>
+</tr>
+<tr>
 <td><code>evaluation_start</code></td>
 <td>any</td>
 <td>When a submitted proposal's evaluation starts: on submission, or for all proposals of a round together at its cut-off. Cannot be changed while the call has proposals submitted or in review.</td>
@@ -660774,6 +660971,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>How many supporting documents a proposal needs before it can be submitted, while supporting documentation is required. Ignored when it is optional or hidden.</td>
 </tr>
 <tr>
+<td><code>proposal_field_config.supporting_documentation_types</code></td>
+<td>array of strings</td>
+<td></td>
+<td>The document formats a supporting document may have. Empty accepts every format.</td>
+</tr>
+<tr>
 <td><code>evaluation_start</code></td>
 <td>any</td>
 <td></td>
@@ -661737,6 +661940,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>proposal_field_config.minimum_supporting_documents</code></td>
 <td>integer</td>
 <td>How many supporting documents a proposal needs before it can be submitted, while supporting documentation is required. Ignored when it is optional or hidden.</td>
+</tr>
+<tr>
+<td><code>proposal_field_config.supporting_documentation_types</code></td>
+<td>array of strings</td>
+<td>The document formats a supporting document may have. Empty accepts every format.</td>
 </tr>
 <tr>
 <td><code>evaluation_start</code></td>
@@ -662203,6 +662411,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>How many supporting documents a proposal needs before it can be submitted, while supporting documentation is required. Ignored when it is optional or hidden.</td>
 </tr>
 <tr>
+<td><code>proposal_field_config.supporting_documentation_types</code></td>
+<td>array of strings</td>
+<td></td>
+<td>The document formats a supporting document may have. Empty accepts every format.</td>
+</tr>
+<tr>
 <td><code>evaluation_start</code></td>
 <td>any</td>
 <td></td>
@@ -663166,6 +663380,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>proposal_field_config.minimum_supporting_documents</code></td>
 <td>integer</td>
 <td>How many supporting documents a proposal needs before it can be submitted, while supporting documentation is required. Ignored when it is optional or hidden.</td>
+</tr>
+<tr>
+<td><code>proposal_field_config.supporting_documentation_types</code></td>
+<td>array of strings</td>
+<td>The document formats a supporting document may have. Empty accepts every format.</td>
 </tr>
 <tr>
 <td><code>evaluation_start</code></td>
@@ -682352,6 +682571,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>How many supporting documents a proposal needs before it can be submitted, while supporting documentation is required. Ignored when it is optional or hidden.</td>
 </tr>
 <tr>
+<td><code>proposal_field_config.supporting_documentation_types</code></td>
+<td>array of strings</td>
+<td>The document formats a supporting document may have. Empty accepts every format.</td>
+</tr>
+<tr>
 <td><code>evaluation_start</code></td>
 <td>any</td>
 <td>When a submitted proposal's evaluation starts: on submission, or for all proposals of a round together at its cut-off. Cannot be changed while the call has proposals submitted or in review.</td>
@@ -688863,6 +689087,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>integer</td>
 <td></td>
 <td>How many supporting documents a proposal needs before it can be submitted, while supporting documentation is required. Ignored when it is optional or hidden.</td>
+</tr>
+<tr>
+<td><code>proposal_field_config.supporting_documentation_types</code></td>
+<td>array of strings</td>
+<td></td>
+<td>The document formats a supporting document may have. Empty accepts every format.</td>
 </tr>
 <tr>
 <td><code>evaluation_start</code></td>
