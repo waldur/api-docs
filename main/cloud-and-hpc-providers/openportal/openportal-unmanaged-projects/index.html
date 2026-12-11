@@ -21065,7 +21065,12 @@
 <tr>
 <td><code>customer_display_billing_info_in_projects</code></td>
 <td>boolean</td>
-<td></td>
+<td>Deprecated: use customer_project_billing_visibility. True when some of the project's own users see its costs.</td>
+</tr>
+<tr>
+<td><code>customer_project_billing_visibility</code></td>
+<td>any</td>
+<td>Who among a project's own users sees its costs and credit. Organization roles are not affected.</td>
 </tr>
 <tr>
 <td><code>created</code></td>
@@ -21529,7 +21534,12 @@
 <tr>
 <td><code>customer_display_billing_info_in_projects</code></td>
 <td>boolean</td>
-<td></td>
+<td>Deprecated: use customer_project_billing_visibility. True when some of the project's own users see its costs.</td>
+</tr>
+<tr>
+<td><code>customer_project_billing_visibility</code></td>
+<td>any</td>
+<td>Who among a project's own users sees its costs and credit. Organization roles are not affected.</td>
 </tr>
 <tr>
 <td><code>created</code></td>
@@ -22121,7 +22131,12 @@
 <tr>
 <td><code>customer_display_billing_info_in_projects</code></td>
 <td>boolean</td>
-<td></td>
+<td>Deprecated: use customer_project_billing_visibility. True when some of the project's own users see its costs.</td>
+</tr>
+<tr>
+<td><code>customer_project_billing_visibility</code></td>
+<td>any</td>
+<td>Who among a project's own users sees its costs and credit. Organization roles are not affected.</td>
 </tr>
 <tr>
 <td><code>created</code></td>
@@ -22864,7 +22879,12 @@
 <tr>
 <td><code>customer_display_billing_info_in_projects</code></td>
 <td>boolean</td>
-<td></td>
+<td>Deprecated: use customer_project_billing_visibility. True when some of the project's own users see its costs.</td>
+</tr>
+<tr>
+<td><code>customer_project_billing_visibility</code></td>
+<td>any</td>
+<td>Who among a project's own users sees its costs and credit. Organization roles are not affected.</td>
 </tr>
 <tr>
 <td><code>created</code></td>
@@ -23458,7 +23478,12 @@
 <tr>
 <td><code>customer_display_billing_info_in_projects</code></td>
 <td>boolean</td>
-<td></td>
+<td>Deprecated: use customer_project_billing_visibility. True when some of the project's own users see its costs.</td>
+</tr>
+<tr>
+<td><code>customer_project_billing_visibility</code></td>
+<td>any</td>
+<td>Who among a project's own users sees its costs and credit. Organization roles are not affected.</td>
 </tr>
 <tr>
 <td><code>created</code></td>
@@ -24829,6 +24854,31 @@
 <td>Most rows a REPEATING_GROUP answer may have.</td>
 </tr>
 <tr>
+<td><code>questions.column_totals</code></td>
+<td>array of objects</td>
+<td>Limits on the sum of a number column of a REPEATING_GROUP.</td>
+</tr>
+<tr>
+<td><code>questions.column_totals.question</code></td>
+<td>string</td>
+<td>UUID of a NUMBER question of the repeating group.</td>
+</tr>
+<tr>
+<td><code>questions.column_totals.max</code></td>
+<td>number (double)</td>
+<td>Most the rows may add up to in the column.</td>
+</tr>
+<tr>
+<td><code>questions.column_totals.exact</code></td>
+<td>boolean</td>
+<td>The rows must add up to max exactly for the group to count as answered; a draft may fall short.</td>
+</tr>
+<tr>
+<td><code>questions.unique_columns</code></td>
+<td>array of strings</td>
+<td>UUIDs of questions of a REPEATING_GROUP whose answers must differ from row to row.</td>
+</tr>
+<tr>
 <td><code>questions.children</code></td>
 <td>array of objects</td>
 <td>The questions of a repeating group, one column each. Empty for any other question.</td>
@@ -25176,6 +25226,31 @@
 <td>Most rows a REPEATING_GROUP answer may have.</td>
 </tr>
 <tr>
+<td><code>questions.column_totals</code></td>
+<td>array of objects</td>
+<td>Limits on the sum of a number column of a REPEATING_GROUP.</td>
+</tr>
+<tr>
+<td><code>questions.column_totals.question</code></td>
+<td>string</td>
+<td>UUID of a NUMBER question of the repeating group.</td>
+</tr>
+<tr>
+<td><code>questions.column_totals.max</code></td>
+<td>number (double)</td>
+<td>Most the rows may add up to in the column.</td>
+</tr>
+<tr>
+<td><code>questions.column_totals.exact</code></td>
+<td>boolean</td>
+<td>The rows must add up to max exactly for the group to count as answered; a draft may fall short.</td>
+</tr>
+<tr>
+<td><code>questions.unique_columns</code></td>
+<td>array of strings</td>
+<td>UUIDs of questions of a REPEATING_GROUP whose answers must differ from row to row.</td>
+</tr>
+<tr>
 <td><code>questions.min_value</code></td>
 <td>string (decimal)</td>
 <td>Minimum value allowed for NUMBER, YEAR, and RATING type questions</td>
@@ -25344,6 +25419,31 @@
 <td><code>initial_visible_questions.max_items</code></td>
 <td>integer</td>
 <td>Most rows a REPEATING_GROUP answer may have.</td>
+</tr>
+<tr>
+<td><code>initial_visible_questions.column_totals</code></td>
+<td>array of objects</td>
+<td>Limits on the sum of a number column of a REPEATING_GROUP.</td>
+</tr>
+<tr>
+<td><code>initial_visible_questions.column_totals.question</code></td>
+<td>string</td>
+<td>UUID of a NUMBER question of the repeating group.</td>
+</tr>
+<tr>
+<td><code>initial_visible_questions.column_totals.max</code></td>
+<td>number (double)</td>
+<td>Most the rows may add up to in the column.</td>
+</tr>
+<tr>
+<td><code>initial_visible_questions.column_totals.exact</code></td>
+<td>boolean</td>
+<td>The rows must add up to max exactly for the group to count as answered; a draft may fall short.</td>
+</tr>
+<tr>
+<td><code>initial_visible_questions.unique_columns</code></td>
+<td>array of strings</td>
+<td>UUIDs of questions of a REPEATING_GROUP whose answers must differ from row to row.</td>
 </tr>
 <tr>
 <td><code>initial_visible_questions.min_value</code></td>
@@ -26533,7 +26633,12 @@
 <tr>
 <td><code>customer_display_billing_info_in_projects</code></td>
 <td>boolean</td>
-<td></td>
+<td>Deprecated: use customer_project_billing_visibility. True when some of the project's own users see its costs.</td>
+</tr>
+<tr>
+<td><code>customer_project_billing_visibility</code></td>
+<td>any</td>
+<td>Who among a project's own users sees its costs and credit. Organization roles are not affected.</td>
 </tr>
 <tr>
 <td><code>created</code></td>
@@ -27018,7 +27123,12 @@
 <tr>
 <td><code>customer_display_billing_info_in_projects</code></td>
 <td>boolean</td>
-<td></td>
+<td>Deprecated: use customer_project_billing_visibility. True when some of the project's own users see its costs.</td>
+</tr>
+<tr>
+<td><code>customer_project_billing_visibility</code></td>
+<td>any</td>
+<td>Who among a project's own users sees its costs and credit. Organization roles are not affected.</td>
 </tr>
 <tr>
 <td><code>created</code></td>

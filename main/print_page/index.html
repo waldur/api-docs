@@ -39146,7 +39146,7 @@
 </table>
 </div>
 <div class="tabbed-block">
-<p>Who may see a project's costs month by month: whoever sees the organization's accounting (staff, support, owners, CUSTOMER.VIEW_ACCOUNTING), and the project's own roles while the organization displays billing info in projects, as they then see the project's invoice items (<code>filter_project_invoice_items</code>).</p>
+<p>Who may see a project's costs month by month: whoever sees the organization's accounting (staff, support, owners, CUSTOMER.VIEW_ACCOUNTING), and the project's own roles as far as the organization's project_billing_visibility allows, as they then see the project's invoice items (<code>project_billing_q</code>).</p>
 </div>
 </div>
 </div>
@@ -63281,7 +63281,12 @@ which only upgrades your CPU and RAM. This option is reversible.</p>
 <tr>
 <td><code>customer_display_billing_info_in_projects</code></td>
 <td>boolean</td>
-<td></td>
+<td>Deprecated: use customer_project_billing_visibility. True when some of the project's own users see its costs.</td>
+</tr>
+<tr>
+<td><code>customer_project_billing_visibility</code></td>
+<td>any</td>
+<td>Who among a project's own users sees its costs and credit. Organization roles are not affected.</td>
 </tr>
 <tr>
 <td><code>created</code></td>
@@ -63745,7 +63750,12 @@ which only upgrades your CPU and RAM. This option is reversible.</p>
 <tr>
 <td><code>customer_display_billing_info_in_projects</code></td>
 <td>boolean</td>
-<td></td>
+<td>Deprecated: use customer_project_billing_visibility. True when some of the project's own users see its costs.</td>
+</tr>
+<tr>
+<td><code>customer_project_billing_visibility</code></td>
+<td>any</td>
+<td>Who among a project's own users sees its costs and credit. Organization roles are not affected.</td>
 </tr>
 <tr>
 <td><code>created</code></td>
@@ -64337,7 +64347,12 @@ which only upgrades your CPU and RAM. This option is reversible.</p>
 <tr>
 <td><code>customer_display_billing_info_in_projects</code></td>
 <td>boolean</td>
-<td></td>
+<td>Deprecated: use customer_project_billing_visibility. True when some of the project's own users see its costs.</td>
+</tr>
+<tr>
+<td><code>customer_project_billing_visibility</code></td>
+<td>any</td>
+<td>Who among a project's own users sees its costs and credit. Organization roles are not affected.</td>
 </tr>
 <tr>
 <td><code>created</code></td>
@@ -65080,7 +65095,12 @@ which only upgrades your CPU and RAM. This option is reversible.</p>
 <tr>
 <td><code>customer_display_billing_info_in_projects</code></td>
 <td>boolean</td>
-<td></td>
+<td>Deprecated: use customer_project_billing_visibility. True when some of the project's own users see its costs.</td>
+</tr>
+<tr>
+<td><code>customer_project_billing_visibility</code></td>
+<td>any</td>
+<td>Who among a project's own users sees its costs and credit. Organization roles are not affected.</td>
 </tr>
 <tr>
 <td><code>created</code></td>
@@ -65674,7 +65694,12 @@ which only upgrades your CPU and RAM. This option is reversible.</p>
 <tr>
 <td><code>customer_display_billing_info_in_projects</code></td>
 <td>boolean</td>
-<td></td>
+<td>Deprecated: use customer_project_billing_visibility. True when some of the project's own users see its costs.</td>
+</tr>
+<tr>
+<td><code>customer_project_billing_visibility</code></td>
+<td>any</td>
+<td>Who among a project's own users sees its costs and credit. Organization roles are not affected.</td>
 </tr>
 <tr>
 <td><code>created</code></td>
@@ -67045,6 +67070,31 @@ which only upgrades your CPU and RAM. This option is reversible.</p>
 <td>Most rows a REPEATING_GROUP answer may have.</td>
 </tr>
 <tr>
+<td><code>questions.column_totals</code></td>
+<td>array of objects</td>
+<td>Limits on the sum of a number column of a REPEATING_GROUP.</td>
+</tr>
+<tr>
+<td><code>questions.column_totals.question</code></td>
+<td>string</td>
+<td>UUID of a NUMBER question of the repeating group.</td>
+</tr>
+<tr>
+<td><code>questions.column_totals.max</code></td>
+<td>number (double)</td>
+<td>Most the rows may add up to in the column.</td>
+</tr>
+<tr>
+<td><code>questions.column_totals.exact</code></td>
+<td>boolean</td>
+<td>The rows must add up to max exactly for the group to count as answered; a draft may fall short.</td>
+</tr>
+<tr>
+<td><code>questions.unique_columns</code></td>
+<td>array of strings</td>
+<td>UUIDs of questions of a REPEATING_GROUP whose answers must differ from row to row.</td>
+</tr>
+<tr>
 <td><code>questions.children</code></td>
 <td>array of objects</td>
 <td>The questions of a repeating group, one column each. Empty for any other question.</td>
@@ -67392,6 +67442,31 @@ which only upgrades your CPU and RAM. This option is reversible.</p>
 <td>Most rows a REPEATING_GROUP answer may have.</td>
 </tr>
 <tr>
+<td><code>questions.column_totals</code></td>
+<td>array of objects</td>
+<td>Limits on the sum of a number column of a REPEATING_GROUP.</td>
+</tr>
+<tr>
+<td><code>questions.column_totals.question</code></td>
+<td>string</td>
+<td>UUID of a NUMBER question of the repeating group.</td>
+</tr>
+<tr>
+<td><code>questions.column_totals.max</code></td>
+<td>number (double)</td>
+<td>Most the rows may add up to in the column.</td>
+</tr>
+<tr>
+<td><code>questions.column_totals.exact</code></td>
+<td>boolean</td>
+<td>The rows must add up to max exactly for the group to count as answered; a draft may fall short.</td>
+</tr>
+<tr>
+<td><code>questions.unique_columns</code></td>
+<td>array of strings</td>
+<td>UUIDs of questions of a REPEATING_GROUP whose answers must differ from row to row.</td>
+</tr>
+<tr>
 <td><code>questions.min_value</code></td>
 <td>string (decimal)</td>
 <td>Minimum value allowed for NUMBER, YEAR, and RATING type questions</td>
@@ -67560,6 +67635,31 @@ which only upgrades your CPU and RAM. This option is reversible.</p>
 <td><code>initial_visible_questions.max_items</code></td>
 <td>integer</td>
 <td>Most rows a REPEATING_GROUP answer may have.</td>
+</tr>
+<tr>
+<td><code>initial_visible_questions.column_totals</code></td>
+<td>array of objects</td>
+<td>Limits on the sum of a number column of a REPEATING_GROUP.</td>
+</tr>
+<tr>
+<td><code>initial_visible_questions.column_totals.question</code></td>
+<td>string</td>
+<td>UUID of a NUMBER question of the repeating group.</td>
+</tr>
+<tr>
+<td><code>initial_visible_questions.column_totals.max</code></td>
+<td>number (double)</td>
+<td>Most the rows may add up to in the column.</td>
+</tr>
+<tr>
+<td><code>initial_visible_questions.column_totals.exact</code></td>
+<td>boolean</td>
+<td>The rows must add up to max exactly for the group to count as answered; a draft may fall short.</td>
+</tr>
+<tr>
+<td><code>initial_visible_questions.unique_columns</code></td>
+<td>array of strings</td>
+<td>UUIDs of questions of a REPEATING_GROUP whose answers must differ from row to row.</td>
 </tr>
 <tr>
 <td><code>initial_visible_questions.min_value</code></td>
@@ -68749,7 +68849,12 @@ which only upgrades your CPU and RAM. This option is reversible.</p>
 <tr>
 <td><code>customer_display_billing_info_in_projects</code></td>
 <td>boolean</td>
-<td></td>
+<td>Deprecated: use customer_project_billing_visibility. True when some of the project's own users see its costs.</td>
+</tr>
+<tr>
+<td><code>customer_project_billing_visibility</code></td>
+<td>any</td>
+<td>Who among a project's own users sees its costs and credit. Organization roles are not affected.</td>
 </tr>
 <tr>
 <td><code>created</code></td>
@@ -69234,7 +69339,12 @@ which only upgrades your CPU and RAM. This option is reversible.</p>
 <tr>
 <td><code>customer_display_billing_info_in_projects</code></td>
 <td>boolean</td>
-<td></td>
+<td>Deprecated: use customer_project_billing_visibility. True when some of the project's own users see its costs.</td>
+</tr>
+<tr>
+<td><code>customer_project_billing_visibility</code></td>
+<td>any</td>
+<td>Who among a project's own users sees its costs and credit. Organization roles are not affected.</td>
 </tr>
 <tr>
 <td><code>created</code></td>
@@ -206823,7 +206933,12 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <tr>
 <td><code>display_billing_info_in_projects</code></td>
 <td>boolean</td>
-<td></td>
+<td>Deprecated: use project_billing_visibility. True when some of a project's own users see its costs. Writing false hides them from everyone in the project; writing true shows them to everyone unless they are already shown to managers.</td>
+</tr>
+<tr>
+<td><code>project_billing_visibility</code></td>
+<td>any</td>
+<td>Who among a project's own users sees its costs and credit. Organization roles are not affected.</td>
 </tr>
 <tr>
 <td><code>default_tax_percent</code></td>
@@ -207477,7 +207592,12 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <tr>
 <td><code>display_billing_info_in_projects</code></td>
 <td>boolean</td>
-<td></td>
+<td>Deprecated: use project_billing_visibility. True when some of a project's own users see its costs. Writing false hides them from everyone in the project; writing true shows them to everyone unless they are already shown to managers.</td>
+</tr>
+<tr>
+<td><code>project_billing_visibility</code></td>
+<td>any</td>
+<td>Who among a project's own users sees its costs and credit. Organization roles are not affected.</td>
 </tr>
 <tr>
 <td><code>default_tax_percent</code></td>
@@ -208052,7 +208172,13 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td><code>display_billing_info_in_projects</code></td>
 <td>boolean</td>
 <td></td>
+<td>Deprecated: use project_billing_visibility. True when some of a project's own users see its costs. Writing false hides them from everyone in the project; writing true shows them to everyone unless they are already shown to managers.</td>
+</tr>
+<tr>
+<td><code>project_billing_visibility</code></td>
+<td>any</td>
 <td></td>
+<td>Who among a project's own users sees its costs and credit. Organization roles are not affected.</td>
 </tr>
 <tr>
 <td><code>default_tax_percent</code></td>
@@ -208421,7 +208547,12 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <tr>
 <td><code>display_billing_info_in_projects</code></td>
 <td>boolean</td>
-<td></td>
+<td>Deprecated: use project_billing_visibility. True when some of a project's own users see its costs. Writing false hides them from everyone in the project; writing true shows them to everyone unless they are already shown to managers.</td>
+</tr>
+<tr>
+<td><code>project_billing_visibility</code></td>
+<td>any</td>
+<td>Who among a project's own users sees its costs and credit. Organization roles are not affected.</td>
 </tr>
 <tr>
 <td><code>default_tax_percent</code></td>
@@ -209146,7 +209277,13 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td><code>display_billing_info_in_projects</code></td>
 <td>boolean</td>
 <td></td>
+<td>Deprecated: use project_billing_visibility. True when some of a project's own users see its costs. Writing false hides them from everyone in the project; writing true shows them to everyone unless they are already shown to managers.</td>
+</tr>
+<tr>
+<td><code>project_billing_visibility</code></td>
+<td>any</td>
 <td></td>
+<td>Who among a project's own users sees its costs and credit. Organization roles are not affected.</td>
 </tr>
 <tr>
 <td><code>default_tax_percent</code></td>
@@ -209515,7 +209652,12 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <tr>
 <td><code>display_billing_info_in_projects</code></td>
 <td>boolean</td>
-<td></td>
+<td>Deprecated: use project_billing_visibility. True when some of a project's own users see its costs. Writing false hides them from everyone in the project; writing true shows them to everyone unless they are already shown to managers.</td>
+</tr>
+<tr>
+<td><code>project_billing_visibility</code></td>
+<td>any</td>
+<td>Who among a project's own users sees its costs and credit. Organization roles are not affected.</td>
 </tr>
 <tr>
 <td><code>default_tax_percent</code></td>
@@ -210317,7 +210459,13 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td><code>display_billing_info_in_projects</code></td>
 <td>boolean</td>
 <td></td>
+<td>Deprecated: use project_billing_visibility. True when some of a project's own users see its costs. Writing false hides them from everyone in the project; writing true shows them to everyone unless they are already shown to managers.</td>
+</tr>
+<tr>
+<td><code>project_billing_visibility</code></td>
+<td>any</td>
 <td></td>
+<td>Who among a project's own users sees its costs and credit. Organization roles are not affected.</td>
 </tr>
 <tr>
 <td><code>default_tax_percent</code></td>
@@ -210686,7 +210834,12 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <tr>
 <td><code>display_billing_info_in_projects</code></td>
 <td>boolean</td>
-<td></td>
+<td>Deprecated: use project_billing_visibility. True when some of a project's own users see its costs. Writing false hides them from everyone in the project; writing true shows them to everyone unless they are already shown to managers.</td>
+</tr>
+<tr>
+<td><code>project_billing_visibility</code></td>
+<td>any</td>
+<td>Who among a project's own users sees its costs and credit. Organization roles are not affected.</td>
 </tr>
 <tr>
 <td><code>default_tax_percent</code></td>
@@ -217068,7 +217221,12 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <tr>
 <td><code>customer_display_billing_info_in_projects</code></td>
 <td>boolean</td>
-<td></td>
+<td>Deprecated: use customer_project_billing_visibility. True when some of the project's own users see its costs.</td>
+</tr>
+<tr>
+<td><code>customer_project_billing_visibility</code></td>
+<td>any</td>
+<td>Who among a project's own users sees its costs and credit. Organization roles are not affected.</td>
 </tr>
 <tr>
 <td><code>created</code></td>
@@ -217532,7 +217690,12 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <tr>
 <td><code>customer_display_billing_info_in_projects</code></td>
 <td>boolean</td>
-<td></td>
+<td>Deprecated: use customer_project_billing_visibility. True when some of the project's own users see its costs.</td>
+</tr>
+<tr>
+<td><code>customer_project_billing_visibility</code></td>
+<td>any</td>
+<td>Who among a project's own users sees its costs and credit. Organization roles are not affected.</td>
 </tr>
 <tr>
 <td><code>created</code></td>
@@ -218124,7 +218287,12 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <tr>
 <td><code>customer_display_billing_info_in_projects</code></td>
 <td>boolean</td>
-<td></td>
+<td>Deprecated: use customer_project_billing_visibility. True when some of the project's own users see its costs.</td>
+</tr>
+<tr>
+<td><code>customer_project_billing_visibility</code></td>
+<td>any</td>
+<td>Who among a project's own users sees its costs and credit. Organization roles are not affected.</td>
 </tr>
 <tr>
 <td><code>created</code></td>
@@ -218867,7 +219035,12 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <tr>
 <td><code>customer_display_billing_info_in_projects</code></td>
 <td>boolean</td>
-<td></td>
+<td>Deprecated: use customer_project_billing_visibility. True when some of the project's own users see its costs.</td>
+</tr>
+<tr>
+<td><code>customer_project_billing_visibility</code></td>
+<td>any</td>
+<td>Who among a project's own users sees its costs and credit. Organization roles are not affected.</td>
 </tr>
 <tr>
 <td><code>created</code></td>
@@ -219461,7 +219634,12 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <tr>
 <td><code>customer_display_billing_info_in_projects</code></td>
 <td>boolean</td>
-<td></td>
+<td>Deprecated: use customer_project_billing_visibility. True when some of the project's own users see its costs.</td>
+</tr>
+<tr>
+<td><code>customer_project_billing_visibility</code></td>
+<td>any</td>
+<td>Who among a project's own users sees its costs and credit. Organization roles are not affected.</td>
 </tr>
 <tr>
 <td><code>created</code></td>
@@ -220047,7 +220225,12 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <tr>
 <td><code>customer_display_billing_info_in_projects</code></td>
 <td>boolean</td>
-<td></td>
+<td>Deprecated: use customer_project_billing_visibility. True when some of the project's own users see its costs.</td>
+</tr>
+<tr>
+<td><code>customer_project_billing_visibility</code></td>
+<td>any</td>
+<td>Who among a project's own users sees its costs and credit. Organization roles are not affected.</td>
 </tr>
 <tr>
 <td><code>created</code></td>
@@ -221559,7 +221742,12 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <tr>
 <td><code>customer_display_billing_info_in_projects</code></td>
 <td>boolean</td>
-<td></td>
+<td>Deprecated: use customer_project_billing_visibility. True when some of the project's own users see its costs.</td>
+</tr>
+<tr>
+<td><code>customer_project_billing_visibility</code></td>
+<td>any</td>
+<td>Who among a project's own users sees its costs and credit. Organization roles are not affected.</td>
 </tr>
 <tr>
 <td><code>created</code></td>
@@ -222269,6 +222457,31 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td>Most rows a REPEATING_GROUP answer may have.</td>
 </tr>
 <tr>
+<td><code>questions.column_totals</code></td>
+<td>array of objects</td>
+<td>Limits on the sum of a number column of a REPEATING_GROUP.</td>
+</tr>
+<tr>
+<td><code>questions.column_totals.question</code></td>
+<td>string</td>
+<td>UUID of a NUMBER question of the repeating group.</td>
+</tr>
+<tr>
+<td><code>questions.column_totals.max</code></td>
+<td>number (double)</td>
+<td>Most the rows may add up to in the column.</td>
+</tr>
+<tr>
+<td><code>questions.column_totals.exact</code></td>
+<td>boolean</td>
+<td>The rows must add up to max exactly for the group to count as answered; a draft may fall short.</td>
+</tr>
+<tr>
+<td><code>questions.unique_columns</code></td>
+<td>array of strings</td>
+<td>UUIDs of questions of a REPEATING_GROUP whose answers must differ from row to row.</td>
+</tr>
+<tr>
 <td><code>questions.children</code></td>
 <td>array of objects</td>
 <td>The questions of a repeating group, one column each. Empty for any other question.</td>
@@ -222616,6 +222829,31 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td>Most rows a REPEATING_GROUP answer may have.</td>
 </tr>
 <tr>
+<td><code>questions.column_totals</code></td>
+<td>array of objects</td>
+<td>Limits on the sum of a number column of a REPEATING_GROUP.</td>
+</tr>
+<tr>
+<td><code>questions.column_totals.question</code></td>
+<td>string</td>
+<td>UUID of a NUMBER question of the repeating group.</td>
+</tr>
+<tr>
+<td><code>questions.column_totals.max</code></td>
+<td>number (double)</td>
+<td>Most the rows may add up to in the column.</td>
+</tr>
+<tr>
+<td><code>questions.column_totals.exact</code></td>
+<td>boolean</td>
+<td>The rows must add up to max exactly for the group to count as answered; a draft may fall short.</td>
+</tr>
+<tr>
+<td><code>questions.unique_columns</code></td>
+<td>array of strings</td>
+<td>UUIDs of questions of a REPEATING_GROUP whose answers must differ from row to row.</td>
+</tr>
+<tr>
 <td><code>questions.min_value</code></td>
 <td>string (decimal)</td>
 <td>Minimum value allowed for NUMBER, YEAR, and RATING type questions</td>
@@ -222784,6 +223022,31 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td><code>initial_visible_questions.max_items</code></td>
 <td>integer</td>
 <td>Most rows a REPEATING_GROUP answer may have.</td>
+</tr>
+<tr>
+<td><code>initial_visible_questions.column_totals</code></td>
+<td>array of objects</td>
+<td>Limits on the sum of a number column of a REPEATING_GROUP.</td>
+</tr>
+<tr>
+<td><code>initial_visible_questions.column_totals.question</code></td>
+<td>string</td>
+<td>UUID of a NUMBER question of the repeating group.</td>
+</tr>
+<tr>
+<td><code>initial_visible_questions.column_totals.max</code></td>
+<td>number (double)</td>
+<td>Most the rows may add up to in the column.</td>
+</tr>
+<tr>
+<td><code>initial_visible_questions.column_totals.exact</code></td>
+<td>boolean</td>
+<td>The rows must add up to max exactly for the group to count as answered; a draft may fall short.</td>
+</tr>
+<tr>
+<td><code>initial_visible_questions.unique_columns</code></td>
+<td>array of strings</td>
+<td>UUIDs of questions of a REPEATING_GROUP whose answers must differ from row to row.</td>
 </tr>
 <tr>
 <td><code>initial_visible_questions.min_value</code></td>
@@ -240311,6 +240574,10 @@ Requires staff permissions.</p>
 <td>integer</td>
 </tr>
 <tr>
+<td><code>K8S_JOB_EPHEMERAL_STORAGE_LIMIT</code></td>
+<td>string</td>
+</tr>
+<tr>
 <td><code>ENABLE_STRICT_CHECK_ACCEPTING_INVITATION</code></td>
 <td>boolean</td>
 </tr>
@@ -242103,6 +242370,11 @@ Requires staff permissions.</p>
 <tr>
 <td><code>K8S_JOB_TIMEOUT</code></td>
 <td>integer</td>
+<td></td>
+</tr>
+<tr>
+<td><code>K8S_JOB_EPHEMERAL_STORAGE_LIMIT</code></td>
+<td>string</td>
 <td></td>
 </tr>
 <tr>
@@ -461335,6 +461607,31 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Most rows a REPEATING_GROUP answer may have.</td>
 </tr>
 <tr>
+<td><code>questions.column_totals</code></td>
+<td>array of objects</td>
+<td>Limits on the sum of a number column of a REPEATING_GROUP.</td>
+</tr>
+<tr>
+<td><code>questions.column_totals.question</code></td>
+<td>string</td>
+<td>UUID of a NUMBER question of the repeating group.</td>
+</tr>
+<tr>
+<td><code>questions.column_totals.max</code></td>
+<td>number (double)</td>
+<td>Most the rows may add up to in the column.</td>
+</tr>
+<tr>
+<td><code>questions.column_totals.exact</code></td>
+<td>boolean</td>
+<td>The rows must add up to max exactly for the group to count as answered; a draft may fall short.</td>
+</tr>
+<tr>
+<td><code>questions.unique_columns</code></td>
+<td>array of strings</td>
+<td>UUIDs of questions of a REPEATING_GROUP whose answers must differ from row to row.</td>
+</tr>
+<tr>
 <td><code>questions.children</code></td>
 <td>array of objects</td>
 <td>The questions of a repeating group, one column each. Empty for any other question.</td>
@@ -461731,6 +462028,31 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>questions.max_items</code></td>
 <td>integer</td>
 <td>Most rows a REPEATING_GROUP answer may have.</td>
+</tr>
+<tr>
+<td><code>questions.column_totals</code></td>
+<td>array of objects</td>
+<td>Limits on the sum of a number column of a REPEATING_GROUP.</td>
+</tr>
+<tr>
+<td><code>questions.column_totals.question</code></td>
+<td>string</td>
+<td>UUID of a NUMBER question of the repeating group.</td>
+</tr>
+<tr>
+<td><code>questions.column_totals.max</code></td>
+<td>number (double)</td>
+<td>Most the rows may add up to in the column.</td>
+</tr>
+<tr>
+<td><code>questions.column_totals.exact</code></td>
+<td>boolean</td>
+<td>The rows must add up to max exactly for the group to count as answered; a draft may fall short.</td>
+</tr>
+<tr>
+<td><code>questions.unique_columns</code></td>
+<td>array of strings</td>
+<td>UUIDs of questions of a REPEATING_GROUP whose answers must differ from row to row.</td>
 </tr>
 <tr>
 <td><code>questions.children</code></td>
@@ -500883,6 +501205,31 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Most rows a REPEATING_GROUP answer may have.</td>
 </tr>
 <tr>
+<td><code>column_totals</code></td>
+<td>array of objects</td>
+<td>Limits on the sum of a number column of a REPEATING_GROUP.</td>
+</tr>
+<tr>
+<td><code>column_totals.question</code></td>
+<td>string</td>
+<td>UUID of a NUMBER question of the repeating group.</td>
+</tr>
+<tr>
+<td><code>column_totals.max</code></td>
+<td>number (double)</td>
+<td>Most the rows may add up to in the column.</td>
+</tr>
+<tr>
+<td><code>column_totals.exact</code></td>
+<td>boolean</td>
+<td>The rows must add up to max exactly for the group to count as answered; a draft may fall short.</td>
+</tr>
+<tr>
+<td><code>unique_columns</code></td>
+<td>array of strings</td>
+<td>UUIDs of questions of a REPEATING_GROUP whose answers must differ from row to row.</td>
+</tr>
+<tr>
 <td><code>min_value</code></td>
 <td>string (decimal)</td>
 <td>Minimum value allowed for NUMBER, YEAR, and RATING type questions</td>
@@ -501197,6 +501544,31 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Most rows a REPEATING_GROUP answer may have.</td>
 </tr>
 <tr>
+<td><code>column_totals</code></td>
+<td>array of objects</td>
+<td>Limits on the sum of a number column of a REPEATING_GROUP.</td>
+</tr>
+<tr>
+<td><code>column_totals.question</code></td>
+<td>string</td>
+<td>UUID of a NUMBER question of the repeating group.</td>
+</tr>
+<tr>
+<td><code>column_totals.max</code></td>
+<td>number (double)</td>
+<td>Most the rows may add up to in the column.</td>
+</tr>
+<tr>
+<td><code>column_totals.exact</code></td>
+<td>boolean</td>
+<td>The rows must add up to max exactly for the group to count as answered; a draft may fall short.</td>
+</tr>
+<tr>
+<td><code>unique_columns</code></td>
+<td>array of strings</td>
+<td>UUIDs of questions of a REPEATING_GROUP whose answers must differ from row to row.</td>
+</tr>
+<tr>
 <td><code>min_value</code></td>
 <td>string (decimal)</td>
 <td>Minimum value allowed for NUMBER, YEAR, and RATING type questions</td>
@@ -501475,6 +501847,36 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Most rows a REPEATING_GROUP answer may have.</td>
 </tr>
 <tr>
+<td><code>column_totals</code></td>
+<td>array of objects</td>
+<td></td>
+<td>Limits on the sum of a number column of a REPEATING_GROUP.</td>
+</tr>
+<tr>
+<td><code>column_totals.question</code></td>
+<td>string</td>
+<td>✓</td>
+<td>UUID of a NUMBER question of the repeating group.</td>
+</tr>
+<tr>
+<td><code>column_totals.max</code></td>
+<td>number (double)</td>
+<td>✓</td>
+<td>Most the rows may add up to in the column.</td>
+</tr>
+<tr>
+<td><code>column_totals.exact</code></td>
+<td>boolean</td>
+<td></td>
+<td>The rows must add up to max exactly for the group to count as answered; a draft may fall short.<br><em>Constraints: default: <code>False</code></em></td>
+</tr>
+<tr>
+<td><code>unique_columns</code></td>
+<td>array of strings</td>
+<td></td>
+<td>UUIDs of questions of a REPEATING_GROUP whose answers must differ from row to row.</td>
+</tr>
+<tr>
 <td><code>min_value</code></td>
 <td>string (decimal)</td>
 <td></td>
@@ -501692,6 +502094,31 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>max_items</code></td>
 <td>integer</td>
 <td>Most rows a REPEATING_GROUP answer may have.</td>
+</tr>
+<tr>
+<td><code>column_totals</code></td>
+<td>array of objects</td>
+<td>Limits on the sum of a number column of a REPEATING_GROUP.</td>
+</tr>
+<tr>
+<td><code>column_totals.question</code></td>
+<td>string</td>
+<td>UUID of a NUMBER question of the repeating group.</td>
+</tr>
+<tr>
+<td><code>column_totals.max</code></td>
+<td>number (double)</td>
+<td>Most the rows may add up to in the column.</td>
+</tr>
+<tr>
+<td><code>column_totals.exact</code></td>
+<td>boolean</td>
+<td>The rows must add up to max exactly for the group to count as answered; a draft may fall short.</td>
+</tr>
+<tr>
+<td><code>unique_columns</code></td>
+<td>array of strings</td>
+<td>UUIDs of questions of a REPEATING_GROUP whose answers must differ from row to row.</td>
 </tr>
 <tr>
 <td><code>min_value</code></td>
@@ -501997,6 +502424,36 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Most rows a REPEATING_GROUP answer may have.</td>
 </tr>
 <tr>
+<td><code>column_totals</code></td>
+<td>array of objects</td>
+<td></td>
+<td>Limits on the sum of a number column of a REPEATING_GROUP.</td>
+</tr>
+<tr>
+<td><code>column_totals.question</code></td>
+<td>string</td>
+<td>✓</td>
+<td>UUID of a NUMBER question of the repeating group.</td>
+</tr>
+<tr>
+<td><code>column_totals.max</code></td>
+<td>number (double)</td>
+<td>✓</td>
+<td>Most the rows may add up to in the column.</td>
+</tr>
+<tr>
+<td><code>column_totals.exact</code></td>
+<td>boolean</td>
+<td></td>
+<td>The rows must add up to max exactly for the group to count as answered; a draft may fall short.<br><em>Constraints: default: <code>False</code></em></td>
+</tr>
+<tr>
+<td><code>unique_columns</code></td>
+<td>array of strings</td>
+<td></td>
+<td>UUIDs of questions of a REPEATING_GROUP whose answers must differ from row to row.</td>
+</tr>
+<tr>
 <td><code>min_value</code></td>
 <td>string (decimal)</td>
 <td></td>
@@ -502214,6 +502671,31 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>max_items</code></td>
 <td>integer</td>
 <td>Most rows a REPEATING_GROUP answer may have.</td>
+</tr>
+<tr>
+<td><code>column_totals</code></td>
+<td>array of objects</td>
+<td>Limits on the sum of a number column of a REPEATING_GROUP.</td>
+</tr>
+<tr>
+<td><code>column_totals.question</code></td>
+<td>string</td>
+<td>UUID of a NUMBER question of the repeating group.</td>
+</tr>
+<tr>
+<td><code>column_totals.max</code></td>
+<td>number (double)</td>
+<td>Most the rows may add up to in the column.</td>
+</tr>
+<tr>
+<td><code>column_totals.exact</code></td>
+<td>boolean</td>
+<td>The rows must add up to max exactly for the group to count as answered; a draft may fall short.</td>
+</tr>
+<tr>
+<td><code>unique_columns</code></td>
+<td>array of strings</td>
+<td>UUIDs of questions of a REPEATING_GROUP whose answers must differ from row to row.</td>
 </tr>
 <tr>
 <td><code>min_value</code></td>
@@ -502507,6 +502989,36 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Most rows a REPEATING_GROUP answer may have.</td>
 </tr>
 <tr>
+<td><code>column_totals</code></td>
+<td>array of objects</td>
+<td></td>
+<td>Limits on the sum of a number column of a REPEATING_GROUP.</td>
+</tr>
+<tr>
+<td><code>column_totals.question</code></td>
+<td>string</td>
+<td>✓</td>
+<td>UUID of a NUMBER question of the repeating group.</td>
+</tr>
+<tr>
+<td><code>column_totals.max</code></td>
+<td>number (double)</td>
+<td>✓</td>
+<td>Most the rows may add up to in the column.</td>
+</tr>
+<tr>
+<td><code>column_totals.exact</code></td>
+<td>boolean</td>
+<td></td>
+<td>The rows must add up to max exactly for the group to count as answered; a draft may fall short.<br><em>Constraints: default: <code>False</code></em></td>
+</tr>
+<tr>
+<td><code>unique_columns</code></td>
+<td>array of strings</td>
+<td></td>
+<td>UUIDs of questions of a REPEATING_GROUP whose answers must differ from row to row.</td>
+</tr>
+<tr>
 <td><code>min_value</code></td>
 <td>string (decimal)</td>
 <td></td>
@@ -502724,6 +503236,31 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>max_items</code></td>
 <td>integer</td>
 <td>Most rows a REPEATING_GROUP answer may have.</td>
+</tr>
+<tr>
+<td><code>column_totals</code></td>
+<td>array of objects</td>
+<td>Limits on the sum of a number column of a REPEATING_GROUP.</td>
+</tr>
+<tr>
+<td><code>column_totals.question</code></td>
+<td>string</td>
+<td>UUID of a NUMBER question of the repeating group.</td>
+</tr>
+<tr>
+<td><code>column_totals.max</code></td>
+<td>number (double)</td>
+<td>Most the rows may add up to in the column.</td>
+</tr>
+<tr>
+<td><code>column_totals.exact</code></td>
+<td>boolean</td>
+<td>The rows must add up to max exactly for the group to count as answered; a draft may fall short.</td>
+</tr>
+<tr>
+<td><code>unique_columns</code></td>
+<td>array of strings</td>
+<td>UUIDs of questions of a REPEATING_GROUP whose answers must differ from row to row.</td>
 </tr>
 <tr>
 <td><code>min_value</code></td>
@@ -503102,6 +503639,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>is_shared</code></td>
 <td>boolean</td>
 <td>Checklists the whole portal shares (no organization)</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td></td>
 </tr>
 <tr>
 <td><code>page</code></td>
@@ -504133,6 +504675,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Checklists the whole portal shares (no organization)</td>
 </tr>
 <tr>
+<td><code>name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
 <td><code>page</code></td>
 <td>integer</td>
 <td>A page number within the paginated result set.</td>
@@ -504241,6 +504788,31 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>max_items</code></td>
 <td>integer</td>
 <td>Most rows a REPEATING_GROUP answer may have.</td>
+</tr>
+<tr>
+<td><code>column_totals</code></td>
+<td>array of objects</td>
+<td>Limits on the sum of a number column of a REPEATING_GROUP.</td>
+</tr>
+<tr>
+<td><code>column_totals.question</code></td>
+<td>string</td>
+<td>UUID of a NUMBER question of the repeating group.</td>
+</tr>
+<tr>
+<td><code>column_totals.max</code></td>
+<td>number (double)</td>
+<td>Most the rows may add up to in the column.</td>
+</tr>
+<tr>
+<td><code>column_totals.exact</code></td>
+<td>boolean</td>
+<td>The rows must add up to max exactly for the group to count as answered; a draft may fall short.</td>
+</tr>
+<tr>
+<td><code>unique_columns</code></td>
+<td>array of strings</td>
+<td>UUIDs of questions of a REPEATING_GROUP whose answers must differ from row to row.</td>
 </tr>
 <tr>
 <td><code>min_value</code></td>
@@ -535922,7 +536494,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>display_billing_info_in_projects</code></td>
 <td>boolean</td>
-<td></td>
+<td>Deprecated: use project_billing_visibility. True when some of a project's own users see its costs. Writing false hides them from everyone in the project; writing true shows them to everyone unless they are already shown to managers.</td>
+</tr>
+<tr>
+<td><code>project_billing_visibility</code></td>
+<td>any</td>
+<td>Who among a project's own users sees its costs and credit. Organization roles are not affected.</td>
 </tr>
 <tr>
 <td><code>default_tax_percent</code></td>
@@ -537618,6 +538195,31 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>questions.max_items</code></td>
 <td>integer</td>
 <td>Most rows a REPEATING_GROUP answer may have.</td>
+</tr>
+<tr>
+<td><code>questions.column_totals</code></td>
+<td>array of objects</td>
+<td>Limits on the sum of a number column of a REPEATING_GROUP.</td>
+</tr>
+<tr>
+<td><code>questions.column_totals.question</code></td>
+<td>string</td>
+<td>UUID of a NUMBER question of the repeating group.</td>
+</tr>
+<tr>
+<td><code>questions.column_totals.max</code></td>
+<td>number (double)</td>
+<td>Most the rows may add up to in the column.</td>
+</tr>
+<tr>
+<td><code>questions.column_totals.exact</code></td>
+<td>boolean</td>
+<td>The rows must add up to max exactly for the group to count as answered; a draft may fall short.</td>
+</tr>
+<tr>
+<td><code>questions.unique_columns</code></td>
+<td>array of strings</td>
+<td>UUIDs of questions of a REPEATING_GROUP whose answers must differ from row to row.</td>
 </tr>
 <tr>
 <td><code>questions.children</code></td>
@@ -571637,7 +572239,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>customer_display_billing_info_in_projects</code></td>
 <td>boolean</td>
-<td></td>
+<td>Deprecated: use customer_project_billing_visibility. True when some of the project's own users see its costs.</td>
+</tr>
+<tr>
+<td><code>customer_project_billing_visibility</code></td>
+<td>any</td>
+<td>Who among a project's own users sees its costs and credit. Organization roles are not affected.</td>
 </tr>
 <tr>
 <td><code>created</code></td>
@@ -600136,7 +600743,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>customer_display_billing_info_in_projects</code></td>
 <td>boolean</td>
-<td></td>
+<td>Deprecated: use customer_project_billing_visibility. True when some of the project's own users see its costs.</td>
+</tr>
+<tr>
+<td><code>customer_project_billing_visibility</code></td>
+<td>any</td>
+<td>Who among a project's own users sees its costs and credit. Organization roles are not affected.</td>
 </tr>
 <tr>
 <td><code>created</code></td>
@@ -658408,6 +659020,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Whether a review of the call is scored: the review scale can no longer be changed.</td>
 </tr>
 <tr>
+<td><code>team_scope_locked</code></td>
+<td>boolean</td>
+<td>Whether a round of the call has begun evaluation: past its cut-off, or with a proposal whose workflow has started. team_scope can no longer be changed.</td>
+</tr>
+<tr>
 <td><code>template_uuid</code></td>
 <td>string (uuid)</td>
 <td></td>
@@ -659569,6 +660186,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>has_scored_reviews</code></td>
 <td>boolean</td>
 <td>Whether a review of the call is scored: the review scale can no longer be changed.</td>
+</tr>
+<tr>
+<td><code>team_scope_locked</code></td>
+<td>boolean</td>
+<td>Whether a round of the call has begun evaluation: past its cut-off, or with a proposal whose workflow has started. team_scope can no longer be changed.</td>
 </tr>
 <tr>
 <td><code>template_uuid</code></td>
@@ -661046,6 +661668,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>has_scored_reviews</code></td>
 <td>boolean</td>
 <td>Whether a review of the call is scored: the review scale can no longer be changed.</td>
+</tr>
+<tr>
+<td><code>team_scope_locked</code></td>
+<td>boolean</td>
+<td>Whether a round of the call has begun evaluation: past its cut-off, or with a proposal whose workflow has started. team_scope can no longer be changed.</td>
 </tr>
 <tr>
 <td><code>template_uuid</code></td>
@@ -662755,6 +663382,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Whether a review of the call is scored: the review scale can no longer be changed.</td>
 </tr>
 <tr>
+<td><code>team_scope_locked</code></td>
+<td>boolean</td>
+<td>Whether a round of the call has begun evaluation: past its cut-off, or with a proposal whose workflow has started. team_scope can no longer be changed.</td>
+</tr>
+<tr>
 <td><code>template_uuid</code></td>
 <td>string (uuid)</td>
 <td></td>
@@ -664232,6 +664864,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>has_scored_reviews</code></td>
 <td>boolean</td>
 <td>Whether a review of the call is scored: the review scale can no longer be changed.</td>
+</tr>
+<tr>
+<td><code>team_scope_locked</code></td>
+<td>boolean</td>
+<td>Whether a round of the call has begun evaluation: past its cut-off, or with a proposal whose workflow has started. team_scope can no longer be changed.</td>
 </tr>
 <tr>
 <td><code>template_uuid</code></td>
@@ -683486,6 +684123,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>has_scored_reviews</code></td>
 <td>boolean</td>
 <td>Whether a review of the call is scored: the review scale can no longer be changed.</td>
+</tr>
+<tr>
+<td><code>team_scope_locked</code></td>
+<td>boolean</td>
+<td>Whether a round of the call has begun evaluation: past its cut-off, or with a proposal whose workflow has started. team_scope can no longer be changed.</td>
 </tr>
 <tr>
 <td><code>template_uuid</code></td>
@@ -721711,6 +722353,31 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Most rows a REPEATING_GROUP answer may have.</td>
 </tr>
 <tr>
+<td><code>questions.column_totals</code></td>
+<td>array of objects</td>
+<td>Limits on the sum of a number column of a REPEATING_GROUP.</td>
+</tr>
+<tr>
+<td><code>questions.column_totals.question</code></td>
+<td>string</td>
+<td>UUID of a NUMBER question of the repeating group.</td>
+</tr>
+<tr>
+<td><code>questions.column_totals.max</code></td>
+<td>number (double)</td>
+<td>Most the rows may add up to in the column.</td>
+</tr>
+<tr>
+<td><code>questions.column_totals.exact</code></td>
+<td>boolean</td>
+<td>The rows must add up to max exactly for the group to count as answered; a draft may fall short.</td>
+</tr>
+<tr>
+<td><code>questions.unique_columns</code></td>
+<td>array of strings</td>
+<td>UUIDs of questions of a REPEATING_GROUP whose answers must differ from row to row.</td>
+</tr>
+<tr>
 <td><code>questions.children</code></td>
 <td>array of objects</td>
 <td>The questions of a repeating group, one column each. Empty for any other question.</td>
@@ -722111,6 +722778,31 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>questions.max_items</code></td>
 <td>integer</td>
 <td>Most rows a REPEATING_GROUP answer may have.</td>
+</tr>
+<tr>
+<td><code>questions.column_totals</code></td>
+<td>array of objects</td>
+<td>Limits on the sum of a number column of a REPEATING_GROUP.</td>
+</tr>
+<tr>
+<td><code>questions.column_totals.question</code></td>
+<td>string</td>
+<td>UUID of a NUMBER question of the repeating group.</td>
+</tr>
+<tr>
+<td><code>questions.column_totals.max</code></td>
+<td>number (double)</td>
+<td>Most the rows may add up to in the column.</td>
+</tr>
+<tr>
+<td><code>questions.column_totals.exact</code></td>
+<td>boolean</td>
+<td>The rows must add up to max exactly for the group to count as answered; a draft may fall short.</td>
+</tr>
+<tr>
+<td><code>questions.unique_columns</code></td>
+<td>array of strings</td>
+<td>UUIDs of questions of a REPEATING_GROUP whose answers must differ from row to row.</td>
 </tr>
 <tr>
 <td><code>questions.children</code></td>
@@ -726840,6 +727532,31 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>questions.max_items</code></td>
 <td>integer</td>
 <td>Most rows a REPEATING_GROUP answer may have.</td>
+</tr>
+<tr>
+<td><code>questions.column_totals</code></td>
+<td>array of objects</td>
+<td>Limits on the sum of a number column of a REPEATING_GROUP.</td>
+</tr>
+<tr>
+<td><code>questions.column_totals.question</code></td>
+<td>string</td>
+<td>UUID of a NUMBER question of the repeating group.</td>
+</tr>
+<tr>
+<td><code>questions.column_totals.max</code></td>
+<td>number (double)</td>
+<td>Most the rows may add up to in the column.</td>
+</tr>
+<tr>
+<td><code>questions.column_totals.exact</code></td>
+<td>boolean</td>
+<td>The rows must add up to max exactly for the group to count as answered; a draft may fall short.</td>
+</tr>
+<tr>
+<td><code>questions.unique_columns</code></td>
+<td>array of strings</td>
+<td>UUIDs of questions of a REPEATING_GROUP whose answers must differ from row to row.</td>
 </tr>
 <tr>
 <td><code>questions.children</code></td>
@@ -809476,6 +810193,31 @@ is loaded.</p>
 <td><code>questions.max_items</code></td>
 <td>integer</td>
 <td>Most rows a REPEATING_GROUP answer may have.</td>
+</tr>
+<tr>
+<td><code>questions.column_totals</code></td>
+<td>array of objects</td>
+<td>Limits on the sum of a number column of a REPEATING_GROUP.</td>
+</tr>
+<tr>
+<td><code>questions.column_totals.question</code></td>
+<td>string</td>
+<td>UUID of a NUMBER question of the repeating group.</td>
+</tr>
+<tr>
+<td><code>questions.column_totals.max</code></td>
+<td>number (double)</td>
+<td>Most the rows may add up to in the column.</td>
+</tr>
+<tr>
+<td><code>questions.column_totals.exact</code></td>
+<td>boolean</td>
+<td>The rows must add up to max exactly for the group to count as answered; a draft may fall short.</td>
+</tr>
+<tr>
+<td><code>questions.unique_columns</code></td>
+<td>array of strings</td>
+<td>UUIDs of questions of a REPEATING_GROUP whose answers must differ from row to row.</td>
 </tr>
 <tr>
 <td><code>questions.children</code></td>
@@ -894492,6 +895234,31 @@ disabled on this viewset, and the change gets its own audit event.</p>
 <td><code>questions.max_items</code></td>
 <td>integer</td>
 <td>Most rows a REPEATING_GROUP answer may have.</td>
+</tr>
+<tr>
+<td><code>questions.column_totals</code></td>
+<td>array of objects</td>
+<td>Limits on the sum of a number column of a REPEATING_GROUP.</td>
+</tr>
+<tr>
+<td><code>questions.column_totals.question</code></td>
+<td>string</td>
+<td>UUID of a NUMBER question of the repeating group.</td>
+</tr>
+<tr>
+<td><code>questions.column_totals.max</code></td>
+<td>number (double)</td>
+<td>Most the rows may add up to in the column.</td>
+</tr>
+<tr>
+<td><code>questions.column_totals.exact</code></td>
+<td>boolean</td>
+<td>The rows must add up to max exactly for the group to count as answered; a draft may fall short.</td>
+</tr>
+<tr>
+<td><code>questions.unique_columns</code></td>
+<td>array of strings</td>
+<td>UUIDs of questions of a REPEATING_GROUP whose answers must differ from row to row.</td>
 </tr>
 <tr>
 <td><code>questions.children</code></td>

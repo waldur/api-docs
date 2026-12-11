@@ -20398,6 +20398,31 @@
 <td>Most rows a REPEATING_GROUP answer may have.</td>
 </tr>
 <tr>
+<td><code>column_totals</code></td>
+<td>array of objects</td>
+<td>Limits on the sum of a number column of a REPEATING_GROUP.</td>
+</tr>
+<tr>
+<td><code>column_totals.question</code></td>
+<td>string</td>
+<td>UUID of a NUMBER question of the repeating group.</td>
+</tr>
+<tr>
+<td><code>column_totals.max</code></td>
+<td>number (double)</td>
+<td>Most the rows may add up to in the column.</td>
+</tr>
+<tr>
+<td><code>column_totals.exact</code></td>
+<td>boolean</td>
+<td>The rows must add up to max exactly for the group to count as answered; a draft may fall short.</td>
+</tr>
+<tr>
+<td><code>unique_columns</code></td>
+<td>array of strings</td>
+<td>UUIDs of questions of a REPEATING_GROUP whose answers must differ from row to row.</td>
+</tr>
+<tr>
 <td><code>min_value</code></td>
 <td>string (decimal)</td>
 <td>Minimum value allowed for NUMBER, YEAR, and RATING type questions</td>
@@ -20712,6 +20737,31 @@
 <td>Most rows a REPEATING_GROUP answer may have.</td>
 </tr>
 <tr>
+<td><code>column_totals</code></td>
+<td>array of objects</td>
+<td>Limits on the sum of a number column of a REPEATING_GROUP.</td>
+</tr>
+<tr>
+<td><code>column_totals.question</code></td>
+<td>string</td>
+<td>UUID of a NUMBER question of the repeating group.</td>
+</tr>
+<tr>
+<td><code>column_totals.max</code></td>
+<td>number (double)</td>
+<td>Most the rows may add up to in the column.</td>
+</tr>
+<tr>
+<td><code>column_totals.exact</code></td>
+<td>boolean</td>
+<td>The rows must add up to max exactly for the group to count as answered; a draft may fall short.</td>
+</tr>
+<tr>
+<td><code>unique_columns</code></td>
+<td>array of strings</td>
+<td>UUIDs of questions of a REPEATING_GROUP whose answers must differ from row to row.</td>
+</tr>
+<tr>
 <td><code>min_value</code></td>
 <td>string (decimal)</td>
 <td>Minimum value allowed for NUMBER, YEAR, and RATING type questions</td>
@@ -20990,6 +21040,36 @@
 <td>Most rows a REPEATING_GROUP answer may have.</td>
 </tr>
 <tr>
+<td><code>column_totals</code></td>
+<td>array of objects</td>
+<td></td>
+<td>Limits on the sum of a number column of a REPEATING_GROUP.</td>
+</tr>
+<tr>
+<td><code>column_totals.question</code></td>
+<td>string</td>
+<td>✓</td>
+<td>UUID of a NUMBER question of the repeating group.</td>
+</tr>
+<tr>
+<td><code>column_totals.max</code></td>
+<td>number (double)</td>
+<td>✓</td>
+<td>Most the rows may add up to in the column.</td>
+</tr>
+<tr>
+<td><code>column_totals.exact</code></td>
+<td>boolean</td>
+<td></td>
+<td>The rows must add up to max exactly for the group to count as answered; a draft may fall short.<br><em>Constraints: default: <code>False</code></em></td>
+</tr>
+<tr>
+<td><code>unique_columns</code></td>
+<td>array of strings</td>
+<td></td>
+<td>UUIDs of questions of a REPEATING_GROUP whose answers must differ from row to row.</td>
+</tr>
+<tr>
 <td><code>min_value</code></td>
 <td>string (decimal)</td>
 <td></td>
@@ -21207,6 +21287,31 @@
 <td><code>max_items</code></td>
 <td>integer</td>
 <td>Most rows a REPEATING_GROUP answer may have.</td>
+</tr>
+<tr>
+<td><code>column_totals</code></td>
+<td>array of objects</td>
+<td>Limits on the sum of a number column of a REPEATING_GROUP.</td>
+</tr>
+<tr>
+<td><code>column_totals.question</code></td>
+<td>string</td>
+<td>UUID of a NUMBER question of the repeating group.</td>
+</tr>
+<tr>
+<td><code>column_totals.max</code></td>
+<td>number (double)</td>
+<td>Most the rows may add up to in the column.</td>
+</tr>
+<tr>
+<td><code>column_totals.exact</code></td>
+<td>boolean</td>
+<td>The rows must add up to max exactly for the group to count as answered; a draft may fall short.</td>
+</tr>
+<tr>
+<td><code>unique_columns</code></td>
+<td>array of strings</td>
+<td>UUIDs of questions of a REPEATING_GROUP whose answers must differ from row to row.</td>
 </tr>
 <tr>
 <td><code>min_value</code></td>
@@ -21512,6 +21617,36 @@
 <td>Most rows a REPEATING_GROUP answer may have.</td>
 </tr>
 <tr>
+<td><code>column_totals</code></td>
+<td>array of objects</td>
+<td></td>
+<td>Limits on the sum of a number column of a REPEATING_GROUP.</td>
+</tr>
+<tr>
+<td><code>column_totals.question</code></td>
+<td>string</td>
+<td>✓</td>
+<td>UUID of a NUMBER question of the repeating group.</td>
+</tr>
+<tr>
+<td><code>column_totals.max</code></td>
+<td>number (double)</td>
+<td>✓</td>
+<td>Most the rows may add up to in the column.</td>
+</tr>
+<tr>
+<td><code>column_totals.exact</code></td>
+<td>boolean</td>
+<td></td>
+<td>The rows must add up to max exactly for the group to count as answered; a draft may fall short.<br><em>Constraints: default: <code>False</code></em></td>
+</tr>
+<tr>
+<td><code>unique_columns</code></td>
+<td>array of strings</td>
+<td></td>
+<td>UUIDs of questions of a REPEATING_GROUP whose answers must differ from row to row.</td>
+</tr>
+<tr>
 <td><code>min_value</code></td>
 <td>string (decimal)</td>
 <td></td>
@@ -21729,6 +21864,31 @@
 <td><code>max_items</code></td>
 <td>integer</td>
 <td>Most rows a REPEATING_GROUP answer may have.</td>
+</tr>
+<tr>
+<td><code>column_totals</code></td>
+<td>array of objects</td>
+<td>Limits on the sum of a number column of a REPEATING_GROUP.</td>
+</tr>
+<tr>
+<td><code>column_totals.question</code></td>
+<td>string</td>
+<td>UUID of a NUMBER question of the repeating group.</td>
+</tr>
+<tr>
+<td><code>column_totals.max</code></td>
+<td>number (double)</td>
+<td>Most the rows may add up to in the column.</td>
+</tr>
+<tr>
+<td><code>column_totals.exact</code></td>
+<td>boolean</td>
+<td>The rows must add up to max exactly for the group to count as answered; a draft may fall short.</td>
+</tr>
+<tr>
+<td><code>unique_columns</code></td>
+<td>array of strings</td>
+<td>UUIDs of questions of a REPEATING_GROUP whose answers must differ from row to row.</td>
 </tr>
 <tr>
 <td><code>min_value</code></td>
@@ -22022,6 +22182,36 @@
 <td>Most rows a REPEATING_GROUP answer may have.</td>
 </tr>
 <tr>
+<td><code>column_totals</code></td>
+<td>array of objects</td>
+<td></td>
+<td>Limits on the sum of a number column of a REPEATING_GROUP.</td>
+</tr>
+<tr>
+<td><code>column_totals.question</code></td>
+<td>string</td>
+<td>✓</td>
+<td>UUID of a NUMBER question of the repeating group.</td>
+</tr>
+<tr>
+<td><code>column_totals.max</code></td>
+<td>number (double)</td>
+<td>✓</td>
+<td>Most the rows may add up to in the column.</td>
+</tr>
+<tr>
+<td><code>column_totals.exact</code></td>
+<td>boolean</td>
+<td></td>
+<td>The rows must add up to max exactly for the group to count as answered; a draft may fall short.<br><em>Constraints: default: <code>False</code></em></td>
+</tr>
+<tr>
+<td><code>unique_columns</code></td>
+<td>array of strings</td>
+<td></td>
+<td>UUIDs of questions of a REPEATING_GROUP whose answers must differ from row to row.</td>
+</tr>
+<tr>
 <td><code>min_value</code></td>
 <td>string (decimal)</td>
 <td></td>
@@ -22239,6 +22429,31 @@
 <td><code>max_items</code></td>
 <td>integer</td>
 <td>Most rows a REPEATING_GROUP answer may have.</td>
+</tr>
+<tr>
+<td><code>column_totals</code></td>
+<td>array of objects</td>
+<td>Limits on the sum of a number column of a REPEATING_GROUP.</td>
+</tr>
+<tr>
+<td><code>column_totals.question</code></td>
+<td>string</td>
+<td>UUID of a NUMBER question of the repeating group.</td>
+</tr>
+<tr>
+<td><code>column_totals.max</code></td>
+<td>number (double)</td>
+<td>Most the rows may add up to in the column.</td>
+</tr>
+<tr>
+<td><code>column_totals.exact</code></td>
+<td>boolean</td>
+<td>The rows must add up to max exactly for the group to count as answered; a draft may fall short.</td>
+</tr>
+<tr>
+<td><code>unique_columns</code></td>
+<td>array of strings</td>
+<td>UUIDs of questions of a REPEATING_GROUP whose answers must differ from row to row.</td>
 </tr>
 <tr>
 <td><code>min_value</code></td>
