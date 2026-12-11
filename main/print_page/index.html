@@ -67160,6 +67160,16 @@ which only upgrades your CPU and RAM. This option is reversible.</p>
 <td>Maximum value allowed for NUMBER, YEAR, and RATING type questions</td>
 </tr>
 <tr>
+<td><code>questions.children.min_selections</code></td>
+<td>integer</td>
+<td>Fewest options a required MULTI_SELECT question needs to count as answered. Fewer may be saved while the form is a draft.</td>
+</tr>
+<tr>
+<td><code>questions.children.max_selections</code></td>
+<td>integer</td>
+<td>Most options a MULTI_SELECT answer may choose.</td>
+</tr>
+<tr>
 <td><code>questions.children.rich_text_char_limit</code></td>
 <td>integer</td>
 <td>Maximum number of characters allowed in RICH_TEXT type answers. If not set, no limit is enforced.</td>
@@ -67208,6 +67218,26 @@ which only upgrades your CPU and RAM. This option is reversible.</p>
 <td><code>questions.max_files_count</code></td>
 <td>integer</td>
 <td>Maximum number of files allowed for MULTIPLE_FILES type questions. If not set, no count limit is enforced.</td>
+</tr>
+<tr>
+<td><code>questions.max_pdf_pages</code></td>
+<td>integer</td>
+<td>Most pages a PDF uploaded to a FILE or MULTIPLE_FILES question may have. Only for questions that accept PDF files alone.</td>
+</tr>
+<tr>
+<td><code>questions.min_files_count</code></td>
+<td>integer</td>
+<td>Fewest files a required MULTIPLE_FILES question needs to count as answered. Fewer may be saved while the form is a draft.</td>
+</tr>
+<tr>
+<td><code>questions.min_selections</code></td>
+<td>integer</td>
+<td>Fewest options a required MULTI_SELECT question needs to count as answered. Fewer may be saved while the form is a draft.</td>
+</tr>
+<tr>
+<td><code>questions.max_selections</code></td>
+<td>integer</td>
+<td>Most options a MULTI_SELECT answer may choose.</td>
 </tr>
 <tr>
 <td><code>questions.likert_scale_length</code></td>
@@ -67497,6 +67527,26 @@ which only upgrades your CPU and RAM. This option is reversible.</p>
 <td>Maximum number of files allowed for MULTIPLE_FILES type questions. If not set, no count limit is enforced.</td>
 </tr>
 <tr>
+<td><code>questions.max_pdf_pages</code></td>
+<td>integer</td>
+<td>Most pages a PDF uploaded to a FILE or MULTIPLE_FILES question may have. Only for questions that accept PDF files alone.</td>
+</tr>
+<tr>
+<td><code>questions.min_files_count</code></td>
+<td>integer</td>
+<td>Fewest files a required MULTIPLE_FILES question needs to count as answered. Fewer may be saved while the form is a draft.</td>
+</tr>
+<tr>
+<td><code>questions.min_selections</code></td>
+<td>integer</td>
+<td>Fewest options a required MULTI_SELECT question needs to count as answered. Fewer may be saved while the form is a draft.</td>
+</tr>
+<tr>
+<td><code>questions.max_selections</code></td>
+<td>integer</td>
+<td>Most options a MULTI_SELECT answer may choose.</td>
+</tr>
+<tr>
 <td><code>questions.likert_scale_length</code></td>
 <td>any</td>
 <td>Number of points on the Likert scale (3, 5, or 7). Required for LIKERT type questions.</td>
@@ -67690,6 +67740,26 @@ which only upgrades your CPU and RAM. This option is reversible.</p>
 <td><code>initial_visible_questions.max_files_count</code></td>
 <td>integer</td>
 <td>Maximum number of files allowed for MULTIPLE_FILES type questions. If not set, no count limit is enforced.</td>
+</tr>
+<tr>
+<td><code>initial_visible_questions.max_pdf_pages</code></td>
+<td>integer</td>
+<td>Most pages a PDF uploaded to a FILE or MULTIPLE_FILES question may have. Only for questions that accept PDF files alone.</td>
+</tr>
+<tr>
+<td><code>initial_visible_questions.min_files_count</code></td>
+<td>integer</td>
+<td>Fewest files a required MULTIPLE_FILES question needs to count as answered. Fewer may be saved while the form is a draft.</td>
+</tr>
+<tr>
+<td><code>initial_visible_questions.min_selections</code></td>
+<td>integer</td>
+<td>Fewest options a required MULTI_SELECT question needs to count as answered. Fewer may be saved while the form is a draft.</td>
+</tr>
+<tr>
+<td><code>initial_visible_questions.max_selections</code></td>
+<td>integer</td>
+<td>Most options a MULTI_SELECT answer may choose.</td>
 </tr>
 <tr>
 <td><code>initial_visible_questions.likert_scale_length</code></td>
@@ -222547,6 +222617,16 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td>Maximum value allowed for NUMBER, YEAR, and RATING type questions</td>
 </tr>
 <tr>
+<td><code>questions.children.min_selections</code></td>
+<td>integer</td>
+<td>Fewest options a required MULTI_SELECT question needs to count as answered. Fewer may be saved while the form is a draft.</td>
+</tr>
+<tr>
+<td><code>questions.children.max_selections</code></td>
+<td>integer</td>
+<td>Most options a MULTI_SELECT answer may choose.</td>
+</tr>
+<tr>
 <td><code>questions.children.rich_text_char_limit</code></td>
 <td>integer</td>
 <td>Maximum number of characters allowed in RICH_TEXT type answers. If not set, no limit is enforced.</td>
@@ -222595,6 +222675,26 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td><code>questions.max_files_count</code></td>
 <td>integer</td>
 <td>Maximum number of files allowed for MULTIPLE_FILES type questions. If not set, no count limit is enforced.</td>
+</tr>
+<tr>
+<td><code>questions.max_pdf_pages</code></td>
+<td>integer</td>
+<td>Most pages a PDF uploaded to a FILE or MULTIPLE_FILES question may have. Only for questions that accept PDF files alone.</td>
+</tr>
+<tr>
+<td><code>questions.min_files_count</code></td>
+<td>integer</td>
+<td>Fewest files a required MULTIPLE_FILES question needs to count as answered. Fewer may be saved while the form is a draft.</td>
+</tr>
+<tr>
+<td><code>questions.min_selections</code></td>
+<td>integer</td>
+<td>Fewest options a required MULTI_SELECT question needs to count as answered. Fewer may be saved while the form is a draft.</td>
+</tr>
+<tr>
+<td><code>questions.max_selections</code></td>
+<td>integer</td>
+<td>Most options a MULTI_SELECT answer may choose.</td>
 </tr>
 <tr>
 <td><code>questions.likert_scale_length</code></td>
@@ -222884,6 +222984,26 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td>Maximum number of files allowed for MULTIPLE_FILES type questions. If not set, no count limit is enforced.</td>
 </tr>
 <tr>
+<td><code>questions.max_pdf_pages</code></td>
+<td>integer</td>
+<td>Most pages a PDF uploaded to a FILE or MULTIPLE_FILES question may have. Only for questions that accept PDF files alone.</td>
+</tr>
+<tr>
+<td><code>questions.min_files_count</code></td>
+<td>integer</td>
+<td>Fewest files a required MULTIPLE_FILES question needs to count as answered. Fewer may be saved while the form is a draft.</td>
+</tr>
+<tr>
+<td><code>questions.min_selections</code></td>
+<td>integer</td>
+<td>Fewest options a required MULTI_SELECT question needs to count as answered. Fewer may be saved while the form is a draft.</td>
+</tr>
+<tr>
+<td><code>questions.max_selections</code></td>
+<td>integer</td>
+<td>Most options a MULTI_SELECT answer may choose.</td>
+</tr>
+<tr>
 <td><code>questions.likert_scale_length</code></td>
 <td>any</td>
 <td>Number of points on the Likert scale (3, 5, or 7). Required for LIKERT type questions.</td>
@@ -223077,6 +223197,26 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td><code>initial_visible_questions.max_files_count</code></td>
 <td>integer</td>
 <td>Maximum number of files allowed for MULTIPLE_FILES type questions. If not set, no count limit is enforced.</td>
+</tr>
+<tr>
+<td><code>initial_visible_questions.max_pdf_pages</code></td>
+<td>integer</td>
+<td>Most pages a PDF uploaded to a FILE or MULTIPLE_FILES question may have. Only for questions that accept PDF files alone.</td>
+</tr>
+<tr>
+<td><code>initial_visible_questions.min_files_count</code></td>
+<td>integer</td>
+<td>Fewest files a required MULTIPLE_FILES question needs to count as answered. Fewer may be saved while the form is a draft.</td>
+</tr>
+<tr>
+<td><code>initial_visible_questions.min_selections</code></td>
+<td>integer</td>
+<td>Fewest options a required MULTI_SELECT question needs to count as answered. Fewer may be saved while the form is a draft.</td>
+</tr>
+<tr>
+<td><code>initial_visible_questions.max_selections</code></td>
+<td>integer</td>
+<td>Most options a MULTI_SELECT answer may choose.</td>
 </tr>
 <tr>
 <td><code>initial_visible_questions.likert_scale_length</code></td>
@@ -240578,6 +240718,10 @@ Requires staff permissions.</p>
 <td>string</td>
 </tr>
 <tr>
+<td><code>SCRIPT_PULL_MIN_INTERVAL</code></td>
+<td>integer</td>
+</tr>
+<tr>
 <td><code>ENABLE_STRICT_CHECK_ACCEPTING_INVITATION</code></td>
 <td>boolean</td>
 </tr>
@@ -242375,6 +242519,11 @@ Requires staff permissions.</p>
 <tr>
 <td><code>K8S_JOB_EPHEMERAL_STORAGE_LIMIT</code></td>
 <td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>SCRIPT_PULL_MIN_INTERVAL</code></td>
+<td>integer</td>
 <td></td>
 </tr>
 <tr>
@@ -461697,6 +461846,16 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Maximum value allowed for NUMBER, YEAR, and RATING type questions</td>
 </tr>
 <tr>
+<td><code>questions.children.min_selections</code></td>
+<td>integer</td>
+<td>Fewest options a required MULTI_SELECT question needs to count as answered. Fewer may be saved while the form is a draft.</td>
+</tr>
+<tr>
+<td><code>questions.children.max_selections</code></td>
+<td>integer</td>
+<td>Most options a MULTI_SELECT answer may choose.</td>
+</tr>
+<tr>
 <td><code>questions.children.rich_text_char_limit</code></td>
 <td>integer</td>
 <td>Maximum number of characters allowed in RICH_TEXT type answers. If not set, no limit is enforced.</td>
@@ -461745,6 +461904,26 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>questions.max_files_count</code></td>
 <td>integer</td>
 <td>Maximum number of files allowed for MULTIPLE_FILES type questions. If not set, no count limit is enforced.</td>
+</tr>
+<tr>
+<td><code>questions.max_pdf_pages</code></td>
+<td>integer</td>
+<td>Most pages a PDF uploaded to a FILE or MULTIPLE_FILES question may have. Only for questions that accept PDF files alone.</td>
+</tr>
+<tr>
+<td><code>questions.min_files_count</code></td>
+<td>integer</td>
+<td>Fewest files a required MULTIPLE_FILES question needs to count as answered. Fewer may be saved while the form is a draft.</td>
+</tr>
+<tr>
+<td><code>questions.min_selections</code></td>
+<td>integer</td>
+<td>Fewest options a required MULTI_SELECT question needs to count as answered. Fewer may be saved while the form is a draft.</td>
+</tr>
+<tr>
+<td><code>questions.max_selections</code></td>
+<td>integer</td>
+<td>Most options a MULTI_SELECT answer may choose.</td>
 </tr>
 <tr>
 <td><code>questions.likert_scale_length</code></td>
@@ -462120,6 +462299,16 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Maximum value allowed for NUMBER, YEAR, and RATING type questions</td>
 </tr>
 <tr>
+<td><code>questions.children.min_selections</code></td>
+<td>integer</td>
+<td>Fewest options a required MULTI_SELECT question needs to count as answered. Fewer may be saved while the form is a draft.</td>
+</tr>
+<tr>
+<td><code>questions.children.max_selections</code></td>
+<td>integer</td>
+<td>Most options a MULTI_SELECT answer may choose.</td>
+</tr>
+<tr>
 <td><code>questions.children.rich_text_char_limit</code></td>
 <td>integer</td>
 <td>Maximum number of characters allowed in RICH_TEXT type answers. If not set, no limit is enforced.</td>
@@ -462168,6 +462357,26 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>questions.max_files_count</code></td>
 <td>integer</td>
 <td>Maximum number of files allowed for MULTIPLE_FILES type questions. If not set, no count limit is enforced.</td>
+</tr>
+<tr>
+<td><code>questions.max_pdf_pages</code></td>
+<td>integer</td>
+<td>Most pages a PDF uploaded to a FILE or MULTIPLE_FILES question may have. Only for questions that accept PDF files alone.</td>
+</tr>
+<tr>
+<td><code>questions.min_files_count</code></td>
+<td>integer</td>
+<td>Fewest files a required MULTIPLE_FILES question needs to count as answered. Fewer may be saved while the form is a draft.</td>
+</tr>
+<tr>
+<td><code>questions.min_selections</code></td>
+<td>integer</td>
+<td>Fewest options a required MULTI_SELECT question needs to count as answered. Fewer may be saved while the form is a draft.</td>
+</tr>
+<tr>
+<td><code>questions.max_selections</code></td>
+<td>integer</td>
+<td>Most options a MULTI_SELECT answer may choose.</td>
 </tr>
 <tr>
 <td><code>questions.likert_scale_length</code></td>
@@ -484796,6 +485005,8 @@ PUT /api/user-invitations/{uuid}/  </p>
 <p><strong><code>202</code></strong> - No response body</p>
 <hr />
 <p><strong><code>404</code></strong> - No response body</p>
+<hr />
+<p><strong><code>429</code></strong> - No response body</p>
 </div>
 <div class="tabbed-block">
 <p>The resource named in the request must be one the caller sees as a service consumer: Resources of projects where the caller holds RESOURCE.LIST on the project or its organization, and resources they hold a role on, directly or on one of their resource projects. Staff, support and holders of RESOURCE.LIST site-wide see all.</p>
@@ -501260,6 +501471,26 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Maximum number of files allowed for MULTIPLE_FILES type questions. If not set, no count limit is enforced.</td>
 </tr>
 <tr>
+<td><code>max_pdf_pages</code></td>
+<td>integer</td>
+<td>Most pages a PDF uploaded to a FILE or MULTIPLE_FILES question may have. Only for questions that accept PDF files alone.</td>
+</tr>
+<tr>
+<td><code>min_files_count</code></td>
+<td>integer</td>
+<td>Fewest files a required MULTIPLE_FILES question needs to count as answered. Fewer may be saved while the form is a draft.</td>
+</tr>
+<tr>
+<td><code>min_selections</code></td>
+<td>integer</td>
+<td>Fewest options a required MULTI_SELECT question needs to count as answered. Fewer may be saved while the form is a draft.</td>
+</tr>
+<tr>
+<td><code>max_selections</code></td>
+<td>integer</td>
+<td>Most options a MULTI_SELECT answer may choose.</td>
+</tr>
+<tr>
 <td><code>likert_scale_length</code></td>
 <td>any</td>
 <td>Number of points on the Likert scale (3, 5, or 7). Required for LIKERT type questions.</td>
@@ -501599,6 +501830,26 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Maximum number of files allowed for MULTIPLE_FILES type questions. If not set, no count limit is enforced.</td>
 </tr>
 <tr>
+<td><code>max_pdf_pages</code></td>
+<td>integer</td>
+<td>Most pages a PDF uploaded to a FILE or MULTIPLE_FILES question may have. Only for questions that accept PDF files alone.</td>
+</tr>
+<tr>
+<td><code>min_files_count</code></td>
+<td>integer</td>
+<td>Fewest files a required MULTIPLE_FILES question needs to count as answered. Fewer may be saved while the form is a draft.</td>
+</tr>
+<tr>
+<td><code>min_selections</code></td>
+<td>integer</td>
+<td>Fewest options a required MULTI_SELECT question needs to count as answered. Fewer may be saved while the form is a draft.</td>
+</tr>
+<tr>
+<td><code>max_selections</code></td>
+<td>integer</td>
+<td>Most options a MULTI_SELECT answer may choose.</td>
+</tr>
+<tr>
 <td><code>likert_scale_length</code></td>
 <td>any</td>
 <td>Number of points on the Likert scale (3, 5, or 7). Required for LIKERT type questions.</td>
@@ -501913,6 +502164,30 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Maximum number of files allowed for MULTIPLE_FILES type questions. If not set, no count limit is enforced.</td>
 </tr>
 <tr>
+<td><code>max_pdf_pages</code></td>
+<td>integer</td>
+<td></td>
+<td>Most pages a PDF uploaded to a FILE or MULTIPLE_FILES question may have. Only for questions that accept PDF files alone.</td>
+</tr>
+<tr>
+<td><code>min_files_count</code></td>
+<td>integer</td>
+<td></td>
+<td>Fewest files a required MULTIPLE_FILES question needs to count as answered. Fewer may be saved while the form is a draft.</td>
+</tr>
+<tr>
+<td><code>min_selections</code></td>
+<td>integer</td>
+<td></td>
+<td>Fewest options a required MULTI_SELECT question needs to count as answered. Fewer may be saved while the form is a draft.</td>
+</tr>
+<tr>
+<td><code>max_selections</code></td>
+<td>integer</td>
+<td></td>
+<td>Most options a MULTI_SELECT answer may choose.</td>
+</tr>
+<tr>
 <td><code>likert_scale_length</code></td>
 <td>any</td>
 <td></td>
@@ -502149,6 +502424,26 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>max_files_count</code></td>
 <td>integer</td>
 <td>Maximum number of files allowed for MULTIPLE_FILES type questions. If not set, no count limit is enforced.</td>
+</tr>
+<tr>
+<td><code>max_pdf_pages</code></td>
+<td>integer</td>
+<td>Most pages a PDF uploaded to a FILE or MULTIPLE_FILES question may have. Only for questions that accept PDF files alone.</td>
+</tr>
+<tr>
+<td><code>min_files_count</code></td>
+<td>integer</td>
+<td>Fewest files a required MULTIPLE_FILES question needs to count as answered. Fewer may be saved while the form is a draft.</td>
+</tr>
+<tr>
+<td><code>min_selections</code></td>
+<td>integer</td>
+<td>Fewest options a required MULTI_SELECT question needs to count as answered. Fewer may be saved while the form is a draft.</td>
+</tr>
+<tr>
+<td><code>max_selections</code></td>
+<td>integer</td>
+<td>Most options a MULTI_SELECT answer may choose.</td>
 </tr>
 <tr>
 <td><code>likert_scale_length</code></td>
@@ -502490,6 +502785,30 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Maximum number of files allowed for MULTIPLE_FILES type questions. If not set, no count limit is enforced.</td>
 </tr>
 <tr>
+<td><code>max_pdf_pages</code></td>
+<td>integer</td>
+<td></td>
+<td>Most pages a PDF uploaded to a FILE or MULTIPLE_FILES question may have. Only for questions that accept PDF files alone.</td>
+</tr>
+<tr>
+<td><code>min_files_count</code></td>
+<td>integer</td>
+<td></td>
+<td>Fewest files a required MULTIPLE_FILES question needs to count as answered. Fewer may be saved while the form is a draft.</td>
+</tr>
+<tr>
+<td><code>min_selections</code></td>
+<td>integer</td>
+<td></td>
+<td>Fewest options a required MULTI_SELECT question needs to count as answered. Fewer may be saved while the form is a draft.</td>
+</tr>
+<tr>
+<td><code>max_selections</code></td>
+<td>integer</td>
+<td></td>
+<td>Most options a MULTI_SELECT answer may choose.</td>
+</tr>
+<tr>
 <td><code>likert_scale_length</code></td>
 <td>any</td>
 <td></td>
@@ -502726,6 +503045,26 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>max_files_count</code></td>
 <td>integer</td>
 <td>Maximum number of files allowed for MULTIPLE_FILES type questions. If not set, no count limit is enforced.</td>
+</tr>
+<tr>
+<td><code>max_pdf_pages</code></td>
+<td>integer</td>
+<td>Most pages a PDF uploaded to a FILE or MULTIPLE_FILES question may have. Only for questions that accept PDF files alone.</td>
+</tr>
+<tr>
+<td><code>min_files_count</code></td>
+<td>integer</td>
+<td>Fewest files a required MULTIPLE_FILES question needs to count as answered. Fewer may be saved while the form is a draft.</td>
+</tr>
+<tr>
+<td><code>min_selections</code></td>
+<td>integer</td>
+<td>Fewest options a required MULTI_SELECT question needs to count as answered. Fewer may be saved while the form is a draft.</td>
+</tr>
+<tr>
+<td><code>max_selections</code></td>
+<td>integer</td>
+<td>Most options a MULTI_SELECT answer may choose.</td>
 </tr>
 <tr>
 <td><code>likert_scale_length</code></td>
@@ -503055,6 +503394,30 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Maximum number of files allowed for MULTIPLE_FILES type questions. If not set, no count limit is enforced.</td>
 </tr>
 <tr>
+<td><code>max_pdf_pages</code></td>
+<td>integer</td>
+<td></td>
+<td>Most pages a PDF uploaded to a FILE or MULTIPLE_FILES question may have. Only for questions that accept PDF files alone.</td>
+</tr>
+<tr>
+<td><code>min_files_count</code></td>
+<td>integer</td>
+<td></td>
+<td>Fewest files a required MULTIPLE_FILES question needs to count as answered. Fewer may be saved while the form is a draft.</td>
+</tr>
+<tr>
+<td><code>min_selections</code></td>
+<td>integer</td>
+<td></td>
+<td>Fewest options a required MULTI_SELECT question needs to count as answered. Fewer may be saved while the form is a draft.</td>
+</tr>
+<tr>
+<td><code>max_selections</code></td>
+<td>integer</td>
+<td></td>
+<td>Most options a MULTI_SELECT answer may choose.</td>
+</tr>
+<tr>
 <td><code>likert_scale_length</code></td>
 <td>any</td>
 <td></td>
@@ -503291,6 +503654,26 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>max_files_count</code></td>
 <td>integer</td>
 <td>Maximum number of files allowed for MULTIPLE_FILES type questions. If not set, no count limit is enforced.</td>
+</tr>
+<tr>
+<td><code>max_pdf_pages</code></td>
+<td>integer</td>
+<td>Most pages a PDF uploaded to a FILE or MULTIPLE_FILES question may have. Only for questions that accept PDF files alone.</td>
+</tr>
+<tr>
+<td><code>min_files_count</code></td>
+<td>integer</td>
+<td>Fewest files a required MULTIPLE_FILES question needs to count as answered. Fewer may be saved while the form is a draft.</td>
+</tr>
+<tr>
+<td><code>min_selections</code></td>
+<td>integer</td>
+<td>Fewest options a required MULTI_SELECT question needs to count as answered. Fewer may be saved while the form is a draft.</td>
+</tr>
+<tr>
+<td><code>max_selections</code></td>
+<td>integer</td>
+<td>Most options a MULTI_SELECT answer may choose.</td>
 </tr>
 <tr>
 <td><code>likert_scale_length</code></td>
@@ -504843,6 +505226,26 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>max_files_count</code></td>
 <td>integer</td>
 <td>Maximum number of files allowed for MULTIPLE_FILES type questions. If not set, no count limit is enforced.</td>
+</tr>
+<tr>
+<td><code>max_pdf_pages</code></td>
+<td>integer</td>
+<td>Most pages a PDF uploaded to a FILE or MULTIPLE_FILES question may have. Only for questions that accept PDF files alone.</td>
+</tr>
+<tr>
+<td><code>min_files_count</code></td>
+<td>integer</td>
+<td>Fewest files a required MULTIPLE_FILES question needs to count as answered. Fewer may be saved while the form is a draft.</td>
+</tr>
+<tr>
+<td><code>min_selections</code></td>
+<td>integer</td>
+<td>Fewest options a required MULTI_SELECT question needs to count as answered. Fewer may be saved while the form is a draft.</td>
+</tr>
+<tr>
+<td><code>max_selections</code></td>
+<td>integer</td>
+<td>Most options a MULTI_SELECT answer may choose.</td>
 </tr>
 <tr>
 <td><code>likert_scale_length</code></td>
@@ -538287,6 +538690,16 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Maximum value allowed for NUMBER, YEAR, and RATING type questions</td>
 </tr>
 <tr>
+<td><code>questions.children.min_selections</code></td>
+<td>integer</td>
+<td>Fewest options a required MULTI_SELECT question needs to count as answered. Fewer may be saved while the form is a draft.</td>
+</tr>
+<tr>
+<td><code>questions.children.max_selections</code></td>
+<td>integer</td>
+<td>Most options a MULTI_SELECT answer may choose.</td>
+</tr>
+<tr>
 <td><code>questions.children.rich_text_char_limit</code></td>
 <td>integer</td>
 <td>Maximum number of characters allowed in RICH_TEXT type answers. If not set, no limit is enforced.</td>
@@ -538335,6 +538748,26 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>questions.max_files_count</code></td>
 <td>integer</td>
 <td>Maximum number of files allowed for MULTIPLE_FILES type questions. If not set, no count limit is enforced.</td>
+</tr>
+<tr>
+<td><code>questions.max_pdf_pages</code></td>
+<td>integer</td>
+<td>Most pages a PDF uploaded to a FILE or MULTIPLE_FILES question may have. Only for questions that accept PDF files alone.</td>
+</tr>
+<tr>
+<td><code>questions.min_files_count</code></td>
+<td>integer</td>
+<td>Fewest files a required MULTIPLE_FILES question needs to count as answered. Fewer may be saved while the form is a draft.</td>
+</tr>
+<tr>
+<td><code>questions.min_selections</code></td>
+<td>integer</td>
+<td>Fewest options a required MULTI_SELECT question needs to count as answered. Fewer may be saved while the form is a draft.</td>
+</tr>
+<tr>
+<td><code>questions.max_selections</code></td>
+<td>integer</td>
+<td>Most options a MULTI_SELECT answer may choose.</td>
 </tr>
 <tr>
 <td><code>questions.likert_scale_length</code></td>
@@ -603577,6 +604010,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td>Filter by offering name or compliance checklist name (case-insensitive substring).</td>
+</tr>
 <tr>
 <td><code>page</code></td>
 <td>integer</td>
@@ -722443,6 +722881,16 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Maximum value allowed for NUMBER, YEAR, and RATING type questions</td>
 </tr>
 <tr>
+<td><code>questions.children.min_selections</code></td>
+<td>integer</td>
+<td>Fewest options a required MULTI_SELECT question needs to count as answered. Fewer may be saved while the form is a draft.</td>
+</tr>
+<tr>
+<td><code>questions.children.max_selections</code></td>
+<td>integer</td>
+<td>Most options a MULTI_SELECT answer may choose.</td>
+</tr>
+<tr>
 <td><code>questions.children.rich_text_char_limit</code></td>
 <td>integer</td>
 <td>Maximum number of characters allowed in RICH_TEXT type answers. If not set, no limit is enforced.</td>
@@ -722491,6 +722939,26 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>questions.max_files_count</code></td>
 <td>integer</td>
 <td>Maximum number of files allowed for MULTIPLE_FILES type questions. If not set, no count limit is enforced.</td>
+</tr>
+<tr>
+<td><code>questions.max_pdf_pages</code></td>
+<td>integer</td>
+<td>Most pages a PDF uploaded to a FILE or MULTIPLE_FILES question may have. Only for questions that accept PDF files alone.</td>
+</tr>
+<tr>
+<td><code>questions.min_files_count</code></td>
+<td>integer</td>
+<td>Fewest files a required MULTIPLE_FILES question needs to count as answered. Fewer may be saved while the form is a draft.</td>
+</tr>
+<tr>
+<td><code>questions.min_selections</code></td>
+<td>integer</td>
+<td>Fewest options a required MULTI_SELECT question needs to count as answered. Fewer may be saved while the form is a draft.</td>
+</tr>
+<tr>
+<td><code>questions.max_selections</code></td>
+<td>integer</td>
+<td>Most options a MULTI_SELECT answer may choose.</td>
 </tr>
 <tr>
 <td><code>questions.likert_scale_length</code></td>
@@ -722870,6 +723338,16 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Maximum value allowed for NUMBER, YEAR, and RATING type questions</td>
 </tr>
 <tr>
+<td><code>questions.children.min_selections</code></td>
+<td>integer</td>
+<td>Fewest options a required MULTI_SELECT question needs to count as answered. Fewer may be saved while the form is a draft.</td>
+</tr>
+<tr>
+<td><code>questions.children.max_selections</code></td>
+<td>integer</td>
+<td>Most options a MULTI_SELECT answer may choose.</td>
+</tr>
+<tr>
 <td><code>questions.children.rich_text_char_limit</code></td>
 <td>integer</td>
 <td>Maximum number of characters allowed in RICH_TEXT type answers. If not set, no limit is enforced.</td>
@@ -722918,6 +723396,26 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>questions.max_files_count</code></td>
 <td>integer</td>
 <td>Maximum number of files allowed for MULTIPLE_FILES type questions. If not set, no count limit is enforced.</td>
+</tr>
+<tr>
+<td><code>questions.max_pdf_pages</code></td>
+<td>integer</td>
+<td>Most pages a PDF uploaded to a FILE or MULTIPLE_FILES question may have. Only for questions that accept PDF files alone.</td>
+</tr>
+<tr>
+<td><code>questions.min_files_count</code></td>
+<td>integer</td>
+<td>Fewest files a required MULTIPLE_FILES question needs to count as answered. Fewer may be saved while the form is a draft.</td>
+</tr>
+<tr>
+<td><code>questions.min_selections</code></td>
+<td>integer</td>
+<td>Fewest options a required MULTI_SELECT question needs to count as answered. Fewer may be saved while the form is a draft.</td>
+</tr>
+<tr>
+<td><code>questions.max_selections</code></td>
+<td>integer</td>
+<td>Most options a MULTI_SELECT answer may choose.</td>
 </tr>
 <tr>
 <td><code>questions.likert_scale_length</code></td>
@@ -727624,6 +728122,16 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Maximum value allowed for NUMBER, YEAR, and RATING type questions</td>
 </tr>
 <tr>
+<td><code>questions.children.min_selections</code></td>
+<td>integer</td>
+<td>Fewest options a required MULTI_SELECT question needs to count as answered. Fewer may be saved while the form is a draft.</td>
+</tr>
+<tr>
+<td><code>questions.children.max_selections</code></td>
+<td>integer</td>
+<td>Most options a MULTI_SELECT answer may choose.</td>
+</tr>
+<tr>
 <td><code>questions.children.rich_text_char_limit</code></td>
 <td>integer</td>
 <td>Maximum number of characters allowed in RICH_TEXT type answers. If not set, no limit is enforced.</td>
@@ -727672,6 +728180,26 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>questions.max_files_count</code></td>
 <td>integer</td>
 <td>Maximum number of files allowed for MULTIPLE_FILES type questions. If not set, no count limit is enforced.</td>
+</tr>
+<tr>
+<td><code>questions.max_pdf_pages</code></td>
+<td>integer</td>
+<td>Most pages a PDF uploaded to a FILE or MULTIPLE_FILES question may have. Only for questions that accept PDF files alone.</td>
+</tr>
+<tr>
+<td><code>questions.min_files_count</code></td>
+<td>integer</td>
+<td>Fewest files a required MULTIPLE_FILES question needs to count as answered. Fewer may be saved while the form is a draft.</td>
+</tr>
+<tr>
+<td><code>questions.min_selections</code></td>
+<td>integer</td>
+<td>Fewest options a required MULTI_SELECT question needs to count as answered. Fewer may be saved while the form is a draft.</td>
+</tr>
+<tr>
+<td><code>questions.max_selections</code></td>
+<td>integer</td>
+<td>Most options a MULTI_SELECT answer may choose.</td>
 </tr>
 <tr>
 <td><code>questions.likert_scale_length</code></td>
@@ -810285,6 +810813,16 @@ is loaded.</p>
 <td>Maximum value allowed for NUMBER, YEAR, and RATING type questions</td>
 </tr>
 <tr>
+<td><code>questions.children.min_selections</code></td>
+<td>integer</td>
+<td>Fewest options a required MULTI_SELECT question needs to count as answered. Fewer may be saved while the form is a draft.</td>
+</tr>
+<tr>
+<td><code>questions.children.max_selections</code></td>
+<td>integer</td>
+<td>Most options a MULTI_SELECT answer may choose.</td>
+</tr>
+<tr>
 <td><code>questions.children.rich_text_char_limit</code></td>
 <td>integer</td>
 <td>Maximum number of characters allowed in RICH_TEXT type answers. If not set, no limit is enforced.</td>
@@ -810333,6 +810871,26 @@ is loaded.</p>
 <td><code>questions.max_files_count</code></td>
 <td>integer</td>
 <td>Maximum number of files allowed for MULTIPLE_FILES type questions. If not set, no count limit is enforced.</td>
+</tr>
+<tr>
+<td><code>questions.max_pdf_pages</code></td>
+<td>integer</td>
+<td>Most pages a PDF uploaded to a FILE or MULTIPLE_FILES question may have. Only for questions that accept PDF files alone.</td>
+</tr>
+<tr>
+<td><code>questions.min_files_count</code></td>
+<td>integer</td>
+<td>Fewest files a required MULTIPLE_FILES question needs to count as answered. Fewer may be saved while the form is a draft.</td>
+</tr>
+<tr>
+<td><code>questions.min_selections</code></td>
+<td>integer</td>
+<td>Fewest options a required MULTI_SELECT question needs to count as answered. Fewer may be saved while the form is a draft.</td>
+</tr>
+<tr>
+<td><code>questions.max_selections</code></td>
+<td>integer</td>
+<td>Most options a MULTI_SELECT answer may choose.</td>
 </tr>
 <tr>
 <td><code>questions.likert_scale_length</code></td>
@@ -895326,6 +895884,16 @@ disabled on this viewset, and the change gets its own audit event.</p>
 <td>Maximum value allowed for NUMBER, YEAR, and RATING type questions</td>
 </tr>
 <tr>
+<td><code>questions.children.min_selections</code></td>
+<td>integer</td>
+<td>Fewest options a required MULTI_SELECT question needs to count as answered. Fewer may be saved while the form is a draft.</td>
+</tr>
+<tr>
+<td><code>questions.children.max_selections</code></td>
+<td>integer</td>
+<td>Most options a MULTI_SELECT answer may choose.</td>
+</tr>
+<tr>
 <td><code>questions.children.rich_text_char_limit</code></td>
 <td>integer</td>
 <td>Maximum number of characters allowed in RICH_TEXT type answers. If not set, no limit is enforced.</td>
@@ -895374,6 +895942,26 @@ disabled on this viewset, and the change gets its own audit event.</p>
 <td><code>questions.max_files_count</code></td>
 <td>integer</td>
 <td>Maximum number of files allowed for MULTIPLE_FILES type questions. If not set, no count limit is enforced.</td>
+</tr>
+<tr>
+<td><code>questions.max_pdf_pages</code></td>
+<td>integer</td>
+<td>Most pages a PDF uploaded to a FILE or MULTIPLE_FILES question may have. Only for questions that accept PDF files alone.</td>
+</tr>
+<tr>
+<td><code>questions.min_files_count</code></td>
+<td>integer</td>
+<td>Fewest files a required MULTIPLE_FILES question needs to count as answered. Fewer may be saved while the form is a draft.</td>
+</tr>
+<tr>
+<td><code>questions.min_selections</code></td>
+<td>integer</td>
+<td>Fewest options a required MULTI_SELECT question needs to count as answered. Fewer may be saved while the form is a draft.</td>
+</tr>
+<tr>
+<td><code>questions.max_selections</code></td>
+<td>integer</td>
+<td>Most options a MULTI_SELECT answer may choose.</td>
 </tr>
 <tr>
 <td><code>questions.likert_scale_length</code></td>
