@@ -18505,6 +18505,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#report-conflict" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Report conflict
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -20209,6 +20220,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#report-conflict" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Report conflict
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -20266,6 +20288,11 @@
 <td style="text-align: left;"><span class="http-badge http-post">POST</span></td>
 <td style="text-align: left;"><code>/api/proposal-role-assignments/{uuid}/confirm_no_conflict/</code></td>
 <td style="text-align: left;"><a href="#confirm-no-conflict">Confirm no conflict</a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="http-badge http-post">POST</span></td>
+<td style="text-align: left;"><code>/api/proposal-role-assignments/{uuid}/report_conflict/</code></td>
+<td style="text-align: left;"><a href="#report-conflict">Report conflict</a></td>
 </tr>
 </tbody>
 </table>
@@ -20526,6 +20553,11 @@
 <td>boolean</td>
 <td>A conflict of interest is recorded between the holder and the proposal and not dismissed or waived: the role gives no access meanwhile.</td>
 </tr>
+<tr>
+<td><code>conflict_check</code></td>
+<td>any</td>
+<td>While the holder is yet to confirm having no conflict of interest: what they read to decide, before the proposal opens to them. Null otherwise.</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -20774,6 +20806,11 @@
 <td><code>has_standing_conflict</code></td>
 <td>boolean</td>
 <td>A conflict of interest is recorded between the holder and the proposal and not dismissed or waived: the role gives no access meanwhile.</td>
+</tr>
+<tr>
+<td><code>conflict_check</code></td>
+<td>any</td>
+<td>While the holder is yet to confirm having no conflict of interest: what they read to decide, before the proposal opens to them. Null otherwise.</td>
 </tr>
 </tbody>
 </table>
@@ -21025,6 +21062,324 @@
 <td><code>has_standing_conflict</code></td>
 <td>boolean</td>
 <td>A conflict of interest is recorded between the holder and the proposal and not dismissed or waived: the role gives no access meanwhile.</td>
+</tr>
+<tr>
+<td><code>conflict_check</code></td>
+<td>any</td>
+<td>While the holder is yet to confirm having no conflict of interest: what they read to decide, before the proposal opens to them. Null otherwise.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tabbed-block">
+<p>The role assignment's holder, checked in the action.</p>
+</div>
+</div>
+</div>
+<hr />
+<h3 id="report-conflict">Report conflict</h3>
+<p>Report a conflict of interest with the proposal, as the holder of the role, before or after confirming having none. The role gives no access from then on, and the call's managers are told: recusing the holder revokes it, dismissing or waiving the conflict gives it back.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:7"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><input id="__tabbed_4_3" name="__tabbed_4" type="radio" /><input id="__tabbed_4_4" name="__tabbed_4" type="radio" /><input id="__tabbed_4_5" name="__tabbed_4" type="radio" /><input id="__tabbed_4_6" name="__tabbed_4" type="radio" /><input id="__tabbed_4_7" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">HTTPie</label><label for="__tabbed_4_2">Python</label><label for="__tabbed_4_3">TypeScript</label><label for="__tabbed_4_4">Path Parameters</label><label for="__tabbed_4_5">Request Body (required)</label><label for="__tabbed_4_6">Responses</label><label for="__tabbed_4_7">Authorization</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code>http<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>POST<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>https://api.example.com/api/proposal-role-assignments/a1b2c3d4-e5f6-7890-abcd-ef1234567890/report_conflict/<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>Authorization:<span class="s2">&quot;Token YOUR_API_TOKEN&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nv">coi_type</span><span class="o">=</span><span class="s2">&quot;INST_SAME&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nv">description</span><span class="o">=</span><span class="s2">&quot;A sample description.&quot;</span>
+</code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.client</span><span class="w"> </span><span class="kn">import</span> <span class="n">AuthenticatedClient</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.models.report_conflict_request</span><span class="w"> </span><span class="kn">import</span> <span class="n">ReportConflictRequest</span> <span class="c1"># (1)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.api.proposal_role_assignments</span><span class="w"> </span><span class="kn">import</span> <span class="n">proposal_role_assignments_report_conflict</span> <span class="c1"># (2)</span>
+
+<span class="n">client</span> <span class="o">=</span> <span class="n">AuthenticatedClient</span><span class="p">(</span>
+    <span class="n">base_url</span><span class="o">=</span><span class="s2">&quot;https://api.example.com&quot;</span><span class="p">,</span> <span class="n">token</span><span class="o">=</span><span class="s2">&quot;YOUR_API_TOKEN&quot;</span>
+<span class="p">)</span>
+
+<span class="n">body_data</span> <span class="o">=</span> <span class="n">ReportConflictRequest</span><span class="p">(</span>
+    <span class="n">coi_type</span><span class="o">=</span><span class="s2">&quot;INST_SAME&quot;</span><span class="p">,</span>
+    <span class="n">description</span><span class="o">=</span><span class="s2">&quot;A sample description.&quot;</span>
+<span class="p">)</span>
+<span class="n">response</span> <span class="o">=</span> <span class="n">proposal_role_assignments_report_conflict</span><span class="o">.</span><span class="n">sync</span><span class="p">(</span>
+    <span class="n">uuid</span><span class="o">=</span><span class="s2">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span><span class="p">,</span>
+    <span class="n">client</span><span class="o">=</span><span class="n">client</span><span class="p">,</span>
+    <span class="n">body</span><span class="o">=</span><span class="n">body_data</span>
+<span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">response</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<ol>
+<li><strong>Model Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/models/report_conflict_request.py"><code>ReportConflictRequest</code></a></li>
+<li><strong>API Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/api/proposal_role_assignments/proposal_role_assignments_report_conflict.py"><code>proposal_role_assignments_report_conflict</code></a></li>
+</ol>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">proposalRoleAssignmentsReportConflict</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">&#39;waldur-js-client&#39;</span><span class="p">;</span>
+
+<span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">response</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">proposalRoleAssignmentsReportConflict</span><span class="p">({</span>
+<span class="w">  </span><span class="nx">auth</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Token YOUR_API_TOKEN&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">path</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="s2">&quot;uuid&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nx">body</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="s2">&quot;coi_type&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;INST_SAME&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">&quot;description&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;A sample description.&quot;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">});</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Success:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">response</span><span class="p">);</span>
+<span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s1">&#39;Error:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">error</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>uuid</code></td>
+<td>string (uuid)</td>
+<td>✓</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tabbed-block">
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>coi_type</code></td>
+<td>string</td>
+<td>✓</td>
+<td><br><em>Enum: <code>INST_SAME</code>, <code>FIN_DIRECT</code>, <code>REL_FAMILY</code>, <code>ROLE_NAMED</code>, <code>COLLAB_ACTIVE</code>, <code>REL_MENTOR</code>, <code>REL_SUPERVISOR</code>, <code>COAUTH_RECENT</code>, <code>INST_DEPT</code>, <code>INST_FORMER</code>, <code>ROLE_CONF</code>, <code>COLLAB_GRANT</code>, <code>REL_EDITORIAL</code>, <code>COMPET</code>, <code>COAUTH_OLD</code>, <code>INST_CONSORT</code>, <code>CONF_ATTEND</code>, <code>SOC_MEMBER</code></em></td>
+</tr>
+<tr>
+<td><code>severity</code></td>
+<td>any</td>
+<td></td>
+<td>If omitted, the call's COI type handling decides it.</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>string</td>
+<td>✓</td>
+<td>What the conflict is, for the call's managers.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tabbed-block">
+<p><strong><code>200</code></strong> - </p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>created</code></td>
+<td>string (date-time)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>proposal_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>proposal_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>proposal_slug</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>proposal_state</code></td>
+<td>any</td>
+<td></td>
+</tr>
+<tr>
+<td><code>call_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>call_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>call_state</code></td>
+<td>any</td>
+<td>The state of the call: an archived call is read-only.</td>
+</tr>
+<tr>
+<td><code>role_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>role_key</code></td>
+<td>string</td>
+<td>Identifier of the role within its call.</td>
+</tr>
+<tr>
+<td><code>role_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>user_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>user_full_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>user_email</code></td>
+<td>string (email)</td>
+<td>Shown to staff, those overseeing the call and the holder.</td>
+</tr>
+<tr>
+<td><code>is_lead</code></td>
+<td>boolean</td>
+<td></td>
+</tr>
+<tr>
+<td><code>assigned_by_full_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>assigned_in_step_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>revoked_at</code></td>
+<td>string (date-time)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>revoked_by_full_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>revoked_reason</code></td>
+<td>string</td>
+<td>Why the role was taken away, when not by hand.</td>
+</tr>
+<tr>
+<td><code>coi_confirmation_required</code></td>
+<td>boolean</td>
+<td></td>
+</tr>
+<tr>
+<td><code>coi_confirmed_at</code></td>
+<td>string (date-time)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>coi_declaration_only</code></td>
+<td>boolean</td>
+<td></td>
+</tr>
+<tr>
+<td><code>coi_declaration_text</code></td>
+<td>string</td>
+<td>The conflict-of-interest declaration the holder confirms: as confirmed once they did, else as worded now. Empty for the platform's standard declaration, or when none is asked for.</td>
+</tr>
+<tr>
+<td><code>is_active</code></td>
+<td>boolean</td>
+<td></td>
+</tr>
+<tr>
+<td><code>awaits_coi_confirmation</code></td>
+<td>boolean</td>
+<td></td>
+</tr>
+<tr>
+<td><code>has_standing_conflict</code></td>
+<td>boolean</td>
+<td>A conflict of interest is recorded between the holder and the proposal and not dismissed or waived: the role gives no access meanwhile.</td>
+</tr>
+<tr>
+<td><code>conflict_check</code></td>
+<td>any</td>
+<td>While the holder is yet to confirm having no conflict of interest: what they read to decide, before the proposal opens to them. Null otherwise.</td>
 </tr>
 </tbody>
 </table>

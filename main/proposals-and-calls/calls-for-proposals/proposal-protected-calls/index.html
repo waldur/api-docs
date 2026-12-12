@@ -25124,6 +25124,11 @@
 <td></td>
 </tr>
 <tr>
+<td><code>compliance_checklist_shared</code></td>
+<td>boolean</td>
+<td>Whether the application form is shared: not the call's own, or used by another call too. Only staff edit a shared form. Null without a form.</td>
+</tr>
+<tr>
 <td><code>panel_chair</code></td>
 <td>string (uuid)</td>
 <td></td>
@@ -26310,6 +26315,11 @@
 <td><code>compliance_checklist_name</code></td>
 <td>string</td>
 <td></td>
+</tr>
+<tr>
+<td><code>compliance_checklist_shared</code></td>
+<td>boolean</td>
+<td>Whether the application form is shared: not the call's own, or used by another call too. Only staff edit a shared form. Null without a form.</td>
 </tr>
 <tr>
 <td><code>panel_chair</code></td>
@@ -27836,6 +27846,11 @@
 <td><code>compliance_checklist_name</code></td>
 <td>string</td>
 <td></td>
+</tr>
+<tr>
+<td><code>compliance_checklist_shared</code></td>
+<td>boolean</td>
+<td>Whether the application form is shared: not the call's own, or used by another call too. Only staff edit a shared form. Null without a form.</td>
 </tr>
 <tr>
 <td><code>panel_chair</code></td>
@@ -29594,6 +29609,11 @@
 <td></td>
 </tr>
 <tr>
+<td><code>compliance_checklist_shared</code></td>
+<td>boolean</td>
+<td>Whether the application form is shared: not the call's own, or used by another call too. Only staff edit a shared form. Null without a form.</td>
+</tr>
+<tr>
 <td><code>panel_chair</code></td>
 <td>string (uuid)</td>
 <td></td>
@@ -31120,6 +31140,11 @@
 <td><code>compliance_checklist_name</code></td>
 <td>string</td>
 <td></td>
+</tr>
+<tr>
+<td><code>compliance_checklist_shared</code></td>
+<td>boolean</td>
+<td>Whether the application form is shared: not the call's own, or used by another call too. Only staff edit a shared form. Null without a form.</td>
 </tr>
 <tr>
 <td><code>panel_chair</code></td>
@@ -32687,6 +32712,12 @@
 </thead>
 <tbody>
 <tr>
+<td><code>call_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+<td>The call the form is picked for: its own forms are listed, other calls' own forms are not. Without it, the own forms of the calls the caller configures are listed.</td>
+</tr>
+<tr>
 <td><code>checklist_type</code></td>
 <td>string</td>
 <td></td>
@@ -33802,6 +33833,11 @@
 <tr>
 <td><code>reviewer_name</code></td>
 <td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>user_uuid</code></td>
+<td>string (uuid)</td>
 <td></td>
 </tr>
 <tr>
@@ -43399,6 +43435,11 @@
 </thead>
 <tbody>
 <tr>
+<td><code>call_uuid</code></td>
+<td>string (uuid)</td>
+<td>The call the form is picked for: its own forms are listed, other calls' own forms are not. Without it, the own forms of the calls the caller configures are listed.</td>
+</tr>
+<tr>
 <td><code>customer</code></td>
 <td>string (uri)</td>
 <td></td>
@@ -51086,6 +51127,11 @@
 <td><code>compliance_checklist_name</code></td>
 <td>string</td>
 <td></td>
+</tr>
+<tr>
+<td><code>compliance_checklist_shared</code></td>
+<td>boolean</td>
+<td>Whether the application form is shared: not the call's own, or used by another call too. Only staff edit a shared form. Null without a form.</td>
 </tr>
 <tr>
 <td><code>panel_chair</code></td>
