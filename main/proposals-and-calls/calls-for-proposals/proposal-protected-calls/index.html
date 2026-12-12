@@ -50059,7 +50059,7 @@
 </div>
 <hr />
 <h3 id="duplicate">Duplicate</h3>
-<p>Duplicate a call. The new call inherits the source call's configuration (offerings, rounds, workflow steps, resource templates, role mappings, documents, and COI/matching/assignment/applicant-visibility settings) and starts in draft state. Proposals, reviews, team permissions, and reviewer-pool memberships are not copied.</p>
+<p>Duplicate a call. The new call inherits the source call's configuration (offerings, rounds, workflow steps, resource templates, role mappings, documents, and COI/matching/assignment/applicant-visibility settings) and starts in draft state. Proposals, reviews, team permissions, and reviewer-pool memberships are not copied. The new call uses the source call's forms, or its own copies of them with copy_forms.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="77:7"><input checked="checked" id="__tabbed_77_1" name="__tabbed_77" type="radio" /><input id="__tabbed_77_2" name="__tabbed_77" type="radio" /><input id="__tabbed_77_3" name="__tabbed_77" type="radio" /><input id="__tabbed_77_4" name="__tabbed_77" type="radio" /><input id="__tabbed_77_5" name="__tabbed_77" type="radio" /><input id="__tabbed_77_6" name="__tabbed_77" type="radio" /><input id="__tabbed_77_7" name="__tabbed_77" type="radio" /><div class="tabbed-labels"><label for="__tabbed_77_1">HTTPie</label><label for="__tabbed_77_2">Python</label><label for="__tabbed_77_3">TypeScript</label><label for="__tabbed_77_4">Path Parameters</label><label for="__tabbed_77_5">Request Body (required)</label><label for="__tabbed_77_6">Responses</label><label for="__tabbed_77_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -50256,6 +50256,12 @@
 <td>boolean</td>
 <td></td>
 <td><br><em>Constraints: default: <code>True</code></em></td>
+</tr>
+<tr>
+<td><code>copy_forms</code></td>
+<td>boolean</td>
+<td></td>
+<td>Give the new call its own copies of its forms instead of sharing the source call's: the application form, and the workflow step forms when copy_workflow_steps is set. A form used by several steps is copied once. Answers are not copied.<br><em>Constraints: default: <code>False</code></em></td>
 </tr>
 </tbody>
 </table>
