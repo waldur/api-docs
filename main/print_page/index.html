@@ -877739,9 +877739,11 @@ refused, the answer is 400 with the blockers and nothing is queued.</p>
 <span class="normal"> 8</span>
 <span class="normal"> 9</span>
 <span class="normal">10</span>
-<span class="normal">11</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.client</span><span class="w"> </span><span class="kn">import</span> <span class="n">AuthenticatedClient</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.models.notification_delivery_status_enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">NotificationDeliveryStatusEnum</span> <span class="c1"># (1)</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.api.my_notifications</span><span class="w"> </span><span class="kn">import</span> <span class="n">my_notifications_list</span> <span class="c1"># (2)</span>
+<span class="normal">11</span>
+<span class="normal">12</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.client</span><span class="w"> </span><span class="kn">import</span> <span class="n">AuthenticatedClient</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.models.my_notification_section_enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">MyNotificationSectionEnum</span> <span class="c1"># (1)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.models.notification_delivery_status_enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">NotificationDeliveryStatusEnum</span> <span class="c1"># (2)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.api.my_notifications</span><span class="w"> </span><span class="kn">import</span> <span class="n">my_notifications_list</span> <span class="c1"># (3)</span>
 
 <span class="n">client</span> <span class="o">=</span> <span class="n">AuthenticatedClient</span><span class="p">(</span>
     <span class="n">base_url</span><span class="o">=</span><span class="s2">&quot;https://api.example.com&quot;</span><span class="p">,</span> <span class="n">token</span><span class="o">=</span><span class="s2">&quot;YOUR_API_TOKEN&quot;</span>
@@ -877752,6 +877754,7 @@ refused, the answer is 400 with the blockers and nothing is queued.</p>
     <span class="nb">print</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
 <ol>
+<li><strong>Model Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/models/my_notification_section_enum.py"><code>MyNotificationSectionEnum</code></a></li>
 <li><strong>Model Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/models/notification_delivery_status_enum.py"><code>NotificationDeliveryStatusEnum</code></a></li>
 <li><strong>API Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/api/my_notifications/my_notifications_list.py"><code>my_notifications_list</code></a></li>
 </ol>
@@ -877812,6 +877815,11 @@ refused, the answer is 400 with the blockers and nothing is queued.</p>
 <td><code>page_size</code></td>
 <td>integer</td>
 <td>Number of results to return per page.</td>
+</tr>
+<tr>
+<td><code>section</code></td>
+<td>array</td>
+<td>Notification section, the part of the key before the dot. Several values match any of them.<br><br></td>
 </tr>
 <tr>
 <td><code>status</code></td>
@@ -877897,6 +877905,11 @@ refused, the answer is 400 with the blockers and nothing is queued.</p>
 <td><code>scope_uuid</code></td>
 <td>string (uuid)</td>
 <td>The uuid of the object the notification is about; null unless the caller may see the object.</td>
+</tr>
+<tr>
+<td><code>redacted</code></td>
+<td>boolean</td>
+<td>Whether a secret the notification carried (a password, a token, a link with one) was removed from the subject or a body stored here: the mail itself has it.</td>
 </tr>
 <tr>
 <td><code>source</code></td>
@@ -878076,6 +878089,11 @@ refused, the answer is 400 with the blockers and nothing is queued.</p>
 <td><code>scope_uuid</code></td>
 <td>string (uuid)</td>
 <td>The uuid of the object the notification is about; null unless the caller may see the object.</td>
+</tr>
+<tr>
+<td><code>redacted</code></td>
+<td>boolean</td>
+<td>Whether a secret the notification carried (a password, a token, a link with one) was removed from the subject or a body stored here: the mail itself has it.</td>
 </tr>
 <tr>
 <td><code>source</code></td>
@@ -878440,6 +878458,11 @@ is kept.</p>
 <td>The uuid of the object the notification is about; null unless the caller may see the object.</td>
 </tr>
 <tr>
+<td><code>redacted</code></td>
+<td>boolean</td>
+<td>Whether a secret the notification carried (a password, a token, a link with one) was removed from the subject or a body stored here: the mail itself has it.</td>
+</tr>
+<tr>
 <td><code>source</code></td>
 <td>any</td>
 <td>The per-recipient record, or the email log for mail sent before the records were kept or without one.</td>
@@ -878600,9 +878623,11 @@ opened.</p>
 <span class="normal"> 8</span>
 <span class="normal"> 9</span>
 <span class="normal">10</span>
-<span class="normal">11</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.client</span><span class="w"> </span><span class="kn">import</span> <span class="n">AuthenticatedClient</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.models.notification_delivery_status_enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">NotificationDeliveryStatusEnum</span> <span class="c1"># (1)</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.api.notification_deliveries</span><span class="w"> </span><span class="kn">import</span> <span class="n">notification_deliveries_list</span> <span class="c1"># (2)</span>
+<span class="normal">11</span>
+<span class="normal">12</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.client</span><span class="w"> </span><span class="kn">import</span> <span class="n">AuthenticatedClient</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.models.my_notification_section_enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">MyNotificationSectionEnum</span> <span class="c1"># (1)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.models.notification_delivery_status_enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">NotificationDeliveryStatusEnum</span> <span class="c1"># (2)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.api.notification_deliveries</span><span class="w"> </span><span class="kn">import</span> <span class="n">notification_deliveries_list</span> <span class="c1"># (3)</span>
 
 <span class="n">client</span> <span class="o">=</span> <span class="n">AuthenticatedClient</span><span class="p">(</span>
     <span class="n">base_url</span><span class="o">=</span><span class="s2">&quot;https://api.example.com&quot;</span><span class="p">,</span> <span class="n">token</span><span class="o">=</span><span class="s2">&quot;YOUR_API_TOKEN&quot;</span>
@@ -878613,6 +878638,7 @@ opened.</p>
     <span class="nb">print</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
 <ol>
+<li><strong>Model Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/models/my_notification_section_enum.py"><code>MyNotificationSectionEnum</code></a></li>
 <li><strong>Model Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/models/notification_delivery_status_enum.py"><code>NotificationDeliveryStatusEnum</code></a></li>
 <li><strong>API Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/api/notification_deliveries/notification_deliveries_list.py"><code>notification_deliveries_list</code></a></li>
 </ol>
@@ -878678,6 +878704,11 @@ opened.</p>
 <td><code>page_size</code></td>
 <td>integer</td>
 <td>Number of results to return per page.</td>
+</tr>
+<tr>
+<td><code>section</code></td>
+<td>array</td>
+<td>Notification section, the part of the key before the dot. Several values match any of them.<br><br></td>
 </tr>
 <tr>
 <td><code>status</code></td>
@@ -878768,6 +878799,11 @@ opened.</p>
 <td><code>scope_uuid</code></td>
 <td>string (uuid)</td>
 <td>The uuid of the object the notification is about; null unless the caller may see the object.</td>
+</tr>
+<tr>
+<td><code>redacted</code></td>
+<td>boolean</td>
+<td>Whether a secret the notification carried (a password, a token, a link with one) was removed from the subject or a body stored here: the mail itself has it.</td>
 </tr>
 <tr>
 <td><code>user_uuid</code></td>
@@ -878956,6 +878992,11 @@ opened.</p>
 <td><code>scope_uuid</code></td>
 <td>string (uuid)</td>
 <td>The uuid of the object the notification is about; null unless the caller may see the object.</td>
+</tr>
+<tr>
+<td><code>redacted</code></td>
+<td>boolean</td>
+<td>Whether a secret the notification carried (a password, a token, a link with one) was removed from the subject or a body stored here: the mail itself has it.</td>
 </tr>
 <tr>
 <td><code>user_uuid</code></td>
