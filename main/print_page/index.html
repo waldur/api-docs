@@ -660463,6 +660463,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td style="text-align: left;"><a href="#proposals-and-calls-calls-for-proposals-proposal-protected-calls-create-or-update-a-workflow-step-for-a-call">Create or update a workflow step for a call</a></td>
 </tr>
 <tr>
+<td style="text-align: left;"><span class="http-badge http-post">POST</span></td>
+<td style="text-align: left;"><code>/api/proposal-protected-calls/{uuid}/workflow_steps/{obj_uuid}/start_form/</code></td>
+<td style="text-align: left;"><a href="#proposals-and-calls-calls-for-proposals-proposal-protected-calls-start-form">Start form</a></td>
+</tr>
+<tr>
 <td style="text-align: left;"><span class="http-badge http-put">PUT</span></td>
 <td style="text-align: left;"><code>/api/proposal-protected-calls/{uuid}/notification_overrides/{obj_uuid}/</code></td>
 <td style="text-align: left;"><a href="#proposals-and-calls-calls-for-proposals-proposal-protected-calls-update">Update</a></td>
@@ -683509,6 +683514,16 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>When the step has a checklist, block completion until its required questions are answered. Set False to make the checklist advisory.</td>
 </tr>
 <tr>
+<td><code>checklist_shared</code></td>
+<td>boolean</td>
+<td>Whether the step's form is shared: not the call's own, or used by another call too. Only staff change it. Null without a form.</td>
+</tr>
+<tr>
+<td><code>checklist_locked</code></td>
+<td>boolean</td>
+<td>Whether proposals have reached the step, so its form can no longer be replaced.</td>
+</tr>
+<tr>
 <td><code>blind_review</code></td>
 <td>boolean</td>
 <td>Evaluators cannot see each other's assessments.</td>
@@ -684130,6 +684145,16 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>checklist_required</code></td>
 <td>boolean</td>
 <td>When the step has a checklist, block completion until its required questions are answered. Set False to make the checklist advisory.</td>
+</tr>
+<tr>
+<td><code>checklist_shared</code></td>
+<td>boolean</td>
+<td>Whether the step's form is shared: not the call's own, or used by another call too. Only staff change it. Null without a form.</td>
+</tr>
+<tr>
+<td><code>checklist_locked</code></td>
+<td>boolean</td>
+<td>Whether proposals have reached the step, so its form can no longer be replaced.</td>
 </tr>
 <tr>
 <td><code>blind_review</code></td>
@@ -701439,6 +701464,721 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>When the step has a checklist, block completion until its required questions are answered. Set False to make the checklist advisory.</td>
 </tr>
 <tr>
+<td><code>checklist_shared</code></td>
+<td>boolean</td>
+<td>Whether the step's form is shared: not the call's own, or used by another call too. Only staff change it. Null without a form.</td>
+</tr>
+<tr>
+<td><code>checklist_locked</code></td>
+<td>boolean</td>
+<td>Whether proposals have reached the step, so its form can no longer be replaced.</td>
+</tr>
+<tr>
+<td><code>blind_review</code></td>
+<td>boolean</td>
+<td>Evaluators cannot see each other's assessments.</td>
+</tr>
+<tr>
+<td><code>requires_coi_confirmation</code></td>
+<td>boolean</td>
+<td>Evaluator must confirm absence of conflict of interest.</td>
+</tr>
+<tr>
+<td><code>coi_declaration_text</code></td>
+<td>string</td>
+<td>The conflict-of-interest declaration this step's evaluators confirm; empty for the call's, or the platform's standard one.</td>
+</tr>
+<tr>
+<td><code>contributor_source</code></td>
+<td>string</td>
+<td>Who contributes to the step, each with a contribution of their own: none, requested_offering_team, assigned_reviewers, proposal_role:<id> or call_role:&lt;call_manager</td>
+</tr>
+<tr>
+<td><code>contributor_proposal_role_uuid</code></td>
+<td>string (uuid)</td>
+<td>The evaluator role the contributor source names, when it names one.</td>
+</tr>
+<tr>
+<td><code>delegable_proposal_role_uuid</code></td>
+<td>string (uuid)</td>
+<td>The evaluator role delegable_to names, when it names one: its holders on the proposal can be handed a slot.</td>
+</tr>
+<tr>
+<td><code>per_requested_offering</code></td>
+<td>boolean</td>
+<td>One contribution per offering the proposal requests, which any member of that offering's team may fill.</td>
+</tr>
+<tr>
+<td><code>contributors_lead_only</code></td>
+<td>boolean</td>
+<td>Only the lead of the evaluator role the contributor source names contributes: one slot, the lead's, which moves when the lead changes. The step waits while the role has no lead.</td>
+</tr>
+<tr>
+<td><code>delegable_to</code></td>
+<td>string</td>
+<td>Who a contribution slot of the step can be handed to by its holder or the call's managers: empty for nobody, offering_team for anyone with a role on the slot's own offering (per-offering steps), or proposal_role:<id> for the holders of an evaluator role on the proposal (per-person steps). The person it is handed to accepts or declines it.</td>
+</tr>
+<tr>
+<td><code>min_contributions</code></td>
+<td>integer</td>
+<td>Minimum contributions submitted before the step can complete. On a step without contributors, the minimum of the proposal's submitted reviews.</td>
+</tr>
+<tr>
+<td><code>max_contributions</code></td>
+<td>integer</td>
+<td>Most contributions the step accepts; no limit when empty.</td>
+</tr>
+<tr>
+<td><code>min_reviewers</code></td>
+<td>integer</td>
+<td>Deprecated alias of min_contributions.</td>
+</tr>
+<tr>
+<td><code>min_score_threshold</code></td>
+<td>string (decimal)</td>
+<td>Minimum average score required before this step can complete with any outcome but declined (a completion gate; it does not auto-reject lower scores). A step with contributors scores its own submitted reviews. A step without contributors that reads input steps takes the score of the latest completed input step that has one: the average of its reviews, else of the rating answers in its checklists. Otherwise all the proposal's submitted reviews count.</td>
+</tr>
+<tr>
+<td><code>applicant_visible</code></td>
+<td>boolean</td>
+<td>Whether the applicant can see step details (not just status).</td>
+</tr>
+<tr>
+<td><code>completer</code></td>
+<td>any</td>
+<td>Role expected to complete this step.</td>
+</tr>
+<tr>
+<td><code>responsible_role</code></td>
+<td>any</td>
+<td>Deprecated alias of completer.</td>
+</tr>
+<tr>
+<td><code>completer_proposal_role</code></td>
+<td>string (uuid)</td>
+<td>The call's evaluator role whose holders complete the step; required when the completer is proposal_role.</td>
+</tr>
+<tr>
+<td><code>completer_proposal_role_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>assigns_roles</code></td>
+<td>array of string (uuid)s</td>
+<td>Assignment step: the call's evaluator roles whose holders the completer picks, such as a lead and a second rapporteur.</td>
+</tr>
+<tr>
+<td><code>assigns_roles_names</code></td>
+<td>array of strings</td>
+<td></td>
+</tr>
+<tr>
+<td><code>input_steps</code></td>
+<td>array of string (uuid)s</td>
+<td>Earlier steps of the call whose outputs this step's contributors and completer read; on an applicant step, whose public parts the applicant reads.</td>
+</tr>
+<tr>
+<td><code>input_steps_names</code></td>
+<td>array of strings</td>
+<td></td>
+</tr>
+<tr>
+<td><code>contributors_warning</code></td>
+<td>string</td>
+<td>Why the call cannot give the step the contributions it needs: the evaluator role, call role or reviewer pool it takes them from has fewer people than its minimum. Null when it can.</td>
+</tr>
+<tr>
+<td><code>release_to_applicant</code></td>
+<td>boolean</td>
+<td>Assessment step: once completed, its report can be released to the applicant, such as a consolidated report or final feedback.</td>
+</tr>
+<tr>
+<td><code>collects_reviewer_suggestions</code></td>
+<td>boolean</td>
+<td>Assessment step of evaluator-role holders: each holder may suggest reviewers for the proposal while the step is active. The call's managers turn suggestions into pool invitations.</td>
+</tr>
+<tr>
+<td><code>allows_change_requests</code></td>
+<td>boolean</td>
+<td>Whoever acts on the step may send the proposal back to the applicant to change the parts they unlock, as often as needed. The proposal stays in review on the step meanwhile. Not for the allocation decision nor an applicant step.</td>
+</tr>
+<tr>
+<td><code>allows_conditional_acceptance</code></td>
+<td>boolean</td>
+<td>Per-offering assessment: a contribution may accept a requested offering under conditions. Off, it accepts or rejects it.</td>
+</tr>
+<tr>
+<td><code>transition_mode</code></td>
+<td>any</td>
+<td>How this step advances once a human completes it. 'Automatic' advances to the next step immediately; 'Manual' waits for a separate advance action. Neither auto-decides from review scores.</td>
+</tr>
+<tr>
+<td><code>run_condition</code></td>
+<td>any</td>
+<td>When the step runs: empty to run on every proposal; the key of an earlier step and the outcomes of it, or of its contributions, on which it runs; or the key of an earlier step and "score_spread_above": the points by which the highest and lowest scores its contributions gave must differ for the step to run. A proposal on which it does not hold skips the step. Fixed for a proposal when it is submitted.</td>
+</tr>
+<tr>
+<td><code>run_condition_step_name</code></td>
+<td>string</td>
+<td>Name of the step the run condition names, for display; null without a condition.</td>
+</tr>
+<tr>
+<td><code>parallel_with_previous</code></td>
+<td>boolean</td>
+<td>Start together with the step before it, as one stage: every step of a stage starts at once, and the next stage starts when all of them have ended.</td>
+</tr>
+<tr>
+<td><code>round_scoped</code></td>
+<td>boolean</td>
+<td>Run the step once per round rather than per proposal, such as a panel meeting after the cut-off: the call's managers open it for the round's proposals together, its contributors write one round report each covering their proposals, and it is completed for the round, never on one proposal.</td>
+</tr>
+<tr>
+<td><code>has_discussion</code></td>
+<td>boolean</td>
+<td>The step's contributors and completer may open a tracked discussion: an encrypted Matrix room, one per proposal, or for a step run once per round one per round and panel. Its history is exported to the step's record when the step ends. Only while Matrix chat is enabled; never on a blind or an applicant step.</td>
+</tr>
+<tr>
+<td><code>discussion_call_managers</code></td>
+<td>boolean</td>
+<td>The call's managers join the step's discussion as observers.</td>
+</tr>
+<tr>
+<td><code>discussion_panel_members</code></td>
+<td>boolean</td>
+<td>The members of the proposal's panel join the step's discussion; for a step run once per round, the members of the discussion's panel. On a call without panels, its panel members.</td>
+</tr>
+<tr>
+<td><code>phase</code></td>
+<td>any</td>
+<td>When the step runs: in the evaluation, from submission to the award; in an extension, which the applicant of an accepted proposal asks for as often as needed; or in the closing, the final report at the end of the allocation. A phase's steps run in their order, each extension and closing in a run of its own.</td>
+</tr>
+<tr>
+<td><code>project_end_offset_days</code></td>
+<td>integer</td>
+<td>First step of an extension or closing phase: days before the project's end date. An extension can be asked for until then; the closing opens then (0: on the end date).</td>
+</tr>
+<tr>
+<td><code>status_labels</code></td>
+<td>any</td>
+<td>What each audience's dashboard calls the step, as entered: per audience, while active, once completed, per outcome and while changes are requested. Left out, the computed label stays.</td>
+</tr>
+<tr>
+<td><code>include_award_response</code></td>
+<td>boolean</td>
+<td>Allocation decision: require applicant award response after decision.</td>
+</tr>
+<tr>
+<td><code>decides_automatically</code></td>
+<td>boolean</td>
+<td>Allocation decision: approve on reaching this step, as the system, with the award as requested; fall back to the completer when the approval is refused.</td>
+</tr>
+<tr>
+<td><code>automatic_decision_guard</code></td>
+<td>any</td>
+<td>Automatic decision: what stops an unsuitable proposal -- an enabled earlier step that can reject it (earlier_step), or a person at the provider acting on every order the award places, on every accepted offering of the call (provider_fulfilment).</td>
+</tr>
+<tr>
+<td><code>allocation_time</code></td>
+<td>any</td>
+<td>Allocation decision: when a granted proposal takes effect — immediately (on_decision) or on the round's allocation date (fixed_date).</td>
+</tr>
+<tr>
+<td><code>display_order</code></td>
+<td>integer</td>
+<td>Deprecated: steps are ordered by order.</td>
+</tr>
+<tr>
+<td><code>criteria</code></td>
+<td>array of objects</td>
+<td></td>
+</tr>
+<tr>
+<td><code>criteria.uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>criteria.name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>criteria.order</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
+<td><code>criteria.weight</code></td>
+<td>integer</td>
+<td>The criterion's weight in a review's overall score, relative to the other criteria of the step.</td>
+</tr>
+<tr>
+<td><code>criteria_locked</code></td>
+<td>boolean</td>
+<td>Whether reviewers have scored the step's criteria or submitted a review in it. Its criteria can then be reordered, not changed.</td>
+</tr>
+<tr>
+<td><code>notification_rules</code></td>
+<td>array of objects</td>
+<td></td>
+</tr>
+<tr>
+<td><code>notification_rules.uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>notification_rules.trigger</code></td>
+<td>any</td>
+<td></td>
+</tr>
+<tr>
+<td><code>notification_rules.recipient</code></td>
+<td>any</td>
+<td></td>
+</tr>
+<tr>
+<td><code>notification_rules.days_before</code></td>
+<td>integer</td>
+<td>Only for deadline_approaching: how many days before the step's deadline the reminder is sent.</td>
+</tr>
+<tr>
+<td><code>notification_rules.is_enabled</code></td>
+<td>boolean</td>
+<td></td>
+</tr>
+<tr>
+<td><code>notification_rules.notified_proposal_roles</code></td>
+<td>array of strings</td>
+<td></td>
+</tr>
+<tr>
+<td><code>notification_rules.proposal_role</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>notification_rules.proposal_role_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>responsible_users</code></td>
+<td>array of objects</td>
+<td></td>
+</tr>
+<tr>
+<td><code>responsible_users.uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>responsible_users.username</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>responsible_users.full_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>responsible_users.email</code></td>
+<td>string (email)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>responsible_users.is_panel_chair</code></td>
+<td>boolean</td>
+<td></td>
+</tr>
+<tr>
+<td><code>responsible_users.is_panel_vice_chair</code></td>
+<td>boolean</td>
+<td></td>
+</tr>
+<tr>
+<td><code>responsible_users.offerings</code></td>
+<td>array of objects</td>
+<td>The offerings accepted into the call that the user manages; empty unless the user takes part as an offering manager.</td>
+</tr>
+<tr>
+<td><code>responsible_users.offerings.uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>responsible_users.offerings.name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>responsible_users.offerings.customer_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>contributing_users</code></td>
+<td>array of objects</td>
+<td>Who the contributor source names on the call: the holders of the call role it names, the reviewers who accepted to join the reviewer pool, or the managers of the offerings accepted into the call. Empty for an evaluator role, which is held per proposal.</td>
+</tr>
+<tr>
+<td><code>contributing_users.uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>contributing_users.username</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>contributing_users.full_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>contributing_users.email</code></td>
+<td>string (email)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>contributing_users.is_panel_chair</code></td>
+<td>boolean</td>
+<td></td>
+</tr>
+<tr>
+<td><code>contributing_users.is_panel_vice_chair</code></td>
+<td>boolean</td>
+<td></td>
+</tr>
+<tr>
+<td><code>contributing_users.offerings</code></td>
+<td>array of objects</td>
+<td>The offerings accepted into the call that the user manages; empty unless the user takes part as an offering manager.</td>
+</tr>
+<tr>
+<td><code>contributing_users.offerings.uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>contributing_users.offerings.name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>contributing_users.offerings.customer_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tabbed-block">
+<p>Requires <code>CALL.UPDATE</code> on the object or its manager.</p>
+<p>A request acting as staff always meets the permission and role requirements.</p>
+</div>
+</div>
+</div>
+<hr />
+<h3 id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-start-form">Start form</h3>
+<p>Give a workflow step a form of the call's own: a copy of a template, a copy of a step's form (of this call, the step itself included, or of another call the user may update), or a blank form. Questions, options, sections and conditions are copied; answers never are. A step that has a form needs replace=true: the replaced form is deleted when it was the call's own, nothing else uses it and it holds no answers, and only detached otherwise. Refused once proposals have reached the step, or when its form changed since the request was checked.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="116:7"><input checked="checked" id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_116_1" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_116" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_116_2" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_116" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_116_3" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_116" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_116_4" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_116" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_116_5" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_116" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_116_6" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_116" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_116_7" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_116" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_116_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_116_2">Python</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_116_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_116_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_116_5">Request Body (required)</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_116_6">Responses</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_116_7">Authorization</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code>http<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>POST<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>https://api.example.com/api/proposal-protected-calls/string-value/workflow_steps/a1b2c3d4-e5f6-7890-abcd-ef1234567890/start_form/<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>Authorization:<span class="s2">&quot;Token YOUR_API_TOKEN&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nv">source</span><span class="o">=</span>null<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nv">name</span><span class="o">=</span><span class="s2">&quot;my-awesome-proposal-protected-call&quot;</span>
+</code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.client</span><span class="w"> </span><span class="kn">import</span> <span class="n">AuthenticatedClient</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.models.start_step_form_request</span><span class="w"> </span><span class="kn">import</span> <span class="n">StartStepFormRequest</span> <span class="c1"># (1)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.api.proposal_protected_calls</span><span class="w"> </span><span class="kn">import</span> <span class="n">proposal_protected_calls_workflow_steps_start_form</span> <span class="c1"># (2)</span>
+
+<span class="n">client</span> <span class="o">=</span> <span class="n">AuthenticatedClient</span><span class="p">(</span>
+    <span class="n">base_url</span><span class="o">=</span><span class="s2">&quot;https://api.example.com&quot;</span><span class="p">,</span> <span class="n">token</span><span class="o">=</span><span class="s2">&quot;YOUR_API_TOKEN&quot;</span>
+<span class="p">)</span>
+
+<span class="n">body_data</span> <span class="o">=</span> <span class="n">StartStepFormRequest</span><span class="p">(</span>
+    <span class="n">source</span><span class="o">=</span><span class="n">null</span><span class="p">,</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">&quot;my-awesome-proposal-protected-call&quot;</span>
+<span class="p">)</span>
+<span class="n">response</span> <span class="o">=</span> <span class="n">proposal_protected_calls_workflow_steps_start_form</span><span class="o">.</span><span class="n">sync</span><span class="p">(</span>
+    <span class="n">obj_uuid</span><span class="o">=</span><span class="s2">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span><span class="p">,</span>
+    <span class="n">uuid</span><span class="o">=</span><span class="s2">&quot;string-value&quot;</span><span class="p">,</span>
+    <span class="n">client</span><span class="o">=</span><span class="n">client</span><span class="p">,</span>
+    <span class="n">body</span><span class="o">=</span><span class="n">body_data</span>
+<span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">response</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<ol>
+<li><strong>Model Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/models/start_step_form_request.py"><code>StartStepFormRequest</code></a></li>
+<li><strong>API Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/api/proposal_protected_calls/proposal_protected_calls_workflow_steps_start_form.py"><code>proposal_protected_calls_workflow_steps_start_form</code></a></li>
+</ol>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">proposalProtectedCallsWorkflowStepsStartForm</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">&#39;waldur-js-client&#39;</span><span class="p">;</span>
+
+<span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">response</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">proposalProtectedCallsWorkflowStepsStartForm</span><span class="p">({</span>
+<span class="w">  </span><span class="nx">auth</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Token YOUR_API_TOKEN&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">path</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="s2">&quot;obj_uuid&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">&quot;uuid&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;string-value&quot;</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nx">body</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="s2">&quot;source&quot;</span><span class="o">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">&quot;name&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;my-awesome-proposal-protected-call&quot;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">});</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Success:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">response</span><span class="p">);</span>
+<span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s1">&#39;Error:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">error</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>obj_uuid</code></td>
+<td>string</td>
+<td>✓</td>
+</tr>
+<tr>
+<td><code>uuid</code></td>
+<td>string</td>
+<td>✓</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tabbed-block">
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>source</code></td>
+<td>any</td>
+<td>✓</td>
+<td>What the form starts from: a template (a step form the call may use), the form of a workflow step, or nothing.</td>
+</tr>
+<tr>
+<td><code>checklist</code></td>
+<td>string (uuid)</td>
+<td></td>
+<td>The template, with source=template: a step form the portal shares or one of the call's organization, which no other call owns. The step's current form is accepted too.</td>
+</tr>
+<tr>
+<td><code>step</code></td>
+<td>string (uuid)</td>
+<td></td>
+<td>The step whose form is copied, with source=step: a step of this call, this one included, or of another call the user may update.</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td>✓</td>
+<td></td>
+</tr>
+<tr>
+<td><code>replace</code></td>
+<td>boolean</td>
+<td></td>
+<td>Confirms replacing the form the step uses now. The replaced form is deleted when it was the call's own, nothing else uses it and it holds no answers, and only detached otherwise.<br><em>Constraints: default: <code>False</code></em></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tabbed-block">
+<p><strong><code>200</code></strong> - </p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>created</code></td>
+<td>string (date-time)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>modified</code></td>
+<td>string (date-time)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>key</code></td>
+<td>string</td>
+<td>Identifier of the step within its call. Derived from the name when left out. Cannot change once the step exists.</td>
+</tr>
+<tr>
+<td><code>step</code></td>
+<td>string</td>
+<td>Deprecated alias of key.</td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td>any</td>
+<td>Behavior of the step; see the workflow_step_kinds endpoint. Required unless the key is one of the default steps. Cannot change once the step exists.</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>order</code></td>
+<td>integer</td>
+<td>Position in the call's workflow. A step already there, and every step after it, moves one down. Appended when left out.</td>
+</tr>
+<tr>
+<td><code>outcome_set</code></td>
+<td>any</td>
+<td>Outcomes the step can be completed with; one of its kind's outcome sets. The kind's default when left out.</td>
+</tr>
+<tr>
+<td><code>allowed_outcomes</code></td>
+<td>array of strings</td>
+<td>Outcomes the step can be completed with.</td>
+</tr>
+<tr>
+<td><code>on_negative</code></td>
+<td>any</td>
+<td>What a negative outcome does to the proposal.</td>
+</tr>
+<tr>
+<td><code>call_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>call_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>is_enabled</code></td>
+<td>boolean</td>
+<td>Whether this step is enabled. Disabled steps are skipped.</td>
+</tr>
+<tr>
+<td><code>is_mandatory</code></td>
+<td>boolean</td>
+<td></td>
+</tr>
+<tr>
+<td><code>is_allocation_decision</code></td>
+<td>boolean</td>
+<td>The decision step that settles the award. A call is activated with exactly one enabled.</td>
+</tr>
+<tr>
+<td><code>duration_in_days</code></td>
+<td>integer</td>
+<td>Duration in days. Used to calculate deadlines.</td>
+</tr>
+<tr>
+<td><code>checklist</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>checklist_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>checklist_required</code></td>
+<td>boolean</td>
+<td>When the step has a checklist, block completion until its required questions are answered. Set False to make the checklist advisory.</td>
+</tr>
+<tr>
+<td><code>checklist_shared</code></td>
+<td>boolean</td>
+<td>Whether the step's form is shared: not the call's own, or used by another call too. Only staff change it. Null without a form.</td>
+</tr>
+<tr>
+<td><code>checklist_locked</code></td>
+<td>boolean</td>
+<td>Whether proposals have reached the step, so its form can no longer be replaced.</td>
+</tr>
+<tr>
 <td><code>blind_review</code></td>
 <td>boolean</td>
 <td>Evaluators cannot see each other's assessments.</td>
@@ -701849,7 +702589,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 </div>
 <hr />
 <h3 id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-update_1">Update</h3>
-<div class="tabbed-set tabbed-alternate" data-tabs="116:7"><input checked="checked" id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_116_1" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_116" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_116_2" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_116" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_116_3" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_116" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_116_4" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_116" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_116_5" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_116" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_116_6" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_116" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_116_7" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_116" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_116_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_116_2">Python</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_116_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_116_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_116_5">Request Body (required)</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_116_6">Responses</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_116_7">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="117:7"><input checked="checked" id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_117_1" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_117" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_117_2" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_117" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_117_3" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_117" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_117_4" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_117" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_117_5" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_117" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_117_6" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_117" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_117_7" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_117" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_117_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_117_2">Python</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_117_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_117_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_117_5">Request Body (required)</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_117_6">Responses</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_117_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -702120,7 +702860,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 </div>
 <hr />
 <h3 id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-update_2">Update</h3>
-<div class="tabbed-set tabbed-alternate" data-tabs="117:7"><input checked="checked" id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_117_1" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_117" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_117_2" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_117" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_117_3" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_117" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_117_4" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_117" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_117_5" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_117" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_117_6" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_117" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_117_7" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_117" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_117_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_117_2">Python</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_117_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_117_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_117_5">Request Body (required)</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_117_6">Responses</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_117_7">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="118:7"><input checked="checked" id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_118_1" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_118" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_118_2" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_118" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_118_3" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_118" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_118_4" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_118" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_118_5" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_118" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_118_6" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_118" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_118_7" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_118" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_118_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_118_2">Python</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_118_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_118_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_118_5">Request Body (required)</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_118_6">Responses</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_118_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -702385,7 +703125,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 </div>
 <hr />
 <h3 id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-update_3">Update</h3>
-<div class="tabbed-set tabbed-alternate" data-tabs="118:7"><input checked="checked" id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_118_1" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_118" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_118_2" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_118" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_118_3" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_118" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_118_4" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_118" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_118_5" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_118" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_118_6" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_118" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_118_7" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_118" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_118_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_118_2">Python</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_118_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_118_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_118_5">Request Body (required)</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_118_6">Responses</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_118_7">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="119:7"><input checked="checked" id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_119_1" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_119" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_119_2" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_119" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_119_3" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_119" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_119_4" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_119" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_119_5" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_119" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_119_6" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_119" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_119_7" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_119" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_119_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_119_2">Python</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_119_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_119_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_119_5">Request Body (required)</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_119_6">Responses</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_119_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -702942,7 +703682,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 </div>
 <hr />
 <h3 id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-update_4">Update</h3>
-<div class="tabbed-set tabbed-alternate" data-tabs="119:7"><input checked="checked" id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_119_1" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_119" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_119_2" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_119" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_119_3" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_119" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_119_4" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_119" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_119_5" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_119" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_119_6" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_119" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_119_7" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_119" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_119_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_119_2">Python</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_119_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_119_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_119_5">Request Body (required)</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_119_6">Responses</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_119_7">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="120:7"><input checked="checked" id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_120_1" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_120" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_120_2" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_120" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_120_3" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_120" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_120_4" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_120" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_120_5" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_120" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_120_6" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_120" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_120_7" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_120" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_120_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_120_2">Python</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_120_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_120_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_120_5">Request Body (required)</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_120_6">Responses</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_120_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -703272,7 +704012,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 </div>
 <hr />
 <h3 id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-update_5">Update</h3>
-<div class="tabbed-set tabbed-alternate" data-tabs="120:7"><input checked="checked" id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_120_1" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_120" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_120_2" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_120" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_120_3" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_120" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_120_4" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_120" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_120_5" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_120" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_120_6" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_120" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_120_7" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_120" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_120_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_120_2">Python</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_120_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_120_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_120_5">Request Body (required)</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_120_6">Responses</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_120_7">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="121:7"><input checked="checked" id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_121_1" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_121" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_121_2" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_121" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_121_3" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_121" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_121_4" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_121" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_121_5" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_121" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_121_6" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_121" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_121_7" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_121" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_121_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_121_2">Python</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_121_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_121_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_121_5">Request Body (required)</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_121_6">Responses</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_121_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -703532,7 +704272,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 </div>
 <hr />
 <h3 id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-update_6">Update</h3>
-<div class="tabbed-set tabbed-alternate" data-tabs="121:7"><input checked="checked" id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_121_1" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_121" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_121_2" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_121" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_121_3" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_121" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_121_4" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_121" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_121_5" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_121" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_121_6" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_121" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_121_7" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_121" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_121_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_121_2">Python</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_121_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_121_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_121_5">Request Body (required)</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_121_6">Responses</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_121_7">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="122:7"><input checked="checked" id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_122_1" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_122" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_122_2" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_122" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_122_3" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_122" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_122_4" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_122" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_122_5" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_122" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_122_6" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_122" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_122_7" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_122" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_122_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_122_2">Python</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_122_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_122_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_122_5">Request Body (required)</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_122_6">Responses</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_122_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -703764,7 +704504,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 </div>
 <hr />
 <h3 id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-update_7">Update</h3>
-<div class="tabbed-set tabbed-alternate" data-tabs="122:7"><input checked="checked" id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_122_1" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_122" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_122_2" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_122" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_122_3" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_122" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_122_4" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_122" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_122_5" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_122" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_122_6" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_122" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_122_7" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_122" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_122_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_122_2">Python</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_122_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_122_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_122_5">Request Body (required)</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_122_6">Responses</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_122_7">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="123:7"><input checked="checked" id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_123_1" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_123" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_123_2" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_123" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_123_3" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_123" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_123_4" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_123" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_123_5" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_123" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_123_6" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_123" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_123_7" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_123" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_123_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_123_2">Python</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_123_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_123_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_123_5">Request Body (required)</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_123_6">Responses</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_123_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -704184,7 +704924,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 </div>
 <hr />
 <h3 id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-update_8">Update</h3>
-<div class="tabbed-set tabbed-alternate" data-tabs="123:7"><input checked="checked" id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_123_1" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_123" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_123_2" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_123" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_123_3" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_123" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_123_4" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_123" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_123_5" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_123" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_123_6" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_123" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_123_7" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_123" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_123_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_123_2">Python</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_123_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_123_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_123_5">Request Body (required)</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_123_6">Responses</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_123_7">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="124:7"><input checked="checked" id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_124_1" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_124" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_124_2" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_124" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_124_3" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_124" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_124_4" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_124" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_124_5" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_124" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_124_6" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_124" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_124_7" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_124" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_124_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_124_2">Python</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_124_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_124_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_124_5">Request Body (required)</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_124_6">Responses</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_124_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -704657,7 +705397,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 </div>
 <hr />
 <h3 id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-update_9">Update</h3>
-<div class="tabbed-set tabbed-alternate" data-tabs="124:7"><input checked="checked" id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_124_1" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_124" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_124_2" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_124" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_124_3" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_124" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_124_4" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_124" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_124_5" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_124" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_124_6" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_124" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_124_7" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_124" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_124_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_124_2">Python</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_124_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_124_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_124_5">Request Body</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_124_6">Responses</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_124_7">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="125:7"><input checked="checked" id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_125_1" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_125" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_125_2" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_125" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_125_3" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_125" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_125_4" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_125" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_125_5" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_125" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_125_6" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_125" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_125_7" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_125" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_125_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_125_2">Python</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_125_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_125_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_125_5">Request Body</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_125_6">Responses</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_125_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -705211,6 +705951,16 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>When the step has a checklist, block completion until its required questions are answered. Set False to make the checklist advisory.</td>
 </tr>
 <tr>
+<td><code>checklist_shared</code></td>
+<td>boolean</td>
+<td>Whether the step's form is shared: not the call's own, or used by another call too. Only staff change it. Null without a form.</td>
+</tr>
+<tr>
+<td><code>checklist_locked</code></td>
+<td>boolean</td>
+<td>Whether proposals have reached the step, so its form can no longer be replaced.</td>
+</tr>
+<tr>
 <td><code>blind_review</code></td>
 <td>boolean</td>
 <td>Evaluators cannot see each other's assessments.</td>
@@ -705622,7 +706372,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 <hr />
 <h3 id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-assignment-configuration_1">Assignment configuration</h3>
 <p>Get or update the call's assignment settings: the response window of review assignments, reminders and reassignment. A call without settings reads the defaults.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="125:7"><input checked="checked" id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_125_1" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_125" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_125_2" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_125" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_125_3" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_125" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_125_4" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_125" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_125_5" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_125" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_125_6" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_125" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_125_7" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_125" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_125_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_125_2">Python</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_125_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_125_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_125_5">Request Body</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_125_6">Responses</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_125_7">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="126:7"><input checked="checked" id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_126_1" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_126" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_126_2" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_126" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_126_3" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_126" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_126_4" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_126" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_126_5" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_126" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_126_6" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_126" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_126_7" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_126" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_126_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_126_2">Python</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_126_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_126_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_126_5">Request Body</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_126_6">Responses</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_126_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -705833,7 +706583,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 <hr />
 <h3 id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-get-coi-configuration-for-this-call_1">Get COI configuration for this call</h3>
 <p>Get COI configuration for this call.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="126:7"><input checked="checked" id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_126_1" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_126" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_126_2" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_126" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_126_3" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_126" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_126_4" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_126" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_126_5" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_126" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_126_6" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_126" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_126_7" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_126" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_126_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_126_2">Python</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_126_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_126_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_126_5">Request Body</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_126_6">Responses</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_126_7">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="127:7"><input checked="checked" id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_127_1" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_127" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_127_2" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_127" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_127_3" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_127" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_127_4" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_127" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_127_5" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_127" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_127_6" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_127" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_127_7" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_127" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_127_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_127_2">Python</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_127_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_127_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_127_5">Request Body</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_127_6">Responses</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_127_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -706132,7 +706882,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 <hr />
 <h3 id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-get-or-update-matching-configuration-for-this-call_1">Get or update matching configuration for this call</h3>
 <p>Get or update matching configuration for this call.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="127:7"><input checked="checked" id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_127_1" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_127" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_127_2" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_127" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_127_3" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_127" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_127_4" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_127" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_127_5" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_127" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_127_6" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_127" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_127_7" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_127" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_127_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_127_2">Python</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_127_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_127_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_127_5">Request Body</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_127_6">Responses</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_127_7">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="128:7"><input checked="checked" id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_128_1" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_128" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_128_2" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_128" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_128_3" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_128" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_128_4" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_128" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_128_5" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_128" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_128_6" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_128" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_128_7" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_128" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_128_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_128_2">Python</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_128_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_128_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_128_5">Request Body</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_128_6">Responses</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_128_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -706414,7 +707164,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 </div>
 <hr />
 <h3 id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-partial-update_1">Partial Update</h3>
-<div class="tabbed-set tabbed-alternate" data-tabs="128:7"><input checked="checked" id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_128_1" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_128" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_128_2" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_128" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_128_3" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_128" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_128_4" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_128" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_128_5" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_128" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_128_6" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_128" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_128_7" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_128" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_128_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_128_2">Python</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_128_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_128_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_128_5">Request Body</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_128_6">Responses</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_128_7">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="129:7"><input checked="checked" id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_129_1" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_129" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_129_2" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_129" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_129_3" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_129" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_129_4" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_129" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_129_5" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_129" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_129_6" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_129" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_129_7" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_129" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_129_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_129_2">Python</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_129_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_129_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_129_5">Request Body</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_129_6">Responses</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_129_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -706661,7 +707411,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 </div>
 <hr />
 <h3 id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-partial-update_2">Partial Update</h3>
-<div class="tabbed-set tabbed-alternate" data-tabs="129:7"><input checked="checked" id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_129_1" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_129" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_129_2" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_129" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_129_3" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_129" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_129_4" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_129" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_129_5" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_129" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_129_6" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_129" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_129_7" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_129" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_129_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_129_2">Python</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_129_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_129_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_129_5">Request Body</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_129_6">Responses</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_129_7">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="130:7"><input checked="checked" id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_130_1" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_130" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_130_2" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_130" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_130_3" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_130" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_130_4" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_130" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_130_5" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_130" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_130_6" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_130" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_130_7" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_130" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_130_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_130_2">Python</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_130_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_130_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_130_5">Request Body</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_130_6">Responses</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_130_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -706908,7 +707658,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 </div>
 <hr />
 <h3 id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-partial-update_3">Partial Update</h3>
-<div class="tabbed-set tabbed-alternate" data-tabs="130:7"><input checked="checked" id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_130_1" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_130" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_130_2" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_130" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_130_3" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_130" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_130_4" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_130" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_130_5" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_130" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_130_6" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_130" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_130_7" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_130" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_130_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_130_2">Python</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_130_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_130_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_130_5">Request Body</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_130_6">Responses</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_130_7">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="131:7"><input checked="checked" id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_131_1" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_131" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_131_2" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_131" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_131_3" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_131" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_131_4" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_131" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_131_5" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_131" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_131_6" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_131" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_131_7" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_131" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_131_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_131_2">Python</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_131_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_131_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_131_5">Request Body</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_131_6">Responses</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_131_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -707448,7 +708198,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 </div>
 <hr />
 <h3 id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-partial-update_4">Partial Update</h3>
-<div class="tabbed-set tabbed-alternate" data-tabs="131:7"><input checked="checked" id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_131_1" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_131" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_131_2" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_131" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_131_3" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_131" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_131_4" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_131" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_131_5" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_131" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_131_6" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_131" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_131_7" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_131" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_131_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_131_2">Python</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_131_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_131_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_131_5">Request Body</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_131_6">Responses</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_131_7">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="132:7"><input checked="checked" id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_132_1" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_132" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_132_2" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_132" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_132_3" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_132" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_132_4" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_132" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_132_5" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_132" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_132_6" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_132" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_132_7" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_132" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_132_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_132_2">Python</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_132_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_132_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_132_5">Request Body</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_132_6">Responses</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_132_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -707760,7 +708510,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 </div>
 <hr />
 <h3 id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-partial-update_5">Partial Update</h3>
-<div class="tabbed-set tabbed-alternate" data-tabs="132:7"><input checked="checked" id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_132_1" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_132" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_132_2" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_132" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_132_3" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_132" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_132_4" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_132" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_132_5" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_132" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_132_6" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_132" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_132_7" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_132" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_132_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_132_2">Python</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_132_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_132_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_132_5">Request Body</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_132_6">Responses</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_132_7">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="133:7"><input checked="checked" id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_133_1" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_133" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_133_2" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_133" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_133_3" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_133" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_133_4" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_133" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_133_5" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_133" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_133_6" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_133" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_133_7" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_133" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_133_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_133_2">Python</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_133_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_133_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_133_5">Request Body</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_133_6">Responses</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_133_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -708002,7 +708752,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 </div>
 <hr />
 <h3 id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-partial-update_6">Partial Update</h3>
-<div class="tabbed-set tabbed-alternate" data-tabs="133:7"><input checked="checked" id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_133_1" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_133" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_133_2" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_133" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_133_3" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_133" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_133_4" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_133" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_133_5" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_133" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_133_6" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_133" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_133_7" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_133" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_133_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_133_2">Python</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_133_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_133_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_133_5">Request Body</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_133_6">Responses</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_133_7">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="134:7"><input checked="checked" id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_134_1" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_134" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_134_2" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_134" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_134_3" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_134" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_134_4" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_134" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_134_5" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_134" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_134_6" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_134" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_134_7" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_134" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_134_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_134_2">Python</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_134_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_134_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_134_5">Request Body</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_134_6">Responses</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_134_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -708222,7 +708972,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 </div>
 <hr />
 <h3 id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-partial-update_7">Partial Update</h3>
-<div class="tabbed-set tabbed-alternate" data-tabs="134:7"><input checked="checked" id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_134_1" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_134" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_134_2" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_134" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_134_3" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_134" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_134_4" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_134" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_134_5" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_134" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_134_6" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_134" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_134_7" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_134" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_134_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_134_2">Python</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_134_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_134_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_134_5">Request Body</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_134_6">Responses</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_134_7">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="135:7"><input checked="checked" id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_135_1" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_135" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_135_2" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_135" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_135_3" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_135" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_135_4" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_135" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_135_5" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_135" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_135_6" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_135" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_135_7" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_135" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_135_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_135_2">Python</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_135_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_135_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_135_5">Request Body</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_135_6">Responses</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_135_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -708624,7 +709374,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 </div>
 <hr />
 <h3 id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-partial-update_8">Partial Update</h3>
-<div class="tabbed-set tabbed-alternate" data-tabs="135:7"><input checked="checked" id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_135_1" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_135" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_135_2" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_135" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_135_3" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_135" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_135_4" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_135" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_135_5" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_135" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_135_6" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_135" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_135_7" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_135" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_135_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_135_2">Python</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_135_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_135_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_135_5">Request Body</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_135_6">Responses</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_135_7">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="136:7"><input checked="checked" id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_136_1" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_136" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_136_2" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_136" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_136_3" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_136" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_136_4" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_136" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_136_5" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_136" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_136_6" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_136" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_136_7" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_136" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_136_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_136_2">Python</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_136_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_136_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_136_5">Request Body</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_136_6">Responses</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_136_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -709086,7 +709836,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 <hr />
 <h3 id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-schedule_1">Schedule</h3>
 <p>Set a step's fixed due date or its duration in this round, or clear either (null) to fall back to the next source. Proposals at the step get the new deadline at once and their reminders are sent again; later steps take it into account when they start. Returns the round's schedule.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="136:7"><input checked="checked" id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_136_1" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_136" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_136_2" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_136" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_136_3" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_136" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_136_4" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_136" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_136_5" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_136" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_136_6" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_136" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_136_7" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_136" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_136_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_136_2">Python</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_136_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_136_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_136_5">Request Body</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_136_6">Responses</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_136_7">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="137:7"><input checked="checked" id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_137_1" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_137" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_137_2" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_137" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_137_3" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_137" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_137_4" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_137" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_137_5" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_137" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_137_6" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_137" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_137_7" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_137" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_137_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_137_2">Python</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_137_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_137_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_137_5">Request Body</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_137_6">Responses</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_137_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -709485,7 +710235,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 </div>
 <hr />
 <h3 id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-partial-update_9">Partial Update</h3>
-<div class="tabbed-set tabbed-alternate" data-tabs="137:7"><input checked="checked" id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_137_1" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_137" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_137_2" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_137" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_137_3" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_137" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_137_4" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_137" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_137_5" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_137" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_137_6" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_137" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_137_7" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_137" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_137_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_137_2">Python</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_137_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_137_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_137_5">Request Body</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_137_6">Responses</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_137_7">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="138:7"><input checked="checked" id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_138_1" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_138" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_138_2" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_138" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_138_3" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_138" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_138_4" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_138" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_138_5" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_138" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_138_6" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_138" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_138_7" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_138" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_138_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_138_2">Python</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_138_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_138_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_138_5">Request Body</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_138_6">Responses</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_138_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -710021,6 +710771,16 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>When the step has a checklist, block completion until its required questions are answered. Set False to make the checklist advisory.</td>
 </tr>
 <tr>
+<td><code>checklist_shared</code></td>
+<td>boolean</td>
+<td>Whether the step's form is shared: not the call's own, or used by another call too. Only staff change it. Null without a form.</td>
+</tr>
+<tr>
+<td><code>checklist_locked</code></td>
+<td>boolean</td>
+<td>Whether proposals have reached the step, so its form can no longer be replaced.</td>
+</tr>
+<tr>
 <td><code>blind_review</code></td>
 <td>boolean</td>
 <td>Evaluators cannot see each other's assessments.</td>
@@ -710431,7 +711191,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 </div>
 <hr />
 <h3 id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-delete_1">Delete</h3>
-<div class="tabbed-set tabbed-alternate" data-tabs="138:6"><input checked="checked" id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_138_1" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_138" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_138_2" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_138" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_138_3" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_138" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_138_4" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_138" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_138_5" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_138" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_138_6" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_138" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_138_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_138_2">Python</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_138_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_138_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_138_5">Responses</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_138_6">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="139:6"><input checked="checked" id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_139_1" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_139" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_139_2" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_139" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_139_3" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_139" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_139_4" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_139" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_139_5" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_139" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_139_6" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_139" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_139_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_139_2">Python</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_139_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_139_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_139_5">Responses</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_139_6">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -710613,7 +711373,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 </div>
 <hr />
 <h3 id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-delete_2">Delete</h3>
-<div class="tabbed-set tabbed-alternate" data-tabs="139:6"><input checked="checked" id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_139_1" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_139" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_139_2" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_139" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_139_3" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_139" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_139_4" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_139" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_139_5" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_139" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_139_6" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_139" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_139_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_139_2">Python</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_139_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_139_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_139_5">Responses</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_139_6">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="140:6"><input checked="checked" id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_140_1" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_140" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_140_2" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_140" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_140_3" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_140" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_140_4" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_140" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_140_5" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_140" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_140_6" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_140" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_140_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_140_2">Python</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_140_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_140_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_140_5">Responses</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_140_6">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -710801,7 +711561,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 </div>
 <hr />
 <h3 id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-delete_3">Delete</h3>
-<div class="tabbed-set tabbed-alternate" data-tabs="140:6"><input checked="checked" id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_140_1" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_140" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_140_2" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_140" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_140_3" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_140" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_140_4" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_140" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_140_5" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_140" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_140_6" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_140" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_140_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_140_2">Python</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_140_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_140_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_140_5">Responses</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_140_6">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="141:6"><input checked="checked" id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_141_1" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_141" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_141_2" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_141" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_141_3" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_141" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_141_4" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_141" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_141_5" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_141" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_141_6" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_141" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_141_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_141_2">Python</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_141_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_141_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_141_5">Responses</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_141_6">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -711304,7 +712064,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 </div>
 <hr />
 <h3 id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-delete_4">Delete</h3>
-<div class="tabbed-set tabbed-alternate" data-tabs="141:6"><input checked="checked" id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_141_1" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_141" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_141_2" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_141" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_141_3" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_141" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_141_4" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_141" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_141_5" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_141" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_141_6" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_141" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_141_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_141_2">Python</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_141_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_141_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_141_5">Responses</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_141_6">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="142:6"><input checked="checked" id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_142_1" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_142" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_142_2" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_142" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_142_3" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_142" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_142_4" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_142" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_142_5" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_142" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_142_6" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_142" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_142_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_142_2">Python</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_142_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_142_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_142_5">Responses</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_142_6">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -711551,7 +712311,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 </div>
 <hr />
 <h3 id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-delete_5">Delete</h3>
-<div class="tabbed-set tabbed-alternate" data-tabs="142:6"><input checked="checked" id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_142_1" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_142" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_142_2" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_142" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_142_3" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_142" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_142_4" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_142" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_142_5" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_142" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_142_6" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_142" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_142_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_142_2">Python</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_142_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_142_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_142_5">Responses</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_142_6">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="143:6"><input checked="checked" id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_143_1" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_143" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_143_2" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_143" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_143_3" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_143" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_143_4" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_143" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_143_5" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_143" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_143_6" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_143" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_143_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_143_2">Python</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_143_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_143_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_143_5">Responses</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_143_6">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -711734,7 +712494,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 </div>
 <hr />
 <h3 id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-delete_6">Delete</h3>
-<div class="tabbed-set tabbed-alternate" data-tabs="143:6"><input checked="checked" id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_143_1" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_143" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_143_2" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_143" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_143_3" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_143" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_143_4" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_143" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_143_5" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_143" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_143_6" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_143" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_143_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_143_2">Python</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_143_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_143_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_143_5">Responses</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_143_6">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="144:6"><input checked="checked" id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_144_1" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_144" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_144_2" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_144" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_144_3" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_144" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_144_4" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_144" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_144_5" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_144" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_144_6" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_144" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_144_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_144_2">Python</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_144_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_144_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_144_5">Responses</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_144_6">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -711901,7 +712661,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 </div>
 <hr />
 <h3 id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-delete_7">Delete</h3>
-<div class="tabbed-set tabbed-alternate" data-tabs="144:6"><input checked="checked" id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_144_1" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_144" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_144_2" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_144" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_144_3" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_144" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_144_4" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_144" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_144_5" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_144" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_144_6" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_144" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_144_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_144_2">Python</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_144_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_144_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_144_5">Responses</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_144_6">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="145:6"><input checked="checked" id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_145_1" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_145" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_145_2" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_145" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_145_3" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_145" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_145_4" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_145" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_145_5" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_145" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_145_6" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_145" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_145_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_145_2">Python</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_145_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_145_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_145_5">Responses</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_145_6">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -712244,7 +713004,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 </div>
 <hr />
 <h3 id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-delete_8">Delete</h3>
-<div class="tabbed-set tabbed-alternate" data-tabs="145:6"><input checked="checked" id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_145_1" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_145" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_145_2" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_145" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_145_3" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_145" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_145_4" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_145" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_145_5" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_145" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_145_6" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_145" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_145_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_145_2">Python</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_145_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_145_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_145_5">Responses</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_145_6">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="146:6"><input checked="checked" id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_146_1" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_146" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_146_2" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_146" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_146_3" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_146" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_146_4" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_146" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_146_5" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_146" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_146_6" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_146" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_146_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_146_2">Python</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_146_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_146_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_146_5">Responses</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_146_6">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -712652,7 +713412,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 </div>
 <hr />
 <h3 id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-delete_9">Delete</h3>
-<div class="tabbed-set tabbed-alternate" data-tabs="146:6"><input checked="checked" id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_146_1" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_146" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_146_2" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_146" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_146_3" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_146" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_146_4" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_146" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_146_5" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_146" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_146_6" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_146" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_146_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_146_2">Python</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_146_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_146_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_146_5">Responses</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_146_6">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="147:6"><input checked="checked" id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_147_1" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_147" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_147_2" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_147" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_147_3" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_147" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_147_4" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_147" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_147_5" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_147" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_147_6" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_147" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_147_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_147_2">Python</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_147_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_147_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_147_5">Responses</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_147_6">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -712863,6 +713623,16 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>checklist_required</code></td>
 <td>boolean</td>
 <td>When the step has a checklist, block completion until its required questions are answered. Set False to make the checklist advisory.</td>
+</tr>
+<tr>
+<td><code>checklist_shared</code></td>
+<td>boolean</td>
+<td>Whether the step's form is shared: not the call's own, or used by another call too. Only staff change it. Null without a form.</td>
+</tr>
+<tr>
+<td><code>checklist_locked</code></td>
+<td>boolean</td>
+<td>Whether proposals have reached the step, so its form can no longer be replaced.</td>
 </tr>
 <tr>
 <td><code>blind_review</code></td>
