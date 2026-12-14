@@ -63297,7 +63297,7 @@
 </div>
 <hr />
 <h3 id="start-application-form">Start application form</h3>
-<p>Give the call an application form of its own: a copy of a template, a copy of another call's application form, or a blank form. Questions, options, sections and conditions are copied; answers never are. A call that already has a form needs replace=true: the replaced form is deleted when it was the call's own and nothing else uses it, and only detached otherwise. A name another form the call can use has already gets the call's name appended. Refused once the call has proposals, or when its form changed since the request was checked.</p>
+<p>Give the call an application form of its own: a copy of a template, a copy of another call's application form, or a blank form. Questions, options, sections and conditions are copied; answers never are. A call that already has a form needs replace=true: the replaced form is deleted when it was the call's own and nothing else uses it, and only detached otherwise. A name another form the call can use has already gets the call's name appended. Refused once the call has proposals, when its form is not the one named in replacing, or when its form changed since the request was checked.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="114:7"><input checked="checked" id="__tabbed_114_1" name="__tabbed_114" type="radio" /><input id="__tabbed_114_2" name="__tabbed_114" type="radio" /><input id="__tabbed_114_3" name="__tabbed_114" type="radio" /><input id="__tabbed_114_4" name="__tabbed_114" type="radio" /><input id="__tabbed_114_5" name="__tabbed_114" type="radio" /><input id="__tabbed_114_6" name="__tabbed_114" type="radio" /><input id="__tabbed_114_7" name="__tabbed_114" type="radio" /><div class="tabbed-labels"><label for="__tabbed_114_1">HTTPie</label><label for="__tabbed_114_2">Python</label><label for="__tabbed_114_3">TypeScript</label><label for="__tabbed_114_4">Path Parameters</label><label for="__tabbed_114_5">Request Body (required)</label><label for="__tabbed_114_6">Responses</label><label for="__tabbed_114_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -63452,6 +63452,12 @@
 <td>boolean</td>
 <td></td>
 <td>Confirms replacing the form the call uses now. The replaced form is deleted when it was the call's own and nothing else uses it, and only detached otherwise.<br><em>Constraints: default: <code>False</code></em></td>
+</tr>
+<tr>
+<td><code>replacing</code></td>
+<td>string (uuid)</td>
+<td></td>
+<td>The form the user agreed to replace: the call's application form as the user saw it, null for none. Refused when the call uses another form by now. Left out, the form the call uses when the request arrives is replaced.</td>
 </tr>
 </tbody>
 </table>
@@ -66361,7 +66367,7 @@
 </div>
 <hr />
 <h3 id="start-form">Start form</h3>
-<p>Give a workflow step a form of the call's own: a copy of a template, a copy of a step's form (of this call, the step itself included, or of another call the user may update), or a blank form. Questions, options, sections and conditions are copied; answers never are. A step that has a form needs replace=true: the replaced form is deleted when it was the call's own, nothing else uses it and it holds no answers, and only detached otherwise. Refused once proposals have reached the step, or when its form changed since the request was checked.</p>
+<p>Give a workflow step a form of the call's own: a copy of a template, a copy of a step's form (of this call, the step itself included, or of another call the user may update), or a blank form. Questions, options, sections and conditions are copied; answers never are. A step that has a form needs replace=true: the replaced form is deleted when it was the call's own, nothing else uses it and it holds no answers, and only detached otherwise. Refused once proposals have reached the step, when its form is not the one named in replacing, or when its form changed since the request was checked.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="117:7"><input checked="checked" id="__tabbed_117_1" name="__tabbed_117" type="radio" /><input id="__tabbed_117_2" name="__tabbed_117" type="radio" /><input id="__tabbed_117_3" name="__tabbed_117" type="radio" /><input id="__tabbed_117_4" name="__tabbed_117" type="radio" /><input id="__tabbed_117_5" name="__tabbed_117" type="radio" /><input id="__tabbed_117_6" name="__tabbed_117" type="radio" /><input id="__tabbed_117_7" name="__tabbed_117" type="radio" /><div class="tabbed-labels"><label for="__tabbed_117_1">HTTPie</label><label for="__tabbed_117_2">Python</label><label for="__tabbed_117_3">TypeScript</label><label for="__tabbed_117_4">Path Parameters</label><label for="__tabbed_117_5">Request Body (required)</label><label for="__tabbed_117_6">Responses</label><label for="__tabbed_117_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -66525,6 +66531,12 @@
 <td>boolean</td>
 <td></td>
 <td>Confirms replacing the form the step uses now. The replaced form is deleted when it was the call's own, nothing else uses it and it holds no answers, and only detached otherwise.<br><em>Constraints: default: <code>False</code></em></td>
+</tr>
+<tr>
+<td><code>replacing</code></td>
+<td>string (uuid)</td>
+<td></td>
+<td>The form the user agreed to replace: the step's form as the user saw it, null for none. Refused when the step uses another form by now. Left out, the form the step uses when the request arrives is replaced.</td>
 </tr>
 </tbody>
 </table>
