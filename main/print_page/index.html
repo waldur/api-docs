@@ -558330,6 +558330,102 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Maximum length of auto-generated resource slugs derived from the resource name, overriding the default of 10 characters (up to 40). Ignored when a resource slug template is set.</td>
 </tr>
 <tr>
+<td><code>plugin_options.highlight_backend_id_display</code></td>
+<td>boolean</td>
+<td></td>
+<td>Defines if backend_id should be shown more prominently by the UI<br><em>Constraints: default: <code>False</code></em></td>
+</tr>
+<tr>
+<td><code>plugin_options.backend_id_display_label</code></td>
+<td>string</td>
+<td></td>
+<td>Label used by UI for showing value of the backend_id<br><em>Constraints: default: <code>Backend ID</code></em></td>
+</tr>
+<tr>
+<td><code>plugin_options.require_effective_id_for_highlighted_display</code></td>
+<td>boolean</td>
+<td></td>
+<td>If set to True, highlighted backend ID display is only shown when the resource has an effective_id.<br><em>Constraints: default: <code>False</code></em></td>
+</tr>
+<tr>
+<td><code>plugin_options.expose_inference_playground</code></td>
+<td>boolean</td>
+<td></td>
+<td>Show an in-browser inference playground action for resources of this offering (for offerings whose resources expose an OpenAI-compatible endpoint).<br><em>Constraints: default: <code>False</code></em></td>
+</tr>
+<tr>
+<td><code>plugin_options.disabled_resource_actions</code></td>
+<td>array of strings</td>
+<td></td>
+<td>List of disabled marketplace resource actions for this offering.</td>
+</tr>
+<tr>
+<td><code>plugin_options.show_ssh_key_loss_warning</code></td>
+<td>boolean</td>
+<td></td>
+<td>Show a warning about unrecoverable loss of the SSH private key on the OpenStack instance order form.<br><em>Constraints: default: <code>False</code></em></td>
+</tr>
+<tr>
+<td><code>plugin_options.hide_api_keys_tab</code></td>
+<td>boolean</td>
+<td></td>
+<td>Hide the API keys tab on resources of this offering.</td>
+</tr>
+<tr>
+<td><code>plugin_options.display_prepaid_limits_as_total</code></td>
+<td>boolean</td>
+<td></td>
+<td>If set to True, the UI shows each prepaid component as the total for the whole subscription (the monthly amount times the months ordered) instead of a monthly amount, and the resource's limit_usage sums its usage over the whole subscription. Ordering and billing do not change.</td>
+</tr>
+<tr>
+<td><code>plugin_options.show_order_period_totals</code></td>
+<td>boolean</td>
+<td></td>
+<td>If set to True, the UI can show each limit-based component of a resource for the whole order period: the usage summed since the resource was created against the current limit times the months of the order. Ordering, billing and enforcement do not change.</td>
+</tr>
+<tr>
+<td><code>plugin_options.heappe_cluster_id</code></td>
+<td>string</td>
+<td></td>
+<td>HEAppE cluster id</td>
+</tr>
+<tr>
+<td><code>plugin_options.heappe_local_base_path</code></td>
+<td>string</td>
+<td></td>
+<td>HEAppE local base path</td>
+</tr>
+<tr>
+<td><code>plugin_options.heappe_url</code></td>
+<td>string</td>
+<td></td>
+<td>HEAppE url</td>
+</tr>
+<tr>
+<td><code>plugin_options.heappe_username</code></td>
+<td>string</td>
+<td></td>
+<td>HEAppE username</td>
+</tr>
+<tr>
+<td><code>plugin_options.heappe_identifier</code></td>
+<td>string</td>
+<td></td>
+<td>Identifier of the HEAppE instance this offering targets, e.g. 'it4i-heappe-prod'. Lets providers with multiple HEAppE deployments disambiguate which one a given offering uses.</td>
+</tr>
+<tr>
+<td><code>plugin_options.scratch_project_directory</code></td>
+<td>string</td>
+<td></td>
+<td>HEAppE scratch project directory</td>
+</tr>
+<tr>
+<td><code>plugin_options.project_permanent_directory</code></td>
+<td>string</td>
+<td></td>
+<td>HEAppE project permanent directory</td>
+</tr>
+<tr>
 <td><code>plugin_options.pre_flight_check_enabled</code></td>
 <td>boolean</td>
 <td></td>
@@ -558412,114 +558508,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>boolean</td>
 <td></td>
 <td>Bill the cores, RAM and other compute of instances that are not running (SHUTOFF, SUSPENDED, SHELVED, SHELVED_OFFLOADED) under usage-based billing (default: true). Storage is billed either way.</td>
-</tr>
-<tr>
-<td><code>plugin_options.heappe_cluster_id</code></td>
-<td>string</td>
-<td></td>
-<td>HEAppE cluster id</td>
-</tr>
-<tr>
-<td><code>plugin_options.heappe_local_base_path</code></td>
-<td>string</td>
-<td></td>
-<td>HEAppE local base path</td>
-</tr>
-<tr>
-<td><code>plugin_options.heappe_url</code></td>
-<td>string</td>
-<td></td>
-<td>HEAppE url</td>
-</tr>
-<tr>
-<td><code>plugin_options.heappe_username</code></td>
-<td>string</td>
-<td></td>
-<td>HEAppE username</td>
-</tr>
-<tr>
-<td><code>plugin_options.heappe_identifier</code></td>
-<td>string</td>
-<td></td>
-<td>Identifier of the HEAppE instance this offering targets, e.g. 'it4i-heappe-prod'. Lets providers with multiple HEAppE deployments disambiguate which one a given offering uses.</td>
-</tr>
-<tr>
-<td><code>plugin_options.scratch_project_directory</code></td>
-<td>string</td>
-<td></td>
-<td>HEAppE scratch project directory</td>
-</tr>
-<tr>
-<td><code>plugin_options.project_permanent_directory</code></td>
-<td>string</td>
-<td></td>
-<td>HEAppE project permanent directory</td>
-</tr>
-<tr>
-<td><code>plugin_options.enable_posix_account</code></td>
-<td>boolean</td>
-<td></td>
-<td>Manage a POSIX/LDAP account (UID, GID, home directory, login shell and GLAuth exposure) for this offering's users. Disable for offerings that only need a username.<br><em>Constraints: default: <code>True</code></em></td>
-</tr>
-<tr>
-<td><code>plugin_options.resource_role_map</code></td>
-<td>object (free-form)</td>
-<td></td>
-<td>Mapping of Waldur role names (on Resource scope) to emitted role tokens used in group name rendering. Roles outside the map are skipped. Example: {"PI": "admin", "Member": "member"}.</td>
-</tr>
-<tr>
-<td><code>plugin_options.resource_project_role_map</code></td>
-<td>object (free-form)</td>
-<td></td>
-<td>Mapping of Waldur role names (on ResourceProject scope) to emitted role tokens. Same semantics as resource_role_map.</td>
-</tr>
-<tr>
-<td><code>plugin_options.resource_role_group_template</code></td>
-<td>string</td>
-<td></td>
-<td>string.Template for resource-scope role group names. Variables: ${role_name}, ${resource_slug}, ${customer_slug}, ${project_slug}.<br><em>Constraints: default: <code>${resource_slug}_${role_name}</code></em></td>
-</tr>
-<tr>
-<td><code>plugin_options.resource_project_role_group_template</code></td>
-<td>string</td>
-<td></td>
-<td>string.Template for resource-project-scope role group names. Adds ${rp_uuid}, ${rp_uuid_short}, ${project_name} to the variables available for resource-scope templates.<br><em>Constraints: default: <code>${resource_slug}_${rp_uuid_short}_${role_name}</code></em></td>
-</tr>
-<tr>
-<td><code>plugin_options.uid_source</code></td>
-<td>any</td>
-<td></td>
-<td>Where each offering user's UID comes from: allocated from the POSIX ID pool (default), or taken from the user's uid_number attribute (e.g. an OIDC claim). Pair 'user_attribute' with a GID-only pool to avoid UID collisions.<br><em>Constraints: default: <code>pool</code></em></td>
-</tr>
-<tr>
-<td><code>plugin_options.gid_source</code></td>
-<td>any</td>
-<td></td>
-<td>Where each offering user's primary GID comes from: the POSIX ID pool (default), or the user's primary_gid attribute.<br><em>Constraints: default: <code>pool</code></em></td>
-</tr>
-<tr>
-<td><code>plugin_options.emit_display_name</code></td>
-<td>boolean</td>
-<td></td>
-<td>Emit the user's full name as a GLAuth displayName custom attribute (rendered to LDAP displayName).<br><em>Constraints: default: <code>False</code></em></td>
-</tr>
-<tr>
-<td><code>plugin_options.emit_waldur_username</code></td>
-<td>boolean</td>
-<td></td>
-<td>Emit the Waldur username as a GLAuth waldurUsername custom attribute, alongside the generated POSIX login name.<br><em>Constraints: default: <code>False</code></em></td>
-</tr>
-<tr>
-<td><code>plugin_options.enable_issues_for_membership_changes</code></td>
-<td>boolean</td>
-<td></td>
-<td>Enable issues for membership changes</td>
-</tr>
-<tr>
-<td><code>plugin_options.ticket_description_format</code></td>
-<td>any</td>
-<td></td>
-<td>How a create-order ticket describes the request. 'text' (default) writes a line per option; 'yaml' writes the order, organization, project, resource and every option as one YAML document, with a Kubernetes cluster's sites named and the project's tenants there listed.</td>
 </tr>
 <tr>
 <td><code>plugin_options.deployment_mode</code></td>
@@ -558630,6 +558618,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Max size of disk space for tenants (GB)</td>
 </tr>
 <tr>
+<td><code>plugin_options.auto_approve_marketplace_script</code></td>
+<td>boolean</td>
+<td></td>
+<td>If set to False, all orders require manual provider approval, including for service provider owners and staff<br><em>Constraints: default: <code>True</code></em></td>
+</tr>
+<tr>
 <td><code>plugin_options.account_name_generation_policy</code></td>
 <td>any</td>
 <td></td>
@@ -558690,6 +558684,18 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Declares that the site agent reports each API key's usage per day. Only then are keys offered the day and week periods, and the quarter and year, that a component offers to resources; month, and total where the component offers it, are offered without it, as they need no usage per day. Off unless set; needs enable_api_key_provisioning. Nothing checks the claim: turn it on only if the agent reports per-key daily usage, or those limits are never reached.</td>
 </tr>
 <tr>
+<td><code>plugin_options.enable_issues_for_membership_changes</code></td>
+<td>boolean</td>
+<td></td>
+<td>Enable issues for membership changes</td>
+</tr>
+<tr>
+<td><code>plugin_options.ticket_description_format</code></td>
+<td>any</td>
+<td></td>
+<td>How a create-order ticket describes the request. 'text' (default) writes a line per option; 'yaml' writes the order, organization, project, resource and every option as one YAML document, with a Kubernetes cluster's sites named and the project's tenants there listed.</td>
+</tr>
+<tr>
 <td><code>plugin_options.firecrest_api_url</code></td>
 <td>string (uri)</td>
 <td></td>
@@ -558714,64 +558720,58 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Name of the cluster in slurm-monitor (Sonar's cluster name).</td>
 </tr>
 <tr>
-<td><code>plugin_options.auto_approve_marketplace_script</code></td>
+<td><code>plugin_options.enable_posix_account</code></td>
 <td>boolean</td>
 <td></td>
-<td>If set to False, all orders require manual provider approval, including for service provider owners and staff<br><em>Constraints: default: <code>True</code></em></td>
+<td>Manage a POSIX/LDAP account (UID, GID, home directory, login shell and GLAuth exposure) for this offering's users. Disable for offerings that only need a username.<br><em>Constraints: default: <code>True</code></em></td>
 </tr>
 <tr>
-<td><code>plugin_options.highlight_backend_id_display</code></td>
-<td>boolean</td>
+<td><code>plugin_options.resource_role_map</code></td>
+<td>object (free-form)</td>
 <td></td>
-<td>Defines if backend_id should be shown more prominently by the UI<br><em>Constraints: default: <code>False</code></em></td>
+<td>Mapping of Waldur role names (on Resource scope) to emitted role tokens used in group name rendering. Roles outside the map are skipped. Example: {"PI": "admin", "Member": "member"}.</td>
 </tr>
 <tr>
-<td><code>plugin_options.backend_id_display_label</code></td>
+<td><code>plugin_options.resource_project_role_map</code></td>
+<td>object (free-form)</td>
+<td></td>
+<td>Mapping of Waldur role names (on ResourceProject scope) to emitted role tokens. Same semantics as resource_role_map.</td>
+</tr>
+<tr>
+<td><code>plugin_options.resource_role_group_template</code></td>
 <td>string</td>
 <td></td>
-<td>Label used by UI for showing value of the backend_id<br><em>Constraints: default: <code>Backend ID</code></em></td>
+<td>string.Template for resource-scope role group names. Variables: ${role_name}, ${resource_slug}, ${customer_slug}, ${project_slug}.<br><em>Constraints: default: <code>${resource_slug}_${role_name}</code></em></td>
 </tr>
 <tr>
-<td><code>plugin_options.require_effective_id_for_highlighted_display</code></td>
+<td><code>plugin_options.resource_project_role_group_template</code></td>
+<td>string</td>
+<td></td>
+<td>string.Template for resource-project-scope role group names. Adds ${rp_uuid}, ${rp_uuid_short}, ${project_name} to the variables available for resource-scope templates.<br><em>Constraints: default: <code>${resource_slug}_${rp_uuid_short}_${role_name}</code></em></td>
+</tr>
+<tr>
+<td><code>plugin_options.uid_source</code></td>
+<td>any</td>
+<td></td>
+<td>Where each offering user's UID comes from: allocated from the POSIX ID pool (default), or taken from the user's uid_number attribute (e.g. an OIDC claim). Pair 'user_attribute' with a GID-only pool to avoid UID collisions.<br><em>Constraints: default: <code>pool</code></em></td>
+</tr>
+<tr>
+<td><code>plugin_options.gid_source</code></td>
+<td>any</td>
+<td></td>
+<td>Where each offering user's primary GID comes from: the POSIX ID pool (default), or the user's primary_gid attribute.<br><em>Constraints: default: <code>pool</code></em></td>
+</tr>
+<tr>
+<td><code>plugin_options.emit_display_name</code></td>
 <td>boolean</td>
 <td></td>
-<td>If set to True, highlighted backend ID display is only shown when the resource has an effective_id.<br><em>Constraints: default: <code>False</code></em></td>
+<td>Emit the user's full name as a GLAuth displayName custom attribute (rendered to LDAP displayName).<br><em>Constraints: default: <code>False</code></em></td>
 </tr>
 <tr>
-<td><code>plugin_options.expose_inference_playground</code></td>
+<td><code>plugin_options.emit_waldur_username</code></td>
 <td>boolean</td>
 <td></td>
-<td>Show an in-browser inference playground action for resources of this offering (for offerings whose resources expose an OpenAI-compatible endpoint).<br><em>Constraints: default: <code>False</code></em></td>
-</tr>
-<tr>
-<td><code>plugin_options.disabled_resource_actions</code></td>
-<td>array of strings</td>
-<td></td>
-<td>List of disabled marketplace resource actions for this offering.</td>
-</tr>
-<tr>
-<td><code>plugin_options.show_ssh_key_loss_warning</code></td>
-<td>boolean</td>
-<td></td>
-<td>Show a warning about unrecoverable loss of the SSH private key on the OpenStack instance order form.<br><em>Constraints: default: <code>False</code></em></td>
-</tr>
-<tr>
-<td><code>plugin_options.hide_api_keys_tab</code></td>
-<td>boolean</td>
-<td></td>
-<td>Hide the API keys tab on resources of this offering.</td>
-</tr>
-<tr>
-<td><code>plugin_options.display_prepaid_limits_as_total</code></td>
-<td>boolean</td>
-<td></td>
-<td>If set to True, the UI shows each prepaid component as the total for the whole subscription (the monthly amount times the months ordered) instead of a monthly amount, and the resource's limit_usage sums its usage over the whole subscription. Ordering and billing do not change.</td>
-</tr>
-<tr>
-<td><code>plugin_options.show_order_period_totals</code></td>
-<td>boolean</td>
-<td></td>
-<td>If set to True, the UI can show each limit-based component of a resource for the whole order period: the usage summed since the resource was created against the current limit times the months of the order. Ordering, billing and enforcement do not change.</td>
+<td>Emit the Waldur username as a GLAuth waldurUsername custom attribute, alongside the generated POSIX login name.<br><em>Constraints: default: <code>False</code></em></td>
 </tr>
 <tr>
 <td><code>agent_configuration</code></td>
@@ -571391,6 +571391,102 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Maximum length of auto-generated resource slugs derived from the resource name, overriding the default of 10 characters (up to 40). Ignored when a resource slug template is set.</td>
 </tr>
 <tr>
+<td><code>plugin_options.highlight_backend_id_display</code></td>
+<td>boolean</td>
+<td></td>
+<td>Defines if backend_id should be shown more prominently by the UI<br><em>Constraints: default: <code>False</code></em></td>
+</tr>
+<tr>
+<td><code>plugin_options.backend_id_display_label</code></td>
+<td>string</td>
+<td></td>
+<td>Label used by UI for showing value of the backend_id<br><em>Constraints: default: <code>Backend ID</code></em></td>
+</tr>
+<tr>
+<td><code>plugin_options.require_effective_id_for_highlighted_display</code></td>
+<td>boolean</td>
+<td></td>
+<td>If set to True, highlighted backend ID display is only shown when the resource has an effective_id.<br><em>Constraints: default: <code>False</code></em></td>
+</tr>
+<tr>
+<td><code>plugin_options.expose_inference_playground</code></td>
+<td>boolean</td>
+<td></td>
+<td>Show an in-browser inference playground action for resources of this offering (for offerings whose resources expose an OpenAI-compatible endpoint).<br><em>Constraints: default: <code>False</code></em></td>
+</tr>
+<tr>
+<td><code>plugin_options.disabled_resource_actions</code></td>
+<td>array of strings</td>
+<td></td>
+<td>List of disabled marketplace resource actions for this offering.</td>
+</tr>
+<tr>
+<td><code>plugin_options.show_ssh_key_loss_warning</code></td>
+<td>boolean</td>
+<td></td>
+<td>Show a warning about unrecoverable loss of the SSH private key on the OpenStack instance order form.<br><em>Constraints: default: <code>False</code></em></td>
+</tr>
+<tr>
+<td><code>plugin_options.hide_api_keys_tab</code></td>
+<td>boolean</td>
+<td></td>
+<td>Hide the API keys tab on resources of this offering.</td>
+</tr>
+<tr>
+<td><code>plugin_options.display_prepaid_limits_as_total</code></td>
+<td>boolean</td>
+<td></td>
+<td>If set to True, the UI shows each prepaid component as the total for the whole subscription (the monthly amount times the months ordered) instead of a monthly amount, and the resource's limit_usage sums its usage over the whole subscription. Ordering and billing do not change.</td>
+</tr>
+<tr>
+<td><code>plugin_options.show_order_period_totals</code></td>
+<td>boolean</td>
+<td></td>
+<td>If set to True, the UI can show each limit-based component of a resource for the whole order period: the usage summed since the resource was created against the current limit times the months of the order. Ordering, billing and enforcement do not change.</td>
+</tr>
+<tr>
+<td><code>plugin_options.heappe_cluster_id</code></td>
+<td>string</td>
+<td></td>
+<td>HEAppE cluster id</td>
+</tr>
+<tr>
+<td><code>plugin_options.heappe_local_base_path</code></td>
+<td>string</td>
+<td></td>
+<td>HEAppE local base path</td>
+</tr>
+<tr>
+<td><code>plugin_options.heappe_url</code></td>
+<td>string</td>
+<td></td>
+<td>HEAppE url</td>
+</tr>
+<tr>
+<td><code>plugin_options.heappe_username</code></td>
+<td>string</td>
+<td></td>
+<td>HEAppE username</td>
+</tr>
+<tr>
+<td><code>plugin_options.heappe_identifier</code></td>
+<td>string</td>
+<td></td>
+<td>Identifier of the HEAppE instance this offering targets, e.g. 'it4i-heappe-prod'. Lets providers with multiple HEAppE deployments disambiguate which one a given offering uses.</td>
+</tr>
+<tr>
+<td><code>plugin_options.scratch_project_directory</code></td>
+<td>string</td>
+<td></td>
+<td>HEAppE scratch project directory</td>
+</tr>
+<tr>
+<td><code>plugin_options.project_permanent_directory</code></td>
+<td>string</td>
+<td></td>
+<td>HEAppE project permanent directory</td>
+</tr>
+<tr>
 <td><code>plugin_options.pre_flight_check_enabled</code></td>
 <td>boolean</td>
 <td></td>
@@ -571473,114 +571569,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>boolean</td>
 <td></td>
 <td>Bill the cores, RAM and other compute of instances that are not running (SHUTOFF, SUSPENDED, SHELVED, SHELVED_OFFLOADED) under usage-based billing (default: true). Storage is billed either way.</td>
-</tr>
-<tr>
-<td><code>plugin_options.heappe_cluster_id</code></td>
-<td>string</td>
-<td></td>
-<td>HEAppE cluster id</td>
-</tr>
-<tr>
-<td><code>plugin_options.heappe_local_base_path</code></td>
-<td>string</td>
-<td></td>
-<td>HEAppE local base path</td>
-</tr>
-<tr>
-<td><code>plugin_options.heappe_url</code></td>
-<td>string</td>
-<td></td>
-<td>HEAppE url</td>
-</tr>
-<tr>
-<td><code>plugin_options.heappe_username</code></td>
-<td>string</td>
-<td></td>
-<td>HEAppE username</td>
-</tr>
-<tr>
-<td><code>plugin_options.heappe_identifier</code></td>
-<td>string</td>
-<td></td>
-<td>Identifier of the HEAppE instance this offering targets, e.g. 'it4i-heappe-prod'. Lets providers with multiple HEAppE deployments disambiguate which one a given offering uses.</td>
-</tr>
-<tr>
-<td><code>plugin_options.scratch_project_directory</code></td>
-<td>string</td>
-<td></td>
-<td>HEAppE scratch project directory</td>
-</tr>
-<tr>
-<td><code>plugin_options.project_permanent_directory</code></td>
-<td>string</td>
-<td></td>
-<td>HEAppE project permanent directory</td>
-</tr>
-<tr>
-<td><code>plugin_options.enable_posix_account</code></td>
-<td>boolean</td>
-<td></td>
-<td>Manage a POSIX/LDAP account (UID, GID, home directory, login shell and GLAuth exposure) for this offering's users. Disable for offerings that only need a username.<br><em>Constraints: default: <code>True</code></em></td>
-</tr>
-<tr>
-<td><code>plugin_options.resource_role_map</code></td>
-<td>object (free-form)</td>
-<td></td>
-<td>Mapping of Waldur role names (on Resource scope) to emitted role tokens used in group name rendering. Roles outside the map are skipped. Example: {"PI": "admin", "Member": "member"}.</td>
-</tr>
-<tr>
-<td><code>plugin_options.resource_project_role_map</code></td>
-<td>object (free-form)</td>
-<td></td>
-<td>Mapping of Waldur role names (on ResourceProject scope) to emitted role tokens. Same semantics as resource_role_map.</td>
-</tr>
-<tr>
-<td><code>plugin_options.resource_role_group_template</code></td>
-<td>string</td>
-<td></td>
-<td>string.Template for resource-scope role group names. Variables: ${role_name}, ${resource_slug}, ${customer_slug}, ${project_slug}.<br><em>Constraints: default: <code>${resource_slug}_${role_name}</code></em></td>
-</tr>
-<tr>
-<td><code>plugin_options.resource_project_role_group_template</code></td>
-<td>string</td>
-<td></td>
-<td>string.Template for resource-project-scope role group names. Adds ${rp_uuid}, ${rp_uuid_short}, ${project_name} to the variables available for resource-scope templates.<br><em>Constraints: default: <code>${resource_slug}_${rp_uuid_short}_${role_name}</code></em></td>
-</tr>
-<tr>
-<td><code>plugin_options.uid_source</code></td>
-<td>any</td>
-<td></td>
-<td>Where each offering user's UID comes from: allocated from the POSIX ID pool (default), or taken from the user's uid_number attribute (e.g. an OIDC claim). Pair 'user_attribute' with a GID-only pool to avoid UID collisions.<br><em>Constraints: default: <code>pool</code></em></td>
-</tr>
-<tr>
-<td><code>plugin_options.gid_source</code></td>
-<td>any</td>
-<td></td>
-<td>Where each offering user's primary GID comes from: the POSIX ID pool (default), or the user's primary_gid attribute.<br><em>Constraints: default: <code>pool</code></em></td>
-</tr>
-<tr>
-<td><code>plugin_options.emit_display_name</code></td>
-<td>boolean</td>
-<td></td>
-<td>Emit the user's full name as a GLAuth displayName custom attribute (rendered to LDAP displayName).<br><em>Constraints: default: <code>False</code></em></td>
-</tr>
-<tr>
-<td><code>plugin_options.emit_waldur_username</code></td>
-<td>boolean</td>
-<td></td>
-<td>Emit the Waldur username as a GLAuth waldurUsername custom attribute, alongside the generated POSIX login name.<br><em>Constraints: default: <code>False</code></em></td>
-</tr>
-<tr>
-<td><code>plugin_options.enable_issues_for_membership_changes</code></td>
-<td>boolean</td>
-<td></td>
-<td>Enable issues for membership changes</td>
-</tr>
-<tr>
-<td><code>plugin_options.ticket_description_format</code></td>
-<td>any</td>
-<td></td>
-<td>How a create-order ticket describes the request. 'text' (default) writes a line per option; 'yaml' writes the order, organization, project, resource and every option as one YAML document, with a Kubernetes cluster's sites named and the project's tenants there listed.</td>
 </tr>
 <tr>
 <td><code>plugin_options.deployment_mode</code></td>
@@ -571691,6 +571679,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Max size of disk space for tenants (GB)</td>
 </tr>
 <tr>
+<td><code>plugin_options.auto_approve_marketplace_script</code></td>
+<td>boolean</td>
+<td></td>
+<td>If set to False, all orders require manual provider approval, including for service provider owners and staff<br><em>Constraints: default: <code>True</code></em></td>
+</tr>
+<tr>
 <td><code>plugin_options.account_name_generation_policy</code></td>
 <td>any</td>
 <td></td>
@@ -571751,6 +571745,18 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Declares that the site agent reports each API key's usage per day. Only then are keys offered the day and week periods, and the quarter and year, that a component offers to resources; month, and total where the component offers it, are offered without it, as they need no usage per day. Off unless set; needs enable_api_key_provisioning. Nothing checks the claim: turn it on only if the agent reports per-key daily usage, or those limits are never reached.</td>
 </tr>
 <tr>
+<td><code>plugin_options.enable_issues_for_membership_changes</code></td>
+<td>boolean</td>
+<td></td>
+<td>Enable issues for membership changes</td>
+</tr>
+<tr>
+<td><code>plugin_options.ticket_description_format</code></td>
+<td>any</td>
+<td></td>
+<td>How a create-order ticket describes the request. 'text' (default) writes a line per option; 'yaml' writes the order, organization, project, resource and every option as one YAML document, with a Kubernetes cluster's sites named and the project's tenants there listed.</td>
+</tr>
+<tr>
 <td><code>plugin_options.firecrest_api_url</code></td>
 <td>string (uri)</td>
 <td></td>
@@ -571775,64 +571781,58 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Name of the cluster in slurm-monitor (Sonar's cluster name).</td>
 </tr>
 <tr>
-<td><code>plugin_options.auto_approve_marketplace_script</code></td>
+<td><code>plugin_options.enable_posix_account</code></td>
 <td>boolean</td>
 <td></td>
-<td>If set to False, all orders require manual provider approval, including for service provider owners and staff<br><em>Constraints: default: <code>True</code></em></td>
+<td>Manage a POSIX/LDAP account (UID, GID, home directory, login shell and GLAuth exposure) for this offering's users. Disable for offerings that only need a username.<br><em>Constraints: default: <code>True</code></em></td>
 </tr>
 <tr>
-<td><code>plugin_options.highlight_backend_id_display</code></td>
-<td>boolean</td>
+<td><code>plugin_options.resource_role_map</code></td>
+<td>object (free-form)</td>
 <td></td>
-<td>Defines if backend_id should be shown more prominently by the UI<br><em>Constraints: default: <code>False</code></em></td>
+<td>Mapping of Waldur role names (on Resource scope) to emitted role tokens used in group name rendering. Roles outside the map are skipped. Example: {"PI": "admin", "Member": "member"}.</td>
 </tr>
 <tr>
-<td><code>plugin_options.backend_id_display_label</code></td>
+<td><code>plugin_options.resource_project_role_map</code></td>
+<td>object (free-form)</td>
+<td></td>
+<td>Mapping of Waldur role names (on ResourceProject scope) to emitted role tokens. Same semantics as resource_role_map.</td>
+</tr>
+<tr>
+<td><code>plugin_options.resource_role_group_template</code></td>
 <td>string</td>
 <td></td>
-<td>Label used by UI for showing value of the backend_id<br><em>Constraints: default: <code>Backend ID</code></em></td>
+<td>string.Template for resource-scope role group names. Variables: ${role_name}, ${resource_slug}, ${customer_slug}, ${project_slug}.<br><em>Constraints: default: <code>${resource_slug}_${role_name}</code></em></td>
 </tr>
 <tr>
-<td><code>plugin_options.require_effective_id_for_highlighted_display</code></td>
+<td><code>plugin_options.resource_project_role_group_template</code></td>
+<td>string</td>
+<td></td>
+<td>string.Template for resource-project-scope role group names. Adds ${rp_uuid}, ${rp_uuid_short}, ${project_name} to the variables available for resource-scope templates.<br><em>Constraints: default: <code>${resource_slug}_${rp_uuid_short}_${role_name}</code></em></td>
+</tr>
+<tr>
+<td><code>plugin_options.uid_source</code></td>
+<td>any</td>
+<td></td>
+<td>Where each offering user's UID comes from: allocated from the POSIX ID pool (default), or taken from the user's uid_number attribute (e.g. an OIDC claim). Pair 'user_attribute' with a GID-only pool to avoid UID collisions.<br><em>Constraints: default: <code>pool</code></em></td>
+</tr>
+<tr>
+<td><code>plugin_options.gid_source</code></td>
+<td>any</td>
+<td></td>
+<td>Where each offering user's primary GID comes from: the POSIX ID pool (default), or the user's primary_gid attribute.<br><em>Constraints: default: <code>pool</code></em></td>
+</tr>
+<tr>
+<td><code>plugin_options.emit_display_name</code></td>
 <td>boolean</td>
 <td></td>
-<td>If set to True, highlighted backend ID display is only shown when the resource has an effective_id.<br><em>Constraints: default: <code>False</code></em></td>
+<td>Emit the user's full name as a GLAuth displayName custom attribute (rendered to LDAP displayName).<br><em>Constraints: default: <code>False</code></em></td>
 </tr>
 <tr>
-<td><code>plugin_options.expose_inference_playground</code></td>
+<td><code>plugin_options.emit_waldur_username</code></td>
 <td>boolean</td>
 <td></td>
-<td>Show an in-browser inference playground action for resources of this offering (for offerings whose resources expose an OpenAI-compatible endpoint).<br><em>Constraints: default: <code>False</code></em></td>
-</tr>
-<tr>
-<td><code>plugin_options.disabled_resource_actions</code></td>
-<td>array of strings</td>
-<td></td>
-<td>List of disabled marketplace resource actions for this offering.</td>
-</tr>
-<tr>
-<td><code>plugin_options.show_ssh_key_loss_warning</code></td>
-<td>boolean</td>
-<td></td>
-<td>Show a warning about unrecoverable loss of the SSH private key on the OpenStack instance order form.<br><em>Constraints: default: <code>False</code></em></td>
-</tr>
-<tr>
-<td><code>plugin_options.hide_api_keys_tab</code></td>
-<td>boolean</td>
-<td></td>
-<td>Hide the API keys tab on resources of this offering.</td>
-</tr>
-<tr>
-<td><code>plugin_options.display_prepaid_limits_as_total</code></td>
-<td>boolean</td>
-<td></td>
-<td>If set to True, the UI shows each prepaid component as the total for the whole subscription (the monthly amount times the months ordered) instead of a monthly amount, and the resource's limit_usage sums its usage over the whole subscription. Ordering and billing do not change.</td>
-</tr>
-<tr>
-<td><code>plugin_options.show_order_period_totals</code></td>
-<td>boolean</td>
-<td></td>
-<td>If set to True, the UI can show each limit-based component of a resource for the whole order period: the usage summed since the resource was created against the current limit times the months of the order. Ordering, billing and enforcement do not change.</td>
+<td>Emit the Waldur username as a GLAuth waldurUsername custom attribute, alongside the generated POSIX login name.<br><em>Constraints: default: <code>False</code></em></td>
 </tr>
 <tr>
 <td><code>agent_configuration</code></td>
@@ -681082,7 +681082,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 </div>
 <hr />
 <h3 id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-check-the-calls-workflow">Check the call's workflow</h3>
-<p>Errors, warnings and notes on the call's workflow, each with the setting that fixes it. Errors stop the call's activation; warnings do not. For those who configure the call, staff and support.</p>
+<p>Errors, warnings and notes on the call's workflow, each with the setting that fixes it. Errors stop the call's activation; warnings do not. The call's forms are checked when it owns them and no other call uses them. For those who configure the call, staff and support.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="57:6"><input checked="checked" id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_57_1" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_57" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_57_2" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_57" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_57_3" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_57" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_57_4" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_57" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_57_5" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_57" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_57_6" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_57" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_57_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_57_2">Python</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_57_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_57_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_57_5">Responses</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_57_6">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -681245,6 +681245,26 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>findings.because.detail</code></td>
 <td>string</td>
 <td></td>
+</tr>
+<tr>
+<td><code>findings.form</code></td>
+<td>string</td>
+<td>Name of the form; null unless about a form.</td>
+</tr>
+<tr>
+<td><code>findings.form_uuid</code></td>
+<td>string</td>
+<td>UUID of the form; null unless about a form of a call.</td>
+</tr>
+<tr>
+<td><code>findings.question</code></td>
+<td>string</td>
+<td>Text of the question; null unless about one question.</td>
+</tr>
+<tr>
+<td><code>findings.question_uuid</code></td>
+<td>string</td>
+<td>UUID of the question; null unless about one question of a call's form. A template's forms have no question UUIDs.</td>
 </tr>
 <tr>
 <td><code>summary</code></td>
@@ -685782,6 +685802,26 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>workflow_check.because.detail</code></td>
 <td>string</td>
 <td></td>
+</tr>
+<tr>
+<td><code>workflow_check.form</code></td>
+<td>string</td>
+<td>Name of the form; null unless about a form.</td>
+</tr>
+<tr>
+<td><code>workflow_check.form_uuid</code></td>
+<td>string</td>
+<td>UUID of the form; null unless about a form of a call.</td>
+</tr>
+<tr>
+<td><code>workflow_check.question</code></td>
+<td>string</td>
+<td>Text of the question; null unless about one question.</td>
+</tr>
+<tr>
+<td><code>workflow_check.question_uuid</code></td>
+<td>string</td>
+<td>UUID of the question; null unless about one question of a call's form. A template's forms have no question UUIDs.</td>
 </tr>
 </tbody>
 </table>
@@ -802723,7 +802763,7 @@ their status stays whatever the remote service desk last told us.</p>
 </div>
 <hr />
 <h3 id="uncategorized-call-templates-call-templates-check-the-templates-workflow">Check the template's workflow</h3>
-<p>Errors, warnings and notes on the template's workflow, each with the setting that fixes it. Only the rules that read the document run: a template has no rounds, offerings or people.</p>
+<p>Errors, warnings and notes on the template's workflow, each with the setting that fixes it. Only the rules that read the document run: a template has no rounds, offerings or people. The step forms it carries are checked; its application form, a form of the portal, is not.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="8:6"><input checked="checked" id="uncategorized-call-templates-call-templates-__tabbed_8_1" name="uncategorized-call-templates-call-templates-__tabbed_8" type="radio" /><input id="uncategorized-call-templates-call-templates-__tabbed_8_2" name="uncategorized-call-templates-call-templates-__tabbed_8" type="radio" /><input id="uncategorized-call-templates-call-templates-__tabbed_8_3" name="uncategorized-call-templates-call-templates-__tabbed_8" type="radio" /><input id="uncategorized-call-templates-call-templates-__tabbed_8_4" name="uncategorized-call-templates-call-templates-__tabbed_8" type="radio" /><input id="uncategorized-call-templates-call-templates-__tabbed_8_5" name="uncategorized-call-templates-call-templates-__tabbed_8" type="radio" /><input id="uncategorized-call-templates-call-templates-__tabbed_8_6" name="uncategorized-call-templates-call-templates-__tabbed_8" type="radio" /><div class="tabbed-labels"><label for="uncategorized-call-templates-call-templates-__tabbed_8_1">HTTPie</label><label for="uncategorized-call-templates-call-templates-__tabbed_8_2">Python</label><label for="uncategorized-call-templates-call-templates-__tabbed_8_3">TypeScript</label><label for="uncategorized-call-templates-call-templates-__tabbed_8_4">Path Parameters</label><label for="uncategorized-call-templates-call-templates-__tabbed_8_5">Responses</label><label for="uncategorized-call-templates-call-templates-__tabbed_8_6">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -802886,6 +802926,26 @@ their status stays whatever the remote service desk last told us.</p>
 <td><code>findings.because.detail</code></td>
 <td>string</td>
 <td></td>
+</tr>
+<tr>
+<td><code>findings.form</code></td>
+<td>string</td>
+<td>Name of the form; null unless about a form.</td>
+</tr>
+<tr>
+<td><code>findings.form_uuid</code></td>
+<td>string</td>
+<td>UUID of the form; null unless about a form of a call.</td>
+</tr>
+<tr>
+<td><code>findings.question</code></td>
+<td>string</td>
+<td>Text of the question; null unless about one question.</td>
+</tr>
+<tr>
+<td><code>findings.question_uuid</code></td>
+<td>string</td>
+<td>UUID of the question; null unless about one question of a call's form. A template's forms have no question UUIDs.</td>
 </tr>
 <tr>
 <td><code>summary</code></td>

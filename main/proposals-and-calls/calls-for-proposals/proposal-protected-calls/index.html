@@ -44288,7 +44288,7 @@
 </div>
 <hr />
 <h3 id="check-the-calls-workflow">Check the call's workflow</h3>
-<p>Errors, warnings and notes on the call's workflow, each with the setting that fixes it. Errors stop the call's activation; warnings do not. For those who configure the call, staff and support.</p>
+<p>Errors, warnings and notes on the call's workflow, each with the setting that fixes it. Errors stop the call's activation; warnings do not. The call's forms are checked when it owns them and no other call uses them. For those who configure the call, staff and support.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="57:6"><input checked="checked" id="__tabbed_57_1" name="__tabbed_57" type="radio" /><input id="__tabbed_57_2" name="__tabbed_57" type="radio" /><input id="__tabbed_57_3" name="__tabbed_57" type="radio" /><input id="__tabbed_57_4" name="__tabbed_57" type="radio" /><input id="__tabbed_57_5" name="__tabbed_57" type="radio" /><input id="__tabbed_57_6" name="__tabbed_57" type="radio" /><div class="tabbed-labels"><label for="__tabbed_57_1">HTTPie</label><label for="__tabbed_57_2">Python</label><label for="__tabbed_57_3">TypeScript</label><label for="__tabbed_57_4">Path Parameters</label><label for="__tabbed_57_5">Responses</label><label for="__tabbed_57_6">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -44451,6 +44451,26 @@
 <td><code>findings.because.detail</code></td>
 <td>string</td>
 <td></td>
+</tr>
+<tr>
+<td><code>findings.form</code></td>
+<td>string</td>
+<td>Name of the form; null unless about a form.</td>
+</tr>
+<tr>
+<td><code>findings.form_uuid</code></td>
+<td>string</td>
+<td>UUID of the form; null unless about a form of a call.</td>
+</tr>
+<tr>
+<td><code>findings.question</code></td>
+<td>string</td>
+<td>Text of the question; null unless about one question.</td>
+</tr>
+<tr>
+<td><code>findings.question_uuid</code></td>
+<td>string</td>
+<td>UUID of the question; null unless about one question of a call's form. A template's forms have no question UUIDs.</td>
 </tr>
 <tr>
 <td><code>summary</code></td>
@@ -48988,6 +49008,26 @@
 <td><code>workflow_check.because.detail</code></td>
 <td>string</td>
 <td></td>
+</tr>
+<tr>
+<td><code>workflow_check.form</code></td>
+<td>string</td>
+<td>Name of the form; null unless about a form.</td>
+</tr>
+<tr>
+<td><code>workflow_check.form_uuid</code></td>
+<td>string</td>
+<td>UUID of the form; null unless about a form of a call.</td>
+</tr>
+<tr>
+<td><code>workflow_check.question</code></td>
+<td>string</td>
+<td>Text of the question; null unless about one question.</td>
+</tr>
+<tr>
+<td><code>workflow_check.question_uuid</code></td>
+<td>string</td>
+<td>UUID of the question; null unless about one question of a call's form. A template's forms have no question UUIDs.</td>
 </tr>
 </tbody>
 </table>
