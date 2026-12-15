@@ -67642,6 +67642,21 @@ which only upgrades your CPU and RAM. This option is reversible.</p>
 <td>Toolbar level for the rich text editor: 'minimal', 'standard', or 'extended'.</td>
 </tr>
 <tr>
+<td><code>questions.export_alias</code></td>
+<td>string</td>
+<td>Column header of the question's answers in exports, in place of its text. Unique within the checklist.</td>
+</tr>
+<tr>
+<td><code>questions.autofill_source</code></td>
+<td>any</td>
+<td>Profile field of the user filling in the form that is suggested as the answer while the question has none.</td>
+</tr>
+<tr>
+<td><code>questions.autofill_value</code></td>
+<td>string</td>
+<td>The requesting user's profile value the question's autofill source names, to suggest as the answer. Null when the question has no autofill source or an answer, or the value is empty.</td>
+</tr>
+<tr>
 <td><code>questions.dependencies_info</code></td>
 <td>any</td>
 <td></td>
@@ -67949,6 +67964,16 @@ which only upgrades your CPU and RAM. This option is reversible.</p>
 <td>Toolbar level for the rich text editor: 'minimal', 'standard', or 'extended'.</td>
 </tr>
 <tr>
+<td><code>questions.export_alias</code></td>
+<td>string</td>
+<td>Column header of the question's answers in exports, in place of its text. Unique within the checklist.</td>
+</tr>
+<tr>
+<td><code>questions.autofill_source</code></td>
+<td>any</td>
+<td>Profile field of the user filling in the form that is suggested as the answer while the question has none.</td>
+</tr>
+<tr>
 <td><code>questions.operator</code></td>
 <td>any</td>
 <td></td>
@@ -68162,6 +68187,16 @@ which only upgrades your CPU and RAM. This option is reversible.</p>
 <td><code>initial_visible_questions.rich_text_toolbar_level</code></td>
 <td>any</td>
 <td>Toolbar level for the rich text editor: 'minimal', 'standard', or 'extended'.</td>
+</tr>
+<tr>
+<td><code>initial_visible_questions.export_alias</code></td>
+<td>string</td>
+<td>Column header of the question's answers in exports, in place of its text. Unique within the checklist.</td>
+</tr>
+<tr>
+<td><code>initial_visible_questions.autofill_source</code></td>
+<td>any</td>
+<td>Profile field of the user filling in the form that is suggested as the answer while the question has none.</td>
 </tr>
 <tr>
 <td><code>initial_visible_questions.operator</code></td>
@@ -223320,6 +223355,21 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td>Toolbar level for the rich text editor: 'minimal', 'standard', or 'extended'.</td>
 </tr>
 <tr>
+<td><code>questions.export_alias</code></td>
+<td>string</td>
+<td>Column header of the question's answers in exports, in place of its text. Unique within the checklist.</td>
+</tr>
+<tr>
+<td><code>questions.autofill_source</code></td>
+<td>any</td>
+<td>Profile field of the user filling in the form that is suggested as the answer while the question has none.</td>
+</tr>
+<tr>
+<td><code>questions.autofill_value</code></td>
+<td>string</td>
+<td>The requesting user's profile value the question's autofill source names, to suggest as the answer. Null when the question has no autofill source or an answer, or the value is empty.</td>
+</tr>
+<tr>
 <td><code>questions.dependencies_info</code></td>
 <td>any</td>
 <td></td>
@@ -223627,6 +223677,16 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td>Toolbar level for the rich text editor: 'minimal', 'standard', or 'extended'.</td>
 </tr>
 <tr>
+<td><code>questions.export_alias</code></td>
+<td>string</td>
+<td>Column header of the question's answers in exports, in place of its text. Unique within the checklist.</td>
+</tr>
+<tr>
+<td><code>questions.autofill_source</code></td>
+<td>any</td>
+<td>Profile field of the user filling in the form that is suggested as the answer while the question has none.</td>
+</tr>
+<tr>
 <td><code>questions.operator</code></td>
 <td>any</td>
 <td></td>
@@ -223840,6 +223900,16 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td><code>initial_visible_questions.rich_text_toolbar_level</code></td>
 <td>any</td>
 <td>Toolbar level for the rich text editor: 'minimal', 'standard', or 'extended'.</td>
+</tr>
+<tr>
+<td><code>initial_visible_questions.export_alias</code></td>
+<td>string</td>
+<td>Column header of the question's answers in exports, in place of its text. Unique within the checklist.</td>
+</tr>
+<tr>
+<td><code>initial_visible_questions.autofill_source</code></td>
+<td>any</td>
+<td>Profile field of the user filling in the form that is suggested as the answer while the question has none.</td>
 </tr>
 <tr>
 <td><code>initial_visible_questions.operator</code></td>
@@ -462791,6 +462861,21 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Toolbar level for the rich text editor: 'minimal', 'standard', or 'extended'.</td>
 </tr>
 <tr>
+<td><code>questions.export_alias</code></td>
+<td>string</td>
+<td>Column header of the question's answers in exports, in place of its text. Unique within the checklist.</td>
+</tr>
+<tr>
+<td><code>questions.autofill_source</code></td>
+<td>any</td>
+<td>Profile field of the user filling in the form that is suggested as the answer while the question has none.</td>
+</tr>
+<tr>
+<td><code>questions.autofill_value</code></td>
+<td>string</td>
+<td>The requesting user's profile value the question's autofill source names, to suggest as the answer. Null when the question has no autofill source or an answer, or the value is empty.</td>
+</tr>
+<tr>
 <td><code>questions.dependencies_info</code></td>
 <td>any</td>
 <td></td>
@@ -463242,6 +463327,21 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>questions.rich_text_toolbar_level</code></td>
 <td>any</td>
 <td>Toolbar level for the rich text editor: 'minimal', 'standard', or 'extended'.</td>
+</tr>
+<tr>
+<td><code>questions.export_alias</code></td>
+<td>string</td>
+<td>Column header of the question's answers in exports, in place of its text. Unique within the checklist.</td>
+</tr>
+<tr>
+<td><code>questions.autofill_source</code></td>
+<td>any</td>
+<td>Profile field of the user filling in the form that is suggested as the answer while the question has none.</td>
+</tr>
+<tr>
+<td><code>questions.autofill_value</code></td>
+<td>string</td>
+<td>The requesting user's profile value the question's autofill source names, to suggest as the answer. Null when the question has no autofill source or an answer, or the value is empty.</td>
 </tr>
 <tr>
 <td><code>questions.dependencies_info</code></td>
@@ -502575,6 +502675,16 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Toolbar level for the rich text editor: 'minimal', 'standard', or 'extended'.</td>
 </tr>
 <tr>
+<td><code>export_alias</code></td>
+<td>string</td>
+<td>Column header of the question's answers in exports, in place of its text. Unique within the checklist.</td>
+</tr>
+<tr>
+<td><code>autofill_source</code></td>
+<td>any</td>
+<td>Profile field of the user filling in the form that is suggested as the answer while the question has none.</td>
+</tr>
+<tr>
 <td><code>operator</code></td>
 <td>any</td>
 <td></td>
@@ -502943,6 +503053,16 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Toolbar level for the rich text editor: 'minimal', 'standard', or 'extended'.</td>
 </tr>
 <tr>
+<td><code>export_alias</code></td>
+<td>string</td>
+<td>Column header of the question's answers in exports, in place of its text. Unique within the checklist.</td>
+</tr>
+<tr>
+<td><code>autofill_source</code></td>
+<td>any</td>
+<td>Profile field of the user filling in the form that is suggested as the answer while the question has none.</td>
+</tr>
+<tr>
 <td><code>operator</code></td>
 <td>any</td>
 <td></td>
@@ -503296,6 +503416,18 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Toolbar level for the rich text editor: 'minimal', 'standard', or 'extended'.</td>
 </tr>
 <tr>
+<td><code>export_alias</code></td>
+<td>string</td>
+<td></td>
+<td>Column header of the question's answers in exports, in place of its text. Unique within the checklist.</td>
+</tr>
+<tr>
+<td><code>autofill_source</code></td>
+<td>any</td>
+<td></td>
+<td>Profile field of the user filling in the form that is suggested as the answer while the question has none.</td>
+</tr>
+<tr>
 <td><code>operator</code></td>
 <td>any</td>
 <td></td>
@@ -503546,6 +503678,16 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>rich_text_toolbar_level</code></td>
 <td>any</td>
 <td>Toolbar level for the rich text editor: 'minimal', 'standard', or 'extended'.</td>
+</tr>
+<tr>
+<td><code>export_alias</code></td>
+<td>string</td>
+<td>Column header of the question's answers in exports, in place of its text. Unique within the checklist.</td>
+</tr>
+<tr>
+<td><code>autofill_source</code></td>
+<td>any</td>
+<td>Profile field of the user filling in the form that is suggested as the answer while the question has none.</td>
 </tr>
 <tr>
 <td><code>operator</code></td>
@@ -503926,6 +504068,18 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Toolbar level for the rich text editor: 'minimal', 'standard', or 'extended'.</td>
 </tr>
 <tr>
+<td><code>export_alias</code></td>
+<td>string</td>
+<td></td>
+<td>Column header of the question's answers in exports, in place of its text. Unique within the checklist.</td>
+</tr>
+<tr>
+<td><code>autofill_source</code></td>
+<td>any</td>
+<td></td>
+<td>Profile field of the user filling in the form that is suggested as the answer while the question has none.</td>
+</tr>
+<tr>
 <td><code>operator</code></td>
 <td>any</td>
 <td></td>
@@ -504176,6 +504330,16 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>rich_text_toolbar_level</code></td>
 <td>any</td>
 <td>Toolbar level for the rich text editor: 'minimal', 'standard', or 'extended'.</td>
+</tr>
+<tr>
+<td><code>export_alias</code></td>
+<td>string</td>
+<td>Column header of the question's answers in exports, in place of its text. Unique within the checklist.</td>
+</tr>
+<tr>
+<td><code>autofill_source</code></td>
+<td>any</td>
+<td>Profile field of the user filling in the form that is suggested as the answer while the question has none.</td>
 </tr>
 <tr>
 <td><code>operator</code></td>
@@ -504544,6 +504708,18 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Toolbar level for the rich text editor: 'minimal', 'standard', or 'extended'.</td>
 </tr>
 <tr>
+<td><code>export_alias</code></td>
+<td>string</td>
+<td></td>
+<td>Column header of the question's answers in exports, in place of its text. Unique within the checklist.</td>
+</tr>
+<tr>
+<td><code>autofill_source</code></td>
+<td>any</td>
+<td></td>
+<td>Profile field of the user filling in the form that is suggested as the answer while the question has none.</td>
+</tr>
+<tr>
 <td><code>operator</code></td>
 <td>any</td>
 <td></td>
@@ -504794,6 +504970,16 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>rich_text_toolbar_level</code></td>
 <td>any</td>
 <td>Toolbar level for the rich text editor: 'minimal', 'standard', or 'extended'.</td>
+</tr>
+<tr>
+<td><code>export_alias</code></td>
+<td>string</td>
+<td>Column header of the question's answers in exports, in place of its text. Unique within the checklist.</td>
+</tr>
+<tr>
+<td><code>autofill_source</code></td>
+<td>any</td>
+<td>Profile field of the user filling in the form that is suggested as the answer while the question has none.</td>
 </tr>
 <tr>
 <td><code>operator</code></td>
@@ -505264,6 +505450,16 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>rich_text_toolbar_level</code></td>
 <td>any</td>
 <td>Toolbar level for the rich text editor: 'minimal', 'standard', or 'extended'.</td>
+</tr>
+<tr>
+<td><code>export_alias</code></td>
+<td>string</td>
+<td>Column header of the question's answers in exports, in place of its text. Unique within the checklist.</td>
+</tr>
+<tr>
+<td><code>autofill_source</code></td>
+<td>any</td>
+<td>Profile field of the user filling in the form that is suggested as the answer while the question has none.</td>
 </tr>
 <tr>
 <td><code>operator</code></td>
@@ -506826,6 +507022,16 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Toolbar level for the rich text editor: 'minimal', 'standard', or 'extended'.</td>
 </tr>
 <tr>
+<td><code>export_alias</code></td>
+<td>string</td>
+<td>Column header of the question's answers in exports, in place of its text. Unique within the checklist.</td>
+</tr>
+<tr>
+<td><code>autofill_source</code></td>
+<td>any</td>
+<td>Profile field of the user filling in the form that is suggested as the answer while the question has none.</td>
+</tr>
+<tr>
 <td><code>operator</code></td>
 <td>any</td>
 <td></td>
@@ -507458,6 +507664,16 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>rich_text_toolbar_level</code></td>
 <td>any</td>
 <td>Toolbar level for the rich text editor: 'minimal', 'standard', or 'extended'.</td>
+</tr>
+<tr>
+<td><code>export_alias</code></td>
+<td>string</td>
+<td>Column header of the question's answers in exports, in place of its text. Unique within the checklist.</td>
+</tr>
+<tr>
+<td><code>autofill_source</code></td>
+<td>any</td>
+<td>Profile field of the user filling in the form that is suggested as the answer while the question has none.</td>
 </tr>
 <tr>
 <td><code>operator</code></td>
@@ -540994,6 +541210,21 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>questions.rich_text_toolbar_level</code></td>
 <td>any</td>
 <td>Toolbar level for the rich text editor: 'minimal', 'standard', or 'extended'.</td>
+</tr>
+<tr>
+<td><code>questions.export_alias</code></td>
+<td>string</td>
+<td>Column header of the question's answers in exports, in place of its text. Unique within the checklist.</td>
+</tr>
+<tr>
+<td><code>questions.autofill_source</code></td>
+<td>any</td>
+<td>Profile field of the user filling in the form that is suggested as the answer while the question has none.</td>
+</tr>
+<tr>
+<td><code>questions.autofill_value</code></td>
+<td>string</td>
+<td>The requesting user's profile value the question's autofill source names, to suggest as the answer. Null when the question has no autofill source or an answer, or the value is empty.</td>
 </tr>
 <tr>
 <td><code>questions.dependencies_info</code></td>
@@ -676330,6 +676561,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
+<td><code>question_export_alias</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
 <td><code>answer_data</code></td>
 <td>object (free-form)</td>
 <td>Flexible answer storage for different question types</td>
@@ -718693,6 +718929,21 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Toolbar level for the rich text editor: 'minimal', 'standard', or 'extended'.</td>
 </tr>
 <tr>
+<td><code>questions.export_alias</code></td>
+<td>string</td>
+<td>Column header of the question's answers in exports, in place of its text. Unique within the checklist.</td>
+</tr>
+<tr>
+<td><code>questions.autofill_source</code></td>
+<td>any</td>
+<td>Profile field of the user filling in the form that is suggested as the answer while the question has none.</td>
+</tr>
+<tr>
+<td><code>questions.autofill_value</code></td>
+<td>string</td>
+<td>The requesting user's profile value the question's autofill source names, to suggest as the answer. Null when the question has no autofill source or an answer, or the value is empty.</td>
+</tr>
+<tr>
 <td><code>questions.dependencies_info</code></td>
 <td>any</td>
 <td></td>
@@ -731964,6 +732215,21 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Toolbar level for the rich text editor: 'minimal', 'standard', or 'extended'.</td>
 </tr>
 <tr>
+<td><code>questions.export_alias</code></td>
+<td>string</td>
+<td>Column header of the question's answers in exports, in place of its text. Unique within the checklist.</td>
+</tr>
+<tr>
+<td><code>questions.autofill_source</code></td>
+<td>any</td>
+<td>Profile field of the user filling in the form that is suggested as the answer while the question has none.</td>
+</tr>
+<tr>
+<td><code>questions.autofill_value</code></td>
+<td>string</td>
+<td>The requesting user's profile value the question's autofill source names, to suggest as the answer. Null when the question has no autofill source or an answer, or the value is empty.</td>
+</tr>
+<tr>
 <td><code>questions.dependencies_info</code></td>
 <td>any</td>
 <td></td>
@@ -732419,6 +732685,21 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>questions.rich_text_toolbar_level</code></td>
 <td>any</td>
 <td>Toolbar level for the rich text editor: 'minimal', 'standard', or 'extended'.</td>
+</tr>
+<tr>
+<td><code>questions.export_alias</code></td>
+<td>string</td>
+<td>Column header of the question's answers in exports, in place of its text. Unique within the checklist.</td>
+</tr>
+<tr>
+<td><code>questions.autofill_source</code></td>
+<td>any</td>
+<td>Profile field of the user filling in the form that is suggested as the answer while the question has none.</td>
+</tr>
+<tr>
+<td><code>questions.autofill_value</code></td>
+<td>string</td>
+<td>The requesting user's profile value the question's autofill source names, to suggest as the answer. Null when the question has no autofill source or an answer, or the value is empty.</td>
 </tr>
 <tr>
 <td><code>questions.dependencies_info</code></td>
@@ -734808,6 +735089,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
+<td><code>contributions.answers.question_export_alias</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
 <td><code>contributions.answers.answer_data</code></td>
 <td>object (free-form)</td>
 <td></td>
@@ -735258,6 +735544,21 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>questions.rich_text_toolbar_level</code></td>
 <td>any</td>
 <td>Toolbar level for the rich text editor: 'minimal', 'standard', or 'extended'.</td>
+</tr>
+<tr>
+<td><code>questions.export_alias</code></td>
+<td>string</td>
+<td>Column header of the question's answers in exports, in place of its text. Unique within the checklist.</td>
+</tr>
+<tr>
+<td><code>questions.autofill_source</code></td>
+<td>any</td>
+<td>Profile field of the user filling in the form that is suggested as the answer while the question has none.</td>
+</tr>
+<tr>
+<td><code>questions.autofill_value</code></td>
+<td>string</td>
+<td>The requesting user's profile value the question's autofill source names, to suggest as the answer. Null when the question has no autofill source or an answer, or the value is empty.</td>
 </tr>
 <tr>
 <td><code>questions.dependencies_info</code></td>
@@ -737388,6 +737689,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
+<td><code>answers.question_export_alias</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
 <td><code>answers.answer_data</code></td>
 <td>object (free-form)</td>
 <td></td>
@@ -737845,6 +738151,21 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>questions.rich_text_toolbar_level</code></td>
 <td>any</td>
 <td>Toolbar level for the rich text editor: 'minimal', 'standard', or 'extended'.</td>
+</tr>
+<tr>
+<td><code>questions.export_alias</code></td>
+<td>string</td>
+<td>Column header of the question's answers in exports, in place of its text. Unique within the checklist.</td>
+</tr>
+<tr>
+<td><code>questions.autofill_source</code></td>
+<td>any</td>
+<td>Profile field of the user filling in the form that is suggested as the answer while the question has none.</td>
+</tr>
+<tr>
+<td><code>questions.autofill_value</code></td>
+<td>string</td>
+<td>The requesting user's profile value the question's autofill source names, to suggest as the answer. Null when the question has no autofill source or an answer, or the value is empty.</td>
 </tr>
 <tr>
 <td><code>questions.dependencies_info</code></td>
@@ -738349,6 +738670,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 </tr>
 <tr>
 <td><code>contributions.answers.question_type</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>contributions.answers.question_export_alias</code></td>
 <td>string</td>
 <td></td>
 </tr>
@@ -821386,6 +821712,21 @@ is loaded.</p>
 <td><code>questions.rich_text_toolbar_level</code></td>
 <td>any</td>
 <td>Toolbar level for the rich text editor: 'minimal', 'standard', or 'extended'.</td>
+</tr>
+<tr>
+<td><code>questions.export_alias</code></td>
+<td>string</td>
+<td>Column header of the question's answers in exports, in place of its text. Unique within the checklist.</td>
+</tr>
+<tr>
+<td><code>questions.autofill_source</code></td>
+<td>any</td>
+<td>Profile field of the user filling in the form that is suggested as the answer while the question has none.</td>
+</tr>
+<tr>
+<td><code>questions.autofill_value</code></td>
+<td>string</td>
+<td>The requesting user's profile value the question's autofill source names, to suggest as the answer. Null when the question has no autofill source or an answer, or the value is empty.</td>
 </tr>
 <tr>
 <td><code>questions.dependencies_info</code></td>
@@ -908903,6 +909244,21 @@ disabled on this viewset, and the change gets its own audit event.</p>
 <td><code>questions.rich_text_toolbar_level</code></td>
 <td>any</td>
 <td>Toolbar level for the rich text editor: 'minimal', 'standard', or 'extended'.</td>
+</tr>
+<tr>
+<td><code>questions.export_alias</code></td>
+<td>string</td>
+<td>Column header of the question's answers in exports, in place of its text. Unique within the checklist.</td>
+</tr>
+<tr>
+<td><code>questions.autofill_source</code></td>
+<td>any</td>
+<td>Profile field of the user filling in the form that is suggested as the answer while the question has none.</td>
+</tr>
+<tr>
+<td><code>questions.autofill_value</code></td>
+<td>string</td>
+<td>The requesting user's profile value the question's autofill source names, to suggest as the answer. Null when the question has no autofill source or an answer, or the value is empty.</td>
 </tr>
 <tr>
 <td><code>questions.dependencies_info</code></td>
