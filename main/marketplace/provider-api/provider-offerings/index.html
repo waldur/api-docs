@@ -26847,24 +26847,6 @@
 <td>Days before a resource's end date on which its users are reminded, by email and on the dashboard. When empty or unset, the email follows RESOURCE_ENDING_EMAIL_REMINDERS, and goes out 7 days and 1 day before the end when that is empty too; the dashboard follows USER_ACTIONS_DEFAULT_EXPIRATION_REMINDERS. Only staff can change it.</td>
 </tr>
 <tr>
-<td><code>plugin_options.service_provider_can_create_offering_user</code></td>
-<td>boolean</td>
-<td></td>
-<td>Service provider can create offering user</td>
-</tr>
-<tr>
-<td><code>plugin_options.uses_robot_accounts</code></td>
-<td>boolean</td>
-<td></td>
-<td>This offering's identity model is per-resource robot accounts rather than automatic offering users. Unset means false. Cannot be combined with service_provider_can_create_offering_user. Does not block creating robot accounts on offerings that use offering users.</td>
-</tr>
-<tr>
-<td><code>plugin_options.offering_user_auto_deletion</code></td>
-<td>boolean</td>
-<td></td>
-<td>If set to True, offering users will be automatically marked for deletion by the cleanup task when users lose project access. If False (default), deletion must be triggered manually by the service provider.<br><em>Constraints: default: <code>False</code></em></td>
-</tr>
-<tr>
 <td><code>plugin_options.max_resource_termination_offset_in_days</code></td>
 <td>integer</td>
 <td></td>
@@ -27015,12 +26997,6 @@
 <td>If set to True, users with RESOURCE.REQUEST_LIMITS_CHANGE who cannot change resource limits directly (RESOURCE.SET_LIMITS together with ORDER.CREATE) can request a limit change, and holders of RESOURCE.SET_LIMITS approve or reject. Approval submits an update order for the requested limits.</td>
 </tr>
 <tr>
-<td><code>plugin_options.enable_resource_projects</code></td>
-<td>boolean</td>
-<td></td>
-<td>Enable sub-project management within resources.</td>
-</tr>
-<tr>
 <td><code>plugin_options.enable_membership_sync_status</code></td>
 <td>boolean</td>
 <td></td>
@@ -27057,12 +27033,6 @@
 <td>If set to True, a resource of this offering that has access subnets is hidden from the consumer API unless the caller's IP is in the resource's allow-list. Staff and support are exempt; resources without any subnet stay visible.</td>
 </tr>
 <tr>
-<td><code>plugin_options.resource_projects_limit_policy</code></td>
-<td>any</td>
-<td></td>
-<td>How parent resource limits are enforced on child resource projects: 'none' (accepted as-is, default), 'per_project' (each resource project limit must be within the parent resource limit), or 'aggregate' (the sum of all resource project limits must be within the parent limit).</td>
-</tr>
-<tr>
 <td><code>plugin_options.limit_decrease_policy</code></td>
 <td>any</td>
 <td></td>
@@ -27073,24 +27043,6 @@
 <td>any</td>
 <td></td>
 <td>What a renewal that only lowers prepaid limits does with the value already paid for the rest of the current term: 'no_credit' (the lower limits apply at once and the extension starts at the current end date, default) or 'stretch_paid_term' (the value is spread over the lower limits, so the paid-up period lasts longer, and the extension starts when it runs out). Neither refunds or credits anything.</td>
-</tr>
-<tr>
-<td><code>plugin_options.auto_ok_resource_projects</code></td>
-<td>boolean</td>
-<td></td>
-<td>If set to True, newly-created resource projects are immediately transitioned from CREATING to OK on save, bypassing the provider/site-agent reconciliation callback. Use for offerings that have no external backend to reconcile against.</td>
-</tr>
-<tr>
-<td><code>plugin_options.resource_projects_limits_required</code></td>
-<td>boolean</td>
-<td></td>
-<td>If set to True, every limit-billing component declared by the offering must have a value when creating or updating a resource project. Use this for backends that reject projects without resource quotas (e.g. the rancher-keycloak-operator's project-level resourceQuota.limit cap).</td>
-</tr>
-<tr>
-<td><code>plugin_options.create_orders_on_resource_project_change</code></td>
-<td>boolean</td>
-<td></td>
-<td>If set to True, create orders when resource projects are created, updated or deleted.</td>
 </tr>
 <tr>
 <td><code>plugin_options.can_restore_resource</code></td>
@@ -27459,36 +27411,6 @@
 <td>When enabled, the site agent enforces the offering's QoS selection by granting the chosen QoS on the SLURM association (QosLevel/DefaultQOS). When disabled (default), QoS is informational only — profiles are shown and the selection is recorded on the resource, but the agent does not touch SLURM QoS. The agent config may override this per deployment.<br><em>Constraints: default: <code>False</code></em></td>
 </tr>
 <tr>
-<td><code>plugin_options.enable_s3_browser</code></td>
-<td>boolean</td>
-<td></td>
-<td>Lets consumers browse, download from and manage the buckets of an S3 resource in HomePort, through one of its API keys. Mastermind signs the S3 calls itself, so it must reach the resource's s3_endpoint, and staff must list that host in S3_BROWSER_ALLOWED_ENDPOINTS.</td>
-</tr>
-<tr>
-<td><code>plugin_options.s3_browser_flavor</code></td>
-<td>any</td>
-<td></td>
-<td>The kind of S3 gateway behind the resources, which decides what the bucket browser reads and shows: bucket sizes only on Ceph, and on Garage none of the versioning, ACL, policy, lock, encryption or tag details it does not implement. 'generic' (the default) asks for every detail and hides those the gateway refuses.</td>
-</tr>
-<tr>
-<td><code>plugin_options.enable_api_key_provisioning</code></td>
-<td>boolean</td>
-<td></td>
-<td>Declares that the site agent can govern resource API keys one by one: request, assign, limit, pause, resume and delete them. Without it a resource's keys can only be revealed and rotated. Nothing checks the claim: turn it on only if the agent's backend supports per-key commands (such as the Envoy AI Gateway); on one that does not (such as Ceph S3) every such command errs.</td>
-</tr>
-<tr>
-<td><code>plugin_options.api_key_limits</code></td>
-<td>boolean</td>
-<td></td>
-<td>Lets consumers set spending limits on API keys one by one. On unless set to false; needs enable_api_key_provisioning. Turned off, no new key limit is accepted, and limits keys already hold stay until cleared.</td>
-</tr>
-<tr>
-<td><code>plugin_options.api_key_daily_usage</code></td>
-<td>boolean</td>
-<td></td>
-<td>Declares that the site agent reports each API key's usage per day. Only then are keys offered the day and week periods, and the quarter and year, that a component offers to resources; month, and total where the component offers it, are offered without it, as they need no usage per day. Off unless set; needs enable_api_key_provisioning. Nothing checks the claim: turn it on only if the agent reports per-key daily usage, or those limits are never reached.</td>
-</tr>
-<tr>
 <td><code>plugin_options.enable_issues_for_membership_changes</code></td>
 <td>boolean</td>
 <td></td>
@@ -27523,6 +27445,84 @@
 <td>string</td>
 <td></td>
 <td>Name of the cluster in slurm-monitor (Sonar's cluster name).</td>
+</tr>
+<tr>
+<td><code>plugin_options.service_provider_can_create_offering_user</code></td>
+<td>boolean</td>
+<td></td>
+<td>Service provider can create offering user</td>
+</tr>
+<tr>
+<td><code>plugin_options.uses_robot_accounts</code></td>
+<td>boolean</td>
+<td></td>
+<td>This offering's identity model is per-resource robot accounts rather than automatic offering users. Unset means false. Cannot be combined with service_provider_can_create_offering_user. Does not block creating robot accounts on offerings that use offering users.</td>
+</tr>
+<tr>
+<td><code>plugin_options.offering_user_auto_deletion</code></td>
+<td>boolean</td>
+<td></td>
+<td>If set to True, offering users will be automatically marked for deletion by the cleanup task when users lose project access. If False (default), deletion must be triggered manually by the service provider.<br><em>Constraints: default: <code>False</code></em></td>
+</tr>
+<tr>
+<td><code>plugin_options.enable_api_key_provisioning</code></td>
+<td>boolean</td>
+<td></td>
+<td>Declares that the site agent can govern resource API keys one by one: request, assign, limit, pause, resume and delete them. Without it a resource's keys can only be revealed and rotated. Nothing checks the claim: turn it on only if the agent's backend supports per-key commands (such as the Envoy AI Gateway); on one that does not (such as Ceph S3) every such command errs.</td>
+</tr>
+<tr>
+<td><code>plugin_options.api_key_limits</code></td>
+<td>boolean</td>
+<td></td>
+<td>Lets consumers set spending limits on API keys one by one. On unless set to false; needs enable_api_key_provisioning. Turned off, no new key limit is accepted, and limits keys already hold stay until cleared.</td>
+</tr>
+<tr>
+<td><code>plugin_options.api_key_daily_usage</code></td>
+<td>boolean</td>
+<td></td>
+<td>Declares that the site agent reports each API key's usage per day. Only then are keys offered the day and week periods, and the quarter and year, that a component offers to resources; month, and total where the component offers it, are offered without it, as they need no usage per day. Off unless set; needs enable_api_key_provisioning. Nothing checks the claim: turn it on only if the agent reports per-key daily usage, or those limits are never reached.</td>
+</tr>
+<tr>
+<td><code>plugin_options.enable_resource_projects</code></td>
+<td>boolean</td>
+<td></td>
+<td>Enable sub-project management within resources.</td>
+</tr>
+<tr>
+<td><code>plugin_options.resource_projects_limit_policy</code></td>
+<td>any</td>
+<td></td>
+<td>How parent resource limits are enforced on child resource projects: 'none' (accepted as-is, default), 'per_project' (each resource project limit must be within the parent resource limit), or 'aggregate' (the sum of all resource project limits must be within the parent limit).</td>
+</tr>
+<tr>
+<td><code>plugin_options.auto_ok_resource_projects</code></td>
+<td>boolean</td>
+<td></td>
+<td>If set to True, newly-created resource projects are immediately transitioned from CREATING to OK on save, bypassing the provider/site-agent reconciliation callback. Use for offerings that have no external backend to reconcile against.</td>
+</tr>
+<tr>
+<td><code>plugin_options.resource_projects_limits_required</code></td>
+<td>boolean</td>
+<td></td>
+<td>If set to True, every limit-billing component declared by the offering must have a value when creating or updating a resource project. Use this for backends that reject projects without resource quotas (e.g. the rancher-keycloak-operator's project-level resourceQuota.limit cap).</td>
+</tr>
+<tr>
+<td><code>plugin_options.create_orders_on_resource_project_change</code></td>
+<td>boolean</td>
+<td></td>
+<td>If set to True, create orders when resource projects are created, updated or deleted.</td>
+</tr>
+<tr>
+<td><code>plugin_options.enable_s3_browser</code></td>
+<td>boolean</td>
+<td></td>
+<td>Lets consumers browse, download from and manage the buckets of an S3 resource in HomePort, through one of its API keys. Mastermind signs the S3 calls itself, so it must reach the resource's s3_endpoint, and staff must list that host in S3_BROWSER_ALLOWED_ENDPOINTS.</td>
+</tr>
+<tr>
+<td><code>plugin_options.s3_browser_flavor</code></td>
+<td>any</td>
+<td></td>
+<td>The kind of S3 gateway behind the resources, which decides what the bucket browser reads and shows: bucket sizes only on Ceph, and on Garage none of the versioning, ACL, policy, lock, encryption or tag details it does not implement. 'generic' (the default) asks for every detail and hides those the gateway refuses.</td>
 </tr>
 <tr>
 <td><code>plugin_options.enable_posix_account</code></td>
@@ -39622,90 +39622,6 @@
 <td>Default value for new subnets DNS name servers. Should be defined as list.</td>
 </tr>
 <tr>
-<td><code>secret_options.shared_user_password</code></td>
-<td>string</td>
-<td></td>
-<td>GLAuth shared user password</td>
-</tr>
-<tr>
-<td><code>secret_options.template_confirmation_comment</code></td>
-<td>string</td>
-<td></td>
-<td>Template confirmation comment</td>
-</tr>
-<tr>
-<td><code>secret_options.language</code></td>
-<td>string</td>
-<td></td>
-<td>Script language: Python or Bash</td>
-</tr>
-<tr>
-<td><code>secret_options.environ</code></td>
-<td>array of objects</td>
-<td></td>
-<td>Script environment variables</td>
-</tr>
-<tr>
-<td><code>secret_options.environ.name</code></td>
-<td>string</td>
-<td>✓</td>
-<td></td>
-</tr>
-<tr>
-<td><code>secret_options.environ.value</code></td>
-<td>string</td>
-<td>✓</td>
-<td></td>
-</tr>
-<tr>
-<td><code>secret_options.create</code></td>
-<td>string</td>
-<td></td>
-<td>Script for resource creation</td>
-</tr>
-<tr>
-<td><code>secret_options.terminate</code></td>
-<td>string</td>
-<td></td>
-<td>Script for resource termination</td>
-</tr>
-<tr>
-<td><code>secret_options.update</code></td>
-<td>string</td>
-<td></td>
-<td>Script for resource update</td>
-</tr>
-<tr>
-<td><code>secret_options.pull</code></td>
-<td>string</td>
-<td></td>
-<td>Script for regular resource pull</td>
-</tr>
-<tr>
-<td><code>secret_options.resource_options_handler</code></td>
-<td>string</td>
-<td></td>
-<td>Script run when a resource's options change</td>
-</tr>
-<tr>
-<td><code>secret_options.api_url</code></td>
-<td>string</td>
-<td></td>
-<td>API URL</td>
-</tr>
-<tr>
-<td><code>secret_options.token</code></td>
-<td>string</td>
-<td></td>
-<td>Waldur access token</td>
-</tr>
-<tr>
-<td><code>secret_options.customer_uuid</code></td>
-<td>string</td>
-<td></td>
-<td>Organization UUID</td>
-</tr>
-<tr>
 <td><code>secret_options.backend_url</code></td>
 <td>string (uri)</td>
 <td></td>
@@ -39722,6 +39638,12 @@
 <td>string</td>
 <td></td>
 <td></td>
+</tr>
+<tr>
+<td><code>secret_options.customer_uuid</code></td>
+<td>string</td>
+<td></td>
+<td>UUID of organization where project can be created</td>
 </tr>
 <tr>
 <td><code>secret_options.cloud_init_template</code></td>
@@ -39850,6 +39772,84 @@
 <td>OpenStack disk driver for Rancher nodes</td>
 </tr>
 <tr>
+<td><code>secret_options.api_url</code></td>
+<td>string</td>
+<td></td>
+<td>API URL</td>
+</tr>
+<tr>
+<td><code>secret_options.token</code></td>
+<td>string</td>
+<td></td>
+<td>Waldur access token</td>
+</tr>
+<tr>
+<td><code>secret_options.language</code></td>
+<td>string</td>
+<td></td>
+<td>Script language: Python or Bash</td>
+</tr>
+<tr>
+<td><code>secret_options.environ</code></td>
+<td>array of objects</td>
+<td></td>
+<td>Script environment variables</td>
+</tr>
+<tr>
+<td><code>secret_options.environ.name</code></td>
+<td>string</td>
+<td>✓</td>
+<td></td>
+</tr>
+<tr>
+<td><code>secret_options.environ.value</code></td>
+<td>string</td>
+<td>✓</td>
+<td></td>
+</tr>
+<tr>
+<td><code>secret_options.create</code></td>
+<td>string</td>
+<td></td>
+<td>Script for resource creation</td>
+</tr>
+<tr>
+<td><code>secret_options.terminate</code></td>
+<td>string</td>
+<td></td>
+<td>Script for resource termination</td>
+</tr>
+<tr>
+<td><code>secret_options.update</code></td>
+<td>string</td>
+<td></td>
+<td>Script for resource update</td>
+</tr>
+<tr>
+<td><code>secret_options.pull</code></td>
+<td>string</td>
+<td></td>
+<td>Script for regular resource pull</td>
+</tr>
+<tr>
+<td><code>secret_options.resource_options_handler</code></td>
+<td>string</td>
+<td></td>
+<td>Script run when a resource's options change</td>
+</tr>
+<tr>
+<td><code>secret_options.template_confirmation_comment</code></td>
+<td>string</td>
+<td></td>
+<td>Template confirmation comment</td>
+</tr>
+<tr>
+<td><code>secret_options.shared_user_password</code></td>
+<td>string</td>
+<td></td>
+<td>GLAuth shared user password</td>
+</tr>
+<tr>
 <td><code>plugin_options</code></td>
 <td>object</td>
 <td></td>
@@ -39926,24 +39926,6 @@
 <td>array of integers</td>
 <td></td>
 <td>Days before a resource's end date on which its users are reminded, by email and on the dashboard. When empty or unset, the email follows RESOURCE_ENDING_EMAIL_REMINDERS, and goes out 7 days and 1 day before the end when that is empty too; the dashboard follows USER_ACTIONS_DEFAULT_EXPIRATION_REMINDERS. Only staff can change it.</td>
-</tr>
-<tr>
-<td><code>plugin_options.service_provider_can_create_offering_user</code></td>
-<td>boolean</td>
-<td></td>
-<td>Service provider can create offering user</td>
-</tr>
-<tr>
-<td><code>plugin_options.uses_robot_accounts</code></td>
-<td>boolean</td>
-<td></td>
-<td>This offering's identity model is per-resource robot accounts rather than automatic offering users. Unset means false. Cannot be combined with service_provider_can_create_offering_user. Does not block creating robot accounts on offerings that use offering users.</td>
-</tr>
-<tr>
-<td><code>plugin_options.offering_user_auto_deletion</code></td>
-<td>boolean</td>
-<td></td>
-<td>If set to True, offering users will be automatically marked for deletion by the cleanup task when users lose project access. If False (default), deletion must be triggered manually by the service provider.<br><em>Constraints: default: <code>False</code></em></td>
 </tr>
 <tr>
 <td><code>plugin_options.max_resource_termination_offset_in_days</code></td>
@@ -40096,12 +40078,6 @@
 <td>If set to True, users with RESOURCE.REQUEST_LIMITS_CHANGE who cannot change resource limits directly (RESOURCE.SET_LIMITS together with ORDER.CREATE) can request a limit change, and holders of RESOURCE.SET_LIMITS approve or reject. Approval submits an update order for the requested limits.</td>
 </tr>
 <tr>
-<td><code>plugin_options.enable_resource_projects</code></td>
-<td>boolean</td>
-<td></td>
-<td>Enable sub-project management within resources.</td>
-</tr>
-<tr>
 <td><code>plugin_options.enable_membership_sync_status</code></td>
 <td>boolean</td>
 <td></td>
@@ -40138,12 +40114,6 @@
 <td>If set to True, a resource of this offering that has access subnets is hidden from the consumer API unless the caller's IP is in the resource's allow-list. Staff and support are exempt; resources without any subnet stay visible.</td>
 </tr>
 <tr>
-<td><code>plugin_options.resource_projects_limit_policy</code></td>
-<td>any</td>
-<td></td>
-<td>How parent resource limits are enforced on child resource projects: 'none' (accepted as-is, default), 'per_project' (each resource project limit must be within the parent resource limit), or 'aggregate' (the sum of all resource project limits must be within the parent limit).</td>
-</tr>
-<tr>
 <td><code>plugin_options.limit_decrease_policy</code></td>
 <td>any</td>
 <td></td>
@@ -40154,24 +40124,6 @@
 <td>any</td>
 <td></td>
 <td>What a renewal that only lowers prepaid limits does with the value already paid for the rest of the current term: 'no_credit' (the lower limits apply at once and the extension starts at the current end date, default) or 'stretch_paid_term' (the value is spread over the lower limits, so the paid-up period lasts longer, and the extension starts when it runs out). Neither refunds or credits anything.</td>
-</tr>
-<tr>
-<td><code>plugin_options.auto_ok_resource_projects</code></td>
-<td>boolean</td>
-<td></td>
-<td>If set to True, newly-created resource projects are immediately transitioned from CREATING to OK on save, bypassing the provider/site-agent reconciliation callback. Use for offerings that have no external backend to reconcile against.</td>
-</tr>
-<tr>
-<td><code>plugin_options.resource_projects_limits_required</code></td>
-<td>boolean</td>
-<td></td>
-<td>If set to True, every limit-billing component declared by the offering must have a value when creating or updating a resource project. Use this for backends that reject projects without resource quotas (e.g. the rancher-keycloak-operator's project-level resourceQuota.limit cap).</td>
-</tr>
-<tr>
-<td><code>plugin_options.create_orders_on_resource_project_change</code></td>
-<td>boolean</td>
-<td></td>
-<td>If set to True, create orders when resource projects are created, updated or deleted.</td>
 </tr>
 <tr>
 <td><code>plugin_options.can_restore_resource</code></td>
@@ -40540,36 +40492,6 @@
 <td>When enabled, the site agent enforces the offering's QoS selection by granting the chosen QoS on the SLURM association (QosLevel/DefaultQOS). When disabled (default), QoS is informational only — profiles are shown and the selection is recorded on the resource, but the agent does not touch SLURM QoS. The agent config may override this per deployment.<br><em>Constraints: default: <code>False</code></em></td>
 </tr>
 <tr>
-<td><code>plugin_options.enable_s3_browser</code></td>
-<td>boolean</td>
-<td></td>
-<td>Lets consumers browse, download from and manage the buckets of an S3 resource in HomePort, through one of its API keys. Mastermind signs the S3 calls itself, so it must reach the resource's s3_endpoint, and staff must list that host in S3_BROWSER_ALLOWED_ENDPOINTS.</td>
-</tr>
-<tr>
-<td><code>plugin_options.s3_browser_flavor</code></td>
-<td>any</td>
-<td></td>
-<td>The kind of S3 gateway behind the resources, which decides what the bucket browser reads and shows: bucket sizes only on Ceph, and on Garage none of the versioning, ACL, policy, lock, encryption or tag details it does not implement. 'generic' (the default) asks for every detail and hides those the gateway refuses.</td>
-</tr>
-<tr>
-<td><code>plugin_options.enable_api_key_provisioning</code></td>
-<td>boolean</td>
-<td></td>
-<td>Declares that the site agent can govern resource API keys one by one: request, assign, limit, pause, resume and delete them. Without it a resource's keys can only be revealed and rotated. Nothing checks the claim: turn it on only if the agent's backend supports per-key commands (such as the Envoy AI Gateway); on one that does not (such as Ceph S3) every such command errs.</td>
-</tr>
-<tr>
-<td><code>plugin_options.api_key_limits</code></td>
-<td>boolean</td>
-<td></td>
-<td>Lets consumers set spending limits on API keys one by one. On unless set to false; needs enable_api_key_provisioning. Turned off, no new key limit is accepted, and limits keys already hold stay until cleared.</td>
-</tr>
-<tr>
-<td><code>plugin_options.api_key_daily_usage</code></td>
-<td>boolean</td>
-<td></td>
-<td>Declares that the site agent reports each API key's usage per day. Only then are keys offered the day and week periods, and the quarter and year, that a component offers to resources; month, and total where the component offers it, are offered without it, as they need no usage per day. Off unless set; needs enable_api_key_provisioning. Nothing checks the claim: turn it on only if the agent reports per-key daily usage, or those limits are never reached.</td>
-</tr>
-<tr>
 <td><code>plugin_options.enable_issues_for_membership_changes</code></td>
 <td>boolean</td>
 <td></td>
@@ -40604,6 +40526,84 @@
 <td>string</td>
 <td></td>
 <td>Name of the cluster in slurm-monitor (Sonar's cluster name).</td>
+</tr>
+<tr>
+<td><code>plugin_options.service_provider_can_create_offering_user</code></td>
+<td>boolean</td>
+<td></td>
+<td>Service provider can create offering user</td>
+</tr>
+<tr>
+<td><code>plugin_options.uses_robot_accounts</code></td>
+<td>boolean</td>
+<td></td>
+<td>This offering's identity model is per-resource robot accounts rather than automatic offering users. Unset means false. Cannot be combined with service_provider_can_create_offering_user. Does not block creating robot accounts on offerings that use offering users.</td>
+</tr>
+<tr>
+<td><code>plugin_options.offering_user_auto_deletion</code></td>
+<td>boolean</td>
+<td></td>
+<td>If set to True, offering users will be automatically marked for deletion by the cleanup task when users lose project access. If False (default), deletion must be triggered manually by the service provider.<br><em>Constraints: default: <code>False</code></em></td>
+</tr>
+<tr>
+<td><code>plugin_options.enable_api_key_provisioning</code></td>
+<td>boolean</td>
+<td></td>
+<td>Declares that the site agent can govern resource API keys one by one: request, assign, limit, pause, resume and delete them. Without it a resource's keys can only be revealed and rotated. Nothing checks the claim: turn it on only if the agent's backend supports per-key commands (such as the Envoy AI Gateway); on one that does not (such as Ceph S3) every such command errs.</td>
+</tr>
+<tr>
+<td><code>plugin_options.api_key_limits</code></td>
+<td>boolean</td>
+<td></td>
+<td>Lets consumers set spending limits on API keys one by one. On unless set to false; needs enable_api_key_provisioning. Turned off, no new key limit is accepted, and limits keys already hold stay until cleared.</td>
+</tr>
+<tr>
+<td><code>plugin_options.api_key_daily_usage</code></td>
+<td>boolean</td>
+<td></td>
+<td>Declares that the site agent reports each API key's usage per day. Only then are keys offered the day and week periods, and the quarter and year, that a component offers to resources; month, and total where the component offers it, are offered without it, as they need no usage per day. Off unless set; needs enable_api_key_provisioning. Nothing checks the claim: turn it on only if the agent reports per-key daily usage, or those limits are never reached.</td>
+</tr>
+<tr>
+<td><code>plugin_options.enable_resource_projects</code></td>
+<td>boolean</td>
+<td></td>
+<td>Enable sub-project management within resources.</td>
+</tr>
+<tr>
+<td><code>plugin_options.resource_projects_limit_policy</code></td>
+<td>any</td>
+<td></td>
+<td>How parent resource limits are enforced on child resource projects: 'none' (accepted as-is, default), 'per_project' (each resource project limit must be within the parent resource limit), or 'aggregate' (the sum of all resource project limits must be within the parent limit).</td>
+</tr>
+<tr>
+<td><code>plugin_options.auto_ok_resource_projects</code></td>
+<td>boolean</td>
+<td></td>
+<td>If set to True, newly-created resource projects are immediately transitioned from CREATING to OK on save, bypassing the provider/site-agent reconciliation callback. Use for offerings that have no external backend to reconcile against.</td>
+</tr>
+<tr>
+<td><code>plugin_options.resource_projects_limits_required</code></td>
+<td>boolean</td>
+<td></td>
+<td>If set to True, every limit-billing component declared by the offering must have a value when creating or updating a resource project. Use this for backends that reject projects without resource quotas (e.g. the rancher-keycloak-operator's project-level resourceQuota.limit cap).</td>
+</tr>
+<tr>
+<td><code>plugin_options.create_orders_on_resource_project_change</code></td>
+<td>boolean</td>
+<td></td>
+<td>If set to True, create orders when resource projects are created, updated or deleted.</td>
+</tr>
+<tr>
+<td><code>plugin_options.enable_s3_browser</code></td>
+<td>boolean</td>
+<td></td>
+<td>Lets consumers browse, download from and manage the buckets of an S3 resource in HomePort, through one of its API keys. Mastermind signs the S3 calls itself, so it must reach the resource's s3_endpoint, and staff must list that host in S3_BROWSER_ALLOWED_ENDPOINTS.</td>
+</tr>
+<tr>
+<td><code>plugin_options.s3_browser_flavor</code></td>
+<td>any</td>
+<td></td>
+<td>The kind of S3 gateway behind the resources, which decides what the bucket browser reads and shows: bucket sizes only on Ceph, and on Garage none of the versioning, ACL, policy, lock, encryption or tag details it does not implement. 'generic' (the default) asks for every detail and hides those the gateway refuses.</td>
 </tr>
 <tr>
 <td><code>plugin_options.enable_posix_account</code></td>
