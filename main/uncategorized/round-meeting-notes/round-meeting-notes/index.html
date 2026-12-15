@@ -21853,7 +21853,7 @@
 <tr>
 <td><code>completion.is_completed</code></td>
 <td>boolean</td>
-<td>Whether all required questions have been answered</td>
+<td></td>
 </tr>
 <tr>
 <td><code>completion.completion_percentage</code></td>
@@ -22156,6 +22156,11 @@
 <td>The requesting user's profile value the question's autofill source names, to suggest as the answer. Null when the question has no autofill source or an answer, or the value is empty.</td>
 </tr>
 <tr>
+<td><code>questions.hidden_from_applicant</code></td>
+<td>boolean</td>
+<td>Keep the question's answers from the applicant team, such as a confidential note to the call team in an evaluation form. On a section it applies to every question in it.</td>
+</tr>
+<tr>
 <td><code>questions.dependencies_info</code></td>
 <td>any</td>
 <td></td>
@@ -22270,49 +22275,40 @@
 <tr>
 <th>Field</th>
 <th>Type</th>
-<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>uuid</code></td>
 <td>string (uuid)</td>
-<td></td>
 </tr>
 <tr>
 <td><code>is_completed</code></td>
 <td>boolean</td>
-<td>Whether all required questions have been answered</td>
 </tr>
 <tr>
 <td><code>completion_percentage</code></td>
 <td>number (double)</td>
-<td></td>
 </tr>
 <tr>
 <td><code>unanswered_required_questions</code></td>
 <td>array of anys</td>
-<td></td>
 </tr>
 <tr>
 <td><code>checklist_name</code></td>
 <td>string</td>
-<td></td>
 </tr>
 <tr>
 <td><code>checklist_description</code></td>
 <td>string</td>
-<td></td>
 </tr>
 <tr>
 <td><code>created</code></td>
 <td>string (date-time)</td>
-<td></td>
 </tr>
 <tr>
 <td><code>modified</code></td>
 <td>string (date-time)</td>
-<td></td>
 </tr>
 </tbody>
 </table>
@@ -23003,59 +22999,48 @@
 <tr>
 <th>Field</th>
 <th>Type</th>
-<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>detail</code></td>
 <td>string</td>
-<td></td>
 </tr>
 <tr>
 <td><code>completion</code></td>
 <td>object</td>
-<td></td>
 </tr>
 <tr>
 <td><code>completion.uuid</code></td>
 <td>string (uuid)</td>
-<td></td>
 </tr>
 <tr>
 <td><code>completion.is_completed</code></td>
 <td>boolean</td>
-<td>Whether all required questions have been answered</td>
 </tr>
 <tr>
 <td><code>completion.completion_percentage</code></td>
 <td>number (double)</td>
-<td></td>
 </tr>
 <tr>
 <td><code>completion.unanswered_required_questions</code></td>
 <td>array of anys</td>
-<td></td>
 </tr>
 <tr>
 <td><code>completion.checklist_name</code></td>
 <td>string</td>
-<td></td>
 </tr>
 <tr>
 <td><code>completion.checklist_description</code></td>
 <td>string</td>
-<td></td>
 </tr>
 <tr>
 <td><code>completion.created</code></td>
 <td>string (date-time)</td>
-<td></td>
 </tr>
 <tr>
 <td><code>completion.modified</code></td>
 <td>string (date-time)</td>
-<td></td>
 </tr>
 </tbody>
 </table>

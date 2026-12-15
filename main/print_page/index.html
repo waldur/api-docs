@@ -67354,7 +67354,7 @@ which only upgrades your CPU and RAM. This option is reversible.</p>
 <tr>
 <td><code>completion.is_completed</code></td>
 <td>boolean</td>
-<td>Whether all required questions have been answered</td>
+<td></td>
 </tr>
 <tr>
 <td><code>completion.completion_percentage</code></td>
@@ -67655,6 +67655,11 @@ which only upgrades your CPU and RAM. This option is reversible.</p>
 <td><code>questions.autofill_value</code></td>
 <td>string</td>
 <td>The requesting user's profile value the question's autofill source names, to suggest as the answer. Null when the question has no autofill source or an answer, or the value is empty.</td>
+</tr>
+<tr>
+<td><code>questions.hidden_from_applicant</code></td>
+<td>boolean</td>
+<td>Keep the question's answers from the applicant team, such as a confidential note to the call team in an evaluation form. On a section it applies to every question in it.</td>
 </tr>
 <tr>
 <td><code>questions.dependencies_info</code></td>
@@ -67974,6 +67979,11 @@ which only upgrades your CPU and RAM. This option is reversible.</p>
 <td>Profile field of the user filling in the form that is suggested as the answer while the question has none.</td>
 </tr>
 <tr>
+<td><code>questions.hidden_from_applicant</code></td>
+<td>boolean</td>
+<td>Keep the question's answers from the applicant team, such as a confidential note to the call team in an evaluation form. On a section it applies to every question in it.</td>
+</tr>
+<tr>
 <td><code>questions.operator</code></td>
 <td>any</td>
 <td></td>
@@ -68199,6 +68209,11 @@ which only upgrades your CPU and RAM. This option is reversible.</p>
 <td>Profile field of the user filling in the form that is suggested as the answer while the question has none.</td>
 </tr>
 <tr>
+<td><code>initial_visible_questions.hidden_from_applicant</code></td>
+<td>boolean</td>
+<td>Keep the question's answers from the applicant team, such as a confidential note to the call team in an evaluation form. On a section it applies to every question in it.</td>
+</tr>
+<tr>
 <td><code>initial_visible_questions.operator</code></td>
 <td>any</td>
 <td></td>
@@ -68342,49 +68357,40 @@ which only upgrades your CPU and RAM. This option is reversible.</p>
 <tr>
 <th>Field</th>
 <th>Type</th>
-<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>uuid</code></td>
 <td>string (uuid)</td>
-<td></td>
 </tr>
 <tr>
 <td><code>is_completed</code></td>
 <td>boolean</td>
-<td>Whether all required questions have been answered</td>
 </tr>
 <tr>
 <td><code>completion_percentage</code></td>
 <td>number (double)</td>
-<td></td>
 </tr>
 <tr>
 <td><code>unanswered_required_questions</code></td>
 <td>array of anys</td>
-<td></td>
 </tr>
 <tr>
 <td><code>checklist_name</code></td>
 <td>string</td>
-<td></td>
 </tr>
 <tr>
 <td><code>checklist_description</code></td>
 <td>string</td>
-<td></td>
 </tr>
 <tr>
 <td><code>created</code></td>
 <td>string (date-time)</td>
-<td></td>
 </tr>
 <tr>
 <td><code>modified</code></td>
 <td>string (date-time)</td>
-<td></td>
 </tr>
 </tbody>
 </table>
@@ -70382,59 +70388,48 @@ which only upgrades your CPU and RAM. This option is reversible.</p>
 <tr>
 <th>Field</th>
 <th>Type</th>
-<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>detail</code></td>
 <td>string</td>
-<td></td>
 </tr>
 <tr>
 <td><code>completion</code></td>
 <td>object</td>
-<td></td>
 </tr>
 <tr>
 <td><code>completion.uuid</code></td>
 <td>string (uuid)</td>
-<td></td>
 </tr>
 <tr>
 <td><code>completion.is_completed</code></td>
 <td>boolean</td>
-<td>Whether all required questions have been answered</td>
 </tr>
 <tr>
 <td><code>completion.completion_percentage</code></td>
 <td>number (double)</td>
-<td></td>
 </tr>
 <tr>
 <td><code>completion.unanswered_required_questions</code></td>
 <td>array of anys</td>
-<td></td>
 </tr>
 <tr>
 <td><code>completion.checklist_name</code></td>
 <td>string</td>
-<td></td>
 </tr>
 <tr>
 <td><code>completion.checklist_description</code></td>
 <td>string</td>
-<td></td>
 </tr>
 <tr>
 <td><code>completion.created</code></td>
 <td>string (date-time)</td>
-<td></td>
 </tr>
 <tr>
 <td><code>completion.modified</code></td>
 <td>string (date-time)</td>
-<td></td>
 </tr>
 </tbody>
 </table>
@@ -223067,7 +223062,7 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <tr>
 <td><code>completion.is_completed</code></td>
 <td>boolean</td>
-<td>Whether all required questions have been answered</td>
+<td></td>
 </tr>
 <tr>
 <td><code>completion.completion_percentage</code></td>
@@ -223368,6 +223363,11 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td><code>questions.autofill_value</code></td>
 <td>string</td>
 <td>The requesting user's profile value the question's autofill source names, to suggest as the answer. Null when the question has no autofill source or an answer, or the value is empty.</td>
+</tr>
+<tr>
+<td><code>questions.hidden_from_applicant</code></td>
+<td>boolean</td>
+<td>Keep the question's answers from the applicant team, such as a confidential note to the call team in an evaluation form. On a section it applies to every question in it.</td>
 </tr>
 <tr>
 <td><code>questions.dependencies_info</code></td>
@@ -223687,6 +223687,11 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td>Profile field of the user filling in the form that is suggested as the answer while the question has none.</td>
 </tr>
 <tr>
+<td><code>questions.hidden_from_applicant</code></td>
+<td>boolean</td>
+<td>Keep the question's answers from the applicant team, such as a confidential note to the call team in an evaluation form. On a section it applies to every question in it.</td>
+</tr>
+<tr>
 <td><code>questions.operator</code></td>
 <td>any</td>
 <td></td>
@@ -223912,6 +223917,11 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td>Profile field of the user filling in the form that is suggested as the answer while the question has none.</td>
 </tr>
 <tr>
+<td><code>initial_visible_questions.hidden_from_applicant</code></td>
+<td>boolean</td>
+<td>Keep the question's answers from the applicant team, such as a confidential note to the call team in an evaluation form. On a section it applies to every question in it.</td>
+</tr>
+<tr>
 <td><code>initial_visible_questions.operator</code></td>
 <td>any</td>
 <td></td>
@@ -224055,49 +224065,40 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <tr>
 <th>Field</th>
 <th>Type</th>
-<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>uuid</code></td>
 <td>string (uuid)</td>
-<td></td>
 </tr>
 <tr>
 <td><code>is_completed</code></td>
 <td>boolean</td>
-<td>Whether all required questions have been answered</td>
 </tr>
 <tr>
 <td><code>completion_percentage</code></td>
 <td>number (double)</td>
-<td></td>
 </tr>
 <tr>
 <td><code>unanswered_required_questions</code></td>
 <td>array of anys</td>
-<td></td>
 </tr>
 <tr>
 <td><code>checklist_name</code></td>
 <td>string</td>
-<td></td>
 </tr>
 <tr>
 <td><code>checklist_description</code></td>
 <td>string</td>
-<td></td>
 </tr>
 <tr>
 <td><code>created</code></td>
 <td>string (date-time)</td>
-<td></td>
 </tr>
 <tr>
 <td><code>modified</code></td>
 <td>string (date-time)</td>
-<td></td>
 </tr>
 </tbody>
 </table>
@@ -224234,59 +224235,48 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <tr>
 <th>Field</th>
 <th>Type</th>
-<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>detail</code></td>
 <td>string</td>
-<td></td>
 </tr>
 <tr>
 <td><code>completion</code></td>
 <td>object</td>
-<td></td>
 </tr>
 <tr>
 <td><code>completion.uuid</code></td>
 <td>string (uuid)</td>
-<td></td>
 </tr>
 <tr>
 <td><code>completion.is_completed</code></td>
 <td>boolean</td>
-<td>Whether all required questions have been answered</td>
 </tr>
 <tr>
 <td><code>completion.completion_percentage</code></td>
 <td>number (double)</td>
-<td></td>
 </tr>
 <tr>
 <td><code>completion.unanswered_required_questions</code></td>
 <td>array of anys</td>
-<td></td>
 </tr>
 <tr>
 <td><code>completion.checklist_name</code></td>
 <td>string</td>
-<td></td>
 </tr>
 <tr>
 <td><code>completion.checklist_description</code></td>
 <td>string</td>
-<td></td>
 </tr>
 <tr>
 <td><code>completion.created</code></td>
 <td>string (date-time)</td>
-<td></td>
 </tr>
 <tr>
 <td><code>completion.modified</code></td>
 <td>string (date-time)</td>
-<td></td>
 </tr>
 </tbody>
 </table>
@@ -462573,7 +462563,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>completion.is_completed</code></td>
 <td>boolean</td>
-<td>Whether all required questions have been answered</td>
+<td></td>
 </tr>
 <tr>
 <td><code>completion.completion_percentage</code></td>
@@ -462876,6 +462866,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>The requesting user's profile value the question's autofill source names, to suggest as the answer. Null when the question has no autofill source or an answer, or the value is empty.</td>
 </tr>
 <tr>
+<td><code>questions.hidden_from_applicant</code></td>
+<td>boolean</td>
+<td>Keep the question's answers from the applicant team, such as a confidential note to the call team in an evaluation form. On a section it applies to every question in it.</td>
+</tr>
+<tr>
 <td><code>questions.dependencies_info</code></td>
 <td>any</td>
 <td></td>
@@ -463011,7 +463006,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>completion.is_completed</code></td>
 <td>boolean</td>
-<td>Whether all required questions have been answered</td>
+<td></td>
 </tr>
 <tr>
 <td><code>completion.completion_percentage</code></td>
@@ -463344,6 +463339,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>The requesting user's profile value the question's autofill source names, to suggest as the answer. Null when the question has no autofill source or an answer, or the value is empty.</td>
 </tr>
 <tr>
+<td><code>questions.hidden_from_applicant</code></td>
+<td>boolean</td>
+<td>Keep the question's answers from the applicant team, such as a confidential note to the call team in an evaluation form. On a section it applies to every question in it.</td>
+</tr>
+<tr>
 <td><code>questions.dependencies_info</code></td>
 <td>any</td>
 <td></td>
@@ -463485,7 +463485,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>is_completed</code></td>
 <td>boolean</td>
-<td>Whether all required questions have been answered</td>
+<td></td>
 </tr>
 <tr>
 <td><code>completion_percentage</code></td>
@@ -463657,49 +463657,40 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <th>Field</th>
 <th>Type</th>
-<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>uuid</code></td>
 <td>string (uuid)</td>
-<td></td>
 </tr>
 <tr>
 <td><code>is_completed</code></td>
 <td>boolean</td>
-<td>Whether all required questions have been answered</td>
 </tr>
 <tr>
 <td><code>completion_percentage</code></td>
 <td>number (double)</td>
-<td></td>
 </tr>
 <tr>
 <td><code>unanswered_required_questions</code></td>
 <td>array of anys</td>
-<td></td>
 </tr>
 <tr>
 <td><code>checklist_name</code></td>
 <td>string</td>
-<td></td>
 </tr>
 <tr>
 <td><code>checklist_description</code></td>
 <td>string</td>
-<td></td>
 </tr>
 <tr>
 <td><code>created</code></td>
 <td>string (date-time)</td>
-<td></td>
 </tr>
 <tr>
 <td><code>modified</code></td>
 <td>string (date-time)</td>
-<td></td>
 </tr>
 </tbody>
 </table>
@@ -466769,59 +466760,48 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <th>Field</th>
 <th>Type</th>
-<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>detail</code></td>
 <td>string</td>
-<td></td>
 </tr>
 <tr>
 <td><code>completion</code></td>
 <td>object</td>
-<td></td>
 </tr>
 <tr>
 <td><code>completion.uuid</code></td>
 <td>string (uuid)</td>
-<td></td>
 </tr>
 <tr>
 <td><code>completion.is_completed</code></td>
 <td>boolean</td>
-<td>Whether all required questions have been answered</td>
 </tr>
 <tr>
 <td><code>completion.completion_percentage</code></td>
 <td>number (double)</td>
-<td></td>
 </tr>
 <tr>
 <td><code>completion.unanswered_required_questions</code></td>
 <td>array of anys</td>
-<td></td>
 </tr>
 <tr>
 <td><code>completion.checklist_name</code></td>
 <td>string</td>
-<td></td>
 </tr>
 <tr>
 <td><code>completion.checklist_description</code></td>
 <td>string</td>
-<td></td>
 </tr>
 <tr>
 <td><code>completion.created</code></td>
 <td>string (date-time)</td>
-<td></td>
 </tr>
 <tr>
 <td><code>completion.modified</code></td>
 <td>string (date-time)</td>
-<td></td>
 </tr>
 </tbody>
 </table>
@@ -489643,7 +489623,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>user_has_offering_user</code></td>
 <td>boolean</td>
-<td></td>
+<td>Deprecated, use user_uses_offering.</td>
+</tr>
+<tr>
+<td><code>user_uses_offering</code></td>
+<td>boolean</td>
+<td>Whether the current user has an account of the offering, or a project role on a project with a live resource of it: the offerings whose Terms of Service concern the user.</td>
 </tr>
 <tr>
 <td><code>is_accessible</code></td>
@@ -490951,7 +490936,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>user_has_offering_user</code></td>
 <td>boolean</td>
-<td></td>
+<td>Deprecated, use user_uses_offering.</td>
+</tr>
+<tr>
+<td><code>user_uses_offering</code></td>
+<td>boolean</td>
+<td>Whether the current user has an account of the offering, or a project role on a project with a live resource of it: the offerings whose Terms of Service concern the user.</td>
 </tr>
 <tr>
 <td><code>is_accessible</code></td>
@@ -502685,6 +502675,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Profile field of the user filling in the form that is suggested as the answer while the question has none.</td>
 </tr>
 <tr>
+<td><code>hidden_from_applicant</code></td>
+<td>boolean</td>
+<td>Keep the question's answers from the applicant team, such as a confidential note to the call team in an evaluation form. On a section it applies to every question in it.</td>
+</tr>
+<tr>
 <td><code>operator</code></td>
 <td>any</td>
 <td></td>
@@ -503063,6 +503058,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Profile field of the user filling in the form that is suggested as the answer while the question has none.</td>
 </tr>
 <tr>
+<td><code>hidden_from_applicant</code></td>
+<td>boolean</td>
+<td>Keep the question's answers from the applicant team, such as a confidential note to the call team in an evaluation form. On a section it applies to every question in it.</td>
+</tr>
+<tr>
 <td><code>operator</code></td>
 <td>any</td>
 <td></td>
@@ -503428,6 +503428,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Profile field of the user filling in the form that is suggested as the answer while the question has none.</td>
 </tr>
 <tr>
+<td><code>hidden_from_applicant</code></td>
+<td>boolean</td>
+<td></td>
+<td>Keep the question's answers from the applicant team, such as a confidential note to the call team in an evaluation form. On a section it applies to every question in it.</td>
+</tr>
+<tr>
 <td><code>operator</code></td>
 <td>any</td>
 <td></td>
@@ -503688,6 +503694,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>autofill_source</code></td>
 <td>any</td>
 <td>Profile field of the user filling in the form that is suggested as the answer while the question has none.</td>
+</tr>
+<tr>
+<td><code>hidden_from_applicant</code></td>
+<td>boolean</td>
+<td>Keep the question's answers from the applicant team, such as a confidential note to the call team in an evaluation form. On a section it applies to every question in it.</td>
 </tr>
 <tr>
 <td><code>operator</code></td>
@@ -504080,6 +504091,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Profile field of the user filling in the form that is suggested as the answer while the question has none.</td>
 </tr>
 <tr>
+<td><code>hidden_from_applicant</code></td>
+<td>boolean</td>
+<td></td>
+<td>Keep the question's answers from the applicant team, such as a confidential note to the call team in an evaluation form. On a section it applies to every question in it.</td>
+</tr>
+<tr>
 <td><code>operator</code></td>
 <td>any</td>
 <td></td>
@@ -504340,6 +504357,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>autofill_source</code></td>
 <td>any</td>
 <td>Profile field of the user filling in the form that is suggested as the answer while the question has none.</td>
+</tr>
+<tr>
+<td><code>hidden_from_applicant</code></td>
+<td>boolean</td>
+<td>Keep the question's answers from the applicant team, such as a confidential note to the call team in an evaluation form. On a section it applies to every question in it.</td>
 </tr>
 <tr>
 <td><code>operator</code></td>
@@ -504720,6 +504742,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Profile field of the user filling in the form that is suggested as the answer while the question has none.</td>
 </tr>
 <tr>
+<td><code>hidden_from_applicant</code></td>
+<td>boolean</td>
+<td></td>
+<td>Keep the question's answers from the applicant team, such as a confidential note to the call team in an evaluation form. On a section it applies to every question in it.</td>
+</tr>
+<tr>
 <td><code>operator</code></td>
 <td>any</td>
 <td></td>
@@ -504980,6 +505008,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>autofill_source</code></td>
 <td>any</td>
 <td>Profile field of the user filling in the form that is suggested as the answer while the question has none.</td>
+</tr>
+<tr>
+<td><code>hidden_from_applicant</code></td>
+<td>boolean</td>
+<td>Keep the question's answers from the applicant team, such as a confidential note to the call team in an evaluation form. On a section it applies to every question in it.</td>
 </tr>
 <tr>
 <td><code>operator</code></td>
@@ -505460,6 +505493,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>autofill_source</code></td>
 <td>any</td>
 <td>Profile field of the user filling in the form that is suggested as the answer while the question has none.</td>
+</tr>
+<tr>
+<td><code>hidden_from_applicant</code></td>
+<td>boolean</td>
+<td>Keep the question's answers from the applicant team, such as a confidential note to the call team in an evaluation form. On a section it applies to every question in it.</td>
 </tr>
 <tr>
 <td><code>operator</code></td>
@@ -507032,6 +507070,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Profile field of the user filling in the form that is suggested as the answer while the question has none.</td>
 </tr>
 <tr>
+<td><code>hidden_from_applicant</code></td>
+<td>boolean</td>
+<td>Keep the question's answers from the applicant team, such as a confidential note to the call team in an evaluation form. On a section it applies to every question in it.</td>
+</tr>
+<tr>
 <td><code>operator</code></td>
 <td>any</td>
 <td></td>
@@ -507674,6 +507717,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>autofill_source</code></td>
 <td>any</td>
 <td>Profile field of the user filling in the form that is suggested as the answer while the question has none.</td>
+</tr>
+<tr>
+<td><code>hidden_from_applicant</code></td>
+<td>boolean</td>
+<td>Keep the question's answers from the applicant team, such as a confidential note to the call team in an evaluation form. On a section it applies to every question in it.</td>
 </tr>
 <tr>
 <td><code>operator</code></td>
@@ -528561,7 +528609,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>user_has_offering_user</code></td>
 <td>boolean</td>
-<td>User Has Offering User</td>
+<td>User Has Offering User. Deprecated, use user_uses_offering.</td>
+</tr>
+<tr>
+<td><code>user_uses_offering</code></td>
+<td>boolean</td>
+<td>User uses offering</td>
 </tr>
 <tr>
 <td><code>uuid_list</code></td>
@@ -529741,7 +529794,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>user_has_offering_user</code></td>
 <td>boolean</td>
-<td></td>
+<td>Deprecated, use user_uses_offering.</td>
+</tr>
+<tr>
+<td><code>user_uses_offering</code></td>
+<td>boolean</td>
+<td>Whether the current user has an account of the offering, or a project role on a project with a live resource of it: the offerings whose Terms of Service concern the user.</td>
 </tr>
 <tr>
 <td><code>is_accessible</code></td>
@@ -531110,7 +531168,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>user_has_offering_user</code></td>
 <td>boolean</td>
-<td></td>
+<td>Deprecated, use user_uses_offering.</td>
+</tr>
+<tr>
+<td><code>user_uses_offering</code></td>
+<td>boolean</td>
+<td>Whether the current user has an account of the offering, or a project role on a project with a live resource of it: the offerings whose Terms of Service concern the user.</td>
 </tr>
 <tr>
 <td><code>is_accessible</code></td>
@@ -531508,7 +531571,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>user_has_offering_user</code></td>
 <td>boolean</td>
-<td>User Has Offering User</td>
+<td>User Has Offering User. Deprecated, use user_uses_offering.</td>
+</tr>
+<tr>
+<td><code>user_uses_offering</code></td>
+<td>boolean</td>
+<td>User uses offering</td>
 </tr>
 <tr>
 <td><code>uuid_list</code></td>
@@ -540924,7 +540992,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>completion.is_completed</code></td>
 <td>boolean</td>
-<td>Whether all required questions have been answered</td>
+<td></td>
 </tr>
 <tr>
 <td><code>completion.completion_percentage</code></td>
@@ -541227,6 +541295,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>The requesting user's profile value the question's autofill source names, to suggest as the answer. Null when the question has no autofill source or an answer, or the value is empty.</td>
 </tr>
 <tr>
+<td><code>questions.hidden_from_applicant</code></td>
+<td>boolean</td>
+<td>Keep the question's answers from the applicant team, such as a confidential note to the call team in an evaluation form. On a section it applies to every question in it.</td>
+</tr>
+<tr>
 <td><code>questions.dependencies_info</code></td>
 <td>any</td>
 <td></td>
@@ -541358,49 +541431,40 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <th>Field</th>
 <th>Type</th>
-<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>uuid</code></td>
 <td>string (uuid)</td>
-<td></td>
 </tr>
 <tr>
 <td><code>is_completed</code></td>
 <td>boolean</td>
-<td>Whether all required questions have been answered</td>
 </tr>
 <tr>
 <td><code>completion_percentage</code></td>
 <td>number (double)</td>
-<td></td>
 </tr>
 <tr>
 <td><code>unanswered_required_questions</code></td>
 <td>array of anys</td>
-<td></td>
 </tr>
 <tr>
 <td><code>checklist_name</code></td>
 <td>string</td>
-<td></td>
 </tr>
 <tr>
 <td><code>checklist_description</code></td>
 <td>string</td>
-<td></td>
 </tr>
 <tr>
 <td><code>created</code></td>
 <td>string (date-time)</td>
-<td></td>
 </tr>
 <tr>
 <td><code>modified</code></td>
 <td>string (date-time)</td>
-<td></td>
 </tr>
 </tbody>
 </table>
@@ -555878,7 +555942,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>user_has_offering_user</code></td>
 <td>boolean</td>
-<td>User Has Offering User</td>
+<td>User Has Offering User. Deprecated, use user_uses_offering.</td>
+</tr>
+<tr>
+<td><code>user_uses_offering</code></td>
+<td>boolean</td>
+<td>User uses offering</td>
 </tr>
 <tr>
 <td><code>uuid_list</code></td>
@@ -562370,7 +562439,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>user_has_offering_user</code></td>
 <td>boolean</td>
-<td>User Has Offering User</td>
+<td>User Has Offering User. Deprecated, use user_uses_offering.</td>
+</tr>
+<tr>
+<td><code>user_uses_offering</code></td>
+<td>boolean</td>
+<td>User uses offering</td>
 </tr>
 <tr>
 <td><code>uuid_list</code></td>
@@ -562811,7 +562885,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>user_has_offering_user</code></td>
 <td>boolean</td>
-<td>User Has Offering User</td>
+<td>User Has Offering User. Deprecated, use user_uses_offering.</td>
+</tr>
+<tr>
+<td><code>user_uses_offering</code></td>
+<td>boolean</td>
+<td>User uses offering</td>
 </tr>
 <tr>
 <td><code>uuid_list</code></td>
@@ -563844,7 +563923,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>user_has_offering_user</code></td>
 <td>boolean</td>
-<td>User Has Offering User</td>
+<td>User Has Offering User. Deprecated, use user_uses_offering.</td>
+</tr>
+<tr>
+<td><code>user_uses_offering</code></td>
+<td>boolean</td>
+<td>User uses offering</td>
 </tr>
 <tr>
 <td><code>uuid_list</code></td>
@@ -570914,7 +570998,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>user_has_offering_user</code></td>
 <td>boolean</td>
-<td></td>
+<td>Deprecated, use user_uses_offering.</td>
+</tr>
+<tr>
+<td><code>user_uses_offering</code></td>
+<td>boolean</td>
+<td>Whether the current user has an account of the offering, or a project role on a project with a live resource of it: the offerings whose Terms of Service concern the user.</td>
 </tr>
 <tr>
 <td><code>is_accessible</code></td>
@@ -573857,7 +573946,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>user_has_offering_user</code></td>
 <td>boolean</td>
-<td>User Has Offering User</td>
+<td>User Has Offering User. Deprecated, use user_uses_offering.</td>
+</tr>
+<tr>
+<td><code>user_uses_offering</code></td>
+<td>boolean</td>
+<td>User uses offering</td>
 </tr>
 <tr>
 <td><code>uuid_list</code></td>
@@ -574275,7 +574369,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>user_has_offering_user</code></td>
 <td>boolean</td>
-<td>User Has Offering User</td>
+<td>User Has Offering User. Deprecated, use user_uses_offering.</td>
+</tr>
+<tr>
+<td><code>user_uses_offering</code></td>
+<td>boolean</td>
+<td>User uses offering</td>
 </tr>
 <tr>
 <td><code>uuid_list</code></td>
@@ -574674,7 +574773,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>user_has_offering_user</code></td>
 <td>boolean</td>
-<td>User Has Offering User</td>
+<td>User Has Offering User. Deprecated, use user_uses_offering.</td>
+</tr>
+<tr>
+<td><code>user_uses_offering</code></td>
+<td>boolean</td>
+<td>User uses offering</td>
 </tr>
 <tr>
 <td><code>uuid_list</code></td>
@@ -575033,7 +575137,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>user_has_offering_user</code></td>
 <td>boolean</td>
-<td>User Has Offering User</td>
+<td>User Has Offering User. Deprecated, use user_uses_offering.</td>
+</tr>
+<tr>
+<td><code>user_uses_offering</code></td>
+<td>boolean</td>
+<td>User uses offering</td>
 </tr>
 <tr>
 <td><code>uuid_list</code></td>
@@ -579649,7 +579758,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>user_has_offering_user</code></td>
 <td>boolean</td>
-<td>User Has Offering User</td>
+<td>User Has Offering User. Deprecated, use user_uses_offering.</td>
+</tr>
+<tr>
+<td><code>user_uses_offering</code></td>
+<td>boolean</td>
+<td>User uses offering</td>
 </tr>
 <tr>
 <td><code>uuid_list</code></td>
@@ -580484,7 +580598,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>user_has_offering_user</code></td>
 <td>boolean</td>
-<td>User Has Offering User</td>
+<td>User Has Offering User. Deprecated, use user_uses_offering.</td>
+</tr>
+<tr>
+<td><code>user_uses_offering</code></td>
+<td>boolean</td>
+<td>User uses offering</td>
 </tr>
 <tr>
 <td><code>uuid_list</code></td>
@@ -593716,7 +593835,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>user_has_offering_user</code></td>
 <td>boolean</td>
-<td></td>
+<td>Deprecated, use user_uses_offering.</td>
+</tr>
+<tr>
+<td><code>user_uses_offering</code></td>
+<td>boolean</td>
+<td>Whether the current user has an account of the offering, or a project role on a project with a live resource of it: the offerings whose Terms of Service concern the user.</td>
 </tr>
 <tr>
 <td><code>is_accessible</code></td>
@@ -601641,7 +601765,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>user_has_offering_user</code></td>
 <td>boolean</td>
-<td>User Has Offering User</td>
+<td>User Has Offering User. Deprecated, use user_uses_offering.</td>
+</tr>
+<tr>
+<td><code>user_uses_offering</code></td>
+<td>boolean</td>
+<td>User uses offering</td>
 </tr>
 <tr>
 <td><code>uuid_list</code></td>
@@ -602041,7 +602170,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>user_has_offering_user</code></td>
 <td>boolean</td>
-<td>User Has Offering User</td>
+<td>User Has Offering User. Deprecated, use user_uses_offering.</td>
+</tr>
+<tr>
+<td><code>user_uses_offering</code></td>
+<td>boolean</td>
+<td>User uses offering</td>
 </tr>
 <tr>
 <td><code>uuid_list</code></td>
@@ -602842,7 +602976,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>user_has_offering_user</code></td>
 <td>boolean</td>
-<td>User Has Offering User</td>
+<td>User Has Offering User. Deprecated, use user_uses_offering.</td>
+</tr>
+<tr>
+<td><code>user_uses_offering</code></td>
+<td>boolean</td>
+<td>User uses offering</td>
 </tr>
 <tr>
 <td><code>uuid_list</code></td>
@@ -614883,7 +615022,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>user_has_offering_user</code></td>
 <td>boolean</td>
-<td></td>
+<td>Deprecated, use user_uses_offering.</td>
+</tr>
+<tr>
+<td><code>user_uses_offering</code></td>
+<td>boolean</td>
+<td>Whether the current user has an account of the offering, or a project role on a project with a live resource of it: the offerings whose Terms of Service concern the user.</td>
 </tr>
 <tr>
 <td><code>is_accessible</code></td>
@@ -624147,7 +624291,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>user_has_offering_user</code></td>
 <td>boolean</td>
-<td></td>
+<td>Deprecated, use user_uses_offering.</td>
+</tr>
+<tr>
+<td><code>user_uses_offering</code></td>
+<td>boolean</td>
+<td>Whether the current user has an account of the offering, or a project role on a project with a live resource of it: the offerings whose Terms of Service concern the user.</td>
 </tr>
 <tr>
 <td><code>is_accessible</code></td>
@@ -718944,6 +719093,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>The requesting user's profile value the question's autofill source names, to suggest as the answer. Null when the question has no autofill source or an answer, or the value is empty.</td>
 </tr>
 <tr>
+<td><code>questions.hidden_from_applicant</code></td>
+<td>boolean</td>
+<td>Keep the question's answers from the applicant team, such as a confidential note to the call team in an evaluation form. On a section it applies to every question in it.</td>
+</tr>
+<tr>
 <td><code>questions.dependencies_info</code></td>
 <td>any</td>
 <td></td>
@@ -731927,7 +732081,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>completion.is_completed</code></td>
 <td>boolean</td>
-<td>Whether all required questions have been answered</td>
+<td></td>
 </tr>
 <tr>
 <td><code>completion.completion_percentage</code></td>
@@ -732230,6 +732384,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>The requesting user's profile value the question's autofill source names, to suggest as the answer. Null when the question has no autofill source or an answer, or the value is empty.</td>
 </tr>
 <tr>
+<td><code>questions.hidden_from_applicant</code></td>
+<td>boolean</td>
+<td>Keep the question's answers from the applicant team, such as a confidential note to the call team in an evaluation form. On a section it applies to every question in it.</td>
+</tr>
+<tr>
 <td><code>questions.dependencies_info</code></td>
 <td>any</td>
 <td></td>
@@ -732369,7 +732528,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>completion.is_completed</code></td>
 <td>boolean</td>
-<td>Whether all required questions have been answered</td>
+<td></td>
 </tr>
 <tr>
 <td><code>completion.completion_percentage</code></td>
@@ -732702,6 +732861,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>The requesting user's profile value the question's autofill source names, to suggest as the answer. Null when the question has no autofill source or an answer, or the value is empty.</td>
 </tr>
 <tr>
+<td><code>questions.hidden_from_applicant</code></td>
+<td>boolean</td>
+<td>Keep the question's answers from the applicant team, such as a confidential note to the call team in an evaluation form. On a section it applies to every question in it.</td>
+</tr>
+<tr>
 <td><code>questions.dependencies_info</code></td>
 <td>any</td>
 <td></td>
@@ -732842,7 +733006,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>is_completed</code></td>
 <td>boolean</td>
-<td>Whether all required questions have been answered</td>
+<td></td>
 </tr>
 <tr>
 <td><code>completion_percentage</code></td>
@@ -733013,49 +733177,40 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <th>Field</th>
 <th>Type</th>
-<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>uuid</code></td>
 <td>string (uuid)</td>
-<td></td>
 </tr>
 <tr>
 <td><code>is_completed</code></td>
 <td>boolean</td>
-<td>Whether all required questions have been answered</td>
 </tr>
 <tr>
 <td><code>completion_percentage</code></td>
 <td>number (double)</td>
-<td></td>
 </tr>
 <tr>
 <td><code>unanswered_required_questions</code></td>
 <td>array of anys</td>
-<td></td>
 </tr>
 <tr>
 <td><code>checklist_name</code></td>
 <td>string</td>
-<td></td>
 </tr>
 <tr>
 <td><code>checklist_description</code></td>
 <td>string</td>
-<td></td>
 </tr>
 <tr>
 <td><code>created</code></td>
 <td>string (date-time)</td>
-<td></td>
 </tr>
 <tr>
 <td><code>modified</code></td>
 <td>string (date-time)</td>
-<td></td>
 </tr>
 </tbody>
 </table>
@@ -735258,7 +735413,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>completion.is_completed</code></td>
 <td>boolean</td>
-<td>Whether all required questions have been answered</td>
+<td></td>
 </tr>
 <tr>
 <td><code>completion.completion_percentage</code></td>
@@ -735561,6 +735716,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>The requesting user's profile value the question's autofill source names, to suggest as the answer. Null when the question has no autofill source or an answer, or the value is empty.</td>
 </tr>
 <tr>
+<td><code>questions.hidden_from_applicant</code></td>
+<td>boolean</td>
+<td>Keep the question's answers from the applicant team, such as a confidential note to the call team in an evaluation form. On a section it applies to every question in it.</td>
+</tr>
+<tr>
 <td><code>questions.dependencies_info</code></td>
 <td>any</td>
 <td></td>
@@ -735683,49 +735843,40 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <th>Field</th>
 <th>Type</th>
-<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>uuid</code></td>
 <td>string (uuid)</td>
-<td></td>
 </tr>
 <tr>
 <td><code>is_completed</code></td>
 <td>boolean</td>
-<td>Whether all required questions have been answered</td>
 </tr>
 <tr>
 <td><code>completion_percentage</code></td>
 <td>number (double)</td>
-<td></td>
 </tr>
 <tr>
 <td><code>unanswered_required_questions</code></td>
 <td>array of anys</td>
-<td></td>
 </tr>
 <tr>
 <td><code>checklist_name</code></td>
 <td>string</td>
-<td></td>
 </tr>
 <tr>
 <td><code>checklist_description</code></td>
 <td>string</td>
-<td></td>
 </tr>
 <tr>
 <td><code>created</code></td>
 <td>string (date-time)</td>
-<td></td>
 </tr>
 <tr>
 <td><code>modified</code></td>
 <td>string (date-time)</td>
-<td></td>
 </tr>
 </tbody>
 </table>
@@ -737865,7 +738016,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>completion.is_completed</code></td>
 <td>boolean</td>
-<td>Whether all required questions have been answered</td>
+<td></td>
 </tr>
 <tr>
 <td><code>completion.completion_percentage</code></td>
@@ -738166,6 +738317,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>questions.autofill_value</code></td>
 <td>string</td>
 <td>The requesting user's profile value the question's autofill source names, to suggest as the answer. Null when the question has no autofill source or an answer, or the value is empty.</td>
+</tr>
+<tr>
+<td><code>questions.hidden_from_applicant</code></td>
+<td>boolean</td>
+<td>Keep the question's answers from the applicant team, such as a confidential note to the call team in an evaluation form. On a section it applies to every question in it.</td>
 </tr>
 <tr>
 <td><code>questions.dependencies_info</code></td>
@@ -745924,59 +746080,48 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <th>Field</th>
 <th>Type</th>
-<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>detail</code></td>
 <td>string</td>
-<td></td>
 </tr>
 <tr>
 <td><code>completion</code></td>
 <td>object</td>
-<td></td>
 </tr>
 <tr>
 <td><code>completion.uuid</code></td>
 <td>string (uuid)</td>
-<td></td>
 </tr>
 <tr>
 <td><code>completion.is_completed</code></td>
 <td>boolean</td>
-<td>Whether all required questions have been answered</td>
 </tr>
 <tr>
 <td><code>completion.completion_percentage</code></td>
 <td>number (double)</td>
-<td></td>
 </tr>
 <tr>
 <td><code>completion.unanswered_required_questions</code></td>
 <td>array of anys</td>
-<td></td>
 </tr>
 <tr>
 <td><code>completion.checklist_name</code></td>
 <td>string</td>
-<td></td>
 </tr>
 <tr>
 <td><code>completion.checklist_description</code></td>
 <td>string</td>
-<td></td>
 </tr>
 <tr>
 <td><code>completion.created</code></td>
 <td>string (date-time)</td>
-<td></td>
 </tr>
 <tr>
 <td><code>completion.modified</code></td>
 <td>string (date-time)</td>
-<td></td>
 </tr>
 </tbody>
 </table>
@@ -748360,7 +748505,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>completion.is_completed</code></td>
 <td>boolean</td>
-<td>Whether all required questions have been answered</td>
+<td></td>
 </tr>
 <tr>
 <td><code>completion.completion_percentage</code></td>
@@ -749267,7 +749412,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>completion.is_completed</code></td>
 <td>boolean</td>
-<td>Whether all required questions have been answered</td>
+<td></td>
 </tr>
 <tr>
 <td><code>completion.completion_percentage</code></td>
@@ -821426,7 +821571,7 @@ is loaded.</p>
 <tr>
 <td><code>completion.is_completed</code></td>
 <td>boolean</td>
-<td>Whether all required questions have been answered</td>
+<td></td>
 </tr>
 <tr>
 <td><code>completion.completion_percentage</code></td>
@@ -821729,6 +821874,11 @@ is loaded.</p>
 <td>The requesting user's profile value the question's autofill source names, to suggest as the answer. Null when the question has no autofill source or an answer, or the value is empty.</td>
 </tr>
 <tr>
+<td><code>questions.hidden_from_applicant</code></td>
+<td>boolean</td>
+<td>Keep the question's answers from the applicant team, such as a confidential note to the call team in an evaluation form. On a section it applies to every question in it.</td>
+</tr>
+<tr>
 <td><code>questions.dependencies_info</code></td>
 <td>any</td>
 <td></td>
@@ -821842,49 +821992,40 @@ is loaded.</p>
 <tr>
 <th>Field</th>
 <th>Type</th>
-<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>uuid</code></td>
 <td>string (uuid)</td>
-<td></td>
 </tr>
 <tr>
 <td><code>is_completed</code></td>
 <td>boolean</td>
-<td>Whether all required questions have been answered</td>
 </tr>
 <tr>
 <td><code>completion_percentage</code></td>
 <td>number (double)</td>
-<td></td>
 </tr>
 <tr>
 <td><code>unanswered_required_questions</code></td>
 <td>array of anys</td>
-<td></td>
 </tr>
 <tr>
 <td><code>checklist_name</code></td>
 <td>string</td>
-<td></td>
 </tr>
 <tr>
 <td><code>checklist_description</code></td>
 <td>string</td>
-<td></td>
 </tr>
 <tr>
 <td><code>created</code></td>
 <td>string (date-time)</td>
-<td></td>
 </tr>
 <tr>
 <td><code>modified</code></td>
 <td>string (date-time)</td>
-<td></td>
 </tr>
 </tbody>
 </table>
@@ -822242,59 +822383,48 @@ is loaded.</p>
 <tr>
 <th>Field</th>
 <th>Type</th>
-<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>detail</code></td>
 <td>string</td>
-<td></td>
 </tr>
 <tr>
 <td><code>completion</code></td>
 <td>object</td>
-<td></td>
 </tr>
 <tr>
 <td><code>completion.uuid</code></td>
 <td>string (uuid)</td>
-<td></td>
 </tr>
 <tr>
 <td><code>completion.is_completed</code></td>
 <td>boolean</td>
-<td>Whether all required questions have been answered</td>
 </tr>
 <tr>
 <td><code>completion.completion_percentage</code></td>
 <td>number (double)</td>
-<td></td>
 </tr>
 <tr>
 <td><code>completion.unanswered_required_questions</code></td>
 <td>array of anys</td>
-<td></td>
 </tr>
 <tr>
 <td><code>completion.checklist_name</code></td>
 <td>string</td>
-<td></td>
 </tr>
 <tr>
 <td><code>completion.checklist_description</code></td>
 <td>string</td>
-<td></td>
 </tr>
 <tr>
 <td><code>completion.created</code></td>
 <td>string (date-time)</td>
-<td></td>
 </tr>
 <tr>
 <td><code>completion.modified</code></td>
 <td>string (date-time)</td>
-<td></td>
 </tr>
 </tbody>
 </table>
@@ -908958,7 +909088,7 @@ disabled on this viewset, and the change gets its own audit event.</p>
 <tr>
 <td><code>completion.is_completed</code></td>
 <td>boolean</td>
-<td>Whether all required questions have been answered</td>
+<td></td>
 </tr>
 <tr>
 <td><code>completion.completion_percentage</code></td>
@@ -909261,6 +909391,11 @@ disabled on this viewset, and the change gets its own audit event.</p>
 <td>The requesting user's profile value the question's autofill source names, to suggest as the answer. Null when the question has no autofill source or an answer, or the value is empty.</td>
 </tr>
 <tr>
+<td><code>questions.hidden_from_applicant</code></td>
+<td>boolean</td>
+<td>Keep the question's answers from the applicant team, such as a confidential note to the call team in an evaluation form. On a section it applies to every question in it.</td>
+</tr>
+<tr>
 <td><code>questions.dependencies_info</code></td>
 <td>any</td>
 <td></td>
@@ -909375,49 +909510,40 @@ disabled on this viewset, and the change gets its own audit event.</p>
 <tr>
 <th>Field</th>
 <th>Type</th>
-<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>uuid</code></td>
 <td>string (uuid)</td>
-<td></td>
 </tr>
 <tr>
 <td><code>is_completed</code></td>
 <td>boolean</td>
-<td>Whether all required questions have been answered</td>
 </tr>
 <tr>
 <td><code>completion_percentage</code></td>
 <td>number (double)</td>
-<td></td>
 </tr>
 <tr>
 <td><code>unanswered_required_questions</code></td>
 <td>array of anys</td>
-<td></td>
 </tr>
 <tr>
 <td><code>checklist_name</code></td>
 <td>string</td>
-<td></td>
 </tr>
 <tr>
 <td><code>checklist_description</code></td>
 <td>string</td>
-<td></td>
 </tr>
 <tr>
 <td><code>created</code></td>
 <td>string (date-time)</td>
-<td></td>
 </tr>
 <tr>
 <td><code>modified</code></td>
 <td>string (date-time)</td>
-<td></td>
 </tr>
 </tbody>
 </table>
@@ -910108,59 +910234,48 @@ disabled on this viewset, and the change gets its own audit event.</p>
 <tr>
 <th>Field</th>
 <th>Type</th>
-<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>detail</code></td>
 <td>string</td>
-<td></td>
 </tr>
 <tr>
 <td><code>completion</code></td>
 <td>object</td>
-<td></td>
 </tr>
 <tr>
 <td><code>completion.uuid</code></td>
 <td>string (uuid)</td>
-<td></td>
 </tr>
 <tr>
 <td><code>completion.is_completed</code></td>
 <td>boolean</td>
-<td>Whether all required questions have been answered</td>
 </tr>
 <tr>
 <td><code>completion.completion_percentage</code></td>
 <td>number (double)</td>
-<td></td>
 </tr>
 <tr>
 <td><code>completion.unanswered_required_questions</code></td>
 <td>array of anys</td>
-<td></td>
 </tr>
 <tr>
 <td><code>completion.checklist_name</code></td>
 <td>string</td>
-<td></td>
 </tr>
 <tr>
 <td><code>completion.checklist_description</code></td>
 <td>string</td>
-<td></td>
 </tr>
 <tr>
 <td><code>completion.created</code></td>
 <td>string (date-time)</td>
-<td></td>
 </tr>
 <tr>
 <td><code>completion.modified</code></td>
 <td>string (date-time)</td>
-<td></td>
 </tr>
 </tbody>
 </table>
