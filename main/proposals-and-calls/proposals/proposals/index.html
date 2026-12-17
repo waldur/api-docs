@@ -31011,7 +31011,7 @@
 </div>
 <hr />
 <h3 id="released-reports">Released reports</h3>
-<p>The reports of the proposal's steps released to the applicant, such as the consolidated report or final feedback. For the call team, and for the applicant team once released -- whatever the call says about showing reviews -- unless the decision is held for the round's publication.</p>
+<p>The reports of the proposal's steps released to the applicant, such as the consolidated report or final feedback. For the call team, and for the applicant team once released -- whatever the call says about showing reviews -- unless the decision is held for the round's publication. The report of a step shown at results publication reaches the applicant team only once the proposal's decision is released to them.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="25:7"><input checked="checked" id="__tabbed_25_1" name="__tabbed_25" type="radio" /><input id="__tabbed_25_2" name="__tabbed_25" type="radio" /><input id="__tabbed_25_3" name="__tabbed_25" type="radio" /><input id="__tabbed_25_4" name="__tabbed_25" type="radio" /><input id="__tabbed_25_5" name="__tabbed_25" type="radio" /><input id="__tabbed_25_6" name="__tabbed_25" type="radio" /><input id="__tabbed_25_7" name="__tabbed_25" type="radio" /><div class="tabbed-labels"><label for="__tabbed_25_1">HTTPie</label><label for="__tabbed_25_2">Python</label><label for="__tabbed_25_3">TypeScript</label><label for="__tabbed_25_4">Path Parameters</label><label for="__tabbed_25_5">Query Parameters</label><label for="__tabbed_25_6">Responses</label><label for="__tabbed_25_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -36378,6 +36378,11 @@
 <td></td>
 </tr>
 <tr>
+<td><code>applicant_visibility_timing</code></td>
+<td>any</td>
+<td>When the applicant learns how the step ended: on_completion, or at_results_publication -- until the proposal's decision is released, the applicant side reads the step as active, without outcome, completion or released report.</td>
+</tr>
+<tr>
 <td><code>duration_in_days</code></td>
 <td>integer</td>
 <td></td>
@@ -40831,6 +40836,11 @@
 <td></td>
 </tr>
 <tr>
+<td><code>applicant_visibility_timing</code></td>
+<td>any</td>
+<td>When the applicant learns how the step ended: on_completion, or at_results_publication -- until the proposal's decision is released, the applicant side reads the step as active, without outcome, completion or released report.</td>
+</tr>
+<tr>
 <td><code>duration_in_days</code></td>
 <td>integer</td>
 <td></td>
@@ -41492,6 +41502,11 @@
 <td><code>applicant_visible</code></td>
 <td>boolean</td>
 <td></td>
+</tr>
+<tr>
+<td><code>applicant_visibility_timing</code></td>
+<td>any</td>
+<td>When the applicant learns how the step ended: on_completion, or at_results_publication -- until the proposal's decision is released, the applicant side reads the step as active, without outcome, completion or released report.</td>
 </tr>
 <tr>
 <td><code>duration_in_days</code></td>

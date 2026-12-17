@@ -244384,6 +244384,14 @@ Requires staff permissions.</p>
 <td>integer</td>
 </tr>
 <tr>
+<td><code>SOFTWARE_CATALOG_PUSH_MAX_ENTRIES</code></td>
+<td>integer</td>
+</tr>
+<tr>
+<td><code>SOFTWARE_CATALOG_PUSH_MAX_CATALOGS</code></td>
+<td>integer</td>
+</tr>
+<tr>
 <td><code>SYSTEM_LOG_ENABLED</code></td>
 <td>boolean</td>
 </tr>
@@ -246438,6 +246446,16 @@ Requires staff permissions.</p>
 </tr>
 <tr>
 <td><code>SOFTWARE_CATALOG_RETENTION_DAYS</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
+<td><code>SOFTWARE_CATALOG_PUSH_MAX_ENTRIES</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
+<td><code>SOFTWARE_CATALOG_PUSH_MAX_CATALOGS</code></td>
 <td>integer</td>
 <td></td>
 </tr>
@@ -490391,6 +490409,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
+<td><code>software_catalogs.tracks_installation</code></td>
+<td>boolean</td>
+<td>Whether the offering records which versions of this catalog are installed. When disabled, every version counts as available.</td>
+</tr>
+<tr>
 <td><code>partitions</code></td>
 <td>array of objects</td>
 <td></td>
@@ -491712,6 +491735,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>software_catalogs.partition</code></td>
 <td>any</td>
 <td></td>
+</tr>
+<tr>
+<td><code>software_catalogs.tracks_installation</code></td>
+<td>boolean</td>
+<td>Whether the offering records which versions of this catalog are installed. When disabled, every version counts as available.</td>
 </tr>
 <tr>
 <td><code>partitions</code></td>
@@ -530607,6 +530635,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
+<td><code>software_catalogs.tracks_installation</code></td>
+<td>boolean</td>
+<td>Whether the offering records which versions of this catalog are installed. When disabled, every version counts as available.</td>
+</tr>
+<tr>
 <td><code>partitions</code></td>
 <td>array of objects</td>
 <td></td>
@@ -531989,6 +532022,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>software_catalogs.partition</code></td>
 <td>any</td>
 <td></td>
+</tr>
+<tr>
+<td><code>software_catalogs.tracks_installation</code></td>
+<td>boolean</td>
+<td>Whether the offering records which versions of this catalog are installed. When disabled, every version counts as available.</td>
 </tr>
 <tr>
 <td><code>partitions</code></td>
@@ -557457,6 +557495,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 </tr>
 <tr>
 <td style="text-align: left;"><span class="http-badge http-post">POST</span></td>
+<td style="text-align: left;"><code>/api/marketplace-provider-offerings/{uuid}/set_software_availability/</code></td>
+<td style="text-align: left;"><a href="#marketplace-provider-api-provider-offerings-record-which-software-versions-are-installed">Record which software versions are installed</a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="http-badge http-post">POST</span></td>
 <td style="text-align: left;"><code>/api/marketplace-provider-offerings/{uuid}/switch_billing_mode/</code></td>
 <td style="text-align: left;"><a href="#marketplace-provider-api-provider-offerings-switch-billing-mode-for-builtin-components">Switch billing mode for builtin components</a></td>
 </tr>
@@ -557973,6 +558016,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>software_catalogs.partition</code></td>
 <td>any</td>
 <td></td>
+</tr>
+<tr>
+<td><code>software_catalogs.tracks_installation</code></td>
+<td>boolean</td>
+<td>Whether the offering records which versions of this catalog are installed. When disabled, every version counts as available.</td>
 </tr>
 <tr>
 <td><code>partitions</code></td>
@@ -559332,6 +559380,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>software_catalogs.partition</code></td>
 <td>any</td>
 <td></td>
+</tr>
+<tr>
+<td><code>software_catalogs.tracks_installation</code></td>
+<td>boolean</td>
+<td>Whether the offering records which versions of this catalog are installed. When disabled, every version counts as available.</td>
 </tr>
 <tr>
 <td><code>partitions</code></td>
@@ -561039,6 +561092,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Include this offering in outbound SCIM user entitlement sync. Login hosts are read from scim_login_nodes. When unset or false, this offering is not pushed to the remote SCIM service even if SCIM_MEMBERSHIP_SYNC_ENABLED is on.</td>
 </tr>
 <tr>
+<td><code>plugin_options.software_requests_enabled</code></td>
+<td>boolean</td>
+<td></td>
+<td>Let signed-in users request installation of software from the offering's Software tab. Off when unset.</td>
+</tr>
+<tr>
 <td><code>plugin_options.scim_login_nodes</code></td>
 <td>array of strings</td>
 <td></td>
@@ -562049,6 +562108,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>software_catalogs.partition</code></td>
 <td>any</td>
 <td></td>
+</tr>
+<tr>
+<td><code>software_catalogs.tracks_installation</code></td>
+<td>boolean</td>
+<td>Whether the offering records which versions of this catalog are installed. When disabled, every version counts as available.</td>
 </tr>
 <tr>
 <td><code>partitions</code></td>
@@ -569756,6 +569820,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 <td></td>
 </tr>
+<tr>
+<td><code>tracks_installation</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether the offering records which versions of this catalog are installed. When disabled, every version counts as available.</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -569779,7 +569849,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 </table>
 </div>
 <div class="tabbed-block">
-<p>Requires <code>OFFERING.UPDATE</code> on the object, its customer or its customer's service provider.</p>
+<p>All of:</p>
+<ul>
+<li>Requires <code>OFFERING.UPDATE</code> on the object, its customer or its customer's service provider.</li>
+<li>A pushed catalog only to an offering of the organization that owns it, unless staff.</li>
+</ul>
 <p>A request acting as staff always meets the permission and role requirements.</p>
 </div>
 </div>
@@ -570055,6 +570129,10 @@ PUT /api/user-invitations/{uuid}/  </p>
 </div>
 <div class="tabbed-block">
 <p><strong><code>204</code></strong> - No response body</p>
+<hr />
+<p><strong><code>404</code></strong> - Software catalog association not found.</p>
+<hr />
+<p><strong><code>409</code></strong> - The association moved to another catalog during the call; retry.</p>
 </div>
 <div class="tabbed-block">
 <p>Requires <code>OFFERING.UPDATE</code> on the object, its customer or its customer's service provider.</p>
@@ -570495,7 +570573,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 </div>
 <hr />
 <h3 id="marketplace-provider-api-provider-offerings-update-software-catalog-configuration">Update software catalog configuration</h3>
-<p>Updates the configuration of a software catalog associated with an offering, such as enabled architectures or partition.</p>
+<p>Updates the configuration of a software catalog associated with an offering, such as enabled architectures or partition. Switching tracks_installation off deletes the link's installation state.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="33:7"><input checked="checked" id="marketplace-provider-api-provider-offerings-__tabbed_33_1" name="marketplace-provider-api-provider-offerings-__tabbed_33" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_33_2" name="marketplace-provider-api-provider-offerings-__tabbed_33" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_33_3" name="marketplace-provider-api-provider-offerings-__tabbed_33" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_33_4" name="marketplace-provider-api-provider-offerings-__tabbed_33" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_33_5" name="marketplace-provider-api-provider-offerings-__tabbed_33" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_33_6" name="marketplace-provider-api-provider-offerings-__tabbed_33" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_33_7" name="marketplace-provider-api-provider-offerings-__tabbed_33" type="radio" /><div class="tabbed-labels"><label for="marketplace-provider-api-provider-offerings-__tabbed_33_1">HTTPie</label><label for="marketplace-provider-api-provider-offerings-__tabbed_33_2">Python</label><label for="marketplace-provider-api-provider-offerings-__tabbed_33_3">TypeScript</label><label for="marketplace-provider-api-provider-offerings-__tabbed_33_4">Path Parameters</label><label for="marketplace-provider-api-provider-offerings-__tabbed_33_5">Request Body</label><label for="marketplace-provider-api-provider-offerings-__tabbed_33_6">Responses</label><label for="marketplace-provider-api-provider-offerings-__tabbed_33_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -570633,6 +570711,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 <td></td>
 </tr>
+<tr>
+<td><code>tracks_installation</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether the offering records which versions of this catalog are installed. When disabled, every version counts as available.</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -570707,11 +570791,24 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>string</td>
 <td></td>
 </tr>
+<tr>
+<td><code>tracks_installation</code></td>
+<td>boolean</td>
+<td>Whether the offering records which versions of this catalog are installed. When disabled, every version counts as available.</td>
+</tr>
 </tbody>
 </table>
+<hr />
+<p><strong><code>404</code></strong> - Software catalog association not found.</p>
+<hr />
+<p><strong><code>409</code></strong> - The association moved to another catalog during the call; retry.</p>
 </div>
 <div class="tabbed-block">
-<p>Requires <code>OFFERING.UPDATE</code> on the object, its customer or its customer's service provider.</p>
+<p>All of:</p>
+<ul>
+<li>Requires <code>OFFERING.UPDATE</code> on the object, its customer or its customer's service provider.</li>
+<li>A pushed catalog only to an offering of the organization that owns it, unless staff.</li>
+</ul>
 <p>A request acting as staff always meets the permission and role requirements.</p>
 </div>
 </div>
@@ -571889,6 +571986,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>software_catalogs.partition</code></td>
 <td>any</td>
 <td></td>
+</tr>
+<tr>
+<td><code>software_catalogs.tracks_installation</code></td>
+<td>boolean</td>
+<td>Whether the offering records which versions of this catalog are installed. When disabled, every version counts as available.</td>
 </tr>
 <tr>
 <td><code>partitions</code></td>
@@ -574143,6 +574245,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>boolean</td>
 <td></td>
 <td>Include this offering in outbound SCIM user entitlement sync. Login hosts are read from scim_login_nodes. When unset or false, this offering is not pushed to the remote SCIM service even if SCIM_MEMBERSHIP_SYNC_ENABLED is on.</td>
+</tr>
+<tr>
+<td><code>plugin_options.software_requests_enabled</code></td>
+<td>boolean</td>
+<td></td>
+<td>Let signed-in users request installation of software from the offering's Software tab. Off when unset.</td>
 </tr>
 <tr>
 <td><code>plugin_options.scim_login_nodes</code></td>
@@ -587778,9 +587886,253 @@ PUT /api/user-invitations/{uuid}/  </p>
 </div>
 </div>
 <hr />
+<h3 id="marketplace-provider-api-provider-offerings-record-which-software-versions-are-installed">Record which software versions are installed</h3>
+<p>Marks versions of a catalog linked to the offering as installed or not installed. The link must track installation, or the call must switch tracking on with tracks_installation, which it does in the same transaction. Items name a version by package and version, or by Lmod module name; both match module_version first, then version. With sync, versions absent from the items become not installed. Items that match no version are returned in unmatched rather than rejected.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="97:7"><input checked="checked" id="marketplace-provider-api-provider-offerings-__tabbed_97_1" name="marketplace-provider-api-provider-offerings-__tabbed_97" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_97_2" name="marketplace-provider-api-provider-offerings-__tabbed_97" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_97_3" name="marketplace-provider-api-provider-offerings-__tabbed_97" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_97_4" name="marketplace-provider-api-provider-offerings-__tabbed_97" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_97_5" name="marketplace-provider-api-provider-offerings-__tabbed_97" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_97_6" name="marketplace-provider-api-provider-offerings-__tabbed_97" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_97_7" name="marketplace-provider-api-provider-offerings-__tabbed_97" type="radio" /><div class="tabbed-labels"><label for="marketplace-provider-api-provider-offerings-__tabbed_97_1">HTTPie</label><label for="marketplace-provider-api-provider-offerings-__tabbed_97_2">Python</label><label for="marketplace-provider-api-provider-offerings-__tabbed_97_3">TypeScript</label><label for="marketplace-provider-api-provider-offerings-__tabbed_97_4">Path Parameters</label><label for="marketplace-provider-api-provider-offerings-__tabbed_97_5">Request Body (required)</label><label for="marketplace-provider-api-provider-offerings-__tabbed_97_6">Responses</label><label for="marketplace-provider-api-provider-offerings-__tabbed_97_7">Authorization</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code>http<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>POST<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>https://api.example.com/api/marketplace-provider-offerings/a1b2c3d4-e5f6-7890-abcd-ef1234567890/set_software_availability/<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>Authorization:<span class="s2">&quot;Token YOUR_API_TOKEN&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nv">offering_catalog_uuid</span><span class="o">=</span><span class="s2">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>items:<span class="o">=</span><span class="s1">&#39;[]&#39;</span>
+</code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.client</span><span class="w"> </span><span class="kn">import</span> <span class="n">AuthenticatedClient</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.models.set_software_availability_request</span><span class="w"> </span><span class="kn">import</span> <span class="n">SetSoftwareAvailabilityRequest</span> <span class="c1"># (1)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.api.marketplace_provider_offerings</span><span class="w"> </span><span class="kn">import</span> <span class="n">marketplace_provider_offerings_set_software_availability</span> <span class="c1"># (2)</span>
+
+<span class="n">client</span> <span class="o">=</span> <span class="n">AuthenticatedClient</span><span class="p">(</span>
+    <span class="n">base_url</span><span class="o">=</span><span class="s2">&quot;https://api.example.com&quot;</span><span class="p">,</span> <span class="n">token</span><span class="o">=</span><span class="s2">&quot;YOUR_API_TOKEN&quot;</span>
+<span class="p">)</span>
+
+<span class="n">body_data</span> <span class="o">=</span> <span class="n">SetSoftwareAvailabilityRequest</span><span class="p">(</span>
+    <span class="n">offering_catalog_uuid</span><span class="o">=</span><span class="s2">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span><span class="p">,</span>
+    <span class="n">items</span><span class="o">=</span><span class="p">[]</span>
+<span class="p">)</span>
+<span class="n">response</span> <span class="o">=</span> <span class="n">marketplace_provider_offerings_set_software_availability</span><span class="o">.</span><span class="n">sync</span><span class="p">(</span>
+    <span class="n">uuid</span><span class="o">=</span><span class="s2">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span><span class="p">,</span>
+    <span class="n">client</span><span class="o">=</span><span class="n">client</span><span class="p">,</span>
+    <span class="n">body</span><span class="o">=</span><span class="n">body_data</span>
+<span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">response</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<ol>
+<li><strong>Model Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/models/set_software_availability_request.py"><code>SetSoftwareAvailabilityRequest</code></a></li>
+<li><strong>API Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/api/marketplace_provider_offerings/marketplace_provider_offerings_set_software_availability.py"><code>marketplace_provider_offerings_set_software_availability</code></a></li>
+</ol>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">marketplaceProviderOfferingsSetSoftwareAvailability</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">&#39;waldur-js-client&#39;</span><span class="p">;</span>
+
+<span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">response</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">marketplaceProviderOfferingsSetSoftwareAvailability</span><span class="p">({</span>
+<span class="w">  </span><span class="nx">auth</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Token YOUR_API_TOKEN&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">path</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="s2">&quot;uuid&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nx">body</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="s2">&quot;offering_catalog_uuid&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">&quot;items&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">});</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Success:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">response</span><span class="p">);</span>
+<span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s1">&#39;Error:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">error</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>uuid</code></td>
+<td>string (uuid)</td>
+<td>✓</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tabbed-block">
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>offering_catalog_uuid</code></td>
+<td>string (uuid)</td>
+<td>✓</td>
+<td>UUID of the offering's catalog link</td>
+</tr>
+<tr>
+<td><code>sync</code></td>
+<td>boolean</td>
+<td></td>
+<td>Mark versions of the catalog absent from items as not installed.<br><em>Constraints: default: <code>False</code></em></td>
+</tr>
+<tr>
+<td><code>tracks_installation</code></td>
+<td>boolean</td>
+<td></td>
+<td>Switch installation tracking on for the link, in the same transaction, before recording the items.<br><em>Constraints: default: <code>False</code></em></td>
+</tr>
+<tr>
+<td><code>items</code></td>
+<td>array of objects</td>
+<td>✓</td>
+<td></td>
+</tr>
+<tr>
+<td><code>items.package</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>items.version</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>items.module</code></td>
+<td>string</td>
+<td></td>
+<td>Lmod module name, such as GROMACS/2024.1-foss-2023b</td>
+</tr>
+<tr>
+<td><code>items.installed</code></td>
+<td>boolean</td>
+<td>✓</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tabbed-block">
+<p><strong><code>200</code></strong> - </p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>installed</code></td>
+<td>integer</td>
+<td>Number of versions marked installed</td>
+</tr>
+<tr>
+<td><code>not_installed</code></td>
+<td>integer</td>
+<td>Number of versions marked not installed, including by sync</td>
+</tr>
+<tr>
+<td><code>unmatched</code></td>
+<td>array of objects</td>
+<td>Items that name no version of the catalog</td>
+</tr>
+<tr>
+<td><code>unmatched.package</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>unmatched.version</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>unmatched.module</code></td>
+<td>string</td>
+<td>Lmod module name, such as GROMACS/2024.1-foss-2023b</td>
+</tr>
+<tr>
+<td><code>unmatched.installed</code></td>
+<td>boolean</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><strong><code>400</code></strong> - Invalid items, or the link does not track installation and the call does not switch tracking on.</p>
+<hr />
+<p><strong><code>404</code></strong> - Software catalog association not found.</p>
+<hr />
+<p><strong><code>409</code></strong> - The association moved to another catalog during the call; retry.</p>
+</div>
+<div class="tabbed-block">
+<p>Any of:</p>
+<ul>
+<li>Requires <code>OFFERING.UPDATE</code> on the object, its customer or its customer's service provider.</li>
+<li>Requires <code>SOFTWARE_CATALOG.PUSH</code> on the object, its customer or its customer's service provider.</li>
+</ul>
+<p>A request acting as staff always meets the permission and role requirements.</p>
+</div>
+</div>
+</div>
+<hr />
 <h3 id="marketplace-provider-api-provider-offerings-switch-billing-mode-for-builtin-components">Switch billing mode for builtin components</h3>
 <p>Switches all builtin components between monthly (LIMIT), prepaid (ONE_TIME + is_prepaid), and usage-based billing modes. Works for any offering type that has registered builtin components.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="97:7"><input checked="checked" id="marketplace-provider-api-provider-offerings-__tabbed_97_1" name="marketplace-provider-api-provider-offerings-__tabbed_97" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_97_2" name="marketplace-provider-api-provider-offerings-__tabbed_97" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_97_3" name="marketplace-provider-api-provider-offerings-__tabbed_97" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_97_4" name="marketplace-provider-api-provider-offerings-__tabbed_97" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_97_5" name="marketplace-provider-api-provider-offerings-__tabbed_97" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_97_6" name="marketplace-provider-api-provider-offerings-__tabbed_97" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_97_7" name="marketplace-provider-api-provider-offerings-__tabbed_97" type="radio" /><div class="tabbed-labels"><label for="marketplace-provider-api-provider-offerings-__tabbed_97_1">HTTPie</label><label for="marketplace-provider-api-provider-offerings-__tabbed_97_2">Python</label><label for="marketplace-provider-api-provider-offerings-__tabbed_97_3">TypeScript</label><label for="marketplace-provider-api-provider-offerings-__tabbed_97_4">Path Parameters</label><label for="marketplace-provider-api-provider-offerings-__tabbed_97_5">Request Body (required)</label><label for="marketplace-provider-api-provider-offerings-__tabbed_97_6">Responses</label><label for="marketplace-provider-api-provider-offerings-__tabbed_97_7">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="98:7"><input checked="checked" id="marketplace-provider-api-provider-offerings-__tabbed_98_1" name="marketplace-provider-api-provider-offerings-__tabbed_98" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_98_2" name="marketplace-provider-api-provider-offerings-__tabbed_98" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_98_3" name="marketplace-provider-api-provider-offerings-__tabbed_98" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_98_4" name="marketplace-provider-api-provider-offerings-__tabbed_98" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_98_5" name="marketplace-provider-api-provider-offerings-__tabbed_98" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_98_6" name="marketplace-provider-api-provider-offerings-__tabbed_98" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_98_7" name="marketplace-provider-api-provider-offerings-__tabbed_98" type="radio" /><div class="tabbed-labels"><label for="marketplace-provider-api-provider-offerings-__tabbed_98_1">HTTPie</label><label for="marketplace-provider-api-provider-offerings-__tabbed_98_2">Python</label><label for="marketplace-provider-api-provider-offerings-__tabbed_98_3">TypeScript</label><label for="marketplace-provider-api-provider-offerings-__tabbed_98_4">Path Parameters</label><label for="marketplace-provider-api-provider-offerings-__tabbed_98_5">Request Body (required)</label><label for="marketplace-provider-api-provider-offerings-__tabbed_98_6">Responses</label><label for="marketplace-provider-api-provider-offerings-__tabbed_98_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -587920,7 +588272,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 <hr />
 <h3 id="marketplace-provider-api-provider-offerings-update-offering-backend_id-rules">Update offering backend_id rules</h3>
 <p>Configure validation rules for resource backend_id: format regex and uniqueness scope.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="98:7"><input checked="checked" id="marketplace-provider-api-provider-offerings-__tabbed_98_1" name="marketplace-provider-api-provider-offerings-__tabbed_98" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_98_2" name="marketplace-provider-api-provider-offerings-__tabbed_98" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_98_3" name="marketplace-provider-api-provider-offerings-__tabbed_98" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_98_4" name="marketplace-provider-api-provider-offerings-__tabbed_98" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_98_5" name="marketplace-provider-api-provider-offerings-__tabbed_98" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_98_6" name="marketplace-provider-api-provider-offerings-__tabbed_98" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_98_7" name="marketplace-provider-api-provider-offerings-__tabbed_98" type="radio" /><div class="tabbed-labels"><label for="marketplace-provider-api-provider-offerings-__tabbed_98_1">HTTPie</label><label for="marketplace-provider-api-provider-offerings-__tabbed_98_2">Python</label><label for="marketplace-provider-api-provider-offerings-__tabbed_98_3">TypeScript</label><label for="marketplace-provider-api-provider-offerings-__tabbed_98_4">Path Parameters</label><label for="marketplace-provider-api-provider-offerings-__tabbed_98_5">Request Body</label><label for="marketplace-provider-api-provider-offerings-__tabbed_98_6">Responses</label><label for="marketplace-provider-api-provider-offerings-__tabbed_98_7">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="99:7"><input checked="checked" id="marketplace-provider-api-provider-offerings-__tabbed_99_1" name="marketplace-provider-api-provider-offerings-__tabbed_99" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_99_2" name="marketplace-provider-api-provider-offerings-__tabbed_99" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_99_3" name="marketplace-provider-api-provider-offerings-__tabbed_99" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_99_4" name="marketplace-provider-api-provider-offerings-__tabbed_99" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_99_5" name="marketplace-provider-api-provider-offerings-__tabbed_99" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_99_6" name="marketplace-provider-api-provider-offerings-__tabbed_99" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_99_7" name="marketplace-provider-api-provider-offerings-__tabbed_99" type="radio" /><div class="tabbed-labels"><label for="marketplace-provider-api-provider-offerings-__tabbed_99_1">HTTPie</label><label for="marketplace-provider-api-provider-offerings-__tabbed_99_2">Python</label><label for="marketplace-provider-api-provider-offerings-__tabbed_99_3">TypeScript</label><label for="marketplace-provider-api-provider-offerings-__tabbed_99_4">Path Parameters</label><label for="marketplace-provider-api-provider-offerings-__tabbed_99_5">Request Body</label><label for="marketplace-provider-api-provider-offerings-__tabbed_99_6">Responses</label><label for="marketplace-provider-api-provider-offerings-__tabbed_99_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -588048,7 +588400,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 <hr />
 <h3 id="marketplace-provider-api-provider-offerings-update-an-access-endpoint-of-an-offering">Update an access endpoint of an offering</h3>
 <p>Updates the name and/or URL of an existing access endpoint of an offering, identified by its UUID.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="99:7"><input checked="checked" id="marketplace-provider-api-provider-offerings-__tabbed_99_1" name="marketplace-provider-api-provider-offerings-__tabbed_99" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_99_2" name="marketplace-provider-api-provider-offerings-__tabbed_99" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_99_3" name="marketplace-provider-api-provider-offerings-__tabbed_99" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_99_4" name="marketplace-provider-api-provider-offerings-__tabbed_99" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_99_5" name="marketplace-provider-api-provider-offerings-__tabbed_99" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_99_6" name="marketplace-provider-api-provider-offerings-__tabbed_99" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_99_7" name="marketplace-provider-api-provider-offerings-__tabbed_99" type="radio" /><div class="tabbed-labels"><label for="marketplace-provider-api-provider-offerings-__tabbed_99_1">HTTPie</label><label for="marketplace-provider-api-provider-offerings-__tabbed_99_2">Python</label><label for="marketplace-provider-api-provider-offerings-__tabbed_99_3">TypeScript</label><label for="marketplace-provider-api-provider-offerings-__tabbed_99_4">Path Parameters</label><label for="marketplace-provider-api-provider-offerings-__tabbed_99_5">Request Body (required)</label><label for="marketplace-provider-api-provider-offerings-__tabbed_99_6">Responses</label><label for="marketplace-provider-api-provider-offerings-__tabbed_99_7">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="100:7"><input checked="checked" id="marketplace-provider-api-provider-offerings-__tabbed_100_1" name="marketplace-provider-api-provider-offerings-__tabbed_100" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_100_2" name="marketplace-provider-api-provider-offerings-__tabbed_100" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_100_3" name="marketplace-provider-api-provider-offerings-__tabbed_100" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_100_4" name="marketplace-provider-api-provider-offerings-__tabbed_100" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_100_5" name="marketplace-provider-api-provider-offerings-__tabbed_100" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_100_6" name="marketplace-provider-api-provider-offerings-__tabbed_100" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_100_7" name="marketplace-provider-api-provider-offerings-__tabbed_100" type="radio" /><div class="tabbed-labels"><label for="marketplace-provider-api-provider-offerings-__tabbed_100_1">HTTPie</label><label for="marketplace-provider-api-provider-offerings-__tabbed_100_2">Python</label><label for="marketplace-provider-api-provider-offerings-__tabbed_100_3">TypeScript</label><label for="marketplace-provider-api-provider-offerings-__tabbed_100_4">Path Parameters</label><label for="marketplace-provider-api-provider-offerings-__tabbed_100_5">Request Body (required)</label><label for="marketplace-provider-api-provider-offerings-__tabbed_100_6">Responses</label><label for="marketplace-provider-api-provider-offerings-__tabbed_100_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -588226,7 +588578,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 <hr />
 <h3 id="marketplace-provider-api-provider-offerings-update-tags-for-offering">Update tags for offering</h3>
 <p>Sets the list of tags for this offering.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="100:7"><input checked="checked" id="marketplace-provider-api-provider-offerings-__tabbed_100_1" name="marketplace-provider-api-provider-offerings-__tabbed_100" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_100_2" name="marketplace-provider-api-provider-offerings-__tabbed_100" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_100_3" name="marketplace-provider-api-provider-offerings-__tabbed_100" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_100_4" name="marketplace-provider-api-provider-offerings-__tabbed_100" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_100_5" name="marketplace-provider-api-provider-offerings-__tabbed_100" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_100_6" name="marketplace-provider-api-provider-offerings-__tabbed_100" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_100_7" name="marketplace-provider-api-provider-offerings-__tabbed_100" type="radio" /><div class="tabbed-labels"><label for="marketplace-provider-api-provider-offerings-__tabbed_100_1">HTTPie</label><label for="marketplace-provider-api-provider-offerings-__tabbed_100_2">Python</label><label for="marketplace-provider-api-provider-offerings-__tabbed_100_3">TypeScript</label><label for="marketplace-provider-api-provider-offerings-__tabbed_100_4">Path Parameters</label><label for="marketplace-provider-api-provider-offerings-__tabbed_100_5">Request Body</label><label for="marketplace-provider-api-provider-offerings-__tabbed_100_6">Responses</label><label for="marketplace-provider-api-provider-offerings-__tabbed_100_7">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="101:7"><input checked="checked" id="marketplace-provider-api-provider-offerings-__tabbed_101_1" name="marketplace-provider-api-provider-offerings-__tabbed_101" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_101_2" name="marketplace-provider-api-provider-offerings-__tabbed_101" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_101_3" name="marketplace-provider-api-provider-offerings-__tabbed_101" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_101_4" name="marketplace-provider-api-provider-offerings-__tabbed_101" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_101_5" name="marketplace-provider-api-provider-offerings-__tabbed_101" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_101_6" name="marketplace-provider-api-provider-offerings-__tabbed_101" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_101_7" name="marketplace-provider-api-provider-offerings-__tabbed_101" type="radio" /><div class="tabbed-labels"><label for="marketplace-provider-api-provider-offerings-__tabbed_101_1">HTTPie</label><label for="marketplace-provider-api-provider-offerings-__tabbed_101_2">Python</label><label for="marketplace-provider-api-provider-offerings-__tabbed_101_3">TypeScript</label><label for="marketplace-provider-api-provider-offerings-__tabbed_101_4">Path Parameters</label><label for="marketplace-provider-api-provider-offerings-__tabbed_101_5">Request Body</label><label for="marketplace-provider-api-provider-offerings-__tabbed_101_6">Responses</label><label for="marketplace-provider-api-provider-offerings-__tabbed_101_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -588352,7 +588704,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 <hr />
 <h3 id="marketplace-provider-api-provider-offerings-swap-offering-type">Swap offering type</h3>
 <p>Changes the offering's <code>type</code> between Marketplace.Basic and the site-agent type (Marketplace.SiteAgent; the legacy name Marketplace.Slurm is accepted). Both plugins share the same data shape (the site-agent processors inherit from Basic and only delegate the send paths to the external agent), so the swap is safe in either direction. Refused if the offering's current type is not in the swappable set.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="101:7"><input checked="checked" id="marketplace-provider-api-provider-offerings-__tabbed_101_1" name="marketplace-provider-api-provider-offerings-__tabbed_101" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_101_2" name="marketplace-provider-api-provider-offerings-__tabbed_101" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_101_3" name="marketplace-provider-api-provider-offerings-__tabbed_101" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_101_4" name="marketplace-provider-api-provider-offerings-__tabbed_101" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_101_5" name="marketplace-provider-api-provider-offerings-__tabbed_101" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_101_6" name="marketplace-provider-api-provider-offerings-__tabbed_101" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_101_7" name="marketplace-provider-api-provider-offerings-__tabbed_101" type="radio" /><div class="tabbed-labels"><label for="marketplace-provider-api-provider-offerings-__tabbed_101_1">HTTPie</label><label for="marketplace-provider-api-provider-offerings-__tabbed_101_2">Python</label><label for="marketplace-provider-api-provider-offerings-__tabbed_101_3">TypeScript</label><label for="marketplace-provider-api-provider-offerings-__tabbed_101_4">Path Parameters</label><label for="marketplace-provider-api-provider-offerings-__tabbed_101_5">Request Body (required)</label><label for="marketplace-provider-api-provider-offerings-__tabbed_101_6">Responses</label><label for="marketplace-provider-api-provider-offerings-__tabbed_101_7">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="102:7"><input checked="checked" id="marketplace-provider-api-provider-offerings-__tabbed_102_1" name="marketplace-provider-api-provider-offerings-__tabbed_102" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_102_2" name="marketplace-provider-api-provider-offerings-__tabbed_102" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_102_3" name="marketplace-provider-api-provider-offerings-__tabbed_102" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_102_4" name="marketplace-provider-api-provider-offerings-__tabbed_102" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_102_5" name="marketplace-provider-api-provider-offerings-__tabbed_102" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_102_6" name="marketplace-provider-api-provider-offerings-__tabbed_102" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_102_7" name="marketplace-provider-api-provider-offerings-__tabbed_102" type="radio" /><div class="tabbed-labels"><label for="marketplace-provider-api-provider-offerings-__tabbed_102_1">HTTPie</label><label for="marketplace-provider-api-provider-offerings-__tabbed_102_2">Python</label><label for="marketplace-provider-api-provider-offerings-__tabbed_102_3">TypeScript</label><label for="marketplace-provider-api-provider-offerings-__tabbed_102_4">Path Parameters</label><label for="marketplace-provider-api-provider-offerings-__tabbed_102_5">Request Body (required)</label><label for="marketplace-provider-api-provider-offerings-__tabbed_102_6">Responses</label><label for="marketplace-provider-api-provider-offerings-__tabbed_102_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -588494,7 +588846,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 <hr />
 <h3 id="marketplace-provider-api-provider-offerings-upload-markdown-image">Upload markdown image</h3>
 <p>Uploads an image for embedding in offering markdown descriptions. Requires the ENABLE_MARKDOWN_IMAGE_UPLOAD setting.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="102:7"><input checked="checked" id="marketplace-provider-api-provider-offerings-__tabbed_102_1" name="marketplace-provider-api-provider-offerings-__tabbed_102" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_102_2" name="marketplace-provider-api-provider-offerings-__tabbed_102" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_102_3" name="marketplace-provider-api-provider-offerings-__tabbed_102" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_102_4" name="marketplace-provider-api-provider-offerings-__tabbed_102" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_102_5" name="marketplace-provider-api-provider-offerings-__tabbed_102" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_102_6" name="marketplace-provider-api-provider-offerings-__tabbed_102" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_102_7" name="marketplace-provider-api-provider-offerings-__tabbed_102" type="radio" /><div class="tabbed-labels"><label for="marketplace-provider-api-provider-offerings-__tabbed_102_1">HTTPie</label><label for="marketplace-provider-api-provider-offerings-__tabbed_102_2">Python</label><label for="marketplace-provider-api-provider-offerings-__tabbed_102_3">TypeScript</label><label for="marketplace-provider-api-provider-offerings-__tabbed_102_4">Path Parameters</label><label for="marketplace-provider-api-provider-offerings-__tabbed_102_5">Request Body (required)</label><label for="marketplace-provider-api-provider-offerings-__tabbed_102_6">Responses</label><label for="marketplace-provider-api-provider-offerings-__tabbed_102_7">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="103:7"><input checked="checked" id="marketplace-provider-api-provider-offerings-__tabbed_103_1" name="marketplace-provider-api-provider-offerings-__tabbed_103" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_103_2" name="marketplace-provider-api-provider-offerings-__tabbed_103" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_103_3" name="marketplace-provider-api-provider-offerings-__tabbed_103" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_103_4" name="marketplace-provider-api-provider-offerings-__tabbed_103" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_103_5" name="marketplace-provider-api-provider-offerings-__tabbed_103" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_103_6" name="marketplace-provider-api-provider-offerings-__tabbed_103" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_103_7" name="marketplace-provider-api-provider-offerings-__tabbed_103" type="radio" /><div class="tabbed-labels"><label for="marketplace-provider-api-provider-offerings-__tabbed_103_1">HTTPie</label><label for="marketplace-provider-api-provider-offerings-__tabbed_103_2">Python</label><label for="marketplace-provider-api-provider-offerings-__tabbed_103_3">TypeScript</label><label for="marketplace-provider-api-provider-offerings-__tabbed_103_4">Path Parameters</label><label for="marketplace-provider-api-provider-offerings-__tabbed_103_5">Request Body (required)</label><label for="marketplace-provider-api-provider-offerings-__tabbed_103_6">Responses</label><label for="marketplace-provider-api-provider-offerings-__tabbed_103_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -588652,7 +589004,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 <hr />
 <h3 id="marketplace-provider-api-provider-offerings-update-a-qos-profile-of-an-offering">Update a QoS profile of an offering</h3>
 <p>Updates an existing Quality of Service profile of an offering.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="103:7"><input checked="checked" id="marketplace-provider-api-provider-offerings-__tabbed_103_1" name="marketplace-provider-api-provider-offerings-__tabbed_103" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_103_2" name="marketplace-provider-api-provider-offerings-__tabbed_103" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_103_3" name="marketplace-provider-api-provider-offerings-__tabbed_103" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_103_4" name="marketplace-provider-api-provider-offerings-__tabbed_103" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_103_5" name="marketplace-provider-api-provider-offerings-__tabbed_103" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_103_6" name="marketplace-provider-api-provider-offerings-__tabbed_103" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_103_7" name="marketplace-provider-api-provider-offerings-__tabbed_103" type="radio" /><div class="tabbed-labels"><label for="marketplace-provider-api-provider-offerings-__tabbed_103_1">HTTPie</label><label for="marketplace-provider-api-provider-offerings-__tabbed_103_2">Python</label><label for="marketplace-provider-api-provider-offerings-__tabbed_103_3">TypeScript</label><label for="marketplace-provider-api-provider-offerings-__tabbed_103_4">Path Parameters</label><label for="marketplace-provider-api-provider-offerings-__tabbed_103_5">Request Body</label><label for="marketplace-provider-api-provider-offerings-__tabbed_103_6">Responses</label><label for="marketplace-provider-api-provider-offerings-__tabbed_103_7">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="104:7"><input checked="checked" id="marketplace-provider-api-provider-offerings-__tabbed_104_1" name="marketplace-provider-api-provider-offerings-__tabbed_104" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_104_2" name="marketplace-provider-api-provider-offerings-__tabbed_104" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_104_3" name="marketplace-provider-api-provider-offerings-__tabbed_104" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_104_4" name="marketplace-provider-api-provider-offerings-__tabbed_104" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_104_5" name="marketplace-provider-api-provider-offerings-__tabbed_104" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_104_6" name="marketplace-provider-api-provider-offerings-__tabbed_104" type="radio" /><input id="marketplace-provider-api-provider-offerings-__tabbed_104_7" name="marketplace-provider-api-provider-offerings-__tabbed_104" type="radio" /><div class="tabbed-labels"><label for="marketplace-provider-api-provider-offerings-__tabbed_104_1">HTTPie</label><label for="marketplace-provider-api-provider-offerings-__tabbed_104_2">Python</label><label for="marketplace-provider-api-provider-offerings-__tabbed_104_3">TypeScript</label><label for="marketplace-provider-api-provider-offerings-__tabbed_104_4">Path Parameters</label><label for="marketplace-provider-api-provider-offerings-__tabbed_104_5">Request Body</label><label for="marketplace-provider-api-provider-offerings-__tabbed_104_6">Responses</label><label for="marketplace-provider-api-provider-offerings-__tabbed_104_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -594735,6 +595087,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>software_catalogs.partition</code></td>
 <td>any</td>
 <td></td>
+</tr>
+<tr>
+<td><code>software_catalogs.tracks_installation</code></td>
+<td>boolean</td>
+<td>Whether the offering records which versions of this catalog are installed. When disabled, every version counts as available.</td>
 </tr>
 <tr>
 <td><code>partitions</code></td>
@@ -615964,6 +616321,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
+<td><code>software_catalogs.tracks_installation</code></td>
+<td>boolean</td>
+<td>Whether the offering records which versions of this catalog are installed. When disabled, every version counts as available.</td>
+</tr>
+<tr>
 <td><code>partitions</code></td>
 <td>array of objects</td>
 <td></td>
@@ -625237,6 +625599,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>software_catalogs.partition</code></td>
 <td>any</td>
 <td></td>
+</tr>
+<tr>
+<td><code>software_catalogs.tracks_installation</code></td>
+<td>boolean</td>
+<td>Whether the offering records which versions of this catalog are installed. When disabled, every version counts as available.</td>
 </tr>
 <tr>
 <td><code>partitions</code></td>
@@ -638800,6 +639167,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td style="text-align: left;"><code>/api/marketplace-software-catalogs/import_catalog/</code></td>
 <td style="text-align: left;"><a href="#marketplace-software-management-software-catalogs-import-a-new-software-catalog">Import a new software catalog</a></td>
 </tr>
+<tr>
+<td style="text-align: left;"><span class="http-badge http-post">POST</span></td>
+<td style="text-align: left;"><code>/api/marketplace-software-catalogs/push_catalog/</code></td>
+<td style="text-align: left;"><a href="#marketplace-software-management-software-catalogs-push-a-software-catalog">Push a software catalog</a></td>
+</tr>
 </tbody>
 </table>
 <hr />
@@ -638897,6 +639269,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Filter catalogs by description (case-insensitive partial match)</td>
 </tr>
 <tr>
+<td><code>linkable_by_customer_uuid</code></td>
+<td>string (uuid)</td>
+<td>Filter catalogs an organization's offerings may link: those loaded from an upstream source, and those pushed for that organization</td>
+</tr>
+<tr>
 <td><code>name</code></td>
 <td>string</td>
 <td></td>
@@ -638907,6 +639284,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Ordering<br><br></td>
 </tr>
 <tr>
+<td><code>owner_customer_uuid</code></td>
+<td>string (uuid)</td>
+<td>Filter pushed catalogs owned by an organization</td>
+</tr>
+<tr>
 <td><code>page</code></td>
 <td>integer</td>
 <td>A page number within the paginated result set.</td>
@@ -638915,6 +639297,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>page_size</code></td>
 <td>integer</td>
 <td>Number of results to return per page.</td>
+</tr>
+<tr>
+<td><code>pushed</code></td>
+<td>boolean</td>
+<td>Filter catalogs created by push_catalog (true) or loaded from an upstream source (false)</td>
 </tr>
 <tr>
 <td><code>version</code></td>
@@ -639002,6 +639389,21 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Whether to automatically update this catalog via scheduled tasks</td>
 </tr>
 <tr>
+<td><code>pushed</code></td>
+<td>boolean</td>
+<td>Whether push_catalog created this catalog; only such catalogs accept pushes</td>
+</tr>
+<tr>
+<td><code>owner_uuid</code></td>
+<td>string (uuid)</td>
+<td>Organization that owns this pushed catalog: only its offerings may push to it or link it, except by staff</td>
+</tr>
+<tr>
+<td><code>owner_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
 <td><code>last_update_attempt</code></td>
 <td>string (date-time)</td>
 <td></td>
@@ -639040,6 +639442,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 <li>Any signed-in user.</li>
 <li>Anonymous callers too, while ANONYMOUS_USER_CAN_VIEW_OFFERINGS is on.</li>
 </ul>
+<p>Catalogs no push created (EESSI, Spack), to anyone. A pushed catalog only to members of the organization that owns it and to who can see an offering it is linked to, in the marketplace or as its provider. Staff and support see all.</p>
 </div>
 </div>
 </div>
@@ -639210,6 +639613,21 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Whether to automatically update this catalog via scheduled tasks</td>
 </tr>
 <tr>
+<td><code>pushed</code></td>
+<td>boolean</td>
+<td>Whether push_catalog created this catalog; only such catalogs accept pushes</td>
+</tr>
+<tr>
+<td><code>owner_uuid</code></td>
+<td>string (uuid)</td>
+<td>Organization that owns this pushed catalog: only its offerings may push to it or link it, except by staff</td>
+</tr>
+<tr>
+<td><code>owner_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
 <td><code>last_update_attempt</code></td>
 <td>string (date-time)</td>
 <td></td>
@@ -639248,6 +639666,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 <li>Any signed-in user.</li>
 <li>Anonymous callers too, while ANONYMOUS_USER_CAN_VIEW_OFFERINGS is on.</li>
 </ul>
+<p>Catalogs no push created (EESSI, Spack), to anyone. A pushed catalog only to members of the organization that owns it and to who can see an offering it is linked to, in the marketplace or as its provider. Staff and support see all.</p>
 </div>
 </div>
 </div>
@@ -639479,6 +639898,21 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>auto_update_enabled</code></td>
 <td>boolean</td>
 <td>Whether to automatically update this catalog via scheduled tasks</td>
+</tr>
+<tr>
+<td><code>pushed</code></td>
+<td>boolean</td>
+<td>Whether push_catalog created this catalog; only such catalogs accept pushes</td>
+</tr>
+<tr>
+<td><code>owner_uuid</code></td>
+<td>string (uuid)</td>
+<td>Organization that owns this pushed catalog: only its offerings may push to it or link it, except by staff</td>
+</tr>
+<tr>
+<td><code>owner_name</code></td>
+<td>string</td>
+<td></td>
 </tr>
 <tr>
 <td><code>last_update_attempt</code></td>
@@ -639872,6 +640306,21 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Whether to automatically update this catalog via scheduled tasks</td>
 </tr>
 <tr>
+<td><code>pushed</code></td>
+<td>boolean</td>
+<td>Whether push_catalog created this catalog; only such catalogs accept pushes</td>
+</tr>
+<tr>
+<td><code>owner_uuid</code></td>
+<td>string (uuid)</td>
+<td>Organization that owns this pushed catalog: only its offerings may push to it or link it, except by staff</td>
+</tr>
+<tr>
+<td><code>owner_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
 <td><code>last_update_attempt</code></td>
 <td>string (date-time)</td>
 <td></td>
@@ -640147,6 +640596,21 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Whether to automatically update this catalog via scheduled tasks</td>
 </tr>
 <tr>
+<td><code>pushed</code></td>
+<td>boolean</td>
+<td>Whether push_catalog created this catalog; only such catalogs accept pushes</td>
+</tr>
+<tr>
+<td><code>owner_uuid</code></td>
+<td>string (uuid)</td>
+<td>Organization that owns this pushed catalog: only its offerings may push to it or link it, except by staff</td>
+</tr>
+<tr>
+<td><code>owner_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
 <td><code>last_update_attempt</code></td>
 <td>string (date-time)</td>
 <td></td>
@@ -640186,7 +640650,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 </div>
 <hr />
 <h3 id="marketplace-software-management-software-catalogs-delete-a-software-catalog">Delete a software catalog</h3>
-<p>Deletes a software catalog. Requires staff permissions.</p>
+<p>Deletes a software catalog and its links to offerings. Staff, or, for a pushed catalog an organization owns, anyone holding SOFTWARE_CATALOG.PUSH on that organization or its service provider.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="7:6"><input checked="checked" id="marketplace-software-management-software-catalogs-__tabbed_7_1" name="marketplace-software-management-software-catalogs-__tabbed_7" type="radio" /><input id="marketplace-software-management-software-catalogs-__tabbed_7_2" name="marketplace-software-management-software-catalogs-__tabbed_7" type="radio" /><input id="marketplace-software-management-software-catalogs-__tabbed_7_3" name="marketplace-software-management-software-catalogs-__tabbed_7" type="radio" /><input id="marketplace-software-management-software-catalogs-__tabbed_7_4" name="marketplace-software-management-software-catalogs-__tabbed_7" type="radio" /><input id="marketplace-software-management-software-catalogs-__tabbed_7_5" name="marketplace-software-management-software-catalogs-__tabbed_7" type="radio" /><input id="marketplace-software-management-software-catalogs-__tabbed_7_6" name="marketplace-software-management-software-catalogs-__tabbed_7" type="radio" /><div class="tabbed-labels"><label for="marketplace-software-management-software-catalogs-__tabbed_7_1">HTTPie</label><label for="marketplace-software-management-software-catalogs-__tabbed_7_2">Python</label><label for="marketplace-software-management-software-catalogs-__tabbed_7_3">TypeScript</label><label for="marketplace-software-management-software-catalogs-__tabbed_7_4">Path Parameters</label><label for="marketplace-software-management-software-catalogs-__tabbed_7_5">Responses</label><label for="marketplace-software-management-software-catalogs-__tabbed_7_6">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -640278,7 +640742,8 @@ PUT /api/user-invitations/{uuid}/  </p>
 <p><strong><code>204</code></strong> - No response body</p>
 </div>
 <div class="tabbed-block">
-<p>Staff only.</p>
+<p>Requires <code>SOFTWARE_CATALOG.PUSH</code> on the owner or the owner's service provider.</p>
+<p>A request acting as staff always meets the permission and role requirements.</p>
 </div>
 </div>
 </div>
@@ -640407,6 +640872,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 <li>Any signed-in user.</li>
 <li>Anonymous callers too, while ANONYMOUS_USER_CAN_VIEW_OFFERINGS is on.</li>
 </ul>
+<p>Catalogs no push created (EESSI, Spack), to anyone. A pushed catalog only to members of the organization that owns it and to who can see an offering it is linked to, in the marketplace or as its provider. Staff and support see all.</p>
 </div>
 </div>
 </div>
@@ -640504,6 +640970,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Filter catalogs by description (case-insensitive partial match)</td>
 </tr>
 <tr>
+<td><code>linkable_by_customer_uuid</code></td>
+<td>string (uuid)</td>
+<td>Filter catalogs an organization's offerings may link: those loaded from an upstream source, and those pushed for that organization</td>
+</tr>
+<tr>
 <td><code>name</code></td>
 <td>string</td>
 <td></td>
@@ -640514,6 +640985,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Ordering<br><br></td>
 </tr>
 <tr>
+<td><code>owner_customer_uuid</code></td>
+<td>string (uuid)</td>
+<td>Filter pushed catalogs owned by an organization</td>
+</tr>
+<tr>
 <td><code>page</code></td>
 <td>integer</td>
 <td>A page number within the paginated result set.</td>
@@ -640522,6 +640998,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>page_size</code></td>
 <td>integer</td>
 <td>Number of results to return per page.</td>
+</tr>
+<tr>
+<td><code>pushed</code></td>
+<td>boolean</td>
+<td>Filter catalogs created by push_catalog (true) or loaded from an upstream source (false)</td>
 </tr>
 <tr>
 <td><code>version</code></td>
@@ -640682,6 +641163,353 @@ PUT /api/user-invitations/{uuid}/  </p>
 </div>
 <div class="tabbed-block">
 <p>Staff only.</p>
+</div>
+</div>
+</div>
+<hr />
+<h3 id="marketplace-software-management-software-catalogs-push-a-software-catalog">Push a software catalog</h3>
+<p>Creates or updates the catalog identified by name, version and type, within the organization of the offering named by offering_uuid (or among catalogs with no owner, for a staff push without one), from a payload of packages, versions and targets. The payload is validated, then loaded by a Celery task: the response is 202 and the outcome is reported in the catalog's last_update_attempt, last_successful_update and update_errors. With sync, packages, versions and targets absent from the payload are deleted. With offering_uuid, the catalog is linked to the offering; with tracks_installation as well, the link's installation tracking and the installed state of the pushed versions are written in the same transaction as the load. Staff, or anyone holding SOFTWARE_CATALOG.PUSH on the offering named by offering_uuid, its organization or its service provider; anyone but staff must name one. A push that creates a catalog makes the offering's organization its owner, so two organizations' catalogs of the same name are separate. Anyone but staff may create at most SOFTWARE_CATALOG_PUSH_MAX_CATALOGS catalogs per organization. The name, version and type of a catalog an upstream loader manages (EESSI, Spack, under any name) cannot be pushed.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="11:6"><input checked="checked" id="marketplace-software-management-software-catalogs-__tabbed_11_1" name="marketplace-software-management-software-catalogs-__tabbed_11" type="radio" /><input id="marketplace-software-management-software-catalogs-__tabbed_11_2" name="marketplace-software-management-software-catalogs-__tabbed_11" type="radio" /><input id="marketplace-software-management-software-catalogs-__tabbed_11_3" name="marketplace-software-management-software-catalogs-__tabbed_11" type="radio" /><input id="marketplace-software-management-software-catalogs-__tabbed_11_4" name="marketplace-software-management-software-catalogs-__tabbed_11" type="radio" /><input id="marketplace-software-management-software-catalogs-__tabbed_11_5" name="marketplace-software-management-software-catalogs-__tabbed_11" type="radio" /><input id="marketplace-software-management-software-catalogs-__tabbed_11_6" name="marketplace-software-management-software-catalogs-__tabbed_11" type="radio" /><div class="tabbed-labels"><label for="marketplace-software-management-software-catalogs-__tabbed_11_1">HTTPie</label><label for="marketplace-software-management-software-catalogs-__tabbed_11_2">Python</label><label for="marketplace-software-management-software-catalogs-__tabbed_11_3">TypeScript</label><label for="marketplace-software-management-software-catalogs-__tabbed_11_4">Request Body (required)</label><label for="marketplace-software-management-software-catalogs-__tabbed_11_5">Responses</label><label for="marketplace-software-management-software-catalogs-__tabbed_11_6">Authorization</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code>http<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>POST<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>https://api.example.com/api/marketplace-software-catalogs/push_catalog/<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>Authorization:<span class="s2">&quot;Token YOUR_API_TOKEN&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nv">name</span><span class="o">=</span><span class="s2">&quot;my-awesome-marketplace-software-catalogs-push-catalog&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nv">version</span><span class="o">=</span><span class="s2">&quot;string-value&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nv">catalog_type</span><span class="o">=</span><span class="s2">&quot;binary_runtime&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>packages:<span class="o">=</span><span class="s1">&#39;[]&#39;</span>
+</code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.client</span><span class="w"> </span><span class="kn">import</span> <span class="n">AuthenticatedClient</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.models.software_catalog_push_request</span><span class="w"> </span><span class="kn">import</span> <span class="n">SoftwareCatalogPushRequest</span> <span class="c1"># (1)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.api.marketplace_software_catalogs</span><span class="w"> </span><span class="kn">import</span> <span class="n">marketplace_software_catalogs_push_catalog</span> <span class="c1"># (2)</span>
+
+<span class="n">client</span> <span class="o">=</span> <span class="n">AuthenticatedClient</span><span class="p">(</span>
+    <span class="n">base_url</span><span class="o">=</span><span class="s2">&quot;https://api.example.com&quot;</span><span class="p">,</span> <span class="n">token</span><span class="o">=</span><span class="s2">&quot;YOUR_API_TOKEN&quot;</span>
+<span class="p">)</span>
+
+<span class="n">body_data</span> <span class="o">=</span> <span class="n">SoftwareCatalogPushRequest</span><span class="p">(</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">&quot;my-awesome-marketplace-software-catalogs-push-catalog&quot;</span><span class="p">,</span>
+    <span class="n">version</span><span class="o">=</span><span class="s2">&quot;string-value&quot;</span><span class="p">,</span>
+    <span class="n">catalog_type</span><span class="o">=</span><span class="s2">&quot;binary_runtime&quot;</span><span class="p">,</span>
+    <span class="n">packages</span><span class="o">=</span><span class="p">[]</span>
+<span class="p">)</span>
+<span class="n">response</span> <span class="o">=</span> <span class="n">marketplace_software_catalogs_push_catalog</span><span class="o">.</span><span class="n">sync</span><span class="p">(</span>
+    <span class="n">client</span><span class="o">=</span><span class="n">client</span><span class="p">,</span>
+    <span class="n">body</span><span class="o">=</span><span class="n">body_data</span>
+<span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">response</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<ol>
+<li><strong>Model Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/models/software_catalog_push_request.py"><code>SoftwareCatalogPushRequest</code></a></li>
+<li><strong>API Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/api/marketplace_software_catalogs/marketplace_software_catalogs_push_catalog.py"><code>marketplace_software_catalogs_push_catalog</code></a></li>
+</ol>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">marketplaceSoftwareCatalogsPushCatalog</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">&#39;waldur-js-client&#39;</span><span class="p">;</span>
+
+<span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">response</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">marketplaceSoftwareCatalogsPushCatalog</span><span class="p">({</span>
+<span class="w">  </span><span class="nx">auth</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Token YOUR_API_TOKEN&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">body</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="s2">&quot;name&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;my-awesome-marketplace-software-catalogs-push-catalog&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">&quot;version&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;string-value&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">&quot;catalog_type&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;binary_runtime&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">&quot;packages&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">});</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Success:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">response</span><span class="p">);</span>
+<span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s1">&#39;Error:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">error</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td>✓</td>
+<td></td>
+</tr>
+<tr>
+<td><code>version</code></td>
+<td>string</td>
+<td>✓</td>
+<td></td>
+</tr>
+<tr>
+<td><code>catalog_type</code></td>
+<td>string</td>
+<td>✓</td>
+<td><br><em>Enum: <code>binary_runtime</code>, <code>source_package</code>, <code>package_manager</code></em></td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>string</td>
+<td></td>
+<td><br><em>Constraints: default: ``</em></td>
+</tr>
+<tr>
+<td><code>source_url</code></td>
+<td>string (uri)</td>
+<td></td>
+<td><br><em>Constraints: default: ``</em></td>
+</tr>
+<tr>
+<td><code>metadata</code></td>
+<td>object (free-form)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>packages</code></td>
+<td>array of objects</td>
+<td>✓</td>
+<td></td>
+</tr>
+<tr>
+<td><code>packages.name</code></td>
+<td>string</td>
+<td>✓</td>
+<td></td>
+</tr>
+<tr>
+<td><code>packages.description</code></td>
+<td>string</td>
+<td></td>
+<td><br><em>Constraints: default: ``</em></td>
+</tr>
+<tr>
+<td><code>packages.homepage</code></td>
+<td>string</td>
+<td></td>
+<td>Package homepage. A value that is not a valid URL of at most 200 characters is dropped rather than rejecting the push.<br><em>Constraints: default: ``</em></td>
+</tr>
+<tr>
+<td><code>packages.categories</code></td>
+<td>array of strings</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>packages.licenses</code></td>
+<td>array of strings</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>packages.maintainers</code></td>
+<td>array of strings</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>packages.is_extension</code></td>
+<td>boolean</td>
+<td></td>
+<td><br><em>Constraints: default: <code>False</code></em></td>
+</tr>
+<tr>
+<td><code>packages.parent_software_names</code></td>
+<td>array of strings</td>
+<td></td>
+<td>Names of the packages of this payload an extension belongs to.</td>
+</tr>
+<tr>
+<td><code>packages.versions</code></td>
+<td>array of objects</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>packages.versions.version</code></td>
+<td>string</td>
+<td>✓</td>
+<td></td>
+</tr>
+<tr>
+<td><code>packages.versions.module_version</code></td>
+<td>string</td>
+<td></td>
+<td><br><em>Constraints: default: ``</em></td>
+</tr>
+<tr>
+<td><code>packages.versions.release_date</code></td>
+<td>string (date)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>packages.versions.dependencies</code></td>
+<td>array of objects</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>packages.versions.metadata</code></td>
+<td>object (free-form)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>packages.versions.targets</code></td>
+<td>array of objects</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>packages.versions.targets.target_type</code></td>
+<td>string</td>
+<td>✓</td>
+<td></td>
+</tr>
+<tr>
+<td><code>packages.versions.targets.target_name</code></td>
+<td>string</td>
+<td>✓</td>
+<td></td>
+</tr>
+<tr>
+<td><code>packages.versions.targets.target_subtype</code></td>
+<td>string</td>
+<td></td>
+<td><br><em>Constraints: default: ``</em></td>
+</tr>
+<tr>
+<td><code>packages.versions.targets.location</code></td>
+<td>string</td>
+<td></td>
+<td><br><em>Constraints: default: ``</em></td>
+</tr>
+<tr>
+<td><code>packages.versions.targets.metadata</code></td>
+<td>object (free-form)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>packages.versions.targets.gpu_architectures</code></td>
+<td>array of strings</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>packages.versions.installed</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether the version is installed for the offering of the push. Recorded only when that offering's link tracks installation.<br><em>Constraints: default: <code>True</code></em></td>
+</tr>
+<tr>
+<td><code>sync</code></td>
+<td>boolean</td>
+<td></td>
+<td>Delete packages, versions and targets of the catalog that are absent from this payload.<br><em>Constraints: default: <code>False</code></em></td>
+</tr>
+<tr>
+<td><code>offering_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+<td>Offering to link the catalog to, if it is not linked yet. Required unless the caller is staff. The catalog is looked up, or created, among those owned by the offering's organization; without an offering, among those with no owner.</td>
+</tr>
+<tr>
+<td><code>tracks_installation</code></td>
+<td>boolean</td>
+<td></td>
+<td>Whether the offering's link tracks installation. Applied when the push loads, together with the installed state of the pushed versions. Requires offering_uuid; unset leaves the link as it is. False also deletes the link's recorded installation state.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tabbed-block">
+<p><strong><code>202</code></strong> - </p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>catalog_uuid</code></td>
+<td>string (uuid)</td>
+<td>UUID of the catalog</td>
+</tr>
+<tr>
+<td><code>offering_catalog_uuid</code></td>
+<td>string (uuid)</td>
+<td>UUID of the link between the offering and the catalog, when the push names an offering</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tabbed-block">
+<p>All of:</p>
+<ul>
+<li>Any of:<ul>
+<li>Staff.</li>
+<li>Requires <code>SOFTWARE_CATALOG.PUSH</code> on the offering, the offering's customer or the offering's customer's service provider.</li>
+</ul>
+</li>
+<li>Into the catalog of that name owned by the offering's organization, created if missing and within SOFTWARE_CATALOG_PUSH_MAX_CATALOGS unless staff; a staff push without an offering, into a catalog with no owner.</li>
+</ul>
+<p>A request acting as staff always meets the permission and role requirements.</p>
 </div>
 </div>
 </div>
@@ -640860,12 +641688,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>cpu_family</code></td>
 <td>array</td>
-<td>Filter packages available for any of the given CPU families (e.g., x86_64, aarch64)</td>
+<td>Filter packages available for any of the given CPU families (e.g., x86_64, aarch64). Versions of pushed catalogs without CPU targets count as available on every CPU.</td>
 </tr>
 <tr>
 <td><code>cpu_microarchitecture</code></td>
 <td>array</td>
-<td>Filter packages available for any of the given CPU microarchitectures (e.g., generic, amd/zen3, intel/sapphirerapids)</td>
+<td>Filter packages available for any of the given CPU microarchitectures (e.g., generic, amd/zen3, intel/sapphirerapids). Versions of pushed catalogs without CPU targets count as available on every CPU.</td>
 </tr>
 <tr>
 <td><code>description</code></td>
@@ -640898,6 +641726,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Filter packages that have a specific version</td>
 </tr>
 <tr>
+<td><code>installed</code></td>
+<td>boolean</td>
+<td>Filter packages with any version installed for offering_uuid (true), or with none installed (false). Requires offering_uuid; extension packages and packages of catalogs whose link does not track installation match neither, and an offering the caller can neither order nor manage matches nothing.</td>
+</tr>
+<tr>
 <td><code>is_extension</code></td>
 <td>boolean</td>
 <td>Filter packages that are extensions of other packages</td>
@@ -640925,7 +641758,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>offering_uuid</code></td>
 <td>string (uuid)</td>
-<td>Filter packages available for a specific offering</td>
+<td>Filter packages available for a specific offering. An offering the caller can neither order nor manage matches no packages.</td>
 </tr>
 <tr>
 <td><code>page</code></td>
@@ -641202,6 +642035,16 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>array of anys</td>
 <td></td>
 </tr>
+<tr>
+<td><code>versions.installed</code></td>
+<td>boolean</td>
+<td>Whether this version is installed for the offering given by offering_uuid. Null without offering_uuid, for an offering the caller can neither order nor manage, for extension packages, or when the offering's link to the catalog does not track installation.</td>
+</tr>
+<tr>
+<td><code>installed</code></td>
+<td>boolean</td>
+<td>Whether any version is installed for the offering given by offering_uuid. Null without offering_uuid, for an offering the caller can neither order nor manage, for extension packages, or when the offering's link to the catalog does not track installation.</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -641211,6 +642054,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 <li>Any signed-in user.</li>
 <li>Anonymous callers too, while ANONYMOUS_USER_CAN_VIEW_OFFERINGS is on.</li>
 </ul>
+<p>Catalogs no push created (EESSI, Spack), to anyone. A pushed catalog only to members of the organization that owns it and to who can see an offering it is linked to, in the marketplace or as its provider. Staff and support see all.</p>
 </div>
 </div>
 </div>
@@ -641545,6 +642389,16 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>array of anys</td>
 <td></td>
 </tr>
+<tr>
+<td><code>versions.installed</code></td>
+<td>boolean</td>
+<td>Whether this version is installed for the offering given by offering_uuid. Null without offering_uuid, for an offering the caller can neither order nor manage, for extension packages, or when the offering's link to the catalog does not track installation.</td>
+</tr>
+<tr>
+<td><code>installed</code></td>
+<td>boolean</td>
+<td>Whether any version is installed for the offering given by offering_uuid. Null without offering_uuid, for an offering the caller can neither order nor manage, for extension packages, or when the offering's link to the catalog does not track installation.</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -641554,6 +642408,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 <li>Any signed-in user.</li>
 <li>Anonymous callers too, while ANONYMOUS_USER_CAN_VIEW_OFFERINGS is on.</li>
 </ul>
+<p>Catalogs no push created (EESSI, Spack), to anyone. A pushed catalog only to members of the organization that owns it and to who can see an offering it is linked to, in the marketplace or as its provider. Staff and support see all.</p>
 </div>
 </div>
 </div>
@@ -641932,6 +642787,16 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>versions.toolchain_families_compatibility</code></td>
 <td>array of anys</td>
 <td></td>
+</tr>
+<tr>
+<td><code>versions.installed</code></td>
+<td>boolean</td>
+<td>Whether this version is installed for the offering given by offering_uuid. Null without offering_uuid, for an offering the caller can neither order nor manage, for extension packages, or when the offering's link to the catalog does not track installation.</td>
+</tr>
+<tr>
+<td><code>installed</code></td>
+<td>boolean</td>
+<td>Whether any version is installed for the offering given by offering_uuid. Null without offering_uuid, for an offering the caller can neither order nor manage, for extension packages, or when the offering's link to the catalog does not track installation.</td>
 </tr>
 </tbody>
 </table>
@@ -642343,6 +643208,16 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>array of anys</td>
 <td></td>
 </tr>
+<tr>
+<td><code>versions.installed</code></td>
+<td>boolean</td>
+<td>Whether this version is installed for the offering given by offering_uuid. Null without offering_uuid, for an offering the caller can neither order nor manage, for extension packages, or when the offering's link to the catalog does not track installation.</td>
+</tr>
+<tr>
+<td><code>installed</code></td>
+<td>boolean</td>
+<td>Whether any version is installed for the offering given by offering_uuid. Null without offering_uuid, for an offering the caller can neither order nor manage, for extension packages, or when the offering's link to the catalog does not track installation.</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -642735,6 +643610,16 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>array of anys</td>
 <td></td>
 </tr>
+<tr>
+<td><code>versions.installed</code></td>
+<td>boolean</td>
+<td>Whether this version is installed for the offering given by offering_uuid. Null without offering_uuid, for an offering the caller can neither order nor manage, for extension packages, or when the offering's link to the catalog does not track installation.</td>
+</tr>
+<tr>
+<td><code>installed</code></td>
+<td>boolean</td>
+<td>Whether any version is installed for the offering given by offering_uuid. Null without offering_uuid, for an offering the caller can neither order nor manage, for extension packages, or when the offering's link to the catalog does not track installation.</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -642958,12 +643843,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>cpu_family</code></td>
 <td>array</td>
-<td>Filter packages available for any of the given CPU families (e.g., x86_64, aarch64)</td>
+<td>Filter packages available for any of the given CPU families (e.g., x86_64, aarch64). Versions of pushed catalogs without CPU targets count as available on every CPU.</td>
 </tr>
 <tr>
 <td><code>cpu_microarchitecture</code></td>
 <td>array</td>
-<td>Filter packages available for any of the given CPU microarchitectures (e.g., generic, amd/zen3, intel/sapphirerapids)</td>
+<td>Filter packages available for any of the given CPU microarchitectures (e.g., generic, amd/zen3, intel/sapphirerapids). Versions of pushed catalogs without CPU targets count as available on every CPU.</td>
 </tr>
 <tr>
 <td><code>description</code></td>
@@ -643011,6 +643896,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Filter packages that have a specific version</td>
 </tr>
 <tr>
+<td><code>installed</code></td>
+<td>boolean</td>
+<td>Filter packages with any version installed for offering_uuid (true), or with none installed (false). Requires offering_uuid; extension packages and packages of catalogs whose link does not track installation match neither, and an offering the caller can neither order nor manage matches nothing.</td>
+</tr>
+<tr>
 <td><code>is_extension</code></td>
 <td>boolean</td>
 <td>Filter packages that are extensions of other packages</td>
@@ -643038,7 +643928,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>offering_uuid</code></td>
 <td>string (uuid)</td>
-<td>Filter packages available for a specific offering</td>
+<td>Filter packages available for a specific offering. An offering the caller can neither order nor manage matches no packages.</td>
 </tr>
 <tr>
 <td><code>parent_software_uuid</code></td>
@@ -643114,6 +644004,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 <li>Any signed-in user.</li>
 <li>Anonymous callers too, while ANONYMOUS_USER_CAN_VIEW_OFFERINGS is on.</li>
 </ul>
+<p>Catalogs no push created (EESSI, Spack), to anyone. A pushed catalog only to members of the organization that owns it and to who can see an offering it is linked to, in the marketplace or as its provider. Staff and support see all.</p>
 </div>
 </div>
 </div>
@@ -643384,6 +644275,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 <li>Any signed-in user.</li>
 <li>Anonymous callers too, while ANONYMOUS_USER_CAN_VIEW_OFFERINGS is on.</li>
 </ul>
+<p>Catalogs no push created (EESSI, Spack), to anyone. A pushed catalog only to members of the organization that owns it and to who can see an offering it is linked to, in the marketplace or as its provider. Staff and support see all.</p>
 </div>
 </div>
 </div>
@@ -643547,6 +644439,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 <li>Any signed-in user.</li>
 <li>Anonymous callers too, while ANONYMOUS_USER_CAN_VIEW_OFFERINGS is on.</li>
 </ul>
+<p>Catalogs no push created (EESSI, Spack), to anyone. A pushed catalog only to members of the organization that owns it and to who can see an offering it is linked to, in the marketplace or as its provider. Staff and support see all.</p>
 </div>
 </div>
 </div>
@@ -644263,6 +645156,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Filter versions that have GPU-enabled builds</td>
 </tr>
 <tr>
+<td><code>installed</code></td>
+<td>boolean</td>
+<td>Filter versions installed (true) or not installed (false) for offering_uuid. Requires offering_uuid; versions of extension packages and of catalogs whose link does not track installation match neither, and an offering the caller can neither order nor manage matches nothing.</td>
+</tr>
+<tr>
 <td><code>o</code></td>
 <td>array</td>
 <td>Ordering<br><br></td>
@@ -644427,6 +645325,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>array of anys</td>
 <td></td>
 </tr>
+<tr>
+<td><code>installed</code></td>
+<td>boolean</td>
+<td>Whether this version is installed for the offering given by offering_uuid. Null without offering_uuid, for an offering the caller can neither order nor manage, for extension packages, or when the offering's link to the catalog does not track installation.</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -644436,6 +645339,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 <li>Any signed-in user.</li>
 <li>Anonymous callers too, while ANONYMOUS_USER_CAN_VIEW_OFFERINGS is on.</li>
 </ul>
+<p>Catalogs no push created (EESSI, Spack), to anyone. A pushed catalog only to members of the organization that owns it and to who can see an offering it is linked to, in the marketplace or as its provider. Staff and support see all.</p>
 </div>
 </div>
 </div>
@@ -644625,6 +645529,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>array of anys</td>
 <td></td>
 </tr>
+<tr>
+<td><code>installed</code></td>
+<td>boolean</td>
+<td>Whether this version is installed for the offering given by offering_uuid. Null without offering_uuid, for an offering the caller can neither order nor manage, for extension packages, or when the offering's link to the catalog does not track installation.</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -644634,6 +645543,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 <li>Any signed-in user.</li>
 <li>Anonymous callers too, while ANONYMOUS_USER_CAN_VIEW_OFFERINGS is on.</li>
 </ul>
+<p>Catalogs no push created (EESSI, Spack), to anyone. A pushed catalog only to members of the organization that owns it and to who can see an offering it is linked to, in the marketplace or as its provider. Staff and support see all.</p>
 </div>
 </div>
 </div>
@@ -644792,6 +645702,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>toolchain_families_compatibility</code></td>
 <td>array of anys</td>
 <td></td>
+</tr>
+<tr>
+<td><code>installed</code></td>
+<td>boolean</td>
+<td>Whether this version is installed for the offering given by offering_uuid. Null without offering_uuid, for an offering the caller can neither order nor manage, for extension packages, or when the offering's link to the catalog does not track installation.</td>
 </tr>
 </tbody>
 </table>
@@ -644987,6 +645902,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>array of anys</td>
 <td></td>
 </tr>
+<tr>
+<td><code>installed</code></td>
+<td>boolean</td>
+<td>Whether this version is installed for the offering given by offering_uuid. Null without offering_uuid, for an offering the caller can neither order nor manage, for extension packages, or when the offering's link to the catalog does not track installation.</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -645180,6 +646100,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>toolchain_families_compatibility</code></td>
 <td>array of anys</td>
 <td></td>
+</tr>
+<tr>
+<td><code>installed</code></td>
+<td>boolean</td>
+<td>Whether this version is installed for the offering given by offering_uuid. Null without offering_uuid, for an offering the caller can neither order nor manage, for extension packages, or when the offering's link to the catalog does not track installation.</td>
 </tr>
 </tbody>
 </table>
@@ -665134,6 +666059,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>The document formats a supporting document may have. Empty accepts every format.</td>
 </tr>
 <tr>
+<td><code>proposal_field_config.supporting_documents_max_pdf_pages</code></td>
+<td>integer</td>
+<td>How many pages a supporting document in PDF may have, checked when it is attached and when the proposal is submitted. Empty sets no limit; documents in other formats are not counted.</td>
+</tr>
+<tr>
 <td><code>evaluation_start</code></td>
 <td>any</td>
 <td>When a submitted proposal's evaluation starts: on submission, or for all proposals of a round together at its cut-off. Cannot be changed while the call has proposals submitted or in review.</td>
@@ -666337,6 +667267,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>The document formats a supporting document may have. Empty accepts every format.</td>
 </tr>
 <tr>
+<td><code>proposal_field_config.supporting_documents_max_pdf_pages</code></td>
+<td>integer</td>
+<td>How many pages a supporting document in PDF may have, checked when it is attached and when the proposal is submitted. Empty sets no limit; documents in other formats are not counted.</td>
+</tr>
+<tr>
 <td><code>evaluation_start</code></td>
 <td>any</td>
 <td>When a submitted proposal's evaluation starts: on submission, or for all proposals of a round together at its cut-off. Cannot be changed while the call has proposals submitted or in review.</td>
@@ -666848,6 +667783,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>array of strings</td>
 <td></td>
 <td>The document formats a supporting document may have. Empty accepts every format.</td>
+</tr>
+<tr>
+<td><code>proposal_field_config.supporting_documents_max_pdf_pages</code></td>
+<td>integer</td>
+<td></td>
+<td>How many pages a supporting document in PDF may have, checked when it is attached and when the proposal is submitted. Empty sets no limit; documents in other formats are not counted.</td>
 </tr>
 <tr>
 <td><code>evaluation_start</code></td>
@@ -667878,6 +668819,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>The document formats a supporting document may have. Empty accepts every format.</td>
 </tr>
 <tr>
+<td><code>proposal_field_config.supporting_documents_max_pdf_pages</code></td>
+<td>integer</td>
+<td>How many pages a supporting document in PDF may have, checked when it is attached and when the proposal is submitted. Empty sets no limit; documents in other formats are not counted.</td>
+</tr>
+<tr>
 <td><code>evaluation_start</code></td>
 <td>any</td>
 <td>When a submitted proposal's evaluation starts: on submission, or for all proposals of a round together at its cut-off. Cannot be changed while the call has proposals submitted or in review.</td>
@@ -668621,6 +669567,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>The document formats a supporting document may have. Empty accepts every format.</td>
 </tr>
 <tr>
+<td><code>proposal_field_config.supporting_documents_max_pdf_pages</code></td>
+<td>integer</td>
+<td></td>
+<td>How many pages a supporting document in PDF may have, checked when it is attached and when the proposal is submitted. Empty sets no limit; documents in other formats are not counted.</td>
+</tr>
+<tr>
 <td><code>evaluation_start</code></td>
 <td>any</td>
 <td></td>
@@ -669647,6 +670599,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>proposal_field_config.supporting_documentation_types</code></td>
 <td>array of strings</td>
 <td>The document formats a supporting document may have. Empty accepts every format.</td>
+</tr>
+<tr>
+<td><code>proposal_field_config.supporting_documents_max_pdf_pages</code></td>
+<td>integer</td>
+<td>How many pages a supporting document in PDF may have, checked when it is attached and when the proposal is submitted. Empty sets no limit; documents in other formats are not counted.</td>
 </tr>
 <tr>
 <td><code>evaluation_start</code></td>
@@ -670164,6 +671121,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>The document formats a supporting document may have. Empty accepts every format.</td>
 </tr>
 <tr>
+<td><code>proposal_field_config.supporting_documents_max_pdf_pages</code></td>
+<td>integer</td>
+<td></td>
+<td>How many pages a supporting document in PDF may have, checked when it is attached and when the proposal is submitted. Empty sets no limit; documents in other formats are not counted.</td>
+</tr>
+<tr>
 <td><code>evaluation_start</code></td>
 <td>any</td>
 <td></td>
@@ -671190,6 +672153,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>proposal_field_config.supporting_documentation_types</code></td>
 <td>array of strings</td>
 <td>The document formats a supporting document may have. Empty accepts every format.</td>
+</tr>
+<tr>
+<td><code>proposal_field_config.supporting_documents_max_pdf_pages</code></td>
+<td>integer</td>
+<td>How many pages a supporting document in PDF may have, checked when it is attached and when the proposal is submitted. Empty sets no limit; documents in other formats are not counted.</td>
 </tr>
 <tr>
 <td><code>evaluation_start</code></td>
@@ -685022,6 +685990,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
+<td><code>steps.applicant.visibility_timing</code></td>
+<td>any</td>
+<td>When the applicant learns how the step ended: on its completion, or once the proposal's decision is released to them.</td>
+</tr>
+<tr>
 <td><code>steps.applicant.label_kind</code></td>
 <td>string</td>
 <td><br><em>Enum: <code>configured</code>, <code>step_name</code>, <code>awaiting_response</code>, <code>decision</code>, <code>internal_check</code></em></td>
@@ -687490,6 +688463,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Whether the applicant can see step details (not just status).</td>
 </tr>
 <tr>
+<td><code>applicant_visibility_timing</code></td>
+<td>any</td>
+<td>When the applicant learns how the step ended: on_completion, as soon as it ends; at_results_publication, once the proposal's decision is released to the applicant. Until then the step reads as under evaluation to them, without its outcome, conditions or released report. What they then see is what applicant_visible and release_to_applicant say.</td>
+</tr>
+<tr>
 <td><code>completer</code></td>
 <td>any</td>
 <td>Role expected to complete this step.</td>
@@ -688121,6 +689099,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>applicant_visible</code></td>
 <td>boolean</td>
 <td>Whether the applicant can see step details (not just status).</td>
+</tr>
+<tr>
+<td><code>applicant_visibility_timing</code></td>
+<td>any</td>
+<td>When the applicant learns how the step ended: on_completion, as soon as it ends; at_results_publication, once the proposal's decision is released to the applicant. Until then the step reads as under evaluation to them, without its outcome, conditions or released report. What they then see is what applicant_visible and release_to_applicant say.</td>
 </tr>
 <tr>
 <td><code>completer</code></td>
@@ -691555,6 +692538,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>proposal_field_config.supporting_documentation_types</code></td>
 <td>array of strings</td>
 <td>The document formats a supporting document may have. Empty accepts every format.</td>
+</tr>
+<tr>
+<td><code>proposal_field_config.supporting_documents_max_pdf_pages</code></td>
+<td>integer</td>
+<td>How many pages a supporting document in PDF may have, checked when it is attached and when the proposal is submitted. Empty sets no limit; documents in other formats are not counted.</td>
 </tr>
 <tr>
 <td><code>evaluation_start</code></td>
@@ -699140,6 +700128,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>The document formats a supporting document may have. Empty accepts every format.</td>
 </tr>
 <tr>
+<td><code>proposal_field_config.supporting_documents_max_pdf_pages</code></td>
+<td>integer</td>
+<td></td>
+<td>How many pages a supporting document in PDF may have, checked when it is attached and when the proposal is submitted. Empty sets no limit; documents in other formats are not counted.</td>
+</tr>
+<tr>
 <td><code>evaluation_start</code></td>
 <td>any</td>
 <td></td>
@@ -704289,6 +705283,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>The document formats a supporting document may have. Empty accepts every format.</td>
 </tr>
 <tr>
+<td><code>proposal_field_config.supporting_documents_max_pdf_pages</code></td>
+<td>integer</td>
+<td>How many pages a supporting document in PDF may have, checked when it is attached and when the proposal is submitted. Empty sets no limit; documents in other formats are not counted.</td>
+</tr>
+<tr>
 <td><code>evaluation_start</code></td>
 <td>any</td>
 <td>When a submitted proposal's evaluation starts: on submission, or for all proposals of a round together at its cut-off. Cannot be changed while the call has proposals submitted or in review.</td>
@@ -705695,6 +706694,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Whether the applicant can see step details (not just status).</td>
 </tr>
 <tr>
+<td><code>applicant_visibility_timing</code></td>
+<td>any</td>
+<td></td>
+<td>When the applicant learns how the step ended: on_completion, as soon as it ends; at_results_publication, once the proposal's decision is released to the applicant. Until then the step reads as under evaluation to them, without its outcome, conditions or released report. What they then see is what applicant_visible and release_to_applicant say.</td>
+</tr>
+<tr>
 <td><code>completer</code></td>
 <td>any</td>
 <td></td>
@@ -706060,6 +707065,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>applicant_visible</code></td>
 <td>boolean</td>
 <td>Whether the applicant can see step details (not just status).</td>
+</tr>
+<tr>
+<td><code>applicant_visibility_timing</code></td>
+<td>any</td>
+<td>When the applicant learns how the step ended: on_completion, as soon as it ends; at_results_publication, once the proposal's decision is released to the applicant. Until then the step reads as under evaluation to them, without its outcome, conditions or released report. What they then see is what applicant_visible and release_to_applicant say.</td>
 </tr>
 <tr>
 <td><code>completer</code></td>
@@ -706771,6 +707781,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>applicant_visible</code></td>
 <td>boolean</td>
 <td>Whether the applicant can see step details (not just status).</td>
+</tr>
+<tr>
+<td><code>applicant_visibility_timing</code></td>
+<td>any</td>
+<td>When the applicant learns how the step ended: on_completion, as soon as it ends; at_results_publication, once the proposal's decision is released to the applicant. Until then the step reads as under evaluation to them, without its outcome, conditions or released report. What they then see is what applicant_visible and release_to_applicant say.</td>
 </tr>
 <tr>
 <td><code>completer</code></td>
@@ -710209,6 +711224,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Whether the applicant can see step details (not just status).</td>
 </tr>
 <tr>
+<td><code>applicant_visibility_timing</code></td>
+<td>any</td>
+<td></td>
+<td>When the applicant learns how the step ended: on_completion, as soon as it ends; at_results_publication, once the proposal's decision is released to the applicant. Until then the step reads as under evaluation to them, without its outcome, conditions or released report. What they then see is what applicant_visible and release_to_applicant say.</td>
+</tr>
+<tr>
 <td><code>completer</code></td>
 <td>any</td>
 <td></td>
@@ -710574,6 +711595,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>applicant_visible</code></td>
 <td>boolean</td>
 <td>Whether the applicant can see step details (not just status).</td>
+</tr>
+<tr>
+<td><code>applicant_visibility_timing</code></td>
+<td>any</td>
+<td>When the applicant learns how the step ended: on_completion, as soon as it ends; at_results_publication, once the proposal's decision is released to the applicant. Until then the step reads as under evaluation to them, without its outcome, conditions or released report. What they then see is what applicant_visible and release_to_applicant say.</td>
 </tr>
 <tr>
 <td><code>completer</code></td>
@@ -715049,6 +716075,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Whether the applicant can see step details (not just status).</td>
 </tr>
 <tr>
+<td><code>applicant_visibility_timing</code></td>
+<td>any</td>
+<td></td>
+<td>When the applicant learns how the step ended: on_completion, as soon as it ends; at_results_publication, once the proposal's decision is released to the applicant. Until then the step reads as under evaluation to them, without its outcome, conditions or released report. What they then see is what applicant_visible and release_to_applicant say.</td>
+</tr>
+<tr>
 <td><code>completer</code></td>
 <td>any</td>
 <td></td>
@@ -715414,6 +716446,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>applicant_visible</code></td>
 <td>boolean</td>
 <td>Whether the applicant can see step details (not just status).</td>
+</tr>
+<tr>
+<td><code>applicant_visibility_timing</code></td>
+<td>any</td>
+<td>When the applicant learns how the step ended: on_completion, as soon as it ends; at_results_publication, once the proposal's decision is released to the applicant. Until then the step reads as under evaluation to them, without its outcome, conditions or released report. What they then see is what applicant_visible and release_to_applicant say.</td>
 </tr>
 <tr>
 <td><code>completer</code></td>
@@ -718278,6 +719315,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>applicant_visible</code></td>
 <td>boolean</td>
 <td>Whether the applicant can see step details (not just status).</td>
+</tr>
+<tr>
+<td><code>applicant_visibility_timing</code></td>
+<td>any</td>
+<td>When the applicant learns how the step ended: on_completion, as soon as it ends; at_results_publication, once the proposal's decision is released to the applicant. Until then the step reads as under evaluation to them, without its outcome, conditions or released report. What they then see is what applicant_visible and release_to_applicant say.</td>
 </tr>
 <tr>
 <td><code>completer</code></td>
@@ -722958,8 +724000,18 @@ PUT /api/user-invitations/{uuid}/  </p>
 </tr>
 <tr>
 <td style="text-align: left;"><span class="http-badge http-get">GET</span></td>
+<td style="text-align: left;"><code>/api/call-rounds/{uuid}/export-sent-emails/</code></td>
+<td style="text-align: left;"><a href="#proposals-and-calls-calls-for-proposals-rounds-export-the-workflow-mail-sent-for-the-rounds-proposals">Export the workflow mail sent for the round's proposals</a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="http-badge http-get">GET</span></td>
 <td style="text-align: left;"><code>/api/call-rounds/{uuid}/reviewers/</code></td>
 <td style="text-align: left;"><a href="#proposals-and-calls-calls-for-proposals-rounds-return-list-of-reviewers-for-round">Return list of reviewers for round</a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="http-badge http-get">GET</span></td>
+<td style="text-align: left;"><code>/api/call-rounds/{uuid}/sent-emails/</code></td>
+<td style="text-align: left;"><a href="#proposals-and-calls-calls-for-proposals-rounds-workflow-mail-sent-for-the-rounds-proposals">Workflow mail sent for the round's proposals</a></td>
 </tr>
 <tr>
 <td style="text-align: left;"><span class="http-badge http-post">POST</span></td>
@@ -724175,9 +725227,160 @@ PUT /api/user-invitations/{uuid}/  </p>
 </div>
 </div>
 <hr />
+<h3 id="proposals-and-calls-calls-for-proposals-rounds-export-the-workflow-mail-sent-for-the-rounds-proposals">Export the workflow mail sent for the round's proposals</h3>
+<p>The rows of sent-emails, with the same filters, as CSV or as an Excel workbook.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="8:7"><input checked="checked" id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_8_1" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_8" type="radio" /><input id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_8_2" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_8" type="radio" /><input id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_8_3" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_8" type="radio" /><input id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_8_4" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_8" type="radio" /><input id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_8_5" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_8" type="radio" /><input id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_8_6" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_8" type="radio" /><input id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_8_7" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_8" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_8_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_8_2">Python</label><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_8_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_8_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_8_5">Query Parameters</label><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_8_6">Responses</label><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_8_7">Authorization</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code>http<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>GET<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>https://api.example.com/api/call-rounds/a1b2c3d4-e5f6-7890-abcd-ef1234567890/export-sent-emails/<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>Authorization:<span class="s2">&quot;Token YOUR_API_TOKEN&quot;</span>
+</code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.client</span><span class="w"> </span><span class="kn">import</span> <span class="n">AuthenticatedClient</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.models.notification_delivery_status_enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">NotificationDeliveryStatusEnum</span> <span class="c1"># (1)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.models.query_file_format_enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">QueryFileFormatEnum</span> <span class="c1"># (2)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.api.call_rounds</span><span class="w"> </span><span class="kn">import</span> <span class="n">call_rounds_export_sent_emails</span> <span class="c1"># (3)</span>
+
+<span class="n">client</span> <span class="o">=</span> <span class="n">AuthenticatedClient</span><span class="p">(</span>
+    <span class="n">base_url</span><span class="o">=</span><span class="s2">&quot;https://api.example.com&quot;</span><span class="p">,</span> <span class="n">token</span><span class="o">=</span><span class="s2">&quot;YOUR_API_TOKEN&quot;</span>
+<span class="p">)</span>
+<span class="n">response</span> <span class="o">=</span> <span class="n">call_rounds_export_sent_emails</span><span class="o">.</span><span class="n">sync</span><span class="p">(</span>
+    <span class="n">uuid</span><span class="o">=</span><span class="s2">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span><span class="p">,</span>
+    <span class="n">client</span><span class="o">=</span><span class="n">client</span>
+<span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">response</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<ol>
+<li><strong>Model Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/models/notification_delivery_status_enum.py"><code>NotificationDeliveryStatusEnum</code></a></li>
+<li><strong>Model Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/models/query_file_format_enum.py"><code>QueryFileFormatEnum</code></a></li>
+<li><strong>API Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/api/call_rounds/call_rounds_export_sent_emails.py"><code>call_rounds_export_sent_emails</code></a></li>
+</ol>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">callRoundsExportSentEmails</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">&#39;waldur-js-client&#39;</span><span class="p">;</span>
+
+<span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">response</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">callRoundsExportSentEmails</span><span class="p">({</span>
+<span class="w">  </span><span class="nx">auth</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Token YOUR_API_TOKEN&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">path</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="s2">&quot;uuid&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">});</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Success:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">response</span><span class="p">);</span>
+<span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s1">&#39;Error:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">error</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>uuid</code></td>
+<td>string (uuid)</td>
+<td>✓</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tabbed-block">
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>file_format</code></td>
+<td>string</td>
+<td>csv (the default) or xlsx, an Excel workbook of the same header and rows. Named file_format because a bare <code>format</code> is read by the API itself.<br><em>Enum: <code>csv</code>, <code>xlsx</code></em></td>
+</tr>
+<tr>
+<td><code>proposal_uuid</code></td>
+<td>string (uuid)</td>
+<td>Only the mail of this proposal of the round.</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>array</td>
+<td>Only copies in these states.</td>
+</tr>
+<tr>
+<td><code>template</code></td>
+<td>array</td>
+<td>Only mail of these templates, such as proposal_state_changed (the results mail) or workflow_step_event.</td>
+</tr>
+<tr>
+<td><code>trigger</code></td>
+<td>array</td>
+<td>Only mail sent on these: a step trigger (step_started, deadline_approaching, ...) or the proposal state it announced (submitted, accepted, rejected, ...). The results mail is sent on accepted or rejected.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tabbed-block">
+<p><strong><code>200</code></strong> - </p>
+</div>
+<div class="tabbed-block">
+<p>All of:</p>
+<ul>
+<li>Any of:<ul>
+<li>Global support, for reads.</li>
+<li>Requires <code>CALL.UPDATE</code> on the call, the call's manager or the call's manager's customer.</li>
+</ul>
+</li>
+<li>Never the mail of a proposal whose applicant team the caller is on, unless they have the staff or support flag.</li>
+</ul>
+<p>A request acting as staff always meets the permission and role requirements.</p>
+</div>
+</div>
+</div>
+<hr />
 <h3 id="proposals-and-calls-calls-for-proposals-rounds-return-list-of-reviewers-for-round">Return list of reviewers for round</h3>
 <p>Return list of reviewers for round.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="8:7"><input checked="checked" id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_8_1" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_8" type="radio" /><input id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_8_2" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_8" type="radio" /><input id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_8_3" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_8" type="radio" /><input id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_8_4" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_8" type="radio" /><input id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_8_5" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_8" type="radio" /><input id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_8_6" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_8" type="radio" /><input id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_8_7" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_8" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_8_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_8_2">Python</label><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_8_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_8_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_8_5">Query Parameters</label><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_8_6">Responses</label><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_8_7">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="9:7"><input checked="checked" id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_9_1" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_9" type="radio" /><input id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_9_2" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_9" type="radio" /><input id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_9_3" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_9" type="radio" /><input id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_9_4" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_9" type="radio" /><input id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_9_5" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_9" type="radio" /><input id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_9_6" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_9" type="radio" /><input id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_9_7" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_9" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_9_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_9_2">Python</label><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_9_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_9_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_9_5">Query Parameters</label><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_9_6">Responses</label><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_9_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -724330,9 +725533,261 @@ PUT /api/user-invitations/{uuid}/  </p>
 </div>
 </div>
 <hr />
+<h3 id="proposals-and-calls-calls-for-proposals-rounds-workflow-mail-sent-for-the-rounds-proposals">Workflow mail sent for the round's proposals</h3>
+<p>One row per recipient of every workflow mail sent for the round's proposals, newest first: the proposal, the template and what it was sent on, the recipient, when, and whether it was handed to the mail server, failed or not sent because the notification is switched off. Bounces after the handover are not seen. Mail sent before these were kept is not listed; a proposal's workflow-timeline still shows it. For the call's managers and those who configure it, staff and support; never the mail of a proposal whose applicant team the caller is on.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="10:7"><input checked="checked" id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_10_1" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_10" type="radio" /><input id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_10_2" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_10" type="radio" /><input id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_10_3" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_10" type="radio" /><input id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_10_4" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_10" type="radio" /><input id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_10_5" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_10" type="radio" /><input id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_10_6" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_10" type="radio" /><input id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_10_7" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_10" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_10_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_10_2">Python</label><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_10_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_10_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_10_5">Query Parameters</label><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_10_6">Responses</label><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_10_7">Authorization</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code>http<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>GET<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>https://api.example.com/api/call-rounds/a1b2c3d4-e5f6-7890-abcd-ef1234567890/sent-emails/<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>Authorization:<span class="s2">&quot;Token YOUR_API_TOKEN&quot;</span>
+</code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.client</span><span class="w"> </span><span class="kn">import</span> <span class="n">AuthenticatedClient</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.models.notification_delivery_status_enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">NotificationDeliveryStatusEnum</span> <span class="c1"># (1)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.api.call_rounds</span><span class="w"> </span><span class="kn">import</span> <span class="n">call_rounds_sent_emails_list</span> <span class="c1"># (2)</span>
+
+<span class="n">client</span> <span class="o">=</span> <span class="n">AuthenticatedClient</span><span class="p">(</span>
+    <span class="n">base_url</span><span class="o">=</span><span class="s2">&quot;https://api.example.com&quot;</span><span class="p">,</span> <span class="n">token</span><span class="o">=</span><span class="s2">&quot;YOUR_API_TOKEN&quot;</span>
+<span class="p">)</span>
+<span class="n">response</span> <span class="o">=</span> <span class="n">call_rounds_sent_emails_list</span><span class="o">.</span><span class="n">sync</span><span class="p">(</span>
+    <span class="n">uuid</span><span class="o">=</span><span class="s2">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span><span class="p">,</span>
+    <span class="n">client</span><span class="o">=</span><span class="n">client</span>
+<span class="p">)</span>
+
+<span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">response</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<ol>
+<li><strong>Model Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/models/notification_delivery_status_enum.py"><code>NotificationDeliveryStatusEnum</code></a></li>
+<li><strong>API Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/api/call_rounds/call_rounds_sent_emails_list.py"><code>call_rounds_sent_emails_list</code></a></li>
+</ol>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">callRoundsSentEmailsList</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">&#39;waldur-js-client&#39;</span><span class="p">;</span>
+
+<span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">response</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">callRoundsSentEmailsList</span><span class="p">({</span>
+<span class="w">  </span><span class="nx">auth</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Token YOUR_API_TOKEN&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">path</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="s2">&quot;uuid&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">});</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Success:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">response</span><span class="p">);</span>
+<span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s1">&#39;Error:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">error</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>uuid</code></td>
+<td>string (uuid)</td>
+<td>✓</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tabbed-block">
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>page</code></td>
+<td>integer</td>
+<td>A page number within the paginated result set.</td>
+</tr>
+<tr>
+<td><code>page_size</code></td>
+<td>integer</td>
+<td>Number of results to return per page.</td>
+</tr>
+<tr>
+<td><code>proposal_uuid</code></td>
+<td>string (uuid)</td>
+<td>Only the mail of this proposal of the round.</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>array</td>
+<td>Only copies in these states.</td>
+</tr>
+<tr>
+<td><code>template</code></td>
+<td>array</td>
+<td>Only mail of these templates, such as proposal_state_changed (the results mail) or workflow_step_event.</td>
+</tr>
+<tr>
+<td><code>trigger</code></td>
+<td>array</td>
+<td>Only mail sent on these: a step trigger (step_started, deadline_approaching, ...) or the proposal state it announced (submitted, accepted, rejected, ...). The results mail is sent on accepted or rejected.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tabbed-block">
+<p><strong><code>200</code></strong> - </p>
+<p>The response body is an array of objects, where each object has the following structure:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>uuid</code></td>
+<td>string (uuid)</td>
+<td>The copy's own record.</td>
+</tr>
+<tr>
+<td><code>sent_at</code></td>
+<td>string (date-time)</td>
+<td>When it was handed to the mail server, or the send was given up.</td>
+</tr>
+<tr>
+<td><code>proposal_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>proposal_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>proposal_slug</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>template</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>notification_key</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>trigger</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>audience</code></td>
+<td>string</td>
+<td>The role addressed; never a person.</td>
+</tr>
+<tr>
+<td><code>step_key</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>step_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>email</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>user_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>user_full_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>subject</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>any</td>
+<td>sent: handed to the mail server; failed: the mail server could not be reached or refused it; disabled: the notification is switched off on this site, so nothing was sent; opted_out: the recipient switched it off.</td>
+</tr>
+<tr>
+<td><code>email_log_uuid</code></td>
+<td>string (uuid)</td>
+<td>The mail as sent, readable through the proposal's workflow-mails; null when it was not sent.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tabbed-block">
+<p>All of:</p>
+<ul>
+<li>Any of:<ul>
+<li>Global support, for reads.</li>
+<li>Requires <code>CALL.UPDATE</code> on the call, the call's manager or the call's manager's customer.</li>
+</ul>
+</li>
+<li>Never the mail of a proposal whose applicant team the caller is on, unless they have the staff or support flag.</li>
+</ul>
+<p>A request acting as staff always meets the permission and role requirements.</p>
+</div>
+</div>
+</div>
+<hr />
 <h3 id="proposals-and-calls-calls-for-proposals-rounds-copy-another-rounds-team-to-the-round">Copy another round's team to the round</h3>
 <p>On a call whose team is per round: grant the round the panel members and reviewers of another round of the call, keeping those it has, and that round's panel chair and vice-chair where the round names none.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="9:7"><input checked="checked" id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_9_1" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_9" type="radio" /><input id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_9_2" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_9" type="radio" /><input id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_9_3" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_9" type="radio" /><input id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_9_4" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_9" type="radio" /><input id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_9_5" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_9" type="radio" /><input id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_9_6" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_9" type="radio" /><input id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_9_7" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_9" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_9_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_9_2">Python</label><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_9_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_9_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_9_5">Request Body (required)</label><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_9_6">Responses</label><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_9_7">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="11:7"><input checked="checked" id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_11_1" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_11" type="radio" /><input id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_11_2" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_11" type="radio" /><input id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_11_3" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_11" type="radio" /><input id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_11_4" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_11" type="radio" /><input id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_11_5" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_11" type="radio" /><input id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_11_6" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_11" type="radio" /><input id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_11_7" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_11" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_11_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_11_2">Python</label><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_11_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_11_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_11_5">Request Body (required)</label><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_11_6">Responses</label><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_11_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -724513,7 +725968,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 <hr />
 <h3 id="proposals-and-calls-calls-for-proposals-rounds-set-the-rounds-panel-chair-and-vice-chair">Set the round's panel chair and vice-chair</h3>
 <p>On a call whose team is per round: who of the round's panel members chairs its panel, and who deputises. A field left out keeps its seat; null empties it.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="10:7"><input checked="checked" id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_10_1" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_10" type="radio" /><input id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_10_2" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_10" type="radio" /><input id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_10_3" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_10" type="radio" /><input id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_10_4" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_10" type="radio" /><input id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_10_5" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_10" type="radio" /><input id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_10_6" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_10" type="radio" /><input id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_10_7" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_10" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_10_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_10_2">Python</label><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_10_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_10_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_10_5">Request Body</label><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_10_6">Responses</label><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_10_7">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="12:7"><input checked="checked" id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_12_1" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_12" type="radio" /><input id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_12_2" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_12" type="radio" /><input id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_12_3" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_12" type="radio" /><input id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_12_4" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_12" type="radio" /><input id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_12_5" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_12" type="radio" /><input id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_12_6" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_12" type="radio" /><input id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_12_7" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_12" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_12_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_12_2">Python</label><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_12_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_12_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_12_5">Request Body</label><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_12_6">Responses</label><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_12_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -736743,7 +738198,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 </div>
 <hr />
 <h3 id="proposals-and-calls-proposals-proposals-released-reports">Released reports</h3>
-<p>The reports of the proposal's steps released to the applicant, such as the consolidated report or final feedback. For the call team, and for the applicant team once released -- whatever the call says about showing reviews -- unless the decision is held for the round's publication.</p>
+<p>The reports of the proposal's steps released to the applicant, such as the consolidated report or final feedback. For the call team, and for the applicant team once released -- whatever the call says about showing reviews -- unless the decision is held for the round's publication. The report of a step shown at results publication reaches the applicant team only once the proposal's decision is released to them.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="25:7"><input checked="checked" id="proposals-and-calls-proposals-proposals-__tabbed_25_1" name="proposals-and-calls-proposals-proposals-__tabbed_25" type="radio" /><input id="proposals-and-calls-proposals-proposals-__tabbed_25_2" name="proposals-and-calls-proposals-proposals-__tabbed_25" type="radio" /><input id="proposals-and-calls-proposals-proposals-__tabbed_25_3" name="proposals-and-calls-proposals-proposals-__tabbed_25" type="radio" /><input id="proposals-and-calls-proposals-proposals-__tabbed_25_4" name="proposals-and-calls-proposals-proposals-__tabbed_25" type="radio" /><input id="proposals-and-calls-proposals-proposals-__tabbed_25_5" name="proposals-and-calls-proposals-proposals-__tabbed_25" type="radio" /><input id="proposals-and-calls-proposals-proposals-__tabbed_25_6" name="proposals-and-calls-proposals-proposals-__tabbed_25" type="radio" /><input id="proposals-and-calls-proposals-proposals-__tabbed_25_7" name="proposals-and-calls-proposals-proposals-__tabbed_25" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-proposals-proposals-__tabbed_25_1">HTTPie</label><label for="proposals-and-calls-proposals-proposals-__tabbed_25_2">Python</label><label for="proposals-and-calls-proposals-proposals-__tabbed_25_3">TypeScript</label><label for="proposals-and-calls-proposals-proposals-__tabbed_25_4">Path Parameters</label><label for="proposals-and-calls-proposals-proposals-__tabbed_25_5">Query Parameters</label><label for="proposals-and-calls-proposals-proposals-__tabbed_25_6">Responses</label><label for="proposals-and-calls-proposals-proposals-__tabbed_25_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -742110,6 +743565,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
+<td><code>applicant_visibility_timing</code></td>
+<td>any</td>
+<td>When the applicant learns how the step ended: on_completion, or at_results_publication -- until the proposal's decision is released, the applicant side reads the step as active, without outcome, completion or released report.</td>
+</tr>
+<tr>
 <td><code>duration_in_days</code></td>
 <td>integer</td>
 <td></td>
@@ -746563,6 +748023,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
+<td><code>applicant_visibility_timing</code></td>
+<td>any</td>
+<td>When the applicant learns how the step ended: on_completion, or at_results_publication -- until the proposal's decision is released, the applicant side reads the step as active, without outcome, completion or released report.</td>
+</tr>
+<tr>
 <td><code>duration_in_days</code></td>
 <td>integer</td>
 <td></td>
@@ -747224,6 +748689,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>applicant_visible</code></td>
 <td>boolean</td>
 <td></td>
+</tr>
+<tr>
+<td><code>applicant_visibility_timing</code></td>
+<td>any</td>
+<td>When the applicant learns how the step ended: on_completion, or at_results_publication -- until the proposal's decision is released, the applicant side reads the step as active, without outcome, completion or released report.</td>
 </tr>
 <tr>
 <td><code>duration_in_days</code></td>
@@ -807309,6 +808779,11 @@ their status stays whatever the remote service desk last told us.</p>
 <td><code>steps.applicant.visible</code></td>
 <td>boolean</td>
 <td></td>
+</tr>
+<tr>
+<td><code>steps.applicant.visibility_timing</code></td>
+<td>any</td>
+<td>When the applicant learns how the step ended: on its completion, or once the proposal's decision is released to them.</td>
 </tr>
 <tr>
 <td><code>steps.applicant.label_kind</code></td>

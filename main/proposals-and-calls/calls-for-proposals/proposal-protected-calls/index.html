@@ -26664,6 +26664,11 @@
 <td>The document formats a supporting document may have. Empty accepts every format.</td>
 </tr>
 <tr>
+<td><code>proposal_field_config.supporting_documents_max_pdf_pages</code></td>
+<td>integer</td>
+<td>How many pages a supporting document in PDF may have, checked when it is attached and when the proposal is submitted. Empty sets no limit; documents in other formats are not counted.</td>
+</tr>
+<tr>
 <td><code>evaluation_start</code></td>
 <td>any</td>
 <td>When a submitted proposal's evaluation starts: on submission, or for all proposals of a round together at its cut-off. Cannot be changed while the call has proposals submitted or in review.</td>
@@ -27867,6 +27872,11 @@
 <td>The document formats a supporting document may have. Empty accepts every format.</td>
 </tr>
 <tr>
+<td><code>proposal_field_config.supporting_documents_max_pdf_pages</code></td>
+<td>integer</td>
+<td>How many pages a supporting document in PDF may have, checked when it is attached and when the proposal is submitted. Empty sets no limit; documents in other formats are not counted.</td>
+</tr>
+<tr>
 <td><code>evaluation_start</code></td>
 <td>any</td>
 <td>When a submitted proposal's evaluation starts: on submission, or for all proposals of a round together at its cut-off. Cannot be changed while the call has proposals submitted or in review.</td>
@@ -28378,6 +28388,12 @@
 <td>array of strings</td>
 <td></td>
 <td>The document formats a supporting document may have. Empty accepts every format.</td>
+</tr>
+<tr>
+<td><code>proposal_field_config.supporting_documents_max_pdf_pages</code></td>
+<td>integer</td>
+<td></td>
+<td>How many pages a supporting document in PDF may have, checked when it is attached and when the proposal is submitted. Empty sets no limit; documents in other formats are not counted.</td>
 </tr>
 <tr>
 <td><code>evaluation_start</code></td>
@@ -29408,6 +29424,11 @@
 <td>The document formats a supporting document may have. Empty accepts every format.</td>
 </tr>
 <tr>
+<td><code>proposal_field_config.supporting_documents_max_pdf_pages</code></td>
+<td>integer</td>
+<td>How many pages a supporting document in PDF may have, checked when it is attached and when the proposal is submitted. Empty sets no limit; documents in other formats are not counted.</td>
+</tr>
+<tr>
 <td><code>evaluation_start</code></td>
 <td>any</td>
 <td>When a submitted proposal's evaluation starts: on submission, or for all proposals of a round together at its cut-off. Cannot be changed while the call has proposals submitted or in review.</td>
@@ -30151,6 +30172,12 @@
 <td>The document formats a supporting document may have. Empty accepts every format.</td>
 </tr>
 <tr>
+<td><code>proposal_field_config.supporting_documents_max_pdf_pages</code></td>
+<td>integer</td>
+<td></td>
+<td>How many pages a supporting document in PDF may have, checked when it is attached and when the proposal is submitted. Empty sets no limit; documents in other formats are not counted.</td>
+</tr>
+<tr>
 <td><code>evaluation_start</code></td>
 <td>any</td>
 <td></td>
@@ -31177,6 +31204,11 @@
 <td><code>proposal_field_config.supporting_documentation_types</code></td>
 <td>array of strings</td>
 <td>The document formats a supporting document may have. Empty accepts every format.</td>
+</tr>
+<tr>
+<td><code>proposal_field_config.supporting_documents_max_pdf_pages</code></td>
+<td>integer</td>
+<td>How many pages a supporting document in PDF may have, checked when it is attached and when the proposal is submitted. Empty sets no limit; documents in other formats are not counted.</td>
 </tr>
 <tr>
 <td><code>evaluation_start</code></td>
@@ -31694,6 +31726,12 @@
 <td>The document formats a supporting document may have. Empty accepts every format.</td>
 </tr>
 <tr>
+<td><code>proposal_field_config.supporting_documents_max_pdf_pages</code></td>
+<td>integer</td>
+<td></td>
+<td>How many pages a supporting document in PDF may have, checked when it is attached and when the proposal is submitted. Empty sets no limit; documents in other formats are not counted.</td>
+</tr>
+<tr>
 <td><code>evaluation_start</code></td>
 <td>any</td>
 <td></td>
@@ -32720,6 +32758,11 @@
 <td><code>proposal_field_config.supporting_documentation_types</code></td>
 <td>array of strings</td>
 <td>The document formats a supporting document may have. Empty accepts every format.</td>
+</tr>
+<tr>
+<td><code>proposal_field_config.supporting_documents_max_pdf_pages</code></td>
+<td>integer</td>
+<td>How many pages a supporting document in PDF may have, checked when it is attached and when the proposal is submitted. Empty sets no limit; documents in other formats are not counted.</td>
 </tr>
 <tr>
 <td><code>evaluation_start</code></td>
@@ -46552,6 +46595,11 @@
 <td></td>
 </tr>
 <tr>
+<td><code>steps.applicant.visibility_timing</code></td>
+<td>any</td>
+<td>When the applicant learns how the step ended: on its completion, or once the proposal's decision is released to them.</td>
+</tr>
+<tr>
 <td><code>steps.applicant.label_kind</code></td>
 <td>string</td>
 <td><br><em>Enum: <code>configured</code>, <code>step_name</code>, <code>awaiting_response</code>, <code>decision</code>, <code>internal_check</code></em></td>
@@ -49020,6 +49068,11 @@
 <td>Whether the applicant can see step details (not just status).</td>
 </tr>
 <tr>
+<td><code>applicant_visibility_timing</code></td>
+<td>any</td>
+<td>When the applicant learns how the step ended: on_completion, as soon as it ends; at_results_publication, once the proposal's decision is released to the applicant. Until then the step reads as under evaluation to them, without its outcome, conditions or released report. What they then see is what applicant_visible and release_to_applicant say.</td>
+</tr>
+<tr>
 <td><code>completer</code></td>
 <td>any</td>
 <td>Role expected to complete this step.</td>
@@ -49651,6 +49704,11 @@
 <td><code>applicant_visible</code></td>
 <td>boolean</td>
 <td>Whether the applicant can see step details (not just status).</td>
+</tr>
+<tr>
+<td><code>applicant_visibility_timing</code></td>
+<td>any</td>
+<td>When the applicant learns how the step ended: on_completion, as soon as it ends; at_results_publication, once the proposal's decision is released to the applicant. Until then the step reads as under evaluation to them, without its outcome, conditions or released report. What they then see is what applicant_visible and release_to_applicant say.</td>
 </tr>
 <tr>
 <td><code>completer</code></td>
@@ -53085,6 +53143,11 @@
 <td><code>proposal_field_config.supporting_documentation_types</code></td>
 <td>array of strings</td>
 <td>The document formats a supporting document may have. Empty accepts every format.</td>
+</tr>
+<tr>
+<td><code>proposal_field_config.supporting_documents_max_pdf_pages</code></td>
+<td>integer</td>
+<td>How many pages a supporting document in PDF may have, checked when it is attached and when the proposal is submitted. Empty sets no limit; documents in other formats are not counted.</td>
 </tr>
 <tr>
 <td><code>evaluation_start</code></td>
@@ -60670,6 +60733,12 @@
 <td>The document formats a supporting document may have. Empty accepts every format.</td>
 </tr>
 <tr>
+<td><code>proposal_field_config.supporting_documents_max_pdf_pages</code></td>
+<td>integer</td>
+<td></td>
+<td>How many pages a supporting document in PDF may have, checked when it is attached and when the proposal is submitted. Empty sets no limit; documents in other formats are not counted.</td>
+</tr>
+<tr>
 <td><code>evaluation_start</code></td>
 <td>any</td>
 <td></td>
@@ -65819,6 +65888,11 @@
 <td>The document formats a supporting document may have. Empty accepts every format.</td>
 </tr>
 <tr>
+<td><code>proposal_field_config.supporting_documents_max_pdf_pages</code></td>
+<td>integer</td>
+<td>How many pages a supporting document in PDF may have, checked when it is attached and when the proposal is submitted. Empty sets no limit; documents in other formats are not counted.</td>
+</tr>
+<tr>
 <td><code>evaluation_start</code></td>
 <td>any</td>
 <td>When a submitted proposal's evaluation starts: on submission, or for all proposals of a round together at its cut-off. Cannot be changed while the call has proposals submitted or in review.</td>
@@ -67225,6 +67299,12 @@
 <td>Whether the applicant can see step details (not just status).</td>
 </tr>
 <tr>
+<td><code>applicant_visibility_timing</code></td>
+<td>any</td>
+<td></td>
+<td>When the applicant learns how the step ended: on_completion, as soon as it ends; at_results_publication, once the proposal's decision is released to the applicant. Until then the step reads as under evaluation to them, without its outcome, conditions or released report. What they then see is what applicant_visible and release_to_applicant say.</td>
+</tr>
+<tr>
 <td><code>completer</code></td>
 <td>any</td>
 <td></td>
@@ -67590,6 +67670,11 @@
 <td><code>applicant_visible</code></td>
 <td>boolean</td>
 <td>Whether the applicant can see step details (not just status).</td>
+</tr>
+<tr>
+<td><code>applicant_visibility_timing</code></td>
+<td>any</td>
+<td>When the applicant learns how the step ended: on_completion, as soon as it ends; at_results_publication, once the proposal's decision is released to the applicant. Until then the step reads as under evaluation to them, without its outcome, conditions or released report. What they then see is what applicant_visible and release_to_applicant say.</td>
 </tr>
 <tr>
 <td><code>completer</code></td>
@@ -68301,6 +68386,11 @@
 <td><code>applicant_visible</code></td>
 <td>boolean</td>
 <td>Whether the applicant can see step details (not just status).</td>
+</tr>
+<tr>
+<td><code>applicant_visibility_timing</code></td>
+<td>any</td>
+<td>When the applicant learns how the step ended: on_completion, as soon as it ends; at_results_publication, once the proposal's decision is released to the applicant. Until then the step reads as under evaluation to them, without its outcome, conditions or released report. What they then see is what applicant_visible and release_to_applicant say.</td>
 </tr>
 <tr>
 <td><code>completer</code></td>
@@ -71739,6 +71829,12 @@
 <td>Whether the applicant can see step details (not just status).</td>
 </tr>
 <tr>
+<td><code>applicant_visibility_timing</code></td>
+<td>any</td>
+<td></td>
+<td>When the applicant learns how the step ended: on_completion, as soon as it ends; at_results_publication, once the proposal's decision is released to the applicant. Until then the step reads as under evaluation to them, without its outcome, conditions or released report. What they then see is what applicant_visible and release_to_applicant say.</td>
+</tr>
+<tr>
 <td><code>completer</code></td>
 <td>any</td>
 <td></td>
@@ -72104,6 +72200,11 @@
 <td><code>applicant_visible</code></td>
 <td>boolean</td>
 <td>Whether the applicant can see step details (not just status).</td>
+</tr>
+<tr>
+<td><code>applicant_visibility_timing</code></td>
+<td>any</td>
+<td>When the applicant learns how the step ended: on_completion, as soon as it ends; at_results_publication, once the proposal's decision is released to the applicant. Until then the step reads as under evaluation to them, without its outcome, conditions or released report. What they then see is what applicant_visible and release_to_applicant say.</td>
 </tr>
 <tr>
 <td><code>completer</code></td>
@@ -76579,6 +76680,12 @@
 <td>Whether the applicant can see step details (not just status).</td>
 </tr>
 <tr>
+<td><code>applicant_visibility_timing</code></td>
+<td>any</td>
+<td></td>
+<td>When the applicant learns how the step ended: on_completion, as soon as it ends; at_results_publication, once the proposal's decision is released to the applicant. Until then the step reads as under evaluation to them, without its outcome, conditions or released report. What they then see is what applicant_visible and release_to_applicant say.</td>
+</tr>
+<tr>
 <td><code>completer</code></td>
 <td>any</td>
 <td></td>
@@ -76944,6 +77051,11 @@
 <td><code>applicant_visible</code></td>
 <td>boolean</td>
 <td>Whether the applicant can see step details (not just status).</td>
+</tr>
+<tr>
+<td><code>applicant_visibility_timing</code></td>
+<td>any</td>
+<td>When the applicant learns how the step ended: on_completion, as soon as it ends; at_results_publication, once the proposal's decision is released to the applicant. Until then the step reads as under evaluation to them, without its outcome, conditions or released report. What they then see is what applicant_visible and release_to_applicant say.</td>
 </tr>
 <tr>
 <td><code>completer</code></td>
@@ -79808,6 +79920,11 @@
 <td><code>applicant_visible</code></td>
 <td>boolean</td>
 <td>Whether the applicant can see step details (not just status).</td>
+</tr>
+<tr>
+<td><code>applicant_visibility_timing</code></td>
+<td>any</td>
+<td>When the applicant learns how the step ended: on_completion, as soon as it ends; at_results_publication, once the proposal's decision is released to the applicant. Until then the step reads as under evaluation to them, without its outcome, conditions or released report. What they then see is what applicant_visible and release_to_applicant say.</td>
 </tr>
 <tr>
 <td><code>completer</code></td>
