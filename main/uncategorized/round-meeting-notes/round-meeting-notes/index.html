@@ -23206,6 +23206,21 @@
 <td></td>
 </tr>
 <tr>
+<td><code>questions.required_when_question</code></td>
+<td>string (uuid)</td>
+<td>Question whose answer makes this one required, while it meets required_when_operator and required_when_value. Null when no answer does. The question is shown either way.</td>
+</tr>
+<tr>
+<td><code>questions.required_when_operator</code></td>
+<td>any</td>
+<td>Operator comparing the answer to required_when_question with required_when_value.</td>
+</tr>
+<tr>
+<td><code>questions.required_when_value</code></td>
+<td>any</td>
+<td></td>
+</tr>
+<tr>
 <td><code>questions.order</code></td>
 <td>integer</td>
 <td></td>
@@ -23286,6 +23301,21 @@
 <td></td>
 </tr>
 <tr>
+<td><code>questions.children.required_when_question</code></td>
+<td>string (uuid)</td>
+<td>Question whose answer makes this one required, while it meets required_when_operator and required_when_value. Null when no answer does. The question is shown either way. One of the same group is read in each row, a top-level one for every row.</td>
+</tr>
+<tr>
+<td><code>questions.children.required_when_operator</code></td>
+<td>any</td>
+<td>Operator comparing the answer to required_when_question with required_when_value.</td>
+</tr>
+<tr>
+<td><code>questions.children.required_when_value</code></td>
+<td>any</td>
+<td></td>
+</tr>
+<tr>
 <td><code>questions.children.order</code></td>
 <td>integer</td>
 <td></td>
@@ -23319,6 +23349,21 @@
 <td><code>questions.children.max_value</code></td>
 <td>string (decimal)</td>
 <td>Maximum value allowed for NUMBER, YEAR, and RATING type questions</td>
+</tr>
+<tr>
+<td><code>questions.children.integer_only</code></td>
+<td>boolean</td>
+<td>Accept only whole numbers as answers to a NUMBER question.</td>
+</tr>
+<tr>
+<td><code>questions.children.min_length</code></td>
+<td>integer</td>
+<td>Fewest characters an answer to a TEXT_INPUT or TEXT_AREA question may have. A blank answer is no answer, so it is not held to it.</td>
+</tr>
+<tr>
+<td><code>questions.children.max_length</code></td>
+<td>integer</td>
+<td>Most characters an answer to a TEXT_INPUT or TEXT_AREA question may have.</td>
 </tr>
 <tr>
 <td><code>questions.children.min_selections</code></td>
@@ -23359,6 +23404,21 @@
 <td><code>questions.max_value</code></td>
 <td>string (decimal)</td>
 <td>Maximum value allowed for NUMBER, YEAR, and RATING type questions</td>
+</tr>
+<tr>
+<td><code>questions.integer_only</code></td>
+<td>boolean</td>
+<td>Accept only whole numbers as answers to a NUMBER question.</td>
+</tr>
+<tr>
+<td><code>questions.min_length</code></td>
+<td>integer</td>
+<td>Fewest characters an answer to a TEXT_INPUT or TEXT_AREA question may have. A blank answer is no answer, so it is not held to it.</td>
+</tr>
+<tr>
+<td><code>questions.max_length</code></td>
+<td>integer</td>
+<td>Most characters an answer to a TEXT_INPUT or TEXT_AREA question may have.</td>
 </tr>
 <tr>
 <td><code>questions.allowed_file_types</code></td>
@@ -24514,7 +24574,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    2026-12-17
+    2026-12-18
   </span>
 
     

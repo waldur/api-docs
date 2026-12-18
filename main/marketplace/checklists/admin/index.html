@@ -23129,6 +23129,21 @@
 <td></td>
 </tr>
 <tr>
+<td><code>required_when_question</code></td>
+<td>string (uuid)</td>
+<td>Question whose answer makes this one required, while it meets required_when_operator and required_when_value. Null when no answer does. The question is shown either way.</td>
+</tr>
+<tr>
+<td><code>required_when_operator</code></td>
+<td>any</td>
+<td>Operator comparing the answer to required_when_question with required_when_value.</td>
+</tr>
+<tr>
+<td><code>required_when_value</code></td>
+<td>any</td>
+<td>Answer value(s) to required_when_question that make this question required. Not used by the not_empty operator.</td>
+</tr>
+<tr>
 <td><code>description</code></td>
 <td>string</td>
 <td></td>
@@ -23237,6 +23252,21 @@
 <td><code>max_value</code></td>
 <td>string (decimal)</td>
 <td>Maximum value allowed for NUMBER, YEAR, and RATING type questions</td>
+</tr>
+<tr>
+<td><code>integer_only</code></td>
+<td>boolean</td>
+<td>Accept only whole numbers as answers to a NUMBER question.</td>
+</tr>
+<tr>
+<td><code>min_length</code></td>
+<td>integer</td>
+<td>Fewest characters an answer to a TEXT_INPUT or TEXT_AREA question may have. A blank answer is no answer, so it is not held to it.</td>
+</tr>
+<tr>
+<td><code>max_length</code></td>
+<td>integer</td>
+<td>Most characters an answer to a TEXT_INPUT or TEXT_AREA question may have.</td>
 </tr>
 <tr>
 <td><code>allowed_file_types</code></td>
@@ -23778,6 +23808,21 @@
 <td></td>
 </tr>
 <tr>
+<td><code>required_when_question</code></td>
+<td>string (uuid)</td>
+<td>Question whose answer makes this one required, while it meets required_when_operator and required_when_value. Null when no answer does. The question is shown either way.</td>
+</tr>
+<tr>
+<td><code>required_when_operator</code></td>
+<td>any</td>
+<td>Operator comparing the answer to required_when_question with required_when_value.</td>
+</tr>
+<tr>
+<td><code>required_when_value</code></td>
+<td>any</td>
+<td>Answer value(s) to required_when_question that make this question required. Not used by the not_empty operator.</td>
+</tr>
+<tr>
 <td><code>description</code></td>
 <td>string</td>
 <td></td>
@@ -23886,6 +23931,21 @@
 <td><code>max_value</code></td>
 <td>string (decimal)</td>
 <td>Maximum value allowed for NUMBER, YEAR, and RATING type questions</td>
+</tr>
+<tr>
+<td><code>integer_only</code></td>
+<td>boolean</td>
+<td>Accept only whole numbers as answers to a NUMBER question.</td>
+</tr>
+<tr>
+<td><code>min_length</code></td>
+<td>integer</td>
+<td>Fewest characters an answer to a TEXT_INPUT or TEXT_AREA question may have. A blank answer is no answer, so it is not held to it.</td>
+</tr>
+<tr>
+<td><code>max_length</code></td>
+<td>integer</td>
+<td>Most characters an answer to a TEXT_INPUT or TEXT_AREA question may have.</td>
 </tr>
 <tr>
 <td><code>allowed_file_types</code></td>
