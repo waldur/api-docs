@@ -742086,6 +742086,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
+<td><code>awaits_expert_contract</code></td>
+<td>boolean</td>
+<td>The call requires a signed expert contract and none of the holder's covers the proposal's round: the role gives no access, and the holder cannot confirm having no conflict of interest, until the call's managers record one as signed.</td>
+</tr>
+<tr>
 <td><code>has_standing_conflict</code></td>
 <td>boolean</td>
 <td>A conflict of interest is recorded between the holder and the proposal and not dismissed or waived: the role gives no access meanwhile.</td>
@@ -752111,6 +752116,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
+<td><code>awaits_expert_contract</code></td>
+<td>boolean</td>
+<td>The call requires a signed expert contract and none of the holder's covers the proposal's round: the role gives no access, and the holder cannot confirm having no conflict of interest, until the call's managers record one as signed.</td>
+</tr>
+<tr>
 <td><code>has_standing_conflict</code></td>
 <td>boolean</td>
 <td>A conflict of interest is recorded between the holder and the proposal and not dismissed or waived: the role gives no access meanwhile.</td>
@@ -752422,6 +752432,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>awaits_coi_confirmation</code></td>
 <td>boolean</td>
 <td></td>
+</tr>
+<tr>
+<td><code>awaits_expert_contract</code></td>
+<td>boolean</td>
+<td>The call requires a signed expert contract and none of the holder's covers the proposal's round: the role gives no access, and the holder cannot confirm having no conflict of interest, until the call's managers record one as signed.</td>
 </tr>
 <tr>
 <td><code>has_standing_conflict</code></td>
@@ -753678,6 +753693,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>awaits_coi_confirmation</code></td>
 <td>boolean</td>
 <td></td>
+</tr>
+<tr>
+<td><code>awaits_expert_contract</code></td>
+<td>boolean</td>
+<td>The call requires a signed expert contract and none of the holder's covers the proposal's round: the role gives no access, and the holder cannot confirm having no conflict of interest, until the call's managers record one as signed.</td>
 </tr>
 <tr>
 <td><code>has_standing_conflict</code></td>
@@ -825064,6 +825084,11 @@ is loaded.</p>
 <td style="text-align: left;"><code>/api/feedback-reports/{uuid}/escalate/</code></td>
 <td style="text-align: left;"><a href="#uncategorized-feedback-reports-feedback-reports-escalate">Escalate</a></td>
 </tr>
+<tr>
+<td style="text-align: left;"><span class="http-badge http-post">POST</span></td>
+<td style="text-align: left;"><code>/api/feedback-reports/export/</code></td>
+<td style="text-align: left;"><a href="#uncategorized-feedback-reports-feedback-reports-export">Export</a></td>
+</tr>
 </tbody>
 </table>
 <hr />
@@ -825223,6 +825248,11 @@ is loaded.</p>
 <td></td>
 </tr>
 <tr>
+<td><code>screenshot_shareable</code></td>
+<td>boolean</td>
+<td></td>
+</tr>
+<tr>
 <td><code>sentiment</code></td>
 <td>array</td>
 <td></td>
@@ -825341,6 +825371,11 @@ is loaded.</p>
 <td><code>backend_version</code></td>
 <td>string</td>
 <td></td>
+</tr>
+<tr>
+<td><code>screenshot_shareable</code></td>
+<td>boolean</td>
+<td>Staff looked at the screenshot and found nothing in it that may not leave the deployment.</td>
 </tr>
 <tr>
 <td><code>assignee</code></td>
@@ -825570,6 +825605,11 @@ is loaded.</p>
 <td><code>backend_version</code></td>
 <td>string</td>
 <td></td>
+</tr>
+<tr>
+<td><code>screenshot_shareable</code></td>
+<td>boolean</td>
+<td>Staff looked at the screenshot and found nothing in it that may not leave the deployment.</td>
 </tr>
 <tr>
 <td><code>assignee</code></td>
@@ -825950,6 +825990,12 @@ is loaded.</p>
 <td>Shown to the author.</td>
 </tr>
 <tr>
+<td><code>screenshot_shareable</code></td>
+<td>boolean</td>
+<td></td>
+<td>Staff looked at the screenshot and found nothing in it that may not leave the deployment.</td>
+</tr>
+<tr>
 <td><code>assignee</code></td>
 <td>string (uuid)</td>
 <td></td>
@@ -826071,6 +826117,11 @@ is loaded.</p>
 <td><code>backend_version</code></td>
 <td>string</td>
 <td></td>
+</tr>
+<tr>
+<td><code>screenshot_shareable</code></td>
+<td>boolean</td>
+<td>Staff looked at the screenshot and found nothing in it that may not leave the deployment.</td>
 </tr>
 <tr>
 <td><code>assignee</code></td>
@@ -826372,6 +826423,11 @@ is loaded.</p>
 <tr>
 <td><code>route_name</code></td>
 <td>array</td>
+<td></td>
+</tr>
+<tr>
+<td><code>screenshot_shareable</code></td>
+<td>boolean</td>
 <td></td>
 </tr>
 <tr>
@@ -826760,6 +826816,11 @@ is loaded.</p>
 <td></td>
 </tr>
 <tr>
+<td><code>screenshot_shareable</code></td>
+<td>boolean</td>
+<td>Staff looked at the screenshot and found nothing in it that may not leave the deployment.</td>
+</tr>
+<tr>
 <td><code>assignee</code></td>
 <td>string (uuid)</td>
 <td></td>
@@ -826799,6 +826860,261 @@ is loaded.</p>
 </div>
 <div class="tabbed-block">
 <p>Staff or support only.</p>
+</div>
+</div>
+</div>
+<hr />
+<h3 id="uncategorized-feedback-reports-feedback-reports-export">Export</h3>
+<p>Download an anonymised zip of the reports the list filters match, or of the listed ones, to share with vendors. Only screenshots flagged as shareable go into it.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="9:7"><input checked="checked" id="uncategorized-feedback-reports-feedback-reports-__tabbed_9_1" name="uncategorized-feedback-reports-feedback-reports-__tabbed_9" type="radio" /><input id="uncategorized-feedback-reports-feedback-reports-__tabbed_9_2" name="uncategorized-feedback-reports-feedback-reports-__tabbed_9" type="radio" /><input id="uncategorized-feedback-reports-feedback-reports-__tabbed_9_3" name="uncategorized-feedback-reports-feedback-reports-__tabbed_9" type="radio" /><input id="uncategorized-feedback-reports-feedback-reports-__tabbed_9_4" name="uncategorized-feedback-reports-feedback-reports-__tabbed_9" type="radio" /><input id="uncategorized-feedback-reports-feedback-reports-__tabbed_9_5" name="uncategorized-feedback-reports-feedback-reports-__tabbed_9" type="radio" /><input id="uncategorized-feedback-reports-feedback-reports-__tabbed_9_6" name="uncategorized-feedback-reports-feedback-reports-__tabbed_9" type="radio" /><input id="uncategorized-feedback-reports-feedback-reports-__tabbed_9_7" name="uncategorized-feedback-reports-feedback-reports-__tabbed_9" type="radio" /><div class="tabbed-labels"><label for="uncategorized-feedback-reports-feedback-reports-__tabbed_9_1">HTTPie</label><label for="uncategorized-feedback-reports-feedback-reports-__tabbed_9_2">Python</label><label for="uncategorized-feedback-reports-feedback-reports-__tabbed_9_3">TypeScript</label><label for="uncategorized-feedback-reports-feedback-reports-__tabbed_9_4">Query Parameters</label><label for="uncategorized-feedback-reports-feedback-reports-__tabbed_9_5">Request Body</label><label for="uncategorized-feedback-reports-feedback-reports-__tabbed_9_6">Responses</label><label for="uncategorized-feedback-reports-feedback-reports-__tabbed_9_7">Authorization</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code>http<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>POST<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>https://api.example.com/api/feedback-reports/export/<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>Authorization:<span class="s2">&quot;Token YOUR_API_TOKEN&quot;</span>
+</code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.client</span><span class="w"> </span><span class="kn">import</span> <span class="n">AuthenticatedClient</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.models.feedback_report_export_request</span><span class="w"> </span><span class="kn">import</span> <span class="n">FeedbackReportExportRequest</span> <span class="c1"># (1)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.models.feedback_report_staff_o_enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">FeedbackReportStaffOEnum</span> <span class="c1"># (2)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.models.feedback_report_state_enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">FeedbackReportStateEnum</span> <span class="c1"># (3)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.models.sentiment_enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">SentimentEnum</span> <span class="c1"># (4)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.api.feedback_reports</span><span class="w"> </span><span class="kn">import</span> <span class="n">feedback_reports_export</span> <span class="c1"># (5)</span>
+
+<span class="n">client</span> <span class="o">=</span> <span class="n">AuthenticatedClient</span><span class="p">(</span>
+    <span class="n">base_url</span><span class="o">=</span><span class="s2">&quot;https://api.example.com&quot;</span><span class="p">,</span> <span class="n">token</span><span class="o">=</span><span class="s2">&quot;YOUR_API_TOKEN&quot;</span>
+<span class="p">)</span>
+
+<span class="n">body_data</span> <span class="o">=</span> <span class="n">FeedbackReportExportRequest</span><span class="p">()</span>
+<span class="n">response</span> <span class="o">=</span> <span class="n">feedback_reports_export</span><span class="o">.</span><span class="n">sync</span><span class="p">(</span>
+    <span class="n">client</span><span class="o">=</span><span class="n">client</span><span class="p">,</span>
+    <span class="n">body</span><span class="o">=</span><span class="n">body_data</span>
+<span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">response</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<ol>
+<li><strong>Model Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/models/feedback_report_export_request.py"><code>FeedbackReportExportRequest</code></a></li>
+<li><strong>Model Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/models/feedback_report_staff_o_enum.py"><code>FeedbackReportStaffOEnum</code></a></li>
+<li><strong>Model Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/models/feedback_report_state_enum.py"><code>FeedbackReportStateEnum</code></a></li>
+<li><strong>Model Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/models/sentiment_enum.py"><code>SentimentEnum</code></a></li>
+<li><strong>API Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/api/feedback_reports/feedback_reports_export.py"><code>feedback_reports_export</code></a></li>
+</ol>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">feedbackReportsExport</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">&#39;waldur-js-client&#39;</span><span class="p">;</span>
+
+<span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">response</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">feedbackReportsExport</span><span class="p">({</span>
+<span class="w">  </span><span class="nx">auth</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Token YOUR_API_TOKEN&quot;</span>
+<span class="p">});</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Success:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">response</span><span class="p">);</span>
+<span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s1">&#39;Error:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">error</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>assignee_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>backend_version</code></td>
+<td>array</td>
+<td></td>
+</tr>
+<tr>
+<td><code>collector_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>created_after</code></td>
+<td>string (date)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>created_before</code></td>
+<td>string (date)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>customer_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>duplicate_of_uuid</code></td>
+<td>array</td>
+<td>Multiple values may be separated by commas.</td>
+</tr>
+<tr>
+<td><code>frontend_version</code></td>
+<td>array</td>
+<td></td>
+</tr>
+<tr>
+<td><code>has_screenshot</code></td>
+<td>boolean</td>
+<td></td>
+</tr>
+<tr>
+<td><code>micro_app</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>o</code></td>
+<td>array</td>
+<td>Ordering<br><br></td>
+</tr>
+<tr>
+<td><code>query</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>route_name</code></td>
+<td>array</td>
+<td></td>
+</tr>
+<tr>
+<td><code>screenshot_shareable</code></td>
+<td>boolean</td>
+<td></td>
+</tr>
+<tr>
+<td><code>sentiment</code></td>
+<td>array</td>
+<td></td>
+</tr>
+<tr>
+<td><code>state</code></td>
+<td>array</td>
+<td></td>
+</tr>
+<tr>
+<td><code>tag</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>user_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tabbed-block">
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>uuids</code></td>
+<td>array of string (uuid)s</td>
+<td></td>
+<td>Export only these reports.</td>
+</tr>
+<tr>
+<td><code>author</code></td>
+<td>any</td>
+<td></td>
+<td>Name each author User 1, User 2 and so on, or leave authors out.<br><em>Constraints: default: <code>pseudonym</code></em></td>
+</tr>
+<tr>
+<td><code>organizations</code></td>
+<td>any</td>
+<td></td>
+<td><br><em>Constraints: default: <code>pseudonym</code></em></td>
+</tr>
+<tr>
+<td><code>comment</code></td>
+<td>any</td>
+<td></td>
+<td>Replace personal data found in the text, on a best-effort basis.<br><em>Constraints: default: <code>scrub</code></em></td>
+</tr>
+<tr>
+<td><code>screenshots</code></td>
+<td>any</td>
+<td></td>
+<td>Include the screenshots flagged as shareable, or none.<br><em>Constraints: default: <code>shareable</code></em></td>
+</tr>
+<tr>
+<td><code>timestamps</code></td>
+<td>any</td>
+<td></td>
+<td><br><em>Constraints: default: <code>date</code></em></td>
+</tr>
+<tr>
+<td><code>triage_fields</code></td>
+<td>array of strings</td>
+<td></td>
+<td>Triage fields to add to the state and tags.</td>
+</tr>
+<tr>
+<td><code>sentry_event_id</code></td>
+<td>boolean</td>
+<td></td>
+<td><br><em>Constraints: default: <code>False</code></em></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tabbed-block">
+<p><strong><code>200</code></strong> - </p>
+</div>
+<div class="tabbed-block">
+<p>Staff only.</p>
 </div>
 </div>
 </div>
@@ -931782,6 +932098,11 @@ disabled on this viewset, and the change gets its own audit event.</p>
 <td></td>
 </tr>
 <tr>
+<td><code>awaits_expert_contract</code></td>
+<td>boolean</td>
+<td>The call requires a signed expert contract and none of the holder's covers the proposal's round: the role gives no access, and the holder cannot confirm having no conflict of interest, until the call's managers record one as signed.</td>
+</tr>
+<tr>
 <td><code>has_standing_conflict</code></td>
 <td>boolean</td>
 <td>A conflict of interest is recorded between the holder and the proposal and not dismissed or waived: the role gives no access meanwhile.</td>
@@ -932036,6 +932357,11 @@ disabled on this viewset, and the change gets its own audit event.</p>
 <td></td>
 </tr>
 <tr>
+<td><code>awaits_expert_contract</code></td>
+<td>boolean</td>
+<td>The call requires a signed expert contract and none of the holder's covers the proposal's round: the role gives no access, and the holder cannot confirm having no conflict of interest, until the call's managers record one as signed.</td>
+</tr>
+<tr>
 <td><code>has_standing_conflict</code></td>
 <td>boolean</td>
 <td>A conflict of interest is recorded between the holder and the proposal and not dismissed or waived: the role gives no access meanwhile.</td>
@@ -932057,7 +932383,7 @@ disabled on this viewset, and the change gets its own audit event.</p>
 <hr />
 <h2 id="uncategorized-proposal-role-assignments-proposal-role-assignments-other-actions">Other Actions</h2>
 <h3 id="uncategorized-proposal-role-assignments-proposal-role-assignments-confirm-no-conflict">Confirm no conflict</h3>
-<p>Confirm having no conflict of interest with the proposal, as the holder of the role. Required by some calls before the proposal opens to its evaluators; refused while a conflict is on record.</p>
+<p>Confirm having no conflict of interest with the proposal, as the holder of the role. Required by some calls before the proposal opens to its evaluators; refused while a conflict is on record, and while the holder waits for the expert contract the call requires.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="3:6"><input checked="checked" id="uncategorized-proposal-role-assignments-proposal-role-assignments-__tabbed_3_1" name="uncategorized-proposal-role-assignments-proposal-role-assignments-__tabbed_3" type="radio" /><input id="uncategorized-proposal-role-assignments-proposal-role-assignments-__tabbed_3_2" name="uncategorized-proposal-role-assignments-proposal-role-assignments-__tabbed_3" type="radio" /><input id="uncategorized-proposal-role-assignments-proposal-role-assignments-__tabbed_3_3" name="uncategorized-proposal-role-assignments-proposal-role-assignments-__tabbed_3" type="radio" /><input id="uncategorized-proposal-role-assignments-proposal-role-assignments-__tabbed_3_4" name="uncategorized-proposal-role-assignments-proposal-role-assignments-__tabbed_3" type="radio" /><input id="uncategorized-proposal-role-assignments-proposal-role-assignments-__tabbed_3_5" name="uncategorized-proposal-role-assignments-proposal-role-assignments-__tabbed_3" type="radio" /><input id="uncategorized-proposal-role-assignments-proposal-role-assignments-__tabbed_3_6" name="uncategorized-proposal-role-assignments-proposal-role-assignments-__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="uncategorized-proposal-role-assignments-proposal-role-assignments-__tabbed_3_1">HTTPie</label><label for="uncategorized-proposal-role-assignments-proposal-role-assignments-__tabbed_3_2">Python</label><label for="uncategorized-proposal-role-assignments-proposal-role-assignments-__tabbed_3_3">TypeScript</label><label for="uncategorized-proposal-role-assignments-proposal-role-assignments-__tabbed_3_4">Path Parameters</label><label for="uncategorized-proposal-role-assignments-proposal-role-assignments-__tabbed_3_5">Responses</label><label for="uncategorized-proposal-role-assignments-proposal-role-assignments-__tabbed_3_6">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -932290,6 +932616,11 @@ disabled on this viewset, and the change gets its own audit event.</p>
 <td><code>awaits_coi_confirmation</code></td>
 <td>boolean</td>
 <td></td>
+</tr>
+<tr>
+<td><code>awaits_expert_contract</code></td>
+<td>boolean</td>
+<td>The call requires a signed expert contract and none of the holder's covers the proposal's round: the role gives no access, and the holder cannot confirm having no conflict of interest, until the call's managers record one as signed.</td>
 </tr>
 <tr>
 <td><code>has_standing_conflict</code></td>
@@ -932603,6 +932934,11 @@ disabled on this viewset, and the change gets its own audit event.</p>
 <td><code>awaits_coi_confirmation</code></td>
 <td>boolean</td>
 <td></td>
+</tr>
+<tr>
+<td><code>awaits_expert_contract</code></td>
+<td>boolean</td>
+<td>The call requires a signed expert contract and none of the holder's covers the proposal's round: the role gives no access, and the holder cannot confirm having no conflict of interest, until the call's managers record one as signed.</td>
 </tr>
 <tr>
 <td><code>has_standing_conflict</code></td>
