@@ -736026,6 +736026,21 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
+<td><code>offering_team_views</code></td>
+<td>array of objects</td>
+<td>The providers whose offering team's view of the proposal the caller may open: those of <code>offering_team_providers</code>, and for staff and support, who look into any provider, every provider whose offering the proposal requests. Empty for everyone else.</td>
+</tr>
+<tr>
+<td><code>offering_team_views.uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>offering_team_views.name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
 <td><code>workflow_step</code></td>
 <td>string</td>
 <td>Key of the call step the proposal stands in.</td>
@@ -736665,6 +736680,21 @@ PUT /api/user-invitations/{uuid}/  </p>
 </tr>
 <tr>
 <td><code>offering_team_providers.name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>offering_team_views</code></td>
+<td>array of objects</td>
+<td>The providers whose offering team's view of the proposal the caller may open: those of <code>offering_team_providers</code>, and for staff and support, who look into any provider, every provider whose offering the proposal requests. Empty for everyone else.</td>
+</tr>
+<tr>
+<td><code>offering_team_views.uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>offering_team_views.name</code></td>
 <td>string</td>
 <td></td>
 </tr>
@@ -737358,6 +737388,21 @@ PUT /api/user-invitations/{uuid}/  </p>
 </tr>
 <tr>
 <td><code>offering_team_providers.name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>offering_team_views</code></td>
+<td>array of objects</td>
+<td>The providers whose offering team's view of the proposal the caller may open: those of <code>offering_team_providers</code>, and for staff and support, who look into any provider, every provider whose offering the proposal requests. Empty for everyone else.</td>
+</tr>
+<tr>
+<td><code>offering_team_views.uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>offering_team_views.name</code></td>
 <td>string</td>
 <td></td>
 </tr>
@@ -756999,6 +757044,21 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
+<td><code>offering_team_views</code></td>
+<td>array of objects</td>
+<td>The providers whose offering team's view of the proposal the caller may open: those of <code>offering_team_providers</code>, and for staff and support, who look into any provider, every provider whose offering the proposal requests. Empty for everyone else.</td>
+</tr>
+<tr>
+<td><code>offering_team_views.uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>offering_team_views.name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
 <td><code>workflow_step</code></td>
 <td>string</td>
 <td>Key of the call step the proposal stands in.</td>
@@ -774485,6 +774545,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 </div>
 <hr />
 <h3 id="proposals-and-calls-reviews-reviewer-profiles-create">Create</h3>
+<p>Create the reviewer profile of the current user, as POST to me/ does. A user has one profile; a second is refused.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="15:6"><input checked="checked" id="proposals-and-calls-reviews-reviewer-profiles-__tabbed_15_1" name="proposals-and-calls-reviews-reviewer-profiles-__tabbed_15" type="radio" /><input id="proposals-and-calls-reviews-reviewer-profiles-__tabbed_15_2" name="proposals-and-calls-reviews-reviewer-profiles-__tabbed_15" type="radio" /><input id="proposals-and-calls-reviews-reviewer-profiles-__tabbed_15_3" name="proposals-and-calls-reviews-reviewer-profiles-__tabbed_15" type="radio" /><input id="proposals-and-calls-reviews-reviewer-profiles-__tabbed_15_4" name="proposals-and-calls-reviews-reviewer-profiles-__tabbed_15" type="radio" /><input id="proposals-and-calls-reviews-reviewer-profiles-__tabbed_15_5" name="proposals-and-calls-reviews-reviewer-profiles-__tabbed_15" type="radio" /><input id="proposals-and-calls-reviews-reviewer-profiles-__tabbed_15_6" name="proposals-and-calls-reviews-reviewer-profiles-__tabbed_15" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-reviews-reviewer-profiles-__tabbed_15_1">HTTPie</label><label for="proposals-and-calls-reviews-reviewer-profiles-__tabbed_15_2">Python</label><label for="proposals-and-calls-reviews-reviewer-profiles-__tabbed_15_3">TypeScript</label><label for="proposals-and-calls-reviews-reviewer-profiles-__tabbed_15_4">Request Body</label><label for="proposals-and-calls-reviews-reviewer-profiles-__tabbed_15_5">Responses</label><label for="proposals-and-calls-reviews-reviewer-profiles-__tabbed_15_6">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -774513,14 +774574,14 @@ PUT /api/user-invitations/{uuid}/  </p>
 <span class="normal">13</span>
 <span class="normal">14</span>
 <span class="normal">15</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.client</span><span class="w"> </span><span class="kn">import</span> <span class="n">AuthenticatedClient</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.models.reviewer_profile_request</span><span class="w"> </span><span class="kn">import</span> <span class="n">ReviewerProfileRequest</span> <span class="c1"># (1)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.models.reviewer_profile_create_request</span><span class="w"> </span><span class="kn">import</span> <span class="n">ReviewerProfileCreateRequest</span> <span class="c1"># (1)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.api.reviewer_profiles</span><span class="w"> </span><span class="kn">import</span> <span class="n">reviewer_profiles_create</span> <span class="c1"># (2)</span>
 
 <span class="n">client</span> <span class="o">=</span> <span class="n">AuthenticatedClient</span><span class="p">(</span>
     <span class="n">base_url</span><span class="o">=</span><span class="s2">&quot;https://api.example.com&quot;</span><span class="p">,</span> <span class="n">token</span><span class="o">=</span><span class="s2">&quot;YOUR_API_TOKEN&quot;</span>
 <span class="p">)</span>
 
-<span class="n">body_data</span> <span class="o">=</span> <span class="n">ReviewerProfileRequest</span><span class="p">()</span>
+<span class="n">body_data</span> <span class="o">=</span> <span class="n">ReviewerProfileCreateRequest</span><span class="p">()</span>
 <span class="n">response</span> <span class="o">=</span> <span class="n">reviewer_profiles_create</span><span class="o">.</span><span class="n">sync</span><span class="p">(</span>
     <span class="n">client</span><span class="o">=</span><span class="n">client</span><span class="p">,</span>
     <span class="n">body</span><span class="o">=</span><span class="n">body_data</span>
@@ -774529,7 +774590,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 <span class="nb">print</span><span class="p">(</span><span class="n">response</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
 <ol>
-<li><strong>Model Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/models/reviewer_profile_request.py"><code>ReviewerProfileRequest</code></a></li>
+<li><strong>Model Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/models/reviewer_profile_create_request.py"><code>ReviewerProfileCreateRequest</code></a></li>
 <li><strong>API Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/api/reviewer_profiles/reviewer_profiles_create.py"><code>reviewer_profiles_create</code></a></li>
 </ol>
 </div>
