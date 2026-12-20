@@ -22541,6 +22541,81 @@
 <td>The call's round that matters now: the open one, else the next to open, else the one that ended last.</td>
 </tr>
 <tr>
+<td><code>rounds</code></td>
+<td>array of objects</td>
+<td>The rounds whose proposals may request the offering. Empty: every round of the call.</td>
+</tr>
+<tr>
+<td><code>rounds.uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>rounds.slug</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>rounds.name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>rounds.start_time</code></td>
+<td>string (date-time)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>rounds.cutoff_time</code></td>
+<td>string (date-time)</td>
+<td>When submission closes. Empty: the round stays open until a call manager closes it.</td>
+</tr>
+<tr>
+<td><code>rounds.status</code></td>
+<td>any</td>
+<td></td>
+</tr>
+<tr>
+<td><code>rounds.allocation_date</code></td>
+<td>string (date-time)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>rounds.review_duration_in_days</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
+<td><code>rounds.lifecycle_state</code></td>
+<td>any</td>
+<td>Where the round stands after its cut-off: evaluating, deciding, results_published or closed. Empty before the cut-off.</td>
+</tr>
+<tr>
+<td><code>rounds.evaluation_started_at</code></td>
+<td>string (date-time)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>rounds.deciding_started_at</code></td>
+<td>string (date-time)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>rounds.results_published_at</code></td>
+<td>string (date-time)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>rounds.closed_at</code></td>
+<td>string (date-time)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>rounds.adopted_at</code></td>
+<td>string (date)</td>
+<td>When the round's results were adopted.</td>
+</tr>
+<tr>
 <td><code>proposals_count</code></td>
 <td>integer</td>
 <td>Proposals, past their draft, requesting the offering in this call.</td>
@@ -23033,6 +23108,81 @@
 <td><code>current_round</code></td>
 <td>any</td>
 <td>The call's round that matters now: the open one, else the next to open, else the one that ended last.</td>
+</tr>
+<tr>
+<td><code>rounds</code></td>
+<td>array of objects</td>
+<td>The rounds whose proposals may request the offering. Empty: every round of the call.</td>
+</tr>
+<tr>
+<td><code>rounds.uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>rounds.slug</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>rounds.name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>rounds.start_time</code></td>
+<td>string (date-time)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>rounds.cutoff_time</code></td>
+<td>string (date-time)</td>
+<td>When submission closes. Empty: the round stays open until a call manager closes it.</td>
+</tr>
+<tr>
+<td><code>rounds.status</code></td>
+<td>any</td>
+<td></td>
+</tr>
+<tr>
+<td><code>rounds.allocation_date</code></td>
+<td>string (date-time)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>rounds.review_duration_in_days</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
+<td><code>rounds.lifecycle_state</code></td>
+<td>any</td>
+<td>Where the round stands after its cut-off: evaluating, deciding, results_published or closed. Empty before the cut-off.</td>
+</tr>
+<tr>
+<td><code>rounds.evaluation_started_at</code></td>
+<td>string (date-time)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>rounds.deciding_started_at</code></td>
+<td>string (date-time)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>rounds.results_published_at</code></td>
+<td>string (date-time)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>rounds.closed_at</code></td>
+<td>string (date-time)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>rounds.adopted_at</code></td>
+<td>string (date)</td>
+<td>When the round's results were adopted.</td>
 </tr>
 <tr>
 <td><code>proposals_count</code></td>
