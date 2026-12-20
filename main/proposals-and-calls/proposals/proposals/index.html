@@ -10764,10 +10764,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#get-a-workflow-steps-checklist-with-questions-and-answers" class="md-nav__link">
+  <a href="#step-checklist" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Get a workflow step's checklist with questions and answers
+        Step checklist
       
     </span>
   </a>
@@ -11248,10 +11248,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#submit-answers-to-a-workflow-steps-checklist" class="md-nav__link">
+  <a href="#submit-step-checklist-answers" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Submit answers to a workflow step's checklist
+        Submit step checklist answers
       
     </span>
   </a>
@@ -23242,10 +23242,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#get-a-workflow-steps-checklist-with-questions-and-answers" class="md-nav__link">
+  <a href="#step-checklist" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Get a workflow step's checklist with questions and answers
+        Step checklist
       
     </span>
   </a>
@@ -23726,10 +23726,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#submit-answers-to-a-workflow-steps-checklist" class="md-nav__link">
+  <a href="#submit-step-checklist-answers" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Submit answers to a workflow step's checklist
+        Submit step checklist answers
       
     </span>
   </a>
@@ -24110,7 +24110,7 @@
 <tr>
 <td style="text-align: left;"><span class="http-badge http-get">GET</span></td>
 <td style="text-align: left;"><code>/api/proposal-proposals/{uuid}/step-checklist/</code></td>
-<td style="text-align: left;"><a href="#get-a-workflow-steps-checklist-with-questions-and-answers">Get a workflow step's checklist with questions and answers</a></td>
+<td style="text-align: left;"><a href="#step-checklist">Step checklist</a></td>
 </tr>
 <tr>
 <td style="text-align: left;"><span class="http-badge http-get">GET</span></td>
@@ -24330,7 +24330,7 @@
 <tr>
 <td style="text-align: left;"><span class="http-badge http-post">POST</span></td>
 <td style="text-align: left;"><code>/api/proposal-proposals/{uuid}/submit-step-checklist-answers/</code></td>
-<td style="text-align: left;"><a href="#submit-answers-to-a-workflow-steps-checklist">Submit answers to a workflow step's checklist</a></td>
+<td style="text-align: left;"><a href="#submit-step-checklist-answers">Submit step checklist answers</a></td>
 </tr>
 <tr>
 <td style="text-align: left;"><span class="http-badge http-post">POST</span></td>
@@ -29098,6 +29098,11 @@
 <td>Maximum value allowed for NUMBER, YEAR, and RATING type questions</td>
 </tr>
 <tr>
+<td><code>questions.children.step_value</code></td>
+<td>string (decimal)</td>
+<td>Step between the answers a NUMBER or RATING question takes: an answer less min_value (0 without one) is a whole number of steps. 0.5 takes half points.</td>
+</tr>
+<tr>
 <td><code>questions.children.integer_only</code></td>
 <td>boolean</td>
 <td>Accept only whole numbers as answers to a NUMBER question.</td>
@@ -29151,6 +29156,11 @@
 <td><code>questions.max_value</code></td>
 <td>string (decimal)</td>
 <td>Maximum value allowed for NUMBER, YEAR, and RATING type questions</td>
+</tr>
+<tr>
+<td><code>questions.step_value</code></td>
+<td>string (decimal)</td>
+<td>Step between the answers a NUMBER or RATING question takes: an answer less min_value (0 without one) is a whole number of steps. 0.5 takes half points.</td>
 </tr>
 <tr>
 <td><code>questions.integer_only</code></td>
@@ -29635,6 +29645,11 @@
 <td>Maximum value allowed for NUMBER, YEAR, and RATING type questions</td>
 </tr>
 <tr>
+<td><code>questions.children.step_value</code></td>
+<td>string (decimal)</td>
+<td>Step between the answers a NUMBER or RATING question takes: an answer less min_value (0 without one) is a whole number of steps. 0.5 takes half points.</td>
+</tr>
+<tr>
 <td><code>questions.children.integer_only</code></td>
 <td>boolean</td>
 <td>Accept only whole numbers as answers to a NUMBER question.</td>
@@ -29688,6 +29703,11 @@
 <td><code>questions.max_value</code></td>
 <td>string (decimal)</td>
 <td>Maximum value allowed for NUMBER, YEAR, and RATING type questions</td>
+</tr>
+<tr>
+<td><code>questions.step_value</code></td>
+<td>string (decimal)</td>
+<td>Step between the answers a NUMBER or RATING question takes: an answer less min_value (0 without one) is a whole number of steps. 0.5 takes half points.</td>
 </tr>
 <tr>
 <td><code>questions.integer_only</code></td>
@@ -32550,6 +32570,11 @@
 <td>Maximum value allowed for NUMBER, YEAR, and RATING type questions</td>
 </tr>
 <tr>
+<td><code>questions.children.step_value</code></td>
+<td>string (decimal)</td>
+<td>Step between the answers a NUMBER or RATING question takes: an answer less min_value (0 without one) is a whole number of steps. 0.5 takes half points.</td>
+</tr>
+<tr>
 <td><code>questions.children.integer_only</code></td>
 <td>boolean</td>
 <td>Accept only whole numbers as answers to a NUMBER question.</td>
@@ -32603,6 +32628,11 @@
 <td><code>questions.max_value</code></td>
 <td>string (decimal)</td>
 <td>Maximum value allowed for NUMBER, YEAR, and RATING type questions</td>
+</tr>
+<tr>
+<td><code>questions.step_value</code></td>
+<td>string (decimal)</td>
+<td>Step between the answers a NUMBER or RATING question takes: an answer less min_value (0 without one) is a whole number of steps. 0.5 takes half points.</td>
 </tr>
 <tr>
 <td><code>questions.integer_only</code></td>
@@ -34914,8 +34944,8 @@
 </div>
 </div>
 <hr />
-<h3 id="get-a-workflow-steps-checklist-with-questions-and-answers">Get a workflow step's checklist with questions and answers</h3>
-<p>Get a workflow step's checklist with questions and answers.</p>
+<h3 id="step-checklist">Step checklist</h3>
+<p>Get a workflow step's checklist with questions and answers. A rating question that sets no min_value, max_value or step_value of its own is returned with the call's review score scale (review_score_min, review_score_max, review_score_step), which its answers are held to.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="37:7"><input checked="checked" id="__tabbed_37_1" name="__tabbed_37" type="radio" /><input id="__tabbed_37_2" name="__tabbed_37" type="radio" /><input id="__tabbed_37_3" name="__tabbed_37" type="radio" /><input id="__tabbed_37_4" name="__tabbed_37" type="radio" /><input id="__tabbed_37_5" name="__tabbed_37" type="radio" /><input id="__tabbed_37_6" name="__tabbed_37" type="radio" /><input id="__tabbed_37_7" name="__tabbed_37" type="radio" /><div class="tabbed-labels"><label for="__tabbed_37_1">HTTPie</label><label for="__tabbed_37_2">Python</label><label for="__tabbed_37_3">TypeScript</label><label for="__tabbed_37_4">Path Parameters</label><label for="__tabbed_37_5">Query Parameters</label><label for="__tabbed_37_6">Responses</label><label for="__tabbed_37_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -35273,6 +35303,11 @@
 <td>Maximum value allowed for NUMBER, YEAR, and RATING type questions</td>
 </tr>
 <tr>
+<td><code>questions.children.step_value</code></td>
+<td>string (decimal)</td>
+<td>Step between the answers a NUMBER or RATING question takes: an answer less min_value (0 without one) is a whole number of steps. 0.5 takes half points.</td>
+</tr>
+<tr>
 <td><code>questions.children.integer_only</code></td>
 <td>boolean</td>
 <td>Accept only whole numbers as answers to a NUMBER question.</td>
@@ -35326,6 +35361,11 @@
 <td><code>questions.max_value</code></td>
 <td>string (decimal)</td>
 <td>Maximum value allowed for NUMBER, YEAR, and RATING type questions</td>
+</tr>
+<tr>
+<td><code>questions.step_value</code></td>
+<td>string (decimal)</td>
+<td>Step between the answers a NUMBER or RATING question takes: an answer less min_value (0 without one) is a whole number of steps. 0.5 takes half points.</td>
 </tr>
 <tr>
 <td><code>questions.integer_only</code></td>
@@ -47342,8 +47382,8 @@
 </div>
 </div>
 <hr />
-<h3 id="submit-answers-to-a-workflow-steps-checklist">Submit answers to a workflow step's checklist</h3>
-<p>Submit answers to a workflow step's checklist.</p>
+<h3 id="submit-step-checklist-answers">Submit step checklist answers</h3>
+<p>Submit answers to a workflow step's checklist. A rating question that sets no range of its own takes the call's review score scale.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="81:8"><input checked="checked" id="__tabbed_81_1" name="__tabbed_81" type="radio" /><input id="__tabbed_81_2" name="__tabbed_81" type="radio" /><input id="__tabbed_81_3" name="__tabbed_81" type="radio" /><input id="__tabbed_81_4" name="__tabbed_81" type="radio" /><input id="__tabbed_81_5" name="__tabbed_81" type="radio" /><input id="__tabbed_81_6" name="__tabbed_81" type="radio" /><input id="__tabbed_81_7" name="__tabbed_81" type="radio" /><input id="__tabbed_81_8" name="__tabbed_81" type="radio" /><div class="tabbed-labels"><label for="__tabbed_81_1">HTTPie</label><label for="__tabbed_81_2">Python</label><label for="__tabbed_81_3">TypeScript</label><label for="__tabbed_81_4">Path Parameters</label><label for="__tabbed_81_5">Query Parameters</label><label for="__tabbed_81_6">Request Body (required)</label><label for="__tabbed_81_7">Responses</label><label for="__tabbed_81_8">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
