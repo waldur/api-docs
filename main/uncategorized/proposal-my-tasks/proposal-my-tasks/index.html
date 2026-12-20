@@ -21957,6 +21957,11 @@
 <td>Only the tasks past their deadline (overdue), or due within PROPOSAL_DASHBOARD_REVIEWS_DUE_WITHIN_DAYS days and not yet past it (due_soon).<br><em>Enum: <code>due_soon</code>, <code>overdue</code></em></td>
 </tr>
 <tr>
+<td><code>include_upcoming</code></td>
+<td>boolean</td>
+<td>Also list, after the open tasks, the steps not started yet that the user's evaluator roles will contribute to or complete (is_upcoming). Not counted in the summary.</td>
+</tr>
+<tr>
 <td><code>offering_uuid</code></td>
 <td>string (uuid)</td>
 <td>Only the tasks about this offering.</td>
@@ -21999,7 +22004,7 @@
 <tr>
 <td><code>needed</code></td>
 <td>any</td>
-<td>What the task asks of the user.</td>
+<td>What the task asks of the user. An upcoming step is contribute, a step the user's evaluator role only completes included.</td>
 </tr>
 <tr>
 <td><code>needed_label</code></td>
@@ -22130,6 +22135,31 @@
 <td><code>view_customer_uuid</code></td>
 <td>string (uuid)</td>
 <td>The organization the view is under: the one managing the call for the call team's view, the provider for the offering team's.</td>
+</tr>
+<tr>
+<td><code>role_name</code></td>
+<td>string</td>
+<td>The evaluator role the task comes from, such as Rapporteur: a contribution to a step the role contributes to, completing or releasing a step the role completes, confirming no conflict of interest for the role. Null for a task given otherwise.</td>
+</tr>
+<tr>
+<td><code>is_lead</code></td>
+<td>boolean</td>
+<td>Whether the user leads that evaluator role on the proposal; null when the task comes from no evaluator role.</td>
+</tr>
+<tr>
+<td><code>progress</code></td>
+<td>any</td>
+<td>How far the form of the contribution is, for a contribute task on a step with a form; null for other tasks, for a step without a form and for an upcoming step.</td>
+</tr>
+<tr>
+<td><code>is_upcoming</code></td>
+<td>boolean</td>
+<td>A step not started yet that the user's evaluator role will contribute to or complete: listed with include_upcoming only, as needed=contribute even where the role only completes it, with no due date, and never counted in the summary.</td>
+</tr>
+<tr>
+<td><code>waits_for</code></td>
+<td>array of strings</td>
+<td>For an upcoming step, the names of the steps it reads that have not ended yet; empty otherwise.</td>
 </tr>
 </tbody>
 </table>
