@@ -40708,10 +40708,35 @@
 <tr>
 <td><code>chair</code></td>
 <td>string (uuid)</td>
-<td>The panel's chair, one of its members.</td>
+<td>The panel's chair for every round, one of its members. Empty on a call whose team is per round: see round_chairs.</td>
 </tr>
 <tr>
 <td><code>chair_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>round_chairs</code></td>
+<td>array of objects</td>
+<td>On a call whose team is per round, the panel's chair in each round that names one.</td>
+</tr>
+<tr>
+<td><code>round_chairs.round_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>round_chairs.round_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>round_chairs.chair_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>round_chairs.chair_name</code></td>
 <td>string</td>
 <td></td>
 </tr>
@@ -40950,10 +40975,35 @@
 <tr>
 <td><code>chair</code></td>
 <td>string (uuid)</td>
-<td>The panel's chair, one of its members.</td>
+<td>The panel's chair for every round, one of its members. Empty on a call whose team is per round: see round_chairs.</td>
 </tr>
 <tr>
 <td><code>chair_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>round_chairs</code></td>
+<td>array of objects</td>
+<td>On a call whose team is per round, the panel's chair in each round that names one.</td>
+</tr>
+<tr>
+<td><code>round_chairs.round_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>round_chairs.round_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>round_chairs.chair_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>round_chairs.chair_name</code></td>
 <td>string</td>
 <td></td>
 </tr>
@@ -50695,6 +50745,16 @@
 <td>Most contributions the step accepts; no limit when empty.</td>
 </tr>
 <tr>
+<td><code>completes_on_contributions</code></td>
+<td>boolean</td>
+<td>Complete the step by itself, with its one outcome, once its minimum of contributions is submitted and none is still open.</td>
+</tr>
+<tr>
+<td><code>on_deadline</code></td>
+<td>any</td>
+<td>What the step's deadline does while the step is open: lapse moves the proposal on to the next step; hold keeps it at the step, marked overdue, with its contributions still open.</td>
+</tr>
+<tr>
 <td><code>min_reviewers</code></td>
 <td>integer</td>
 <td>Deprecated alias of min_contributions.</td>
@@ -51336,6 +51396,16 @@
 <td><code>max_contributions</code></td>
 <td>integer</td>
 <td>Most contributions the step accepts; no limit when empty.</td>
+</tr>
+<tr>
+<td><code>completes_on_contributions</code></td>
+<td>boolean</td>
+<td>Complete the step by itself, with its one outcome, once its minimum of contributions is submitted and none is still open.</td>
+</tr>
+<tr>
+<td><code>on_deadline</code></td>
+<td>any</td>
+<td>What the step's deadline does while the step is open: lapse moves the proposal on to the next step; hold keeps it at the step, marked overdue, with its contributions still open.</td>
 </tr>
 <tr>
 <td><code>min_reviewers</code></td>
@@ -60006,7 +60076,7 @@
 <td><code>chair</code></td>
 <td>string (uuid)</td>
 <td></td>
-<td>The panel's chair, one of its members.</td>
+<td>The panel's chair for every round, one of its members. Empty on a call whose team is per round: see round_chairs.</td>
 </tr>
 <tr>
 <td><code>members</code></td>
@@ -60083,10 +60153,35 @@
 <tr>
 <td><code>chair</code></td>
 <td>string (uuid)</td>
-<td>The panel's chair, one of its members.</td>
+<td>The panel's chair for every round, one of its members. Empty on a call whose team is per round: see round_chairs.</td>
 </tr>
 <tr>
 <td><code>chair_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>round_chairs</code></td>
+<td>array of objects</td>
+<td>On a call whose team is per round, the panel's chair in each round that names one.</td>
+</tr>
+<tr>
+<td><code>round_chairs.round_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>round_chairs.round_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>round_chairs.chair_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>round_chairs.chair_name</code></td>
 <td>string</td>
 <td></td>
 </tr>
@@ -69902,6 +69997,18 @@
 <td>Most contributions the step accepts; no limit when empty.</td>
 </tr>
 <tr>
+<td><code>completes_on_contributions</code></td>
+<td>boolean</td>
+<td></td>
+<td>Complete the step by itself, with its one outcome, once its minimum of contributions is submitted and none is still open.</td>
+</tr>
+<tr>
+<td><code>on_deadline</code></td>
+<td>any</td>
+<td></td>
+<td>What the step's deadline does while the step is open: lapse moves the proposal on to the next step; hold keeps it at the step, marked overdue, with its contributions still open.</td>
+</tr>
+<tr>
 <td><code>min_reviewers</code></td>
 <td>integer</td>
 <td></td>
@@ -70276,6 +70383,16 @@
 <td><code>max_contributions</code></td>
 <td>integer</td>
 <td>Most contributions the step accepts; no limit when empty.</td>
+</tr>
+<tr>
+<td><code>completes_on_contributions</code></td>
+<td>boolean</td>
+<td>Complete the step by itself, with its one outcome, once its minimum of contributions is submitted and none is still open.</td>
+</tr>
+<tr>
+<td><code>on_deadline</code></td>
+<td>any</td>
+<td>What the step's deadline does while the step is open: lapse moves the proposal on to the next step; hold keeps it at the step, marked overdue, with its contributions still open.</td>
 </tr>
 <tr>
 <td><code>min_reviewers</code></td>
@@ -70997,6 +71114,16 @@
 <td><code>max_contributions</code></td>
 <td>integer</td>
 <td>Most contributions the step accepts; no limit when empty.</td>
+</tr>
+<tr>
+<td><code>completes_on_contributions</code></td>
+<td>boolean</td>
+<td>Complete the step by itself, with its one outcome, once its minimum of contributions is submitted and none is still open.</td>
+</tr>
+<tr>
+<td><code>on_deadline</code></td>
+<td>any</td>
+<td>What the step's deadline does while the step is open: lapse moves the proposal on to the next step; hold keeps it at the step, marked overdue, with its contributions still open.</td>
 </tr>
 <tr>
 <td><code>min_reviewers</code></td>
@@ -72645,7 +72772,7 @@
 <td><code>chair</code></td>
 <td>string (uuid)</td>
 <td></td>
-<td>The panel's chair, one of its members.</td>
+<td>The panel's chair for every round, one of its members. Empty on a call whose team is per round: see round_chairs.</td>
 </tr>
 <tr>
 <td><code>members</code></td>
@@ -72722,10 +72849,35 @@
 <tr>
 <td><code>chair</code></td>
 <td>string (uuid)</td>
-<td>The panel's chair, one of its members.</td>
+<td>The panel's chair for every round, one of its members. Empty on a call whose team is per round: see round_chairs.</td>
 </tr>
 <tr>
 <td><code>chair_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>round_chairs</code></td>
+<td>array of objects</td>
+<td>On a call whose team is per round, the panel's chair in each round that names one.</td>
+</tr>
+<tr>
+<td><code>round_chairs.round_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>round_chairs.round_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>round_chairs.chair_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>round_chairs.chair_name</code></td>
 <td>string</td>
 <td></td>
 </tr>
@@ -74453,6 +74605,18 @@
 <td>Most contributions the step accepts; no limit when empty.</td>
 </tr>
 <tr>
+<td><code>completes_on_contributions</code></td>
+<td>boolean</td>
+<td></td>
+<td>Complete the step by itself, with its one outcome, once its minimum of contributions is submitted and none is still open.</td>
+</tr>
+<tr>
+<td><code>on_deadline</code></td>
+<td>any</td>
+<td></td>
+<td>What the step's deadline does while the step is open: lapse moves the proposal on to the next step; hold keeps it at the step, marked overdue, with its contributions still open.</td>
+</tr>
+<tr>
 <td><code>min_reviewers</code></td>
 <td>integer</td>
 <td></td>
@@ -74827,6 +74991,16 @@
 <td><code>max_contributions</code></td>
 <td>integer</td>
 <td>Most contributions the step accepts; no limit when empty.</td>
+</tr>
+<tr>
+<td><code>completes_on_contributions</code></td>
+<td>boolean</td>
+<td>Complete the step by itself, with its one outcome, once its minimum of contributions is submitted and none is still open.</td>
+</tr>
+<tr>
+<td><code>on_deadline</code></td>
+<td>any</td>
+<td>What the step's deadline does while the step is open: lapse moves the proposal on to the next step; hold keeps it at the step, marked overdue, with its contributions still open.</td>
 </tr>
 <tr>
 <td><code>min_reviewers</code></td>
@@ -77190,7 +77364,7 @@
 <td><code>chair</code></td>
 <td>string (uuid)</td>
 <td></td>
-<td>The panel's chair, one of its members.</td>
+<td>The panel's chair for every round, one of its members. Empty on a call whose team is per round: see round_chairs.</td>
 </tr>
 <tr>
 <td><code>members</code></td>
@@ -77267,10 +77441,35 @@
 <tr>
 <td><code>chair</code></td>
 <td>string (uuid)</td>
-<td>The panel's chair, one of its members.</td>
+<td>The panel's chair for every round, one of its members. Empty on a call whose team is per round: see round_chairs.</td>
 </tr>
 <tr>
 <td><code>chair_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>round_chairs</code></td>
+<td>array of objects</td>
+<td>On a call whose team is per round, the panel's chair in each round that names one.</td>
+</tr>
+<tr>
+<td><code>round_chairs.round_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>round_chairs.round_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>round_chairs.chair_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>round_chairs.chair_name</code></td>
 <td>string</td>
 <td></td>
 </tr>
@@ -79320,6 +79519,18 @@
 <td>Most contributions the step accepts; no limit when empty.</td>
 </tr>
 <tr>
+<td><code>completes_on_contributions</code></td>
+<td>boolean</td>
+<td></td>
+<td>Complete the step by itself, with its one outcome, once its minimum of contributions is submitted and none is still open.</td>
+</tr>
+<tr>
+<td><code>on_deadline</code></td>
+<td>any</td>
+<td></td>
+<td>What the step's deadline does while the step is open: lapse moves the proposal on to the next step; hold keeps it at the step, marked overdue, with its contributions still open.</td>
+</tr>
+<tr>
 <td><code>min_reviewers</code></td>
 <td>integer</td>
 <td></td>
@@ -79694,6 +79905,16 @@
 <td><code>max_contributions</code></td>
 <td>integer</td>
 <td>Most contributions the step accepts; no limit when empty.</td>
+</tr>
+<tr>
+<td><code>completes_on_contributions</code></td>
+<td>boolean</td>
+<td>Complete the step by itself, with its one outcome, once its minimum of contributions is submitted and none is still open.</td>
+</tr>
+<tr>
+<td><code>on_deadline</code></td>
+<td>any</td>
+<td>What the step's deadline does while the step is open: lapse moves the proposal on to the next step; hold keeps it at the step, marked overdue, with its contributions still open.</td>
 </tr>
 <tr>
 <td><code>min_reviewers</code></td>
@@ -81099,10 +81320,35 @@
 <tr>
 <td><code>chair</code></td>
 <td>string (uuid)</td>
-<td>The panel's chair, one of its members.</td>
+<td>The panel's chair for every round, one of its members. Empty on a call whose team is per round: see round_chairs.</td>
 </tr>
 <tr>
 <td><code>chair_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>round_chairs</code></td>
+<td>array of objects</td>
+<td>On a call whose team is per round, the panel's chair in each round that names one.</td>
+</tr>
+<tr>
+<td><code>round_chairs.round_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>round_chairs.round_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>round_chairs.chair_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>round_chairs.chair_name</code></td>
 <td>string</td>
 <td></td>
 </tr>
@@ -82573,6 +82819,16 @@
 <td><code>max_contributions</code></td>
 <td>integer</td>
 <td>Most contributions the step accepts; no limit when empty.</td>
+</tr>
+<tr>
+<td><code>completes_on_contributions</code></td>
+<td>boolean</td>
+<td>Complete the step by itself, with its one outcome, once its minimum of contributions is submitted and none is still open.</td>
+</tr>
+<tr>
+<td><code>on_deadline</code></td>
+<td>any</td>
+<td>What the step's deadline does while the step is open: lapse moves the proposal on to the next step; hold keeps it at the step, marked overdue, with its contributions still open.</td>
 </tr>
 <tr>
 <td><code>min_reviewers</code></td>

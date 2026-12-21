@@ -42907,6 +42907,21 @@
 <td>Filter by customer UUID.</td>
 </tr>
 <tr>
+<td><code>has_resources</code></td>
+<td>boolean</td>
+<td>Filter by customers with resources.</td>
+</tr>
+<tr>
+<td><code>is_call_managing_organization</code></td>
+<td>boolean</td>
+<td>Filter by customers that are call managing organizations.</td>
+</tr>
+<tr>
+<td><code>is_service_provider</code></td>
+<td>boolean</td>
+<td>Filter by customers that are service providers.</td>
+</tr>
+<tr>
 <td><code>month</code></td>
 <td>integer</td>
 <td>Filter by month.</td>
@@ -42965,6 +42980,11 @@
 <td><code>registration_code</code></td>
 <td>string</td>
 <td></td>
+</tr>
+<tr>
+<td><code>service_provider_uuid</code></td>
+<td>string (uuid)</td>
+<td>Filter by service provider UUID.</td>
 </tr>
 <tr>
 <td><code>slug</code></td>
@@ -209493,7 +209513,7 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 </tr>
 <tr>
 <td><code>has_resources</code></td>
-<td>string</td>
+<td>boolean</td>
 <td>Filter by customers with resources.</td>
 </tr>
 <tr>
@@ -216456,7 +216476,7 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 </tr>
 <tr>
 <td><code>has_resources</code></td>
-<td>string</td>
+<td>boolean</td>
 <td>Filter by customers with resources.</td>
 </tr>
 <tr>
@@ -217090,7 +217110,7 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 </tr>
 <tr>
 <td><code>has_resources</code></td>
-<td>string</td>
+<td>boolean</td>
 <td>Filter by customers with resources.</td>
 </tr>
 <tr>
@@ -217533,7 +217553,7 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 </tr>
 <tr>
 <td><code>has_resources</code></td>
-<td>string</td>
+<td>boolean</td>
 <td>Filter by customers with resources.</td>
 </tr>
 <tr>
@@ -603565,6 +603585,21 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
+<td><code>has_resources</code></td>
+<td>boolean</td>
+<td>Filter by customers with resources.</td>
+</tr>
+<tr>
+<td><code>is_call_managing_organization</code></td>
+<td>boolean</td>
+<td>Filter by customers that are call managing organizations.</td>
+</tr>
+<tr>
+<td><code>is_service_provider</code></td>
+<td>boolean</td>
+<td>Filter by customers that are service providers.</td>
+</tr>
+<tr>
 <td><code>name</code></td>
 <td>string</td>
 <td>Name</td>
@@ -603613,6 +603648,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>registration_code</code></td>
 <td>string</td>
 <td></td>
+</tr>
+<tr>
+<td><code>service_provider_uuid</code></td>
+<td>string (uuid)</td>
+<td>Filter by service provider UUID.</td>
 </tr>
 <tr>
 <td><code>slug</code></td>
@@ -609144,6 +609184,24 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
+<td><code>has_resources</code></td>
+<td>boolean</td>
+<td></td>
+<td>Filter by customers with resources.</td>
+</tr>
+<tr>
+<td><code>is_call_managing_organization</code></td>
+<td>boolean</td>
+<td></td>
+<td>Filter by customers that are call managing organizations.</td>
+</tr>
+<tr>
+<td><code>is_service_provider</code></td>
+<td>boolean</td>
+<td></td>
+<td>Filter by customers that are service providers.</td>
+</tr>
+<tr>
 <td><code>name</code></td>
 <td>string</td>
 <td></td>
@@ -609202,6 +609260,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>string</td>
 <td></td>
 <td></td>
+</tr>
+<tr>
+<td><code>service_provider_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+<td>Filter by service provider UUID.</td>
 </tr>
 <tr>
 <td><code>slug</code></td>
@@ -681165,10 +681229,35 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>chair</code></td>
 <td>string (uuid)</td>
-<td>The panel's chair, one of its members.</td>
+<td>The panel's chair for every round, one of its members. Empty on a call whose team is per round: see round_chairs.</td>
 </tr>
 <tr>
 <td><code>chair_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>round_chairs</code></td>
+<td>array of objects</td>
+<td>On a call whose team is per round, the panel's chair in each round that names one.</td>
+</tr>
+<tr>
+<td><code>round_chairs.round_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>round_chairs.round_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>round_chairs.chair_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>round_chairs.chair_name</code></td>
 <td>string</td>
 <td></td>
 </tr>
@@ -681407,10 +681496,35 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>chair</code></td>
 <td>string (uuid)</td>
-<td>The panel's chair, one of its members.</td>
+<td>The panel's chair for every round, one of its members. Empty on a call whose team is per round: see round_chairs.</td>
 </tr>
 <tr>
 <td><code>chair_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>round_chairs</code></td>
+<td>array of objects</td>
+<td>On a call whose team is per round, the panel's chair in each round that names one.</td>
+</tr>
+<tr>
+<td><code>round_chairs.round_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>round_chairs.round_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>round_chairs.chair_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>round_chairs.chair_name</code></td>
 <td>string</td>
 <td></td>
 </tr>
@@ -691152,6 +691266,16 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Most contributions the step accepts; no limit when empty.</td>
 </tr>
 <tr>
+<td><code>completes_on_contributions</code></td>
+<td>boolean</td>
+<td>Complete the step by itself, with its one outcome, once its minimum of contributions is submitted and none is still open.</td>
+</tr>
+<tr>
+<td><code>on_deadline</code></td>
+<td>any</td>
+<td>What the step's deadline does while the step is open: lapse moves the proposal on to the next step; hold keeps it at the step, marked overdue, with its contributions still open.</td>
+</tr>
+<tr>
 <td><code>min_reviewers</code></td>
 <td>integer</td>
 <td>Deprecated alias of min_contributions.</td>
@@ -691793,6 +691917,16 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>max_contributions</code></td>
 <td>integer</td>
 <td>Most contributions the step accepts; no limit when empty.</td>
+</tr>
+<tr>
+<td><code>completes_on_contributions</code></td>
+<td>boolean</td>
+<td>Complete the step by itself, with its one outcome, once its minimum of contributions is submitted and none is still open.</td>
+</tr>
+<tr>
+<td><code>on_deadline</code></td>
+<td>any</td>
+<td>What the step's deadline does while the step is open: lapse moves the proposal on to the next step; hold keeps it at the step, marked overdue, with its contributions still open.</td>
 </tr>
 <tr>
 <td><code>min_reviewers</code></td>
@@ -700463,7 +700597,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>chair</code></td>
 <td>string (uuid)</td>
 <td></td>
-<td>The panel's chair, one of its members.</td>
+<td>The panel's chair for every round, one of its members. Empty on a call whose team is per round: see round_chairs.</td>
 </tr>
 <tr>
 <td><code>members</code></td>
@@ -700540,10 +700674,35 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>chair</code></td>
 <td>string (uuid)</td>
-<td>The panel's chair, one of its members.</td>
+<td>The panel's chair for every round, one of its members. Empty on a call whose team is per round: see round_chairs.</td>
 </tr>
 <tr>
 <td><code>chair_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>round_chairs</code></td>
+<td>array of objects</td>
+<td>On a call whose team is per round, the panel's chair in each round that names one.</td>
+</tr>
+<tr>
+<td><code>round_chairs.round_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>round_chairs.round_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>round_chairs.chair_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>round_chairs.chair_name</code></td>
 <td>string</td>
 <td></td>
 </tr>
@@ -710359,6 +710518,18 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Most contributions the step accepts; no limit when empty.</td>
 </tr>
 <tr>
+<td><code>completes_on_contributions</code></td>
+<td>boolean</td>
+<td></td>
+<td>Complete the step by itself, with its one outcome, once its minimum of contributions is submitted and none is still open.</td>
+</tr>
+<tr>
+<td><code>on_deadline</code></td>
+<td>any</td>
+<td></td>
+<td>What the step's deadline does while the step is open: lapse moves the proposal on to the next step; hold keeps it at the step, marked overdue, with its contributions still open.</td>
+</tr>
+<tr>
 <td><code>min_reviewers</code></td>
 <td>integer</td>
 <td></td>
@@ -710733,6 +710904,16 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>max_contributions</code></td>
 <td>integer</td>
 <td>Most contributions the step accepts; no limit when empty.</td>
+</tr>
+<tr>
+<td><code>completes_on_contributions</code></td>
+<td>boolean</td>
+<td>Complete the step by itself, with its one outcome, once its minimum of contributions is submitted and none is still open.</td>
+</tr>
+<tr>
+<td><code>on_deadline</code></td>
+<td>any</td>
+<td>What the step's deadline does while the step is open: lapse moves the proposal on to the next step; hold keeps it at the step, marked overdue, with its contributions still open.</td>
 </tr>
 <tr>
 <td><code>min_reviewers</code></td>
@@ -711454,6 +711635,16 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>max_contributions</code></td>
 <td>integer</td>
 <td>Most contributions the step accepts; no limit when empty.</td>
+</tr>
+<tr>
+<td><code>completes_on_contributions</code></td>
+<td>boolean</td>
+<td>Complete the step by itself, with its one outcome, once its minimum of contributions is submitted and none is still open.</td>
+</tr>
+<tr>
+<td><code>on_deadline</code></td>
+<td>any</td>
+<td>What the step's deadline does while the step is open: lapse moves the proposal on to the next step; hold keeps it at the step, marked overdue, with its contributions still open.</td>
 </tr>
 <tr>
 <td><code>min_reviewers</code></td>
@@ -713102,7 +713293,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>chair</code></td>
 <td>string (uuid)</td>
 <td></td>
-<td>The panel's chair, one of its members.</td>
+<td>The panel's chair for every round, one of its members. Empty on a call whose team is per round: see round_chairs.</td>
 </tr>
 <tr>
 <td><code>members</code></td>
@@ -713179,10 +713370,35 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>chair</code></td>
 <td>string (uuid)</td>
-<td>The panel's chair, one of its members.</td>
+<td>The panel's chair for every round, one of its members. Empty on a call whose team is per round: see round_chairs.</td>
 </tr>
 <tr>
 <td><code>chair_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>round_chairs</code></td>
+<td>array of objects</td>
+<td>On a call whose team is per round, the panel's chair in each round that names one.</td>
+</tr>
+<tr>
+<td><code>round_chairs.round_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>round_chairs.round_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>round_chairs.chair_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>round_chairs.chair_name</code></td>
 <td>string</td>
 <td></td>
 </tr>
@@ -714910,6 +715126,18 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Most contributions the step accepts; no limit when empty.</td>
 </tr>
 <tr>
+<td><code>completes_on_contributions</code></td>
+<td>boolean</td>
+<td></td>
+<td>Complete the step by itself, with its one outcome, once its minimum of contributions is submitted and none is still open.</td>
+</tr>
+<tr>
+<td><code>on_deadline</code></td>
+<td>any</td>
+<td></td>
+<td>What the step's deadline does while the step is open: lapse moves the proposal on to the next step; hold keeps it at the step, marked overdue, with its contributions still open.</td>
+</tr>
+<tr>
 <td><code>min_reviewers</code></td>
 <td>integer</td>
 <td></td>
@@ -715284,6 +715512,16 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>max_contributions</code></td>
 <td>integer</td>
 <td>Most contributions the step accepts; no limit when empty.</td>
+</tr>
+<tr>
+<td><code>completes_on_contributions</code></td>
+<td>boolean</td>
+<td>Complete the step by itself, with its one outcome, once its minimum of contributions is submitted and none is still open.</td>
+</tr>
+<tr>
+<td><code>on_deadline</code></td>
+<td>any</td>
+<td>What the step's deadline does while the step is open: lapse moves the proposal on to the next step; hold keeps it at the step, marked overdue, with its contributions still open.</td>
 </tr>
 <tr>
 <td><code>min_reviewers</code></td>
@@ -717647,7 +717885,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>chair</code></td>
 <td>string (uuid)</td>
 <td></td>
-<td>The panel's chair, one of its members.</td>
+<td>The panel's chair for every round, one of its members. Empty on a call whose team is per round: see round_chairs.</td>
 </tr>
 <tr>
 <td><code>members</code></td>
@@ -717724,10 +717962,35 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>chair</code></td>
 <td>string (uuid)</td>
-<td>The panel's chair, one of its members.</td>
+<td>The panel's chair for every round, one of its members. Empty on a call whose team is per round: see round_chairs.</td>
 </tr>
 <tr>
 <td><code>chair_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>round_chairs</code></td>
+<td>array of objects</td>
+<td>On a call whose team is per round, the panel's chair in each round that names one.</td>
+</tr>
+<tr>
+<td><code>round_chairs.round_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>round_chairs.round_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>round_chairs.chair_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>round_chairs.chair_name</code></td>
 <td>string</td>
 <td></td>
 </tr>
@@ -719777,6 +720040,18 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Most contributions the step accepts; no limit when empty.</td>
 </tr>
 <tr>
+<td><code>completes_on_contributions</code></td>
+<td>boolean</td>
+<td></td>
+<td>Complete the step by itself, with its one outcome, once its minimum of contributions is submitted and none is still open.</td>
+</tr>
+<tr>
+<td><code>on_deadline</code></td>
+<td>any</td>
+<td></td>
+<td>What the step's deadline does while the step is open: lapse moves the proposal on to the next step; hold keeps it at the step, marked overdue, with its contributions still open.</td>
+</tr>
+<tr>
 <td><code>min_reviewers</code></td>
 <td>integer</td>
 <td></td>
@@ -720151,6 +720426,16 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>max_contributions</code></td>
 <td>integer</td>
 <td>Most contributions the step accepts; no limit when empty.</td>
+</tr>
+<tr>
+<td><code>completes_on_contributions</code></td>
+<td>boolean</td>
+<td>Complete the step by itself, with its one outcome, once its minimum of contributions is submitted and none is still open.</td>
+</tr>
+<tr>
+<td><code>on_deadline</code></td>
+<td>any</td>
+<td>What the step's deadline does while the step is open: lapse moves the proposal on to the next step; hold keeps it at the step, marked overdue, with its contributions still open.</td>
 </tr>
 <tr>
 <td><code>min_reviewers</code></td>
@@ -721556,10 +721841,35 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>chair</code></td>
 <td>string (uuid)</td>
-<td>The panel's chair, one of its members.</td>
+<td>The panel's chair for every round, one of its members. Empty on a call whose team is per round: see round_chairs.</td>
 </tr>
 <tr>
 <td><code>chair_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>round_chairs</code></td>
+<td>array of objects</td>
+<td>On a call whose team is per round, the panel's chair in each round that names one.</td>
+</tr>
+<tr>
+<td><code>round_chairs.round_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>round_chairs.round_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>round_chairs.chair_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>round_chairs.chair_name</code></td>
 <td>string</td>
 <td></td>
 </tr>
@@ -723030,6 +723340,16 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>max_contributions</code></td>
 <td>integer</td>
 <td>Most contributions the step accepts; no limit when empty.</td>
+</tr>
+<tr>
+<td><code>completes_on_contributions</code></td>
+<td>boolean</td>
+<td>Complete the step by itself, with its one outcome, once its minimum of contributions is submitted and none is still open.</td>
+</tr>
+<tr>
+<td><code>on_deadline</code></td>
+<td>any</td>
+<td>What the step's deadline does while the step is open: lapse moves the proposal on to the next step; hold keeps it at the step, marked overdue, with its contributions still open.</td>
 </tr>
 <tr>
 <td><code>min_reviewers</code></td>
@@ -727837,6 +728157,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 </tr>
 <tr>
 <td style="text-align: left;"><span class="http-badge http-post">POST</span></td>
+<td style="text-align: left;"><code>/api/call-rounds/{uuid}/set_domain_panel_chair/</code></td>
+<td style="text-align: left;"><a href="#proposals-and-calls-calls-for-proposals-rounds-set-a-domain-panels-chair-for-the-round">Set a domain panel's chair for the round</a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="http-badge http-post">POST</span></td>
 <td style="text-align: left;"><code>/api/call-rounds/{uuid}/set_panel_chairs/</code></td>
 <td style="text-align: left;"><a href="#proposals-and-calls-calls-for-proposals-rounds-set-the-rounds-panel-chair-and-vice-chair">Set the round's panel chair and vice-chair</a></td>
 </tr>
@@ -729977,9 +730302,322 @@ PUT /api/user-invitations/{uuid}/  </p>
 </div>
 </div>
 <hr />
+<h3 id="proposals-and-calls-calls-for-proposals-rounds-set-a-domain-panels-chair-for-the-round">Set a domain panel's chair for the round</h3>
+<p>On a call whose team is per round: who chairs one of the call's domain panels in this round. The chair is one of the panel's members holding the panel member role on the round -- on a call requiring expert contracts, under one signed for the round. Null empties the seat. A chair replaced loses the evaluator roles held as the panel's chair on the round's proposals.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="13:7"><input checked="checked" id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_13_1" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_13" type="radio" /><input id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_13_2" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_13" type="radio" /><input id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_13_3" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_13" type="radio" /><input id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_13_4" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_13" type="radio" /><input id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_13_5" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_13" type="radio" /><input id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_13_6" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_13" type="radio" /><input id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_13_7" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_13" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_13_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_13_2">Python</label><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_13_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_13_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_13_5">Request Body (required)</label><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_13_6">Responses</label><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_13_7">Authorization</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code>http<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>POST<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>https://api.example.com/api/call-rounds/a1b2c3d4-e5f6-7890-abcd-ef1234567890/set_domain_panel_chair/<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>Authorization:<span class="s2">&quot;Token YOUR_API_TOKEN&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nv">panel</span><span class="o">=</span><span class="s2">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nv">chair</span><span class="o">=</span><span class="s2">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span>
+</code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.client</span><span class="w"> </span><span class="kn">import</span> <span class="n">AuthenticatedClient</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.models.round_domain_panel_chair_request</span><span class="w"> </span><span class="kn">import</span> <span class="n">RoundDomainPanelChairRequest</span> <span class="c1"># (1)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.api.call_rounds</span><span class="w"> </span><span class="kn">import</span> <span class="n">call_rounds_set_domain_panel_chair</span> <span class="c1"># (2)</span>
+
+<span class="n">client</span> <span class="o">=</span> <span class="n">AuthenticatedClient</span><span class="p">(</span>
+    <span class="n">base_url</span><span class="o">=</span><span class="s2">&quot;https://api.example.com&quot;</span><span class="p">,</span> <span class="n">token</span><span class="o">=</span><span class="s2">&quot;YOUR_API_TOKEN&quot;</span>
+<span class="p">)</span>
+
+<span class="n">body_data</span> <span class="o">=</span> <span class="n">RoundDomainPanelChairRequest</span><span class="p">(</span>
+    <span class="n">panel</span><span class="o">=</span><span class="s2">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span><span class="p">,</span>
+    <span class="n">chair</span><span class="o">=</span><span class="s2">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span>
+<span class="p">)</span>
+<span class="n">response</span> <span class="o">=</span> <span class="n">call_rounds_set_domain_panel_chair</span><span class="o">.</span><span class="n">sync</span><span class="p">(</span>
+    <span class="n">uuid</span><span class="o">=</span><span class="s2">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span><span class="p">,</span>
+    <span class="n">client</span><span class="o">=</span><span class="n">client</span><span class="p">,</span>
+    <span class="n">body</span><span class="o">=</span><span class="n">body_data</span>
+<span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">response</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<ol>
+<li><strong>Model Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/models/round_domain_panel_chair_request.py"><code>RoundDomainPanelChairRequest</code></a></li>
+<li><strong>API Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/api/call_rounds/call_rounds_set_domain_panel_chair.py"><code>call_rounds_set_domain_panel_chair</code></a></li>
+</ol>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">callRoundsSetDomainPanelChair</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">&#39;waldur-js-client&#39;</span><span class="p">;</span>
+
+<span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">response</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">callRoundsSetDomainPanelChair</span><span class="p">({</span>
+<span class="w">  </span><span class="nx">auth</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Token YOUR_API_TOKEN&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">path</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="s2">&quot;uuid&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nx">body</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="s2">&quot;panel&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">&quot;chair&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">});</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Success:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">response</span><span class="p">);</span>
+<span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s1">&#39;Error:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">error</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>uuid</code></td>
+<td>string (uuid)</td>
+<td>✓</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tabbed-block">
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>panel</code></td>
+<td>string (uuid)</td>
+<td>✓</td>
+<td>A panel of the round's call.</td>
+</tr>
+<tr>
+<td><code>chair</code></td>
+<td>string (uuid)</td>
+<td>✓</td>
+<td>One of the panel's members; null empties the seat.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tabbed-block">
+<p><strong><code>200</code></strong> - </p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>created</code></td>
+<td>string (date-time)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>modified</code></td>
+<td>string (date-time)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>call_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>key</code></td>
+<td>string</td>
+<td>Identifier of the panel within its call. Derived from the name when left out. Cannot change once the panel exists.</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>order</code></td>
+<td>integer</td>
+<td>Position of the panel in the call's list.</td>
+</tr>
+<tr>
+<td><code>chair</code></td>
+<td>string (uuid)</td>
+<td>The panel's chair for every round, one of its members. Empty on a call whose team is per round: see round_chairs.</td>
+</tr>
+<tr>
+<td><code>chair_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>round_chairs</code></td>
+<td>array of objects</td>
+<td>On a call whose team is per round, the panel's chair in each round that names one.</td>
+</tr>
+<tr>
+<td><code>round_chairs.round_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>round_chairs.round_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>round_chairs.chair_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>round_chairs.chair_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>members</code></td>
+<td>array of string (uuid)s</td>
+<td>Panel members of the call who sit on the panel.</td>
+</tr>
+<tr>
+<td><code>member_details</code></td>
+<td>array of objects</td>
+<td></td>
+</tr>
+<tr>
+<td><code>member_details.uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>member_details.full_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>science_domains</code></td>
+<td>array of string (uuid)s</td>
+<td>Proposals of these science domains go to the panel.</td>
+</tr>
+<tr>
+<td><code>science_sub_domains</code></td>
+<td>array of string (uuid)s</td>
+<td>Proposals of these science sub-domains go to the panel, whichever panel their domain maps to.</td>
+</tr>
+<tr>
+<td><code>science_domain_details</code></td>
+<td>array of objects</td>
+<td></td>
+</tr>
+<tr>
+<td><code>science_domain_details.uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>science_domain_details.code</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>science_domain_details.name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>science_sub_domain_details</code></td>
+<td>array of objects</td>
+<td></td>
+</tr>
+<tr>
+<td><code>science_sub_domain_details.uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>science_sub_domain_details.code</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>science_sub_domain_details.name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>proposals_count</code></td>
+<td>integer</td>
+<td>How many proposals of the call are routed to the panel.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tabbed-block">
+<p>Requires <code>CALL.UPDATE</code> on the call or the call's manager.</p>
+<p>A request acting as staff always meets the permission and role requirements.</p>
+</div>
+</div>
+</div>
+<hr />
 <h3 id="proposals-and-calls-calls-for-proposals-rounds-set-the-rounds-panel-chair-and-vice-chair">Set the round's panel chair and vice-chair</h3>
 <p>On a call whose team is per round: who of the round's panel members chairs its panel, and who deputises. A field left out keeps its seat; null empties it.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="13:7"><input checked="checked" id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_13_1" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_13" type="radio" /><input id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_13_2" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_13" type="radio" /><input id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_13_3" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_13" type="radio" /><input id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_13_4" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_13" type="radio" /><input id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_13_5" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_13" type="radio" /><input id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_13_6" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_13" type="radio" /><input id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_13_7" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_13" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_13_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_13_2">Python</label><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_13_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_13_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_13_5">Request Body</label><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_13_6">Responses</label><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_13_7">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="14:7"><input checked="checked" id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_14_1" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_14" type="radio" /><input id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_14_2" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_14" type="radio" /><input id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_14_3" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_14" type="radio" /><input id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_14_4" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_14" type="radio" /><input id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_14_5" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_14" type="radio" /><input id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_14_6" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_14" type="radio" /><input id="proposals-and-calls-calls-for-proposals-rounds-__tabbed_14_7" name="proposals-and-calls-calls-for-proposals-rounds-__tabbed_14" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_14_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_14_2">Python</label><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_14_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_14_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_14_5">Request Body</label><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_14_6">Responses</label><label for="proposals-and-calls-calls-for-proposals-rounds-__tabbed_14_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -748143,7 +748781,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>is_overdue</code></td>
 <td>boolean</td>
-<td>A final report past its due date, still to be submitted. Other steps lapse at their deadline instead.</td>
+<td>A step past its due date that still waits for its work: a final report still to be submitted, or a step set to hold the proposal when overdue. Other steps lapse at their deadline instead.</td>
 </tr>
 <tr>
 <td><code>run_condition</code></td>
@@ -753286,7 +753924,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>is_overdue</code></td>
 <td>boolean</td>
-<td>A final report past its due date, still to be submitted. Other steps lapse at their deadline instead.</td>
+<td>A step past its due date that still waits for its work: a final report still to be submitted, or a step set to hold the proposal when overdue. Other steps lapse at their deadline instead.</td>
 </tr>
 <tr>
 <td><code>run_condition</code></td>
@@ -753989,7 +754627,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>is_overdue</code></td>
 <td>boolean</td>
-<td>A final report past its due date, still to be submitted. Other steps lapse at their deadline instead.</td>
+<td>A step past its due date that still waits for its work: a final report still to be submitted, or a step set to hold the proposal when overdue. Other steps lapse at their deadline instead.</td>
 </tr>
 <tr>
 <td><code>run_condition</code></td>
