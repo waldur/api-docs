@@ -28087,6 +28087,11 @@
 <td>Why allocation could not order the item -- the offering stopped taking orders, its plan was archived, its limits no longer fit. Empty once it is provisioned.</td>
 </tr>
 <tr>
+<td><code>applicant_response</code></td>
+<td>any</td>
+<td>The applicant's answer to the item in the award response, when it is on an offering they may decline. Empty when nobody was asked. A declined item is not provisioned.</td>
+</tr>
+<tr>
 <td><code>created_by</code></td>
 <td>string (uuid)</td>
 <td></td>
@@ -28298,6 +28303,11 @@
 <td><code>provision_error</code></td>
 <td>string</td>
 <td>Why allocation could not order the item -- the offering stopped taking orders, its plan was archived, its limits no longer fit. Empty once it is provisioned.</td>
+</tr>
+<tr>
+<td><code>applicant_response</code></td>
+<td>any</td>
+<td>The applicant's answer to the item in the award response, when it is on an offering they may decline. Empty when nobody was asked. A declined item is not provisioned.</td>
 </tr>
 <tr>
 <td><code>created_by</code></td>
@@ -33599,7 +33609,7 @@
 </div>
 <hr />
 <h3 id="role-assignment-candidates">Role assignment candidates</h3>
-<p>Users who may hold the role on the proposal by its eligibility, at most 50 (10 for a role any user may hold), with whether they can be assigned: a conflict of interest on record or another evaluator role on the proposal rules them out, and to staff and those overseeing the call the conflict's type and evidence come with it (conflict_type, conflict_reason). On a call asking for available experts, a role held through the panel's members lists only the members available for the proposal's round. Each candidate comes with their availability for the round and how many proposals of the round they hold the role on, lead and second apart, against the call's workload limit. The applicant team is left out. Email, and whether a conflict is on record, are shown to staff and those overseeing the call only -- email for a role any user may hold to staff only; anyone else finds a user by email only by their whole address. For whoever may assign the role.</p>
+<p>Users who may hold the role on the proposal by its eligibility, at most 50 (10 for a role any user may hold), with whether they can be assigned: a conflict of interest on record or another evaluator role on the proposal rules them out, and to staff and those overseeing the call the conflict's type and evidence come with it (conflict_type, conflict_reason). On a call asking for available experts, a role held through the panel's members lists only the members available for the proposal's round. Each candidate comes with their availability for the round and how many proposals of the round they hold the role on, lead and second apart, against the call's workload limit. Listed best expertise match first (expertise_match, from the candidate's reviewer profile and the proposal), by name among equals, those without a reviewer profile last; a role any user may hold lists by name, unscored. The applicant team is left out. Email is shown to staff and those overseeing the call only -- for a role any user may hold to staff only; anyone else finds a user by email only by their whole address. Whether a conflict is on record is shown to whoever may assign the role, except for a role any user may hold, where it is for staff and those overseeing the call only. For whoever may assign the role.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="32:7"><input checked="checked" id="__tabbed_32_1" name="__tabbed_32" type="radio" /><input id="__tabbed_32_2" name="__tabbed_32" type="radio" /><input id="__tabbed_32_3" name="__tabbed_32" type="radio" /><input id="__tabbed_32_4" name="__tabbed_32" type="radio" /><input id="__tabbed_32_5" name="__tabbed_32" type="radio" /><input id="__tabbed_32_6" name="__tabbed_32" type="radio" /><input id="__tabbed_32_7" name="__tabbed_32" type="radio" /><div class="tabbed-labels"><label for="__tabbed_32_1">HTTPie</label><label for="__tabbed_32_2">Python</label><label for="__tabbed_32_3">TypeScript</label><label for="__tabbed_32_4">Path Parameters</label><label for="__tabbed_32_5">Query Parameters</label><label for="__tabbed_32_6">Responses</label><label for="__tabbed_32_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -33787,7 +33797,7 @@
 <tr>
 <td><code>has_recorded_conflict</code></td>
 <td>boolean</td>
-<td>A conflict of interest is recorded for the user and the proposal; they cannot be assigned. Shown to staff and those overseeing the call only, null for anyone else.</td>
+<td>A conflict of interest is recorded for the user and the proposal, not dismissed or waived; they cannot be assigned. Shown to whoever may assign the role -- a panel's chair included, without the conflict's type or evidence. For a role any user may hold, null for anyone but staff and those overseeing the call. Recorded conflicts only: detection runs again when the user is assigned.</td>
 </tr>
 <tr>
 <td><code>conflict_type</code></td>
@@ -33803,6 +33813,11 @@
 <td><code>has_reviewer_profile</code></td>
 <td>boolean</td>
 <td>Without a reviewer profile no conflict can be on record: the user is checked by their own declaration only.</td>
+</tr>
+<tr>
+<td><code>expertise_match</code></td>
+<td>number (double)</td>
+<td>How well the user's reviewer profile (expertise keywords, recent publications, biography) matches the proposal, from 0 to 1, by the call's matching configuration. Comparable between the candidates of one list only. Null without a reviewer profile, for a profile out of good standing, while reviewer profiles are turned off, and for a role any user may hold.</td>
 </tr>
 <tr>
 <td><code>availability</code></td>
@@ -38847,6 +38862,11 @@
 <td>Why allocation could not order the item -- the offering stopped taking orders, its plan was archived, its limits no longer fit. Empty once it is provisioned.</td>
 </tr>
 <tr>
+<td><code>applicant_response</code></td>
+<td>any</td>
+<td>The applicant's answer to the item in the award response, when it is on an offering they may decline. Empty when nobody was asked. A declined item is not provisioned.</td>
+</tr>
+<tr>
 <td><code>created_by</code></td>
 <td>string (uuid)</td>
 <td></td>
@@ -39255,6 +39275,12 @@
 <td>string</td>
 <td></td>
 <td>Why the budget is overridden; recorded on the proposal's log.<br><em>Constraints: default: ``</em></td>
+</tr>
+<tr>
+<td><code>declined_awarded_resources</code></td>
+<td>array of string (uuid)s</td>
+<td></td>
+<td>Award response only, in accepting the award: the awarded items the applicant declines. Each must be on a call offering that applicants may decline (optional_to_accept); every other such item is accepted. A declined item is not provisioned.</td>
 </tr>
 </tbody>
 </table>
@@ -41616,6 +41642,11 @@
 <td><code>provision_error</code></td>
 <td>string</td>
 <td>Why allocation could not order the item -- the offering stopped taking orders, its plan was archived, its limits no longer fit. Empty once it is provisioned.</td>
+</tr>
+<tr>
+<td><code>applicant_response</code></td>
+<td>any</td>
+<td>The applicant's answer to the item in the award response, when it is on an offering they may decline. Empty when nobody was asked. A declined item is not provisioned.</td>
 </tr>
 <tr>
 <td><code>created_by</code></td>
@@ -48764,6 +48795,11 @@
 <td>Why allocation could not order the item -- the offering stopped taking orders, its plan was archived, its limits no longer fit. Empty once it is provisioned.</td>
 </tr>
 <tr>
+<td><code>applicant_response</code></td>
+<td>any</td>
+<td>The applicant's answer to the item in the award response, when it is on an offering they may decline. Empty when nobody was asked. A declined item is not provisioned.</td>
+</tr>
+<tr>
 <td><code>created_by</code></td>
 <td>string (uuid)</td>
 <td></td>
@@ -49287,6 +49323,11 @@
 <td><code>provision_error</code></td>
 <td>string</td>
 <td>Why allocation could not order the item -- the offering stopped taking orders, its plan was archived, its limits no longer fit. Empty once it is provisioned.</td>
+</tr>
+<tr>
+<td><code>applicant_response</code></td>
+<td>any</td>
+<td>The applicant's answer to the item in the award response, when it is on an offering they may decline. Empty when nobody was asked. A declined item is not provisioned.</td>
 </tr>
 <tr>
 <td><code>created_by</code></td>
@@ -49989,6 +50030,11 @@
 <td><code>provision_error</code></td>
 <td>string</td>
 <td>Why allocation could not order the item -- the offering stopped taking orders, its plan was archived, its limits no longer fit. Empty once it is provisioned.</td>
+</tr>
+<tr>
+<td><code>applicant_response</code></td>
+<td>any</td>
+<td>The applicant's answer to the item in the award response, when it is on an offering they may decline. Empty when nobody was asked. A declined item is not provisioned.</td>
 </tr>
 <tr>
 <td><code>created_by</code></td>
