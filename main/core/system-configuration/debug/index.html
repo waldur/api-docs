@@ -22452,7 +22452,7 @@ for queues with 'dlq' in the name.</p>
 <tr>
 <td><code>dlq_queues.consumers</code></td>
 <td>integer</td>
-<td>Number of consumers attached</td>
+<td>Number of consumers attached; null when unknown because RabbitMQ keeps no statistics (management_agent.disable_metrics_collector, on in the official rabbitmq image)</td>
 </tr>
 <tr>
 <td><code>note</code></td>
@@ -22934,7 +22934,7 @@ message counts and queue statistics.</p>
 <tr>
 <td><code>top_queues_by_messages.consumers</code></td>
 <td>integer</td>
-<td>Number of consumers attached</td>
+<td>Number of consumers attached; null when unknown because RabbitMQ keeps no statistics (management_agent.disable_metrics_collector, on in the official rabbitmq image)</td>
 </tr>
 </tbody>
 </table>

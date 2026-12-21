@@ -21795,6 +21795,11 @@
 - Whether the agent is currently connected
 - Connection source IP, timestamp, and state
 - Traffic statistics (bytes sent/received)</p>
+<p>A broker that keeps no statistics (<code>management_agent.disable_metrics_collector</code>,
+on in the official rabbitmq image) lists queues without a consumer count and no
+connections. Then a queue's <code>consumers</code> is null, an agent's <code>connected</code> is null
+(unknown) unless something proves it connected, <code>summary.unknown_agents</code> counts
+those agents and <code>summary.consumer_stats_available</code> is false.</p>
 <p>Requires support user permissions.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:5"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><input id="__tabbed_1_4" name="__tabbed_1" type="radio" /><input id="__tabbed_1_5" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">HTTPie</label><label for="__tabbed_1_2">Python</label><label for="__tabbed_1_3">TypeScript</label><label for="__tabbed_1_4">Responses</label><label for="__tabbed_1_5">Authorization</label></div>
 <div class="tabbed-content">
@@ -21898,6 +21903,11 @@
 <td><code>agents.last_restarted</code></td>
 <td>string (date-time)</td>
 <td>When the agent was last restarted</td>
+</tr>
+<tr>
+<td><code>agents.connected</code></td>
+<td>boolean</td>
+<td>Whether the agent is connected to RabbitMQ: a consumer reads its queue or a legacy subscription has a connection. Null when unknown: RabbitMQ keeps no statistics (management_agent.disable_metrics_collector, on in the official rabbitmq image), so queues carry no consumer count and no connection is listed</td>
 </tr>
 <tr>
 <td><code>agents.event_consumer_uuid</code></td>
@@ -22017,7 +22027,7 @@
 <tr>
 <td><code>agents.queues.consumers</code></td>
 <td>integer</td>
-<td>Number of active consumers</td>
+<td>Number of active consumers; null when unknown because RabbitMQ keeps no statistics (management_agent.disable_metrics_collector, on in the official rabbitmq image)</td>
 </tr>
 <tr>
 <td><code>agents.queues.object_type</code></td>

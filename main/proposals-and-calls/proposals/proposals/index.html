@@ -10962,6 +10962,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#extend-contribution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Extend contribution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#invite-suggested-reviewers" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -23440,6 +23451,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#extend-contribution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Extend contribution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#invite-suggested-reviewers" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -24196,6 +24218,11 @@
 <td style="text-align: left;"><span class="http-badge http-post">POST</span></td>
 <td style="text-align: left;"><code>/api/proposal-proposals/{uuid}/discard_suggested_reviewers/</code></td>
 <td style="text-align: left;"><a href="#set-suggested-reviewers-aside-unless-already-invited">Set suggested reviewers aside, unless already invited</a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="http-badge http-post">POST</span></td>
+<td style="text-align: left;"><code>/api/proposal-proposals/{uuid}/extend_contribution/</code></td>
+<td style="text-align: left;"><a href="#extend-contribution">Extend contribution</a></td>
 </tr>
 <tr>
 <td style="text-align: left;"><span class="http-badge http-post">POST</span></td>
@@ -30607,7 +30634,12 @@
 <tr>
 <td><code>due_at</code></td>
 <td>string (date-time)</td>
-<td></td>
+<td>When the contribution is due: its step's deadline, or a later date of its own the call's managers gave it.</td>
+</tr>
+<tr>
+<td><code>step_deadline</code></td>
+<td>string (date-time)</td>
+<td>The deadline of its step; due_at later than it is an extension.</td>
 </tr>
 <tr>
 <td><code>submitted_at</code></td>
@@ -32199,7 +32231,12 @@
 <tr>
 <td><code>contributions.due_at</code></td>
 <td>string (date-time)</td>
-<td></td>
+<td>When the contribution is due: its step's deadline, or a later date of its own the call's managers gave it.</td>
+</tr>
+<tr>
+<td><code>contributions.step_deadline</code></td>
+<td>string (date-time)</td>
+<td>The deadline of its step; due_at later than it is an extension.</td>
 </tr>
 <tr>
 <td><code>contributions.submitted_at</code></td>
@@ -34955,7 +34992,12 @@
 <tr>
 <td><code>due_at</code></td>
 <td>string (date-time)</td>
-<td></td>
+<td>When the contribution is due: its step's deadline, or a later date of its own the call's managers gave it.</td>
+</tr>
+<tr>
+<td><code>step_deadline</code></td>
+<td>string (date-time)</td>
+<td>The deadline of its step; due_at later than it is an extension.</td>
 </tr>
 <tr>
 <td><code>submitted_at</code></td>
@@ -36020,7 +36062,12 @@
 <tr>
 <td><code>contributions.due_at</code></td>
 <td>string (date-time)</td>
-<td></td>
+<td>When the contribution is due: its step's deadline, or a later date of its own the call's managers gave it.</td>
+</tr>
+<tr>
+<td><code>contributions.step_deadline</code></td>
+<td>string (date-time)</td>
+<td>The deadline of its step; due_at later than it is an extension.</td>
 </tr>
 <tr>
 <td><code>contributions.submitted_at</code></td>
@@ -38028,7 +38075,12 @@
 <tr>
 <td><code>due_at</code></td>
 <td>string (date-time)</td>
-<td></td>
+<td>When the contribution is due: its step's deadline, or a later date of its own the call's managers gave it.</td>
+</tr>
+<tr>
+<td><code>step_deadline</code></td>
+<td>string (date-time)</td>
+<td>The deadline of its step; due_at later than it is an extension.</td>
 </tr>
 <tr>
 <td><code>submitted_at</code></td>
@@ -39609,7 +39661,12 @@
 <tr>
 <td><code>due_at</code></td>
 <td>string (date-time)</td>
-<td></td>
+<td>When the contribution is due: its step's deadline, or a later date of its own the call's managers gave it.</td>
+</tr>
+<tr>
+<td><code>step_deadline</code></td>
+<td>string (date-time)</td>
+<td>The deadline of its step; due_at later than it is an extension.</td>
 </tr>
 <tr>
 <td><code>submitted_at</code></td>
@@ -39926,7 +39983,12 @@
 <tr>
 <td><code>due_at</code></td>
 <td>string (date-time)</td>
-<td></td>
+<td>When the contribution is due: its step's deadline, or a later date of its own the call's managers gave it.</td>
+</tr>
+<tr>
+<td><code>step_deadline</code></td>
+<td>string (date-time)</td>
+<td>The deadline of its step; due_at later than it is an extension.</td>
 </tr>
 <tr>
 <td><code>submitted_at</code></td>
@@ -40573,9 +40635,335 @@
 </div>
 </div>
 <hr />
+<h3 id="extend-contribution">Extend contribution</h3>
+<p>Give one open contribution to the proposal a due date later than its step's deadline. Only that contribution's date moves: the contributor's other contributions and the other contributions to the step keep theirs. The contribution stays open past the step's deadline and the step waits for it; it lapses at its own date if still open then. Refused for a contribution submitted, declined, withdrawn or expired, on a step that is not active or has no deadline, and on an applicant's step. Logged on the proposal's feed for the call team.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="55:7"><input checked="checked" id="__tabbed_55_1" name="__tabbed_55" type="radio" /><input id="__tabbed_55_2" name="__tabbed_55" type="radio" /><input id="__tabbed_55_3" name="__tabbed_55" type="radio" /><input id="__tabbed_55_4" name="__tabbed_55" type="radio" /><input id="__tabbed_55_5" name="__tabbed_55" type="radio" /><input id="__tabbed_55_6" name="__tabbed_55" type="radio" /><input id="__tabbed_55_7" name="__tabbed_55" type="radio" /><div class="tabbed-labels"><label for="__tabbed_55_1">HTTPie</label><label for="__tabbed_55_2">Python</label><label for="__tabbed_55_3">TypeScript</label><label for="__tabbed_55_4">Path Parameters</label><label for="__tabbed_55_5">Request Body (required)</label><label for="__tabbed_55_6">Responses</label><label for="__tabbed_55_7">Authorization</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code>http<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>POST<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>https://api.example.com/api/proposal-proposals/a1b2c3d4-e5f6-7890-abcd-ef1234567890/extend_contribution/<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>Authorization:<span class="s2">&quot;Token YOUR_API_TOKEN&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nv">contribution_uuid</span><span class="o">=</span><span class="s2">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nv">due_at</span><span class="o">=</span><span class="s2">&quot;2023-10-01T12:00:00Z&quot;</span>
+</code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.client</span><span class="w"> </span><span class="kn">import</span> <span class="n">AuthenticatedClient</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.models.extend_contribution_request</span><span class="w"> </span><span class="kn">import</span> <span class="n">ExtendContributionRequest</span> <span class="c1"># (1)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.api.proposal_proposals</span><span class="w"> </span><span class="kn">import</span> <span class="n">proposal_proposals_extend_contribution</span> <span class="c1"># (2)</span>
+
+<span class="n">client</span> <span class="o">=</span> <span class="n">AuthenticatedClient</span><span class="p">(</span>
+    <span class="n">base_url</span><span class="o">=</span><span class="s2">&quot;https://api.example.com&quot;</span><span class="p">,</span> <span class="n">token</span><span class="o">=</span><span class="s2">&quot;YOUR_API_TOKEN&quot;</span>
+<span class="p">)</span>
+
+<span class="n">body_data</span> <span class="o">=</span> <span class="n">ExtendContributionRequest</span><span class="p">(</span>
+    <span class="n">contribution_uuid</span><span class="o">=</span><span class="s2">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span><span class="p">,</span>
+    <span class="n">due_at</span><span class="o">=</span><span class="s2">&quot;2023-10-01T12:00:00Z&quot;</span>
+<span class="p">)</span>
+<span class="n">response</span> <span class="o">=</span> <span class="n">proposal_proposals_extend_contribution</span><span class="o">.</span><span class="n">sync</span><span class="p">(</span>
+    <span class="n">uuid</span><span class="o">=</span><span class="s2">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span><span class="p">,</span>
+    <span class="n">client</span><span class="o">=</span><span class="n">client</span><span class="p">,</span>
+    <span class="n">body</span><span class="o">=</span><span class="n">body_data</span>
+<span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">response</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<ol>
+<li><strong>Model Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/models/extend_contribution_request.py"><code>ExtendContributionRequest</code></a></li>
+<li><strong>API Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/api/proposal_proposals/proposal_proposals_extend_contribution.py"><code>proposal_proposals_extend_contribution</code></a></li>
+</ol>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">proposalProposalsExtendContribution</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">&#39;waldur-js-client&#39;</span><span class="p">;</span>
+
+<span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">response</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">proposalProposalsExtendContribution</span><span class="p">({</span>
+<span class="w">  </span><span class="nx">auth</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Token YOUR_API_TOKEN&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">path</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="s2">&quot;uuid&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nx">body</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="s2">&quot;contribution_uuid&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">&quot;due_at&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;2023-10-01T12:00:00Z&quot;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">});</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Success:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">response</span><span class="p">);</span>
+<span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s1">&#39;Error:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">error</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>uuid</code></td>
+<td>string (uuid)</td>
+<td>✓</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tabbed-block">
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>contribution_uuid</code></td>
+<td>string (uuid)</td>
+<td>✓</td>
+<td>The open contribution of the proposal to give more time.</td>
+</tr>
+<tr>
+<td><code>due_at</code></td>
+<td>string (date-time)</td>
+<td>✓</td>
+<td>Its new due date: in the future, and later than its step's deadline.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tabbed-block">
+<p><strong><code>200</code></strong> - </p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>proposal_step_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>call_step_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>step_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>is_per_offering</code></td>
+<td>boolean</td>
+<td></td>
+</tr>
+<tr>
+<td><code>requested_offering_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>offering_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>offering_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>contributor_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>contributor_full_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>is_lead</code></td>
+<td>boolean</td>
+<td></td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>string</td>
+<td><br><em>Enum: <code>pending</code>, <code>accepted</code>, <code>submitted</code>, <code>declined</code>, <code>withdrawn</code>, <code>expired</code></em></td>
+</tr>
+<tr>
+<td><code>outcome</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>conditions</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>recommended_limits</code></td>
+<td>object (free-form)</td>
+<td>Per-offering slot of a step collecting recommended amounts: the amounts its offering's team recommends of each component the proposal requests, {<component type>: amount}, in the units of the request's limits; recorded on submission. Null on any other slot, and for a reader who may not see them: the applicant team reads them only in a report released to it.</td>
+</tr>
+<tr>
+<td><code>comment</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>review_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>due_at</code></td>
+<td>string (date-time)</td>
+<td>When the contribution is due: its step's deadline, or a later date of its own the call's managers gave it.</td>
+</tr>
+<tr>
+<td><code>step_deadline</code></td>
+<td>string (date-time)</td>
+<td>The deadline of its step; due_at later than it is an extension.</td>
+</tr>
+<tr>
+<td><code>submitted_at</code></td>
+<td>string (date-time)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>can_fill</code></td>
+<td>boolean</td>
+<td></td>
+</tr>
+<tr>
+<td><code>checklist_completed</code></td>
+<td>boolean</td>
+<td></td>
+</tr>
+<tr>
+<td><code>unanswered_required_count</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
+<td><code>delegate_uuid</code></td>
+<td>string (uuid)</td>
+<td>Who the slot is handed to, while they may take it over; hidden from whoever may not know who contributed.</td>
+</tr>
+<tr>
+<td><code>delegate_full_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>delegated_at</code></td>
+<td>string (date-time)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>can_delegate</code></td>
+<td>boolean</td>
+<td>Whether the caller may hand the slot to someone, or take it back.</td>
+</tr>
+<tr>
+<td><code>can_accept</code></td>
+<td>boolean</td>
+<td>Whether the slot is handed to the caller, who has yet to accept it.</td>
+</tr>
+<tr>
+<td><code>coi_declaration_text</code></td>
+<td>string</td>
+<td>The conflict-of-interest declaration taking the slot over asks of the caller, while it is handed to them; otherwise the one its delegate confirmed. Empty for the platform's standard declaration, or when none is asked for.</td>
+</tr>
+<tr>
+<td><code>delegation_candidates</code></td>
+<td>array of objects</td>
+<td>Who the caller may hand the slot to, when they may hand it on; empty otherwise.</td>
+</tr>
+<tr>
+<td><code>delegation_candidates.uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>delegation_candidates.full_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tabbed-block">
+<p>Any of:</p>
+<ul>
+<li>Staff.</li>
+<li>The call's managers and the organisers of its managing organisation who drive its proposals through the workflow (manages_call_workflow), never from the proposal's applicant team (user_oversees_contributions).</li>
+</ul>
+</div>
+</div>
+</div>
+<hr />
 <h3 id="invite-suggested-reviewers">Invite suggested reviewers</h3>
 <p>Invite suggested reviewers to the call's reviewer pool, as an invitation by e-mail is sent: the call's response window and the invitation e-mail apply. Each suggestion of the person follows the invitation. A person already in the pool is linked to their entry instead.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="55:7"><input checked="checked" id="__tabbed_55_1" name="__tabbed_55" type="radio" /><input id="__tabbed_55_2" name="__tabbed_55" type="radio" /><input id="__tabbed_55_3" name="__tabbed_55" type="radio" /><input id="__tabbed_55_4" name="__tabbed_55" type="radio" /><input id="__tabbed_55_5" name="__tabbed_55" type="radio" /><input id="__tabbed_55_6" name="__tabbed_55" type="radio" /><input id="__tabbed_55_7" name="__tabbed_55" type="radio" /><div class="tabbed-labels"><label for="__tabbed_55_1">HTTPie</label><label for="__tabbed_55_2">Python</label><label for="__tabbed_55_3">TypeScript</label><label for="__tabbed_55_4">Path Parameters</label><label for="__tabbed_55_5">Request Body (required)</label><label for="__tabbed_55_6">Responses</label><label for="__tabbed_55_7">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="56:7"><input checked="checked" id="__tabbed_56_1" name="__tabbed_56" type="radio" /><input id="__tabbed_56_2" name="__tabbed_56" type="radio" /><input id="__tabbed_56_3" name="__tabbed_56" type="radio" /><input id="__tabbed_56_4" name="__tabbed_56" type="radio" /><input id="__tabbed_56_5" name="__tabbed_56" type="radio" /><input id="__tabbed_56_6" name="__tabbed_56" type="radio" /><input id="__tabbed_56_7" name="__tabbed_56" type="radio" /><div class="tabbed-labels"><label for="__tabbed_56_1">HTTPie</label><label for="__tabbed_56_2">Python</label><label for="__tabbed_56_3">TypeScript</label><label for="__tabbed_56_4">Path Parameters</label><label for="__tabbed_56_5">Request Body (required)</label><label for="__tabbed_56_6">Responses</label><label for="__tabbed_56_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -40900,7 +41288,7 @@
 <hr />
 <h3 id="my-reviewer-suggestions">My reviewer suggestions</h3>
 <p>Suggest a reviewer for the proposal: an existing user or an e-mail address, with a note. Only a holder of the evaluator role of the active step collecting reviewer suggestions, through their own contribution to it.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="56:7"><input checked="checked" id="__tabbed_56_1" name="__tabbed_56" type="radio" /><input id="__tabbed_56_2" name="__tabbed_56" type="radio" /><input id="__tabbed_56_3" name="__tabbed_56" type="radio" /><input id="__tabbed_56_4" name="__tabbed_56" type="radio" /><input id="__tabbed_56_5" name="__tabbed_56" type="radio" /><input id="__tabbed_56_6" name="__tabbed_56" type="radio" /><input id="__tabbed_56_7" name="__tabbed_56" type="radio" /><div class="tabbed-labels"><label for="__tabbed_56_1">HTTPie</label><label for="__tabbed_56_2">Python</label><label for="__tabbed_56_3">TypeScript</label><label for="__tabbed_56_4">Path Parameters</label><label for="__tabbed_56_5">Request Body</label><label for="__tabbed_56_6">Responses</label><label for="__tabbed_56_7">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="57:7"><input checked="checked" id="__tabbed_57_1" name="__tabbed_57" type="radio" /><input id="__tabbed_57_2" name="__tabbed_57" type="radio" /><input id="__tabbed_57_3" name="__tabbed_57" type="radio" /><input id="__tabbed_57_4" name="__tabbed_57" type="radio" /><input id="__tabbed_57_5" name="__tabbed_57" type="radio" /><input id="__tabbed_57_6" name="__tabbed_57" type="radio" /><input id="__tabbed_57_7" name="__tabbed_57" type="radio" /><div class="tabbed-labels"><label for="__tabbed_57_1">HTTPie</label><label for="__tabbed_57_2">Python</label><label for="__tabbed_57_3">TypeScript</label><label for="__tabbed_57_4">Path Parameters</label><label for="__tabbed_57_5">Request Body</label><label for="__tabbed_57_6">Responses</label><label for="__tabbed_57_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -41110,7 +41498,7 @@
 <hr />
 <h3 id="open-final-report">Open final report</h3>
 <p>Open an accepted proposal's final report ahead of its due date, or for a project without an end date. Call managers and staff.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="57:6"><input checked="checked" id="__tabbed_57_1" name="__tabbed_57" type="radio" /><input id="__tabbed_57_2" name="__tabbed_57" type="radio" /><input id="__tabbed_57_3" name="__tabbed_57" type="radio" /><input id="__tabbed_57_4" name="__tabbed_57" type="radio" /><input id="__tabbed_57_5" name="__tabbed_57" type="radio" /><input id="__tabbed_57_6" name="__tabbed_57" type="radio" /><div class="tabbed-labels"><label for="__tabbed_57_1">HTTPie</label><label for="__tabbed_57_2">Python</label><label for="__tabbed_57_3">TypeScript</label><label for="__tabbed_57_4">Path Parameters</label><label for="__tabbed_57_5">Responses</label><label for="__tabbed_57_6">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="58:6"><input checked="checked" id="__tabbed_58_1" name="__tabbed_58" type="radio" /><input id="__tabbed_58_2" name="__tabbed_58" type="radio" /><input id="__tabbed_58_3" name="__tabbed_58" type="radio" /><input id="__tabbed_58_4" name="__tabbed_58" type="radio" /><input id="__tabbed_58_5" name="__tabbed_58" type="radio" /><input id="__tabbed_58_6" name="__tabbed_58" type="radio" /><div class="tabbed-labels"><label for="__tabbed_58_1">HTTPie</label><label for="__tabbed_58_2">Python</label><label for="__tabbed_58_3">TypeScript</label><label for="__tabbed_58_4">Path Parameters</label><label for="__tabbed_58_5">Responses</label><label for="__tabbed_58_6">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -41289,7 +41677,7 @@
 <hr />
 <h3 id="preview-the-proposal-as-a-role-of-its-call">Preview the proposal as a role of its call</h3>
 <p>The proposal page as a role of its call sees it now: the real read endpoints answering a synthetic person given the role, in a transaction that is rolled back. No real person is viewed as, nothing is saved and no mail is sent. For the same readers as workflow-timeline.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="58:7"><input checked="checked" id="__tabbed_58_1" name="__tabbed_58" type="radio" /><input id="__tabbed_58_2" name="__tabbed_58" type="radio" /><input id="__tabbed_58_3" name="__tabbed_58" type="radio" /><input id="__tabbed_58_4" name="__tabbed_58" type="radio" /><input id="__tabbed_58_5" name="__tabbed_58" type="radio" /><input id="__tabbed_58_6" name="__tabbed_58" type="radio" /><input id="__tabbed_58_7" name="__tabbed_58" type="radio" /><div class="tabbed-labels"><label for="__tabbed_58_1">HTTPie</label><label for="__tabbed_58_2">Python</label><label for="__tabbed_58_3">TypeScript</label><label for="__tabbed_58_4">Path Parameters</label><label for="__tabbed_58_5">Request Body (required)</label><label for="__tabbed_58_6">Responses</label><label for="__tabbed_58_7">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="59:7"><input checked="checked" id="__tabbed_59_1" name="__tabbed_59" type="radio" /><input id="__tabbed_59_2" name="__tabbed_59" type="radio" /><input id="__tabbed_59_3" name="__tabbed_59" type="radio" /><input id="__tabbed_59_4" name="__tabbed_59" type="radio" /><input id="__tabbed_59_5" name="__tabbed_59" type="radio" /><input id="__tabbed_59_6" name="__tabbed_59" type="radio" /><input id="__tabbed_59_7" name="__tabbed_59" type="radio" /><div class="tabbed-labels"><label for="__tabbed_59_1">HTTPie</label><label for="__tabbed_59_2">Python</label><label for="__tabbed_59_3">TypeScript</label><label for="__tabbed_59_4">Path Parameters</label><label for="__tabbed_59_5">Request Body (required)</label><label for="__tabbed_59_6">Responses</label><label for="__tabbed_59_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -41496,7 +41884,7 @@
 <hr />
 <h3 id="provision-awarded-item">Provision awarded item</h3>
 <p>Order an item of an allocated proposal's award again: one that allocation could not order (see its provision_error) or whose order the provider refused. Call managers and staff, once the provider's offering takes orders again.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="59:7"><input checked="checked" id="__tabbed_59_1" name="__tabbed_59" type="radio" /><input id="__tabbed_59_2" name="__tabbed_59" type="radio" /><input id="__tabbed_59_3" name="__tabbed_59" type="radio" /><input id="__tabbed_59_4" name="__tabbed_59" type="radio" /><input id="__tabbed_59_5" name="__tabbed_59" type="radio" /><input id="__tabbed_59_6" name="__tabbed_59" type="radio" /><input id="__tabbed_59_7" name="__tabbed_59" type="radio" /><div class="tabbed-labels"><label for="__tabbed_59_1">HTTPie</label><label for="__tabbed_59_2">Python</label><label for="__tabbed_59_3">TypeScript</label><label for="__tabbed_59_4">Path Parameters</label><label for="__tabbed_59_5">Request Body (required)</label><label for="__tabbed_59_6">Responses</label><label for="__tabbed_59_7">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="60:7"><input checked="checked" id="__tabbed_60_1" name="__tabbed_60" type="radio" /><input id="__tabbed_60_2" name="__tabbed_60" type="radio" /><input id="__tabbed_60_3" name="__tabbed_60" type="radio" /><input id="__tabbed_60_4" name="__tabbed_60" type="radio" /><input id="__tabbed_60_5" name="__tabbed_60" type="radio" /><input id="__tabbed_60_6" name="__tabbed_60" type="radio" /><input id="__tabbed_60_7" name="__tabbed_60" type="radio" /><div class="tabbed-labels"><label for="__tabbed_60_1">HTTPie</label><label for="__tabbed_60_2">Python</label><label for="__tabbed_60_3">TypeScript</label><label for="__tabbed_60_4">Path Parameters</label><label for="__tabbed_60_5">Request Body (required)</label><label for="__tabbed_60_6">Responses</label><label for="__tabbed_60_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -41746,7 +42134,7 @@
 <hr />
 <h3 id="reject-role-assignment">Reject role assignment</h3>
 <p>Reject a pick waiting for a call manager's approval, saying why: the pick is revoked, and whoever made it reads the reason (approval_reason) among the proposal's revoked assignments and picks someone else. The expert is not told. For staff and those overseeing the call.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="60:7"><input checked="checked" id="__tabbed_60_1" name="__tabbed_60" type="radio" /><input id="__tabbed_60_2" name="__tabbed_60" type="radio" /><input id="__tabbed_60_3" name="__tabbed_60" type="radio" /><input id="__tabbed_60_4" name="__tabbed_60" type="radio" /><input id="__tabbed_60_5" name="__tabbed_60" type="radio" /><input id="__tabbed_60_6" name="__tabbed_60" type="radio" /><input id="__tabbed_60_7" name="__tabbed_60" type="radio" /><div class="tabbed-labels"><label for="__tabbed_60_1">HTTPie</label><label for="__tabbed_60_2">Python</label><label for="__tabbed_60_3">TypeScript</label><label for="__tabbed_60_4">Path Parameters</label><label for="__tabbed_60_5">Request Body (required)</label><label for="__tabbed_60_6">Responses</label><label for="__tabbed_60_7">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="61:7"><input checked="checked" id="__tabbed_61_1" name="__tabbed_61" type="radio" /><input id="__tabbed_61_2" name="__tabbed_61" type="radio" /><input id="__tabbed_61_3" name="__tabbed_61" type="radio" /><input id="__tabbed_61_4" name="__tabbed_61" type="radio" /><input id="__tabbed_61_5" name="__tabbed_61" type="radio" /><input id="__tabbed_61_6" name="__tabbed_61" type="radio" /><input id="__tabbed_61_7" name="__tabbed_61" type="radio" /><div class="tabbed-labels"><label for="__tabbed_61_1">HTTPie</label><label for="__tabbed_61_2">Python</label><label for="__tabbed_61_3">TypeScript</label><label for="__tabbed_61_4">Path Parameters</label><label for="__tabbed_61_5">Request Body (required)</label><label for="__tabbed_61_6">Responses</label><label for="__tabbed_61_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -42078,7 +42466,7 @@
 <hr />
 <h3 id="reject-workflow-step">Reject workflow step</h3>
 <p>Reject the proposal at an active workflow step: the one step_uuid names. Steps running beside it are withdrawn.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="61:7"><input checked="checked" id="__tabbed_61_1" name="__tabbed_61" type="radio" /><input id="__tabbed_61_2" name="__tabbed_61" type="radio" /><input id="__tabbed_61_3" name="__tabbed_61" type="radio" /><input id="__tabbed_61_4" name="__tabbed_61" type="radio" /><input id="__tabbed_61_5" name="__tabbed_61" type="radio" /><input id="__tabbed_61_6" name="__tabbed_61" type="radio" /><input id="__tabbed_61_7" name="__tabbed_61" type="radio" /><div class="tabbed-labels"><label for="__tabbed_61_1">HTTPie</label><label for="__tabbed_61_2">Python</label><label for="__tabbed_61_3">TypeScript</label><label for="__tabbed_61_4">Path Parameters</label><label for="__tabbed_61_5">Request Body (required)</label><label for="__tabbed_61_6">Responses</label><label for="__tabbed_61_7">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="62:7"><input checked="checked" id="__tabbed_62_1" name="__tabbed_62" type="radio" /><input id="__tabbed_62_2" name="__tabbed_62" type="radio" /><input id="__tabbed_62_3" name="__tabbed_62" type="radio" /><input id="__tabbed_62_4" name="__tabbed_62" type="radio" /><input id="__tabbed_62_5" name="__tabbed_62" type="radio" /><input id="__tabbed_62_6" name="__tabbed_62" type="radio" /><input id="__tabbed_62_7" name="__tabbed_62" type="radio" /><div class="tabbed-labels"><label for="__tabbed_62_1">HTTPie</label><label for="__tabbed_62_2">Python</label><label for="__tabbed_62_3">TypeScript</label><label for="__tabbed_62_4">Path Parameters</label><label for="__tabbed_62_5">Request Body (required)</label><label for="__tabbed_62_6">Responses</label><label for="__tabbed_62_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -42253,7 +42641,7 @@
 <hr />
 <h3 id="release-step-report">Release step report</h3>
 <p>Release the report of a completed assessment step configured to be released, such as a consolidated report or final feedback, to the applicant -- optionally as an edited text. By the step's completer or those overseeing the call; once per step.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="62:7"><input checked="checked" id="__tabbed_62_1" name="__tabbed_62" type="radio" /><input id="__tabbed_62_2" name="__tabbed_62" type="radio" /><input id="__tabbed_62_3" name="__tabbed_62" type="radio" /><input id="__tabbed_62_4" name="__tabbed_62" type="radio" /><input id="__tabbed_62_5" name="__tabbed_62" type="radio" /><input id="__tabbed_62_6" name="__tabbed_62" type="radio" /><input id="__tabbed_62_7" name="__tabbed_62" type="radio" /><div class="tabbed-labels"><label for="__tabbed_62_1">HTTPie</label><label for="__tabbed_62_2">Python</label><label for="__tabbed_62_3">TypeScript</label><label for="__tabbed_62_4">Path Parameters</label><label for="__tabbed_62_5">Request Body (required)</label><label for="__tabbed_62_6">Responses</label><label for="__tabbed_62_7">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="63:7"><input checked="checked" id="__tabbed_63_1" name="__tabbed_63" type="radio" /><input id="__tabbed_63_2" name="__tabbed_63" type="radio" /><input id="__tabbed_63_3" name="__tabbed_63" type="radio" /><input id="__tabbed_63_4" name="__tabbed_63" type="radio" /><input id="__tabbed_63_5" name="__tabbed_63" type="radio" /><input id="__tabbed_63_6" name="__tabbed_63" type="radio" /><input id="__tabbed_63_7" name="__tabbed_63" type="radio" /><div class="tabbed-labels"><label for="__tabbed_63_1">HTTPie</label><label for="__tabbed_63_2">Python</label><label for="__tabbed_63_3">TypeScript</label><label for="__tabbed_63_4">Path Parameters</label><label for="__tabbed_63_5">Request Body (required)</label><label for="__tabbed_63_6">Responses</label><label for="__tabbed_63_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -42729,7 +43117,7 @@
 <hr />
 <h3 id="reopen-contribution">Reopen contribution</h3>
 <p>Reopen a submitted contribution -- one offering's technical assessment, say -- for its contributor to revise and submit again. While its step is active, or completed with the proposal waiting to be advanced by hand, in which case the step becomes active again. Its answers are kept; its outcome counts again once resubmitted. Not for reviews. For the call's managers and organizers, and staff. The applicant is not told.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="63:7"><input checked="checked" id="__tabbed_63_1" name="__tabbed_63" type="radio" /><input id="__tabbed_63_2" name="__tabbed_63" type="radio" /><input id="__tabbed_63_3" name="__tabbed_63" type="radio" /><input id="__tabbed_63_4" name="__tabbed_63" type="radio" /><input id="__tabbed_63_5" name="__tabbed_63" type="radio" /><input id="__tabbed_63_6" name="__tabbed_63" type="radio" /><input id="__tabbed_63_7" name="__tabbed_63" type="radio" /><div class="tabbed-labels"><label for="__tabbed_63_1">HTTPie</label><label for="__tabbed_63_2">Python</label><label for="__tabbed_63_3">TypeScript</label><label for="__tabbed_63_4">Path Parameters</label><label for="__tabbed_63_5">Request Body (required)</label><label for="__tabbed_63_6">Responses</label><label for="__tabbed_63_7">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="64:7"><input checked="checked" id="__tabbed_64_1" name="__tabbed_64" type="radio" /><input id="__tabbed_64_2" name="__tabbed_64" type="radio" /><input id="__tabbed_64_3" name="__tabbed_64" type="radio" /><input id="__tabbed_64_4" name="__tabbed_64" type="radio" /><input id="__tabbed_64_5" name="__tabbed_64" type="radio" /><input id="__tabbed_64_6" name="__tabbed_64" type="radio" /><input id="__tabbed_64_7" name="__tabbed_64" type="radio" /><div class="tabbed-labels"><label for="__tabbed_64_1">HTTPie</label><label for="__tabbed_64_2">Python</label><label for="__tabbed_64_3">TypeScript</label><label for="__tabbed_64_4">Path Parameters</label><label for="__tabbed_64_5">Request Body (required)</label><label for="__tabbed_64_6">Responses</label><label for="__tabbed_64_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -42956,7 +43344,7 @@
 <hr />
 <h3 id="reopen-decision">Reopen decision</h3>
 <p>Reopen an allocation decision held for the round's publication: the decision step becomes active again with its outcome cleared, and the proposal counts as undecided until it is decided anew. Only before the round's results are published. Nothing is sent to the applicant. The reopen is logged on the proposal's event feed, which the applicant team reads, so the event carries neither the reason nor the outcome taken back.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="64:7"><input checked="checked" id="__tabbed_64_1" name="__tabbed_64" type="radio" /><input id="__tabbed_64_2" name="__tabbed_64" type="radio" /><input id="__tabbed_64_3" name="__tabbed_64" type="radio" /><input id="__tabbed_64_4" name="__tabbed_64" type="radio" /><input id="__tabbed_64_5" name="__tabbed_64" type="radio" /><input id="__tabbed_64_6" name="__tabbed_64" type="radio" /><input id="__tabbed_64_7" name="__tabbed_64" type="radio" /><div class="tabbed-labels"><label for="__tabbed_64_1">HTTPie</label><label for="__tabbed_64_2">Python</label><label for="__tabbed_64_3">TypeScript</label><label for="__tabbed_64_4">Path Parameters</label><label for="__tabbed_64_5">Request Body (required)</label><label for="__tabbed_64_6">Responses</label><label for="__tabbed_64_7">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="65:7"><input checked="checked" id="__tabbed_65_1" name="__tabbed_65" type="radio" /><input id="__tabbed_65_2" name="__tabbed_65" type="radio" /><input id="__tabbed_65_3" name="__tabbed_65" type="radio" /><input id="__tabbed_65_4" name="__tabbed_65" type="radio" /><input id="__tabbed_65_5" name="__tabbed_65" type="radio" /><input id="__tabbed_65_6" name="__tabbed_65" type="radio" /><input id="__tabbed_65_7" name="__tabbed_65" type="radio" /><div class="tabbed-labels"><label for="__tabbed_65_1">HTTPie</label><label for="__tabbed_65_2">Python</label><label for="__tabbed_65_3">TypeScript</label><label for="__tabbed_65_4">Path Parameters</label><label for="__tabbed_65_5">Request Body (required)</label><label for="__tabbed_65_6">Responses</label><label for="__tabbed_65_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -43432,7 +43820,7 @@
 <hr />
 <h3 id="request-changes">Request changes</h3>
 <p>Send a proposal in review back to its applicant to change the parts named, at a step that allows it. The proposal stays in review on the step; the parts become editable for the applicant until the changes are submitted, and the step does not lapse meanwhile. For whoever acts on the step -- the call's managers and organizers, its completer -- and staff; never the applicant team. Changes may be requested again after each submission.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="65:7"><input checked="checked" id="__tabbed_65_1" name="__tabbed_65" type="radio" /><input id="__tabbed_65_2" name="__tabbed_65" type="radio" /><input id="__tabbed_65_3" name="__tabbed_65" type="radio" /><input id="__tabbed_65_4" name="__tabbed_65" type="radio" /><input id="__tabbed_65_5" name="__tabbed_65" type="radio" /><input id="__tabbed_65_6" name="__tabbed_65" type="radio" /><input id="__tabbed_65_7" name="__tabbed_65" type="radio" /><div class="tabbed-labels"><label for="__tabbed_65_1">HTTPie</label><label for="__tabbed_65_2">Python</label><label for="__tabbed_65_3">TypeScript</label><label for="__tabbed_65_4">Path Parameters</label><label for="__tabbed_65_5">Request Body (required)</label><label for="__tabbed_65_6">Responses</label><label for="__tabbed_65_7">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="66:7"><input checked="checked" id="__tabbed_66_1" name="__tabbed_66" type="radio" /><input id="__tabbed_66_2" name="__tabbed_66" type="radio" /><input id="__tabbed_66_3" name="__tabbed_66" type="radio" /><input id="__tabbed_66_4" name="__tabbed_66" type="radio" /><input id="__tabbed_66_5" name="__tabbed_66" type="radio" /><input id="__tabbed_66_6" name="__tabbed_66" type="radio" /><input id="__tabbed_66_7" name="__tabbed_66" type="radio" /><div class="tabbed-labels"><label for="__tabbed_66_1">HTTPie</label><label for="__tabbed_66_2">Python</label><label for="__tabbed_66_3">TypeScript</label><label for="__tabbed_66_4">Path Parameters</label><label for="__tabbed_66_5">Request Body (required)</label><label for="__tabbed_66_6">Responses</label><label for="__tabbed_66_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -43677,7 +44065,7 @@
 <hr />
 <h3 id="request-extension">Request extension</h3>
 <p>Request an extension of an accepted proposal's allocation: opens an extension run on the call's extension steps. Only the proposal's team, while the proposal is not completed, has no open run, and before the end of the extension window.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="66:7"><input checked="checked" id="__tabbed_66_1" name="__tabbed_66" type="radio" /><input id="__tabbed_66_2" name="__tabbed_66" type="radio" /><input id="__tabbed_66_3" name="__tabbed_66" type="radio" /><input id="__tabbed_66_4" name="__tabbed_66" type="radio" /><input id="__tabbed_66_5" name="__tabbed_66" type="radio" /><input id="__tabbed_66_6" name="__tabbed_66" type="radio" /><input id="__tabbed_66_7" name="__tabbed_66" type="radio" /><div class="tabbed-labels"><label for="__tabbed_66_1">HTTPie</label><label for="__tabbed_66_2">Python</label><label for="__tabbed_66_3">TypeScript</label><label for="__tabbed_66_4">Path Parameters</label><label for="__tabbed_66_5">Request Body</label><label for="__tabbed_66_6">Responses</label><label for="__tabbed_66_7">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="67:7"><input checked="checked" id="__tabbed_67_1" name="__tabbed_67" type="radio" /><input id="__tabbed_67_2" name="__tabbed_67" type="radio" /><input id="__tabbed_67_3" name="__tabbed_67" type="radio" /><input id="__tabbed_67_4" name="__tabbed_67" type="radio" /><input id="__tabbed_67_5" name="__tabbed_67" type="radio" /><input id="__tabbed_67_6" name="__tabbed_67" type="radio" /><input id="__tabbed_67_7" name="__tabbed_67" type="radio" /><div class="tabbed-labels"><label for="__tabbed_67_1">HTTPie</label><label for="__tabbed_67_2">Python</label><label for="__tabbed_67_3">TypeScript</label><label for="__tabbed_67_4">Path Parameters</label><label for="__tabbed_67_5">Request Body</label><label for="__tabbed_67_6">Responses</label><label for="__tabbed_67_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -43888,7 +44276,7 @@
 <hr />
 <h3 id="upload-or-replace-the-purchase-order-of-a-requested-resource">Upload or replace the purchase order of a requested resource</h3>
 <p>Upload or replace the purchase order of a requested resource.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="67:7"><input checked="checked" id="__tabbed_67_1" name="__tabbed_67" type="radio" /><input id="__tabbed_67_2" name="__tabbed_67" type="radio" /><input id="__tabbed_67_3" name="__tabbed_67" type="radio" /><input id="__tabbed_67_4" name="__tabbed_67" type="radio" /><input id="__tabbed_67_5" name="__tabbed_67" type="radio" /><input id="__tabbed_67_6" name="__tabbed_67" type="radio" /><input id="__tabbed_67_7" name="__tabbed_67" type="radio" /><div class="tabbed-labels"><label for="__tabbed_67_1">HTTPie</label><label for="__tabbed_67_2">Python</label><label for="__tabbed_67_3">TypeScript</label><label for="__tabbed_67_4">Path Parameters</label><label for="__tabbed_67_5">Request Body</label><label for="__tabbed_67_6">Responses</label><label for="__tabbed_67_7">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="68:7"><input checked="checked" id="__tabbed_68_1" name="__tabbed_68" type="radio" /><input id="__tabbed_68_2" name="__tabbed_68" type="radio" /><input id="__tabbed_68_3" name="__tabbed_68" type="radio" /><input id="__tabbed_68_4" name="__tabbed_68" type="radio" /><input id="__tabbed_68_5" name="__tabbed_68" type="radio" /><input id="__tabbed_68_6" name="__tabbed_68" type="radio" /><input id="__tabbed_68_7" name="__tabbed_68" type="radio" /><div class="tabbed-labels"><label for="__tabbed_68_1">HTTPie</label><label for="__tabbed_68_2">Python</label><label for="__tabbed_68_3">TypeScript</label><label for="__tabbed_68_4">Path Parameters</label><label for="__tabbed_68_5">Request Body</label><label for="__tabbed_68_6">Responses</label><label for="__tabbed_68_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -44045,7 +44433,7 @@
 <hr />
 <h3 id="submit-answers">Submit answers</h3>
 <p>Answer the questions the call offering asks of this resource request. Open to whoever may change the proposal's requested resources: the applicant team while the proposal is a draft or a request for changes unlocks its resources, and the call team.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="68:7"><input checked="checked" id="__tabbed_68_1" name="__tabbed_68" type="radio" /><input id="__tabbed_68_2" name="__tabbed_68" type="radio" /><input id="__tabbed_68_3" name="__tabbed_68" type="radio" /><input id="__tabbed_68_4" name="__tabbed_68" type="radio" /><input id="__tabbed_68_5" name="__tabbed_68" type="radio" /><input id="__tabbed_68_6" name="__tabbed_68" type="radio" /><input id="__tabbed_68_7" name="__tabbed_68" type="radio" /><div class="tabbed-labels"><label for="__tabbed_68_1">HTTPie</label><label for="__tabbed_68_2">Python</label><label for="__tabbed_68_3">TypeScript</label><label for="__tabbed_68_4">Path Parameters</label><label for="__tabbed_68_5">Request Body (required)</label><label for="__tabbed_68_6">Responses</label><label for="__tabbed_68_7">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="69:7"><input checked="checked" id="__tabbed_69_1" name="__tabbed_69" type="radio" /><input id="__tabbed_69_2" name="__tabbed_69" type="radio" /><input id="__tabbed_69_3" name="__tabbed_69" type="radio" /><input id="__tabbed_69_4" name="__tabbed_69" type="radio" /><input id="__tabbed_69_5" name="__tabbed_69" type="radio" /><input id="__tabbed_69_6" name="__tabbed_69" type="radio" /><input id="__tabbed_69_7" name="__tabbed_69" type="radio" /><div class="tabbed-labels"><label for="__tabbed_69_1">HTTPie</label><label for="__tabbed_69_2">Python</label><label for="__tabbed_69_3">TypeScript</label><label for="__tabbed_69_4">Path Parameters</label><label for="__tabbed_69_5">Request Body (required)</label><label for="__tabbed_69_6">Responses</label><label for="__tabbed_69_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -44232,7 +44620,7 @@
 <hr />
 <h3 id="upload-answer-file">Upload answer file</h3>
 <p>Upload one file for a file question the call offering asks of this resource request, apart from the answers, for resource_submit_answers to name by the stored_file_id returned. Open to whoever may answer the questions.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="69:6"><input checked="checked" id="__tabbed_69_1" name="__tabbed_69" type="radio" /><input id="__tabbed_69_2" name="__tabbed_69" type="radio" /><input id="__tabbed_69_3" name="__tabbed_69" type="radio" /><input id="__tabbed_69_4" name="__tabbed_69" type="radio" /><input id="__tabbed_69_5" name="__tabbed_69" type="radio" /><input id="__tabbed_69_6" name="__tabbed_69" type="radio" /><div class="tabbed-labels"><label for="__tabbed_69_1">HTTPie</label><label for="__tabbed_69_2">Python</label><label for="__tabbed_69_3">TypeScript</label><label for="__tabbed_69_4">Path Parameters</label><label for="__tabbed_69_5">Responses</label><label for="__tabbed_69_6">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="70:6"><input checked="checked" id="__tabbed_70_1" name="__tabbed_70" type="radio" /><input id="__tabbed_70_2" name="__tabbed_70" type="radio" /><input id="__tabbed_70_3" name="__tabbed_70" type="radio" /><input id="__tabbed_70_4" name="__tabbed_70" type="radio" /><input id="__tabbed_70_5" name="__tabbed_70" type="radio" /><input id="__tabbed_70_6" name="__tabbed_70" type="radio" /><div class="tabbed-labels"><label for="__tabbed_70_1">HTTPie</label><label for="__tabbed_70_2">Python</label><label for="__tabbed_70_3">TypeScript</label><label for="__tabbed_70_4">Path Parameters</label><label for="__tabbed_70_5">Responses</label><label for="__tabbed_70_6">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -44394,7 +44782,7 @@
 <hr />
 <h3 id="create-resource-for-a-proposal">Create resource for a proposal</h3>
 <p>Create resource for a proposal.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="70:7"><input checked="checked" id="__tabbed_70_1" name="__tabbed_70" type="radio" /><input id="__tabbed_70_2" name="__tabbed_70" type="radio" /><input id="__tabbed_70_3" name="__tabbed_70" type="radio" /><input id="__tabbed_70_4" name="__tabbed_70" type="radio" /><input id="__tabbed_70_5" name="__tabbed_70" type="radio" /><input id="__tabbed_70_6" name="__tabbed_70" type="radio" /><input id="__tabbed_70_7" name="__tabbed_70" type="radio" /><div class="tabbed-labels"><label for="__tabbed_70_1">HTTPie</label><label for="__tabbed_70_2">Python</label><label for="__tabbed_70_3">TypeScript</label><label for="__tabbed_70_4">Path Parameters</label><label for="__tabbed_70_5">Request Body</label><label for="__tabbed_70_6">Responses</label><label for="__tabbed_70_7">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="71:7"><input checked="checked" id="__tabbed_71_1" name="__tabbed_71" type="radio" /><input id="__tabbed_71_2" name="__tabbed_71" type="radio" /><input id="__tabbed_71_3" name="__tabbed_71" type="radio" /><input id="__tabbed_71_4" name="__tabbed_71" type="radio" /><input id="__tabbed_71_5" name="__tabbed_71" type="radio" /><input id="__tabbed_71_6" name="__tabbed_71" type="radio" /><input id="__tabbed_71_7" name="__tabbed_71" type="radio" /><div class="tabbed-labels"><label for="__tabbed_71_1">HTTPie</label><label for="__tabbed_71_2">Python</label><label for="__tabbed_71_3">TypeScript</label><label for="__tabbed_71_4">Path Parameters</label><label for="__tabbed_71_5">Request Body</label><label for="__tabbed_71_6">Responses</label><label for="__tabbed_71_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -44650,7 +45038,7 @@
 <hr />
 <h3 id="revoke-role-assignment">Revoke role assignment</h3>
 <p>Take an evaluator role away. The holder loses the access it gave; the assignment is kept as history. The completer of an assignment step takes away only their own, and withdraws a pick of theirs still waiting for approval; the call manager anyone's.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="71:7"><input checked="checked" id="__tabbed_71_1" name="__tabbed_71" type="radio" /><input id="__tabbed_71_2" name="__tabbed_71" type="radio" /><input id="__tabbed_71_3" name="__tabbed_71" type="radio" /><input id="__tabbed_71_4" name="__tabbed_71" type="radio" /><input id="__tabbed_71_5" name="__tabbed_71" type="radio" /><input id="__tabbed_71_6" name="__tabbed_71" type="radio" /><input id="__tabbed_71_7" name="__tabbed_71" type="radio" /><div class="tabbed-labels"><label for="__tabbed_71_1">HTTPie</label><label for="__tabbed_71_2">Python</label><label for="__tabbed_71_3">TypeScript</label><label for="__tabbed_71_4">Path Parameters</label><label for="__tabbed_71_5">Request Body (required)</label><label for="__tabbed_71_6">Responses</label><label for="__tabbed_71_7">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="72:7"><input checked="checked" id="__tabbed_72_1" name="__tabbed_72" type="radio" /><input id="__tabbed_72_2" name="__tabbed_72" type="radio" /><input id="__tabbed_72_3" name="__tabbed_72" type="radio" /><input id="__tabbed_72_4" name="__tabbed_72" type="radio" /><input id="__tabbed_72_5" name="__tabbed_72" type="radio" /><input id="__tabbed_72_6" name="__tabbed_72" type="radio" /><input id="__tabbed_72_7" name="__tabbed_72" type="radio" /><div class="tabbed-labels"><label for="__tabbed_72_1">HTTPie</label><label for="__tabbed_72_2">Python</label><label for="__tabbed_72_3">TypeScript</label><label for="__tabbed_72_4">Path Parameters</label><label for="__tabbed_72_5">Request Body (required)</label><label for="__tabbed_72_6">Responses</label><label for="__tabbed_72_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -44968,7 +45356,7 @@
 <hr />
 <h3 id="role-assignments_1">Role assignments</h3>
 <p>Assign an evaluator role on the proposal. Call managers at any time, the completer of an assignment step for the role while it runs -- who may make someone the lead only while the role has none, or when they are its lead handing it over. Refused for an ineligible user, an expert not available for the round where the call asks for it, a recorded conflict of interest, a member of the applicant team, or one holder too many. For a user with a reviewer profile automatic conflict detection runs first: a conflict it finds is recorded as pending and refuses the assignment -- with its type and evidence for those overseeing the call -- until the call team dismisses or waives it. On a call whose picks wait for approval, a pick by anyone but the call's managers is made proposed (approval_state): it gives no access and tells nobody until a call manager approves it.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="72:7"><input checked="checked" id="__tabbed_72_1" name="__tabbed_72" type="radio" /><input id="__tabbed_72_2" name="__tabbed_72" type="radio" /><input id="__tabbed_72_3" name="__tabbed_72" type="radio" /><input id="__tabbed_72_4" name="__tabbed_72" type="radio" /><input id="__tabbed_72_5" name="__tabbed_72" type="radio" /><input id="__tabbed_72_6" name="__tabbed_72" type="radio" /><input id="__tabbed_72_7" name="__tabbed_72" type="radio" /><div class="tabbed-labels"><label for="__tabbed_72_1">HTTPie</label><label for="__tabbed_72_2">Python</label><label for="__tabbed_72_3">TypeScript</label><label for="__tabbed_72_4">Path Parameters</label><label for="__tabbed_72_5">Request Body (required)</label><label for="__tabbed_72_6">Responses</label><label for="__tabbed_72_7">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="73:7"><input checked="checked" id="__tabbed_73_1" name="__tabbed_73" type="radio" /><input id="__tabbed_73_2" name="__tabbed_73" type="radio" /><input id="__tabbed_73_3" name="__tabbed_73" type="radio" /><input id="__tabbed_73_4" name="__tabbed_73" type="radio" /><input id="__tabbed_73_5" name="__tabbed_73" type="radio" /><input id="__tabbed_73_6" name="__tabbed_73" type="radio" /><input id="__tabbed_73_7" name="__tabbed_73" type="radio" /><div class="tabbed-labels"><label for="__tabbed_73_1">HTTPie</label><label for="__tabbed_73_2">Python</label><label for="__tabbed_73_3">TypeScript</label><label for="__tabbed_73_4">Path Parameters</label><label for="__tabbed_73_5">Request Body (required)</label><label for="__tabbed_73_6">Responses</label><label for="__tabbed_73_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -45306,7 +45694,7 @@
 <hr />
 <h3 id="run-the-proposals-automatic-administrative-checks-again">Run the proposal's automatic administrative checks again</h3>
 <p>Run the automatic administrative checks the call configures on a submitted proposal now, replacing their stored results, e.g. after a team member updated their profile. Returns the results to whoever reads them (as administrative-checks does), null to anyone else. For the call's managers; they never change the proposal.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="73:6"><input checked="checked" id="__tabbed_73_1" name="__tabbed_73" type="radio" /><input id="__tabbed_73_2" name="__tabbed_73" type="radio" /><input id="__tabbed_73_3" name="__tabbed_73" type="radio" /><input id="__tabbed_73_4" name="__tabbed_73" type="radio" /><input id="__tabbed_73_5" name="__tabbed_73" type="radio" /><input id="__tabbed_73_6" name="__tabbed_73" type="radio" /><div class="tabbed-labels"><label for="__tabbed_73_1">HTTPie</label><label for="__tabbed_73_2">Python</label><label for="__tabbed_73_3">TypeScript</label><label for="__tabbed_73_4">Path Parameters</label><label for="__tabbed_73_5">Responses</label><label for="__tabbed_73_6">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="74:6"><input checked="checked" id="__tabbed_74_1" name="__tabbed_74" type="radio" /><input id="__tabbed_74_2" name="__tabbed_74" type="radio" /><input id="__tabbed_74_3" name="__tabbed_74" type="radio" /><input id="__tabbed_74_4" name="__tabbed_74" type="radio" /><input id="__tabbed_74_5" name="__tabbed_74" type="radio" /><input id="__tabbed_74_6" name="__tabbed_74" type="radio" /><div class="tabbed-labels"><label for="__tabbed_74_1">HTTPie</label><label for="__tabbed_74_2">Python</label><label for="__tabbed_74_3">TypeScript</label><label for="__tabbed_74_4">Path Parameters</label><label for="__tabbed_74_5">Responses</label><label for="__tabbed_74_6">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -45454,7 +45842,7 @@
 <hr />
 <h3 id="set-awarded-duration">Set awarded duration</h3>
 <p>Set the project length the award grants, from the call's allowed_duration_months. Call managers only, while the allocation decision is in progress.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="74:7"><input checked="checked" id="__tabbed_74_1" name="__tabbed_74" type="radio" /><input id="__tabbed_74_2" name="__tabbed_74" type="radio" /><input id="__tabbed_74_3" name="__tabbed_74" type="radio" /><input id="__tabbed_74_4" name="__tabbed_74" type="radio" /><input id="__tabbed_74_5" name="__tabbed_74" type="radio" /><input id="__tabbed_74_6" name="__tabbed_74" type="radio" /><input id="__tabbed_74_7" name="__tabbed_74" type="radio" /><div class="tabbed-labels"><label for="__tabbed_74_1">HTTPie</label><label for="__tabbed_74_2">Python</label><label for="__tabbed_74_3">TypeScript</label><label for="__tabbed_74_4">Path Parameters</label><label for="__tabbed_74_5">Request Body (required)</label><label for="__tabbed_74_6">Responses</label><label for="__tabbed_74_7">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="75:7"><input checked="checked" id="__tabbed_75_1" name="__tabbed_75" type="radio" /><input id="__tabbed_75_2" name="__tabbed_75" type="radio" /><input id="__tabbed_75_3" name="__tabbed_75" type="radio" /><input id="__tabbed_75_4" name="__tabbed_75" type="radio" /><input id="__tabbed_75_5" name="__tabbed_75" type="radio" /><input id="__tabbed_75_6" name="__tabbed_75" type="radio" /><input id="__tabbed_75_7" name="__tabbed_75" type="radio" /><div class="tabbed-labels"><label for="__tabbed_75_1">HTTPie</label><label for="__tabbed_75_2">Python</label><label for="__tabbed_75_3">TypeScript</label><label for="__tabbed_75_4">Path Parameters</label><label for="__tabbed_75_5">Request Body (required)</label><label for="__tabbed_75_6">Responses</label><label for="__tabbed_75_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -45609,7 +45997,7 @@
 <hr />
 <h3 id="set-panel">Set panel</h3>
 <p>Move the proposal to another panel of its call, or off any panel. For those who manage the call and the completer of the proposal's running assignment step that assigns a role held through its panel. The chair the workflow assigned from the old panel, who has done nothing on the proposal yet, is revoked with the move; any other holder of a role held through the panel refuses it: revoke them first. When the proposal's assignment step is running, the new panel's chair takes the roles held by the panel's chair. Logged on the proposal's event feed, which the applicant team does not read.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="75:7"><input checked="checked" id="__tabbed_75_1" name="__tabbed_75" type="radio" /><input id="__tabbed_75_2" name="__tabbed_75" type="radio" /><input id="__tabbed_75_3" name="__tabbed_75" type="radio" /><input id="__tabbed_75_4" name="__tabbed_75" type="radio" /><input id="__tabbed_75_5" name="__tabbed_75" type="radio" /><input id="__tabbed_75_6" name="__tabbed_75" type="radio" /><input id="__tabbed_75_7" name="__tabbed_75" type="radio" /><div class="tabbed-labels"><label for="__tabbed_75_1">HTTPie</label><label for="__tabbed_75_2">Python</label><label for="__tabbed_75_3">TypeScript</label><label for="__tabbed_75_4">Path Parameters</label><label for="__tabbed_75_5">Request Body (required)</label><label for="__tabbed_75_6">Responses</label><label for="__tabbed_75_7">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="76:7"><input checked="checked" id="__tabbed_76_1" name="__tabbed_76" type="radio" /><input id="__tabbed_76_2" name="__tabbed_76" type="radio" /><input id="__tabbed_76_3" name="__tabbed_76" type="radio" /><input id="__tabbed_76_4" name="__tabbed_76" type="radio" /><input id="__tabbed_76_5" name="__tabbed_76" type="radio" /><input id="__tabbed_76_6" name="__tabbed_76" type="radio" /><input id="__tabbed_76_7" name="__tabbed_76" type="radio" /><div class="tabbed-labels"><label for="__tabbed_76_1">HTTPie</label><label for="__tabbed_76_2">Python</label><label for="__tabbed_76_3">TypeScript</label><label for="__tabbed_76_4">Path Parameters</label><label for="__tabbed_76_5">Request Body (required)</label><label for="__tabbed_76_6">Responses</label><label for="__tabbed_76_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -46289,7 +46677,7 @@
 <hr />
 <h3 id="set-role-lead">Set role lead</h3>
 <p>Mark a holder as the lead of their role, in place of any other. The completer of an assignment step only while the role has no lead, or as its lead handing it over; the call manager always.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="76:7"><input checked="checked" id="__tabbed_76_1" name="__tabbed_76" type="radio" /><input id="__tabbed_76_2" name="__tabbed_76" type="radio" /><input id="__tabbed_76_3" name="__tabbed_76" type="radio" /><input id="__tabbed_76_4" name="__tabbed_76" type="radio" /><input id="__tabbed_76_5" name="__tabbed_76" type="radio" /><input id="__tabbed_76_6" name="__tabbed_76" type="radio" /><input id="__tabbed_76_7" name="__tabbed_76" type="radio" /><div class="tabbed-labels"><label for="__tabbed_76_1">HTTPie</label><label for="__tabbed_76_2">Python</label><label for="__tabbed_76_3">TypeScript</label><label for="__tabbed_76_4">Path Parameters</label><label for="__tabbed_76_5">Request Body (required)</label><label for="__tabbed_76_6">Responses</label><label for="__tabbed_76_7">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="77:7"><input checked="checked" id="__tabbed_77_1" name="__tabbed_77" type="radio" /><input id="__tabbed_77_2" name="__tabbed_77" type="radio" /><input id="__tabbed_77_3" name="__tabbed_77" type="radio" /><input id="__tabbed_77_4" name="__tabbed_77" type="radio" /><input id="__tabbed_77_5" name="__tabbed_77" type="radio" /><input id="__tabbed_77_6" name="__tabbed_77" type="radio" /><input id="__tabbed_77_7" name="__tabbed_77" type="radio" /><div class="tabbed-labels"><label for="__tabbed_77_1">HTTPie</label><label for="__tabbed_77_2">Python</label><label for="__tabbed_77_3">TypeScript</label><label for="__tabbed_77_4">Path Parameters</label><label for="__tabbed_77_5">Request Body (required)</label><label for="__tabbed_77_6">Responses</label><label for="__tabbed_77_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -46607,7 +46995,7 @@
 <hr />
 <h3 id="submit-a-proposal">Submit a proposal</h3>
 <p>Submit a proposal.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="77:6"><input checked="checked" id="__tabbed_77_1" name="__tabbed_77" type="radio" /><input id="__tabbed_77_2" name="__tabbed_77" type="radio" /><input id="__tabbed_77_3" name="__tabbed_77" type="radio" /><input id="__tabbed_77_4" name="__tabbed_77" type="radio" /><input id="__tabbed_77_5" name="__tabbed_77" type="radio" /><input id="__tabbed_77_6" name="__tabbed_77" type="radio" /><div class="tabbed-labels"><label for="__tabbed_77_1">HTTPie</label><label for="__tabbed_77_2">Python</label><label for="__tabbed_77_3">TypeScript</label><label for="__tabbed_77_4">Path Parameters</label><label for="__tabbed_77_5">Responses</label><label for="__tabbed_77_6">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="78:6"><input checked="checked" id="__tabbed_78_1" name="__tabbed_78" type="radio" /><input id="__tabbed_78_2" name="__tabbed_78" type="radio" /><input id="__tabbed_78_3" name="__tabbed_78" type="radio" /><input id="__tabbed_78_4" name="__tabbed_78" type="radio" /><input id="__tabbed_78_5" name="__tabbed_78" type="radio" /><input id="__tabbed_78_6" name="__tabbed_78" type="radio" /><div class="tabbed-labels"><label for="__tabbed_78_1">HTTPie</label><label for="__tabbed_78_2">Python</label><label for="__tabbed_78_3">TypeScript</label><label for="__tabbed_78_4">Path Parameters</label><label for="__tabbed_78_5">Responses</label><label for="__tabbed_78_6">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -46705,7 +47093,7 @@
 <hr />
 <h3 id="submit-checklist-answers">Submit checklist answers</h3>
 <p>Submit checklist answers.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="78:7"><input checked="checked" id="__tabbed_78_1" name="__tabbed_78" type="radio" /><input id="__tabbed_78_2" name="__tabbed_78" type="radio" /><input id="__tabbed_78_3" name="__tabbed_78" type="radio" /><input id="__tabbed_78_4" name="__tabbed_78" type="radio" /><input id="__tabbed_78_5" name="__tabbed_78" type="radio" /><input id="__tabbed_78_6" name="__tabbed_78" type="radio" /><input id="__tabbed_78_7" name="__tabbed_78" type="radio" /><div class="tabbed-labels"><label for="__tabbed_78_1">HTTPie</label><label for="__tabbed_78_2">Python</label><label for="__tabbed_78_3">TypeScript</label><label for="__tabbed_78_4">Path Parameters</label><label for="__tabbed_78_5">Request Body (required)</label><label for="__tabbed_78_6">Responses</label><label for="__tabbed_78_7">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="79:7"><input checked="checked" id="__tabbed_79_1" name="__tabbed_79" type="radio" /><input id="__tabbed_79_2" name="__tabbed_79" type="radio" /><input id="__tabbed_79_3" name="__tabbed_79" type="radio" /><input id="__tabbed_79_4" name="__tabbed_79" type="radio" /><input id="__tabbed_79_5" name="__tabbed_79" type="radio" /><input id="__tabbed_79_6" name="__tabbed_79" type="radio" /><input id="__tabbed_79_7" name="__tabbed_79" type="radio" /><div class="tabbed-labels"><label for="__tabbed_79_1">HTTPie</label><label for="__tabbed_79_2">Python</label><label for="__tabbed_79_3">TypeScript</label><label for="__tabbed_79_4">Path Parameters</label><label for="__tabbed_79_5">Request Body (required)</label><label for="__tabbed_79_6">Responses</label><label for="__tabbed_79_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -46924,7 +47312,7 @@
 <hr />
 <h3 id="submit-changes">Submit changes</h3>
 <p>Submit the changes requested of the applicant, every open request at once: several steps of a stage may each have asked. The parts unlocked are locked again, and each asking step goes back to its actor with its full duration. The proposal keeps its submission time. Returns the requests closed. For those who may submit the proposal.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="79:7"><input checked="checked" id="__tabbed_79_1" name="__tabbed_79" type="radio" /><input id="__tabbed_79_2" name="__tabbed_79" type="radio" /><input id="__tabbed_79_3" name="__tabbed_79" type="radio" /><input id="__tabbed_79_4" name="__tabbed_79" type="radio" /><input id="__tabbed_79_5" name="__tabbed_79" type="radio" /><input id="__tabbed_79_6" name="__tabbed_79" type="radio" /><input id="__tabbed_79_7" name="__tabbed_79" type="radio" /><div class="tabbed-labels"><label for="__tabbed_79_1">HTTPie</label><label for="__tabbed_79_2">Python</label><label for="__tabbed_79_3">TypeScript</label><label for="__tabbed_79_4">Path Parameters</label><label for="__tabbed_79_5">Query Parameters</label><label for="__tabbed_79_6">Responses</label><label for="__tabbed_79_7">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="80:7"><input checked="checked" id="__tabbed_80_1" name="__tabbed_80" type="radio" /><input id="__tabbed_80_2" name="__tabbed_80" type="radio" /><input id="__tabbed_80_3" name="__tabbed_80" type="radio" /><input id="__tabbed_80_4" name="__tabbed_80" type="radio" /><input id="__tabbed_80_5" name="__tabbed_80" type="radio" /><input id="__tabbed_80_6" name="__tabbed_80" type="radio" /><input id="__tabbed_80_7" name="__tabbed_80" type="radio" /><div class="tabbed-labels"><label for="__tabbed_80_1">HTTPie</label><label for="__tabbed_80_2">Python</label><label for="__tabbed_80_3">TypeScript</label><label for="__tabbed_80_4">Path Parameters</label><label for="__tabbed_80_5">Query Parameters</label><label for="__tabbed_80_6">Responses</label><label for="__tabbed_80_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -47252,7 +47640,7 @@
 <hr />
 <h3 id="submit-contribution">Submit contribution</h3>
 <p>Submit a contribution to a workflow step with its outcome. On a step whose outcome its contributions decide, the last one completes the step.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="80:7"><input checked="checked" id="__tabbed_80_1" name="__tabbed_80" type="radio" /><input id="__tabbed_80_2" name="__tabbed_80" type="radio" /><input id="__tabbed_80_3" name="__tabbed_80" type="radio" /><input id="__tabbed_80_4" name="__tabbed_80" type="radio" /><input id="__tabbed_80_5" name="__tabbed_80" type="radio" /><input id="__tabbed_80_6" name="__tabbed_80" type="radio" /><input id="__tabbed_80_7" name="__tabbed_80" type="radio" /><div class="tabbed-labels"><label for="__tabbed_80_1">HTTPie</label><label for="__tabbed_80_2">Python</label><label for="__tabbed_80_3">TypeScript</label><label for="__tabbed_80_4">Path Parameters</label><label for="__tabbed_80_5">Request Body</label><label for="__tabbed_80_6">Responses</label><label for="__tabbed_80_7">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="81:7"><input checked="checked" id="__tabbed_81_1" name="__tabbed_81" type="radio" /><input id="__tabbed_81_2" name="__tabbed_81" type="radio" /><input id="__tabbed_81_3" name="__tabbed_81" type="radio" /><input id="__tabbed_81_4" name="__tabbed_81" type="radio" /><input id="__tabbed_81_5" name="__tabbed_81" type="radio" /><input id="__tabbed_81_6" name="__tabbed_81" type="radio" /><input id="__tabbed_81_7" name="__tabbed_81" type="radio" /><div class="tabbed-labels"><label for="__tabbed_81_1">HTTPie</label><label for="__tabbed_81_2">Python</label><label for="__tabbed_81_3">TypeScript</label><label for="__tabbed_81_4">Path Parameters</label><label for="__tabbed_81_5">Request Body</label><label for="__tabbed_81_6">Responses</label><label for="__tabbed_81_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -47507,7 +47895,12 @@
 <tr>
 <td><code>contribution.due_at</code></td>
 <td>string (date-time)</td>
-<td></td>
+<td>When the contribution is due: its step's deadline, or a later date of its own the call's managers gave it.</td>
+</tr>
+<tr>
+<td><code>contribution.step_deadline</code></td>
+<td>string (date-time)</td>
+<td>The deadline of its step; due_at later than it is an extension.</td>
 </tr>
 <tr>
 <td><code>contribution.submitted_at</code></td>
@@ -47595,7 +47988,7 @@
 <hr />
 <h3 id="submit-step-checklist-answers">Submit step checklist answers</h3>
 <p>Submit answers to a workflow step's checklist. A rating question that sets no range of its own takes the call's review score scale.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="81:8"><input checked="checked" id="__tabbed_81_1" name="__tabbed_81" type="radio" /><input id="__tabbed_81_2" name="__tabbed_81" type="radio" /><input id="__tabbed_81_3" name="__tabbed_81" type="radio" /><input id="__tabbed_81_4" name="__tabbed_81" type="radio" /><input id="__tabbed_81_5" name="__tabbed_81" type="radio" /><input id="__tabbed_81_6" name="__tabbed_81" type="radio" /><input id="__tabbed_81_7" name="__tabbed_81" type="radio" /><input id="__tabbed_81_8" name="__tabbed_81" type="radio" /><div class="tabbed-labels"><label for="__tabbed_81_1">HTTPie</label><label for="__tabbed_81_2">Python</label><label for="__tabbed_81_3">TypeScript</label><label for="__tabbed_81_4">Path Parameters</label><label for="__tabbed_81_5">Query Parameters</label><label for="__tabbed_81_6">Request Body (required)</label><label for="__tabbed_81_7">Responses</label><label for="__tabbed_81_8">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="82:8"><input checked="checked" id="__tabbed_82_1" name="__tabbed_82" type="radio" /><input id="__tabbed_82_2" name="__tabbed_82" type="radio" /><input id="__tabbed_82_3" name="__tabbed_82" type="radio" /><input id="__tabbed_82_4" name="__tabbed_82" type="radio" /><input id="__tabbed_82_5" name="__tabbed_82" type="radio" /><input id="__tabbed_82_6" name="__tabbed_82" type="radio" /><input id="__tabbed_82_7" name="__tabbed_82" type="radio" /><input id="__tabbed_82_8" name="__tabbed_82" type="radio" /><div class="tabbed-labels"><label for="__tabbed_82_1">HTTPie</label><label for="__tabbed_82_2">Python</label><label for="__tabbed_82_3">TypeScript</label><label for="__tabbed_82_4">Path Parameters</label><label for="__tabbed_82_5">Query Parameters</label><label for="__tabbed_82_6">Request Body (required)</label><label for="__tabbed_82_7">Responses</label><label for="__tabbed_82_8">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -47840,7 +48233,7 @@
 <hr />
 <h3 id="upload-answer-file_1">Upload answer file</h3>
 <p>Upload one file for a FILE or MULTIPLE_FILES question, apart from the answers. The file is checked against the question's allowed types, MIME types, size and page limits. The entry returned (name, size, mime_type, stored_file_id) is sent in the answer to that question with submit_answers, by the same user, to this checklist. Of the caller's uploads to the question that no saved answer names, only as many as one answer may hold (limit) are kept, the newest: the earlier ones are deleted and listed in discarded, and submit_answers refuses them. A file no answer names is deleted after a few days.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="82:6"><input checked="checked" id="__tabbed_82_1" name="__tabbed_82" type="radio" /><input id="__tabbed_82_2" name="__tabbed_82" type="radio" /><input id="__tabbed_82_3" name="__tabbed_82" type="radio" /><input id="__tabbed_82_4" name="__tabbed_82" type="radio" /><input id="__tabbed_82_5" name="__tabbed_82" type="radio" /><input id="__tabbed_82_6" name="__tabbed_82" type="radio" /><div class="tabbed-labels"><label for="__tabbed_82_1">HTTPie</label><label for="__tabbed_82_2">Python</label><label for="__tabbed_82_3">TypeScript</label><label for="__tabbed_82_4">Path Parameters</label><label for="__tabbed_82_5">Responses</label><label for="__tabbed_82_6">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="83:6"><input checked="checked" id="__tabbed_83_1" name="__tabbed_83" type="radio" /><input id="__tabbed_83_2" name="__tabbed_83" type="radio" /><input id="__tabbed_83_3" name="__tabbed_83" type="radio" /><input id="__tabbed_83_4" name="__tabbed_83" type="radio" /><input id="__tabbed_83_5" name="__tabbed_83" type="radio" /><input id="__tabbed_83_6" name="__tabbed_83" type="radio" /><div class="tabbed-labels"><label for="__tabbed_83_1">HTTPie</label><label for="__tabbed_83_2">Python</label><label for="__tabbed_83_3">TypeScript</label><label for="__tabbed_83_4">Path Parameters</label><label for="__tabbed_83_5">Responses</label><label for="__tabbed_83_6">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -47993,7 +48386,7 @@
 <hr />
 <h3 id="upload-step-checklist-answer-file">Upload step checklist answer file</h3>
 <p>Upload one file for a file question of a workflow step's checklist, apart from the answers, for submit-step-checklist-answers to name by the stored_file_id returned. The same caller, step and contribution as the answers.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="83:7"><input checked="checked" id="__tabbed_83_1" name="__tabbed_83" type="radio" /><input id="__tabbed_83_2" name="__tabbed_83" type="radio" /><input id="__tabbed_83_3" name="__tabbed_83" type="radio" /><input id="__tabbed_83_4" name="__tabbed_83" type="radio" /><input id="__tabbed_83_5" name="__tabbed_83" type="radio" /><input id="__tabbed_83_6" name="__tabbed_83" type="radio" /><input id="__tabbed_83_7" name="__tabbed_83" type="radio" /><div class="tabbed-labels"><label for="__tabbed_83_1">HTTPie</label><label for="__tabbed_83_2">Python</label><label for="__tabbed_83_3">TypeScript</label><label for="__tabbed_83_4">Path Parameters</label><label for="__tabbed_83_5">Query Parameters</label><label for="__tabbed_83_6">Responses</label><label for="__tabbed_83_7">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="84:7"><input checked="checked" id="__tabbed_84_1" name="__tabbed_84" type="radio" /><input id="__tabbed_84_2" name="__tabbed_84" type="radio" /><input id="__tabbed_84_3" name="__tabbed_84" type="radio" /><input id="__tabbed_84_4" name="__tabbed_84" type="radio" /><input id="__tabbed_84_5" name="__tabbed_84" type="radio" /><input id="__tabbed_84_6" name="__tabbed_84" type="radio" /><input id="__tabbed_84_7" name="__tabbed_84" type="radio" /><div class="tabbed-labels"><label for="__tabbed_84_1">HTTPie</label><label for="__tabbed_84_2">Python</label><label for="__tabbed_84_3">TypeScript</label><label for="__tabbed_84_4">Path Parameters</label><label for="__tabbed_84_5">Query Parameters</label><label for="__tabbed_84_6">Responses</label><label for="__tabbed_84_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -48172,7 +48565,7 @@
 <hr />
 <h3 id="withdraw">Withdraw</h3>
 <p>Withdraw a submitted proposal from evaluation, at its applicant's request. Its unfinished steps are skipped, reviews still being written are closed, unanswered review assignments lapse and the call managers are told. Not available once an award awaits the applicant's answer: declining the award is the way out then.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="84:7"><input checked="checked" id="__tabbed_84_1" name="__tabbed_84" type="radio" /><input id="__tabbed_84_2" name="__tabbed_84" type="radio" /><input id="__tabbed_84_3" name="__tabbed_84" type="radio" /><input id="__tabbed_84_4" name="__tabbed_84" type="radio" /><input id="__tabbed_84_5" name="__tabbed_84" type="radio" /><input id="__tabbed_84_6" name="__tabbed_84" type="radio" /><input id="__tabbed_84_7" name="__tabbed_84" type="radio" /><div class="tabbed-labels"><label for="__tabbed_84_1">HTTPie</label><label for="__tabbed_84_2">Python</label><label for="__tabbed_84_3">TypeScript</label><label for="__tabbed_84_4">Path Parameters</label><label for="__tabbed_84_5">Request Body</label><label for="__tabbed_84_6">Responses</label><label for="__tabbed_84_7">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="85:7"><input checked="checked" id="__tabbed_85_1" name="__tabbed_85" type="radio" /><input id="__tabbed_85_2" name="__tabbed_85" type="radio" /><input id="__tabbed_85_3" name="__tabbed_85" type="radio" /><input id="__tabbed_85_4" name="__tabbed_85" type="radio" /><input id="__tabbed_85_5" name="__tabbed_85" type="radio" /><input id="__tabbed_85_6" name="__tabbed_85" type="radio" /><input id="__tabbed_85_7" name="__tabbed_85" type="radio" /><div class="tabbed-labels"><label for="__tabbed_85_1">HTTPie</label><label for="__tabbed_85_2">Python</label><label for="__tabbed_85_3">TypeScript</label><label for="__tabbed_85_4">Path Parameters</label><label for="__tabbed_85_5">Request Body</label><label for="__tabbed_85_6">Responses</label><label for="__tabbed_85_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -48297,7 +48690,7 @@
 <hr />
 <h3 id="withdraw-reviewer-suggestion">Withdraw reviewer suggestion</h3>
 <p>Take back one's own reviewer suggestion while it is pending and the step collecting it is active.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="85:7"><input checked="checked" id="__tabbed_85_1" name="__tabbed_85" type="radio" /><input id="__tabbed_85_2" name="__tabbed_85" type="radio" /><input id="__tabbed_85_3" name="__tabbed_85" type="radio" /><input id="__tabbed_85_4" name="__tabbed_85" type="radio" /><input id="__tabbed_85_5" name="__tabbed_85" type="radio" /><input id="__tabbed_85_6" name="__tabbed_85" type="radio" /><input id="__tabbed_85_7" name="__tabbed_85" type="radio" /><div class="tabbed-labels"><label for="__tabbed_85_1">HTTPie</label><label for="__tabbed_85_2">Python</label><label for="__tabbed_85_3">TypeScript</label><label for="__tabbed_85_4">Path Parameters</label><label for="__tabbed_85_5">Request Body (required)</label><label for="__tabbed_85_6">Responses</label><label for="__tabbed_85_7">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="86:7"><input checked="checked" id="__tabbed_86_1" name="__tabbed_86" type="radio" /><input id="__tabbed_86_2" name="__tabbed_86" type="radio" /><input id="__tabbed_86_3" name="__tabbed_86" type="radio" /><input id="__tabbed_86_4" name="__tabbed_86" type="radio" /><input id="__tabbed_86_5" name="__tabbed_86" type="radio" /><input id="__tabbed_86_6" name="__tabbed_86" type="radio" /><input id="__tabbed_86_7" name="__tabbed_86" type="radio" /><div class="tabbed-labels"><label for="__tabbed_86_1">HTTPie</label><label for="__tabbed_86_2">Python</label><label for="__tabbed_86_3">TypeScript</label><label for="__tabbed_86_4">Path Parameters</label><label for="__tabbed_86_5">Request Body (required)</label><label for="__tabbed_86_6">Responses</label><label for="__tabbed_86_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -48434,7 +48827,7 @@
 <hr />
 <h3 id="withdraw-run">Withdraw run</h3>
 <p>Call off the open extension request or final report. The proposal's team withdraws its own extension request while the request is still being written; the call's managers and staff any open run. Nothing is granted.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="86:7"><input checked="checked" id="__tabbed_86_1" name="__tabbed_86" type="radio" /><input id="__tabbed_86_2" name="__tabbed_86" type="radio" /><input id="__tabbed_86_3" name="__tabbed_86" type="radio" /><input id="__tabbed_86_4" name="__tabbed_86" type="radio" /><input id="__tabbed_86_5" name="__tabbed_86" type="radio" /><input id="__tabbed_86_6" name="__tabbed_86" type="radio" /><input id="__tabbed_86_7" name="__tabbed_86" type="radio" /><div class="tabbed-labels"><label for="__tabbed_86_1">HTTPie</label><label for="__tabbed_86_2">Python</label><label for="__tabbed_86_3">TypeScript</label><label for="__tabbed_86_4">Path Parameters</label><label for="__tabbed_86_5">Request Body</label><label for="__tabbed_86_6">Responses</label><label for="__tabbed_86_7">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="87:7"><input checked="checked" id="__tabbed_87_1" name="__tabbed_87" type="radio" /><input id="__tabbed_87_2" name="__tabbed_87" type="radio" /><input id="__tabbed_87_3" name="__tabbed_87" type="radio" /><input id="__tabbed_87_4" name="__tabbed_87" type="radio" /><input id="__tabbed_87_5" name="__tabbed_87" type="radio" /><input id="__tabbed_87_6" name="__tabbed_87" type="radio" /><input id="__tabbed_87_7" name="__tabbed_87" type="radio" /><div class="tabbed-labels"><label for="__tabbed_87_1">HTTPie</label><label for="__tabbed_87_2">Python</label><label for="__tabbed_87_3">TypeScript</label><label for="__tabbed_87_4">Path Parameters</label><label for="__tabbed_87_5">Request Body</label><label for="__tabbed_87_6">Responses</label><label for="__tabbed_87_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -48642,7 +49035,7 @@
 <hr />
 <h3 id="update">Update</h3>
 <p>Read, change or remove an item of the award. Changes are for call managers only, while the allocation decision is in progress.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="87:7"><input checked="checked" id="__tabbed_87_1" name="__tabbed_87" type="radio" /><input id="__tabbed_87_2" name="__tabbed_87" type="radio" /><input id="__tabbed_87_3" name="__tabbed_87" type="radio" /><input id="__tabbed_87_4" name="__tabbed_87" type="radio" /><input id="__tabbed_87_5" name="__tabbed_87" type="radio" /><input id="__tabbed_87_6" name="__tabbed_87" type="radio" /><input id="__tabbed_87_7" name="__tabbed_87" type="radio" /><div class="tabbed-labels"><label for="__tabbed_87_1">HTTPie</label><label for="__tabbed_87_2">Python</label><label for="__tabbed_87_3">TypeScript</label><label for="__tabbed_87_4">Path Parameters</label><label for="__tabbed_87_5">Request Body</label><label for="__tabbed_87_6">Responses</label><label for="__tabbed_87_7">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="88:7"><input checked="checked" id="__tabbed_88_1" name="__tabbed_88" type="radio" /><input id="__tabbed_88_2" name="__tabbed_88" type="radio" /><input id="__tabbed_88_3" name="__tabbed_88" type="radio" /><input id="__tabbed_88_4" name="__tabbed_88" type="radio" /><input id="__tabbed_88_5" name="__tabbed_88" type="radio" /><input id="__tabbed_88_6" name="__tabbed_88" type="radio" /><input id="__tabbed_88_7" name="__tabbed_88" type="radio" /><div class="tabbed-labels"><label for="__tabbed_88_1">HTTPie</label><label for="__tabbed_88_2">Python</label><label for="__tabbed_88_3">TypeScript</label><label for="__tabbed_88_4">Path Parameters</label><label for="__tabbed_88_5">Request Body</label><label for="__tabbed_88_6">Responses</label><label for="__tabbed_88_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -48912,7 +49305,7 @@
 </div>
 <hr />
 <h3 id="update_1">Update</h3>
-<div class="tabbed-set tabbed-alternate" data-tabs="88:7"><input checked="checked" id="__tabbed_88_1" name="__tabbed_88" type="radio" /><input id="__tabbed_88_2" name="__tabbed_88" type="radio" /><input id="__tabbed_88_3" name="__tabbed_88" type="radio" /><input id="__tabbed_88_4" name="__tabbed_88" type="radio" /><input id="__tabbed_88_5" name="__tabbed_88" type="radio" /><input id="__tabbed_88_6" name="__tabbed_88" type="radio" /><input id="__tabbed_88_7" name="__tabbed_88" type="radio" /><div class="tabbed-labels"><label for="__tabbed_88_1">HTTPie</label><label for="__tabbed_88_2">Python</label><label for="__tabbed_88_3">TypeScript</label><label for="__tabbed_88_4">Path Parameters</label><label for="__tabbed_88_5">Request Body</label><label for="__tabbed_88_6">Responses</label><label for="__tabbed_88_7">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="89:7"><input checked="checked" id="__tabbed_89_1" name="__tabbed_89" type="radio" /><input id="__tabbed_89_2" name="__tabbed_89" type="radio" /><input id="__tabbed_89_3" name="__tabbed_89" type="radio" /><input id="__tabbed_89_4" name="__tabbed_89" type="radio" /><input id="__tabbed_89_5" name="__tabbed_89" type="radio" /><input id="__tabbed_89_6" name="__tabbed_89" type="radio" /><input id="__tabbed_89_7" name="__tabbed_89" type="radio" /><div class="tabbed-labels"><label for="__tabbed_89_1">HTTPie</label><label for="__tabbed_89_2">Python</label><label for="__tabbed_89_3">TypeScript</label><label for="__tabbed_89_4">Path Parameters</label><label for="__tabbed_89_5">Request Body</label><label for="__tabbed_89_6">Responses</label><label for="__tabbed_89_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -49177,7 +49570,7 @@
 <hr />
 <h3 id="partial-update">Partial Update</h3>
 <p>Read, change or remove an item of the award. Changes are for call managers only, while the allocation decision is in progress.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="89:7"><input checked="checked" id="__tabbed_89_1" name="__tabbed_89" type="radio" /><input id="__tabbed_89_2" name="__tabbed_89" type="radio" /><input id="__tabbed_89_3" name="__tabbed_89" type="radio" /><input id="__tabbed_89_4" name="__tabbed_89" type="radio" /><input id="__tabbed_89_5" name="__tabbed_89" type="radio" /><input id="__tabbed_89_6" name="__tabbed_89" type="radio" /><input id="__tabbed_89_7" name="__tabbed_89" type="radio" /><div class="tabbed-labels"><label for="__tabbed_89_1">HTTPie</label><label for="__tabbed_89_2">Python</label><label for="__tabbed_89_3">TypeScript</label><label for="__tabbed_89_4">Path Parameters</label><label for="__tabbed_89_5">Request Body</label><label for="__tabbed_89_6">Responses</label><label for="__tabbed_89_7">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="90:7"><input checked="checked" id="__tabbed_90_1" name="__tabbed_90" type="radio" /><input id="__tabbed_90_2" name="__tabbed_90" type="radio" /><input id="__tabbed_90_3" name="__tabbed_90" type="radio" /><input id="__tabbed_90_4" name="__tabbed_90" type="radio" /><input id="__tabbed_90_5" name="__tabbed_90" type="radio" /><input id="__tabbed_90_6" name="__tabbed_90" type="radio" /><input id="__tabbed_90_7" name="__tabbed_90" type="radio" /><div class="tabbed-labels"><label for="__tabbed_90_1">HTTPie</label><label for="__tabbed_90_2">Python</label><label for="__tabbed_90_3">TypeScript</label><label for="__tabbed_90_4">Path Parameters</label><label for="__tabbed_90_5">Request Body</label><label for="__tabbed_90_6">Responses</label><label for="__tabbed_90_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -49447,7 +49840,7 @@
 </div>
 <hr />
 <h3 id="partial-update_1">Partial Update</h3>
-<div class="tabbed-set tabbed-alternate" data-tabs="90:7"><input checked="checked" id="__tabbed_90_1" name="__tabbed_90" type="radio" /><input id="__tabbed_90_2" name="__tabbed_90" type="radio" /><input id="__tabbed_90_3" name="__tabbed_90" type="radio" /><input id="__tabbed_90_4" name="__tabbed_90" type="radio" /><input id="__tabbed_90_5" name="__tabbed_90" type="radio" /><input id="__tabbed_90_6" name="__tabbed_90" type="radio" /><input id="__tabbed_90_7" name="__tabbed_90" type="radio" /><div class="tabbed-labels"><label for="__tabbed_90_1">HTTPie</label><label for="__tabbed_90_2">Python</label><label for="__tabbed_90_3">TypeScript</label><label for="__tabbed_90_4">Path Parameters</label><label for="__tabbed_90_5">Request Body</label><label for="__tabbed_90_6">Responses</label><label for="__tabbed_90_7">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="91:7"><input checked="checked" id="__tabbed_91_1" name="__tabbed_91" type="radio" /><input id="__tabbed_91_2" name="__tabbed_91" type="radio" /><input id="__tabbed_91_3" name="__tabbed_91" type="radio" /><input id="__tabbed_91_4" name="__tabbed_91" type="radio" /><input id="__tabbed_91_5" name="__tabbed_91" type="radio" /><input id="__tabbed_91_6" name="__tabbed_91" type="radio" /><input id="__tabbed_91_7" name="__tabbed_91" type="radio" /><div class="tabbed-labels"><label for="__tabbed_91_1">HTTPie</label><label for="__tabbed_91_2">Python</label><label for="__tabbed_91_3">TypeScript</label><label for="__tabbed_91_4">Path Parameters</label><label for="__tabbed_91_5">Request Body</label><label for="__tabbed_91_6">Responses</label><label for="__tabbed_91_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -49712,7 +50105,7 @@
 <hr />
 <h3 id="partial-update_2">Partial Update</h3>
 <p>Read an extension request or final report, or change what an open extension asks for -- the proposal's team, while its request step runs -- or grants: whoever completes its decision, while that runs.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="91:7"><input checked="checked" id="__tabbed_91_1" name="__tabbed_91" type="radio" /><input id="__tabbed_91_2" name="__tabbed_91" type="radio" /><input id="__tabbed_91_3" name="__tabbed_91" type="radio" /><input id="__tabbed_91_4" name="__tabbed_91" type="radio" /><input id="__tabbed_91_5" name="__tabbed_91" type="radio" /><input id="__tabbed_91_6" name="__tabbed_91" type="radio" /><input id="__tabbed_91_7" name="__tabbed_91" type="radio" /><div class="tabbed-labels"><label for="__tabbed_91_1">HTTPie</label><label for="__tabbed_91_2">Python</label><label for="__tabbed_91_3">TypeScript</label><label for="__tabbed_91_4">Path Parameters</label><label for="__tabbed_91_5">Request Body</label><label for="__tabbed_91_6">Responses</label><label for="__tabbed_91_7">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="92:7"><input checked="checked" id="__tabbed_92_1" name="__tabbed_92" type="radio" /><input id="__tabbed_92_2" name="__tabbed_92" type="radio" /><input id="__tabbed_92_3" name="__tabbed_92" type="radio" /><input id="__tabbed_92_4" name="__tabbed_92" type="radio" /><input id="__tabbed_92_5" name="__tabbed_92" type="radio" /><input id="__tabbed_92_6" name="__tabbed_92" type="radio" /><input id="__tabbed_92_7" name="__tabbed_92" type="radio" /><div class="tabbed-labels"><label for="__tabbed_92_1">HTTPie</label><label for="__tabbed_92_2">Python</label><label for="__tabbed_92_3">TypeScript</label><label for="__tabbed_92_4">Path Parameters</label><label for="__tabbed_92_5">Request Body</label><label for="__tabbed_92_6">Responses</label><label for="__tabbed_92_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -49942,7 +50335,7 @@
 <hr />
 <h3 id="delete_1">Delete</h3>
 <p>Read, change or remove an item of the award. Changes are for call managers only, while the allocation decision is in progress.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="92:6"><input checked="checked" id="__tabbed_92_1" name="__tabbed_92" type="radio" /><input id="__tabbed_92_2" name="__tabbed_92" type="radio" /><input id="__tabbed_92_3" name="__tabbed_92" type="radio" /><input id="__tabbed_92_4" name="__tabbed_92" type="radio" /><input id="__tabbed_92_5" name="__tabbed_92" type="radio" /><input id="__tabbed_92_6" name="__tabbed_92" type="radio" /><div class="tabbed-labels"><label for="__tabbed_92_1">HTTPie</label><label for="__tabbed_92_2">Python</label><label for="__tabbed_92_3">TypeScript</label><label for="__tabbed_92_4">Path Parameters</label><label for="__tabbed_92_5">Responses</label><label for="__tabbed_92_6">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="93:6"><input checked="checked" id="__tabbed_93_1" name="__tabbed_93" type="radio" /><input id="__tabbed_93_2" name="__tabbed_93" type="radio" /><input id="__tabbed_93_3" name="__tabbed_93" type="radio" /><input id="__tabbed_93_4" name="__tabbed_93" type="radio" /><input id="__tabbed_93_5" name="__tabbed_93" type="radio" /><input id="__tabbed_93_6" name="__tabbed_93" type="radio" /><div class="tabbed-labels"><label for="__tabbed_93_1">HTTPie</label><label for="__tabbed_93_2">Python</label><label for="__tabbed_93_3">TypeScript</label><label for="__tabbed_93_4">Path Parameters</label><label for="__tabbed_93_5">Responses</label><label for="__tabbed_93_6">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -50160,7 +50553,7 @@
 <hr />
 <h3 id="remove-the-purchase-order-of-a-requested-resource">Remove the purchase order of a requested resource</h3>
 <p>Remove the purchase order of a requested resource.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="93:6"><input checked="checked" id="__tabbed_93_1" name="__tabbed_93" type="radio" /><input id="__tabbed_93_2" name="__tabbed_93" type="radio" /><input id="__tabbed_93_3" name="__tabbed_93" type="radio" /><input id="__tabbed_93_4" name="__tabbed_93" type="radio" /><input id="__tabbed_93_5" name="__tabbed_93" type="radio" /><input id="__tabbed_93_6" name="__tabbed_93" type="radio" /><div class="tabbed-labels"><label for="__tabbed_93_1">HTTPie</label><label for="__tabbed_93_2">Python</label><label for="__tabbed_93_3">TypeScript</label><label for="__tabbed_93_4">Path Parameters</label><label for="__tabbed_93_5">Responses</label><label for="__tabbed_93_6">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="94:6"><input checked="checked" id="__tabbed_94_1" name="__tabbed_94" type="radio" /><input id="__tabbed_94_2" name="__tabbed_94" type="radio" /><input id="__tabbed_94_3" name="__tabbed_94" type="radio" /><input id="__tabbed_94_4" name="__tabbed_94" type="radio" /><input id="__tabbed_94_5" name="__tabbed_94" type="radio" /><input id="__tabbed_94_6" name="__tabbed_94" type="radio" /><div class="tabbed-labels"><label for="__tabbed_94_1">HTTPie</label><label for="__tabbed_94_2">Python</label><label for="__tabbed_94_3">TypeScript</label><label for="__tabbed_94_4">Path Parameters</label><label for="__tabbed_94_5">Responses</label><label for="__tabbed_94_6">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -50266,7 +50659,7 @@
 </div>
 <hr />
 <h3 id="delete_2">Delete</h3>
-<div class="tabbed-set tabbed-alternate" data-tabs="94:6"><input checked="checked" id="__tabbed_94_1" name="__tabbed_94" type="radio" /><input id="__tabbed_94_2" name="__tabbed_94" type="radio" /><input id="__tabbed_94_3" name="__tabbed_94" type="radio" /><input id="__tabbed_94_4" name="__tabbed_94" type="radio" /><input id="__tabbed_94_5" name="__tabbed_94" type="radio" /><input id="__tabbed_94_6" name="__tabbed_94" type="radio" /><div class="tabbed-labels"><label for="__tabbed_94_1">HTTPie</label><label for="__tabbed_94_2">Python</label><label for="__tabbed_94_3">TypeScript</label><label for="__tabbed_94_4">Path Parameters</label><label for="__tabbed_94_5">Responses</label><label for="__tabbed_94_6">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="95:6"><input checked="checked" id="__tabbed_95_1" name="__tabbed_95" type="radio" /><input id="__tabbed_95_2" name="__tabbed_95" type="radio" /><input id="__tabbed_95_3" name="__tabbed_95" type="radio" /><input id="__tabbed_95_4" name="__tabbed_95" type="radio" /><input id="__tabbed_95_5" name="__tabbed_95" type="radio" /><input id="__tabbed_95_6" name="__tabbed_95" type="radio" /><div class="tabbed-labels"><label for="__tabbed_95_1">HTTPie</label><label for="__tabbed_95_2">Python</label><label for="__tabbed_95_3">TypeScript</label><label for="__tabbed_95_4">Path Parameters</label><label for="__tabbed_95_5">Responses</label><label for="__tabbed_95_6">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>

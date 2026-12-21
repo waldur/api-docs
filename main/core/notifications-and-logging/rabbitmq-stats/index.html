@@ -21996,7 +21996,7 @@
 <tr>
 <td><code>vhosts.queues.consumers</code></td>
 <td>integer</td>
-<td>Number of active consumers for this queue</td>
+<td>Number of active consumers for this queue; null when unknown because RabbitMQ keeps no statistics (management_agent.disable_metrics_collector, on in the official rabbitmq image)</td>
 </tr>
 <tr>
 <td><code>vhosts.queues.subscription_uuid</code></td>
