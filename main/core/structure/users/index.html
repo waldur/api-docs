@@ -5296,6 +5296,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#record-the-current-users-cookie-consent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Record the current user's cookie consent
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -22459,6 +22470,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#record-the-current-users-cookie-consent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Record the current user's cookie consent
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -22656,6 +22678,11 @@
 <td style="text-align: left;"><span class="http-badge http-post">POST</span></td>
 <td style="text-align: left;"><code>/api/users/{uuid}/send_notification/</code></td>
 <td style="text-align: left;"><a href="#send-action-notification-to-a-specific-user">Send action notification to a specific user</a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="http-badge http-put">PUT</span></td>
+<td style="text-align: left;"><code>/api/users/me/cookie-consent/</code></td>
+<td style="text-align: left;"><a href="#record-the-current-users-cookie-consent">Record the current user's cookie consent</a></td>
 </tr>
 </tbody>
 </table>
@@ -23216,6 +23243,11 @@
 <td><code>has_active_session</code></td>
 <td>boolean</td>
 <td></td>
+</tr>
+<tr>
+<td><code>cookie_consent</code></td>
+<td>any</td>
+<td>The user's own decision on the optional cookies, shown to the user, staff and support. Read-only: only the user records it, at users/me/cookie-consent/.</td>
 </tr>
 <tr>
 <td><code>has_usable_password</code></td>
@@ -23803,6 +23835,11 @@
 <td><code>has_active_session</code></td>
 <td>boolean</td>
 <td></td>
+</tr>
+<tr>
+<td><code>cookie_consent</code></td>
+<td>any</td>
+<td>The user's own decision on the optional cookies, shown to the user, staff and support. Read-only: only the user records it, at users/me/cookie-consent/.</td>
 </tr>
 <tr>
 <td><code>has_usable_password</code></td>
@@ -24614,6 +24651,11 @@
 <td><code>has_active_session</code></td>
 <td>boolean</td>
 <td></td>
+</tr>
+<tr>
+<td><code>cookie_consent</code></td>
+<td>any</td>
+<td>The user's own decision on the optional cookies, shown to the user, staff and support. Read-only: only the user records it, at users/me/cookie-consent/.</td>
 </tr>
 <tr>
 <td><code>has_usable_password</code></td>
@@ -25845,6 +25887,11 @@
 <td></td>
 </tr>
 <tr>
+<td><code>cookie_consent</code></td>
+<td>any</td>
+<td>The user's own decision on the optional cookies, shown to the user, staff and support. Read-only: only the user records it, at users/me/cookie-consent/.</td>
+</tr>
+<tr>
 <td><code>has_usable_password</code></td>
 <td>boolean</td>
 <td></td>
@@ -26716,6 +26763,11 @@
 <td><code>has_active_session</code></td>
 <td>boolean</td>
 <td></td>
+</tr>
+<tr>
+<td><code>cookie_consent</code></td>
+<td>any</td>
+<td>The user's own decision on the optional cookies, shown to the user, staff and support. Read-only: only the user records it, at users/me/cookie-consent/.</td>
 </tr>
 <tr>
 <td><code>has_usable_password</code></td>
@@ -29131,6 +29183,11 @@
 <td></td>
 </tr>
 <tr>
+<td><code>cookie_consent</code></td>
+<td>any</td>
+<td>The user's own decision on the optional cookies, shown to the user, staff and support. Read-only: only the user records it, at users/me/cookie-consent/.</td>
+</tr>
+<tr>
 <td><code>has_usable_password</code></td>
 <td>boolean</td>
 <td></td>
@@ -31362,6 +31419,145 @@
 </li>
 <li>Staff.</li>
 </ul>
+</div>
+</div>
+</div>
+<hr />
+<h3 id="record-the-current-users-cookie-consent">Record the current user's cookie consent</h3>
+<p>Give, refuse or withdraw consent to the optional cookies. Only the user can, through their own sign-in. The decision is read back as cookie_consent on users/me/.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="32:6"><input checked="checked" id="__tabbed_32_1" name="__tabbed_32" type="radio" /><input id="__tabbed_32_2" name="__tabbed_32" type="radio" /><input id="__tabbed_32_3" name="__tabbed_32" type="radio" /><input id="__tabbed_32_4" name="__tabbed_32" type="radio" /><input id="__tabbed_32_5" name="__tabbed_32" type="radio" /><input id="__tabbed_32_6" name="__tabbed_32" type="radio" /><div class="tabbed-labels"><label for="__tabbed_32_1">HTTPie</label><label for="__tabbed_32_2">Python</label><label for="__tabbed_32_3">TypeScript</label><label for="__tabbed_32_4">Request Body (required)</label><label for="__tabbed_32_5">Responses</label><label for="__tabbed_32_6">Authorization</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code>http<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>PUT<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>https://api.example.com/api/users/me/cookie-consent/<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>Authorization:<span class="s2">&quot;Token YOUR_API_TOKEN&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nv">analytics</span><span class="o">=</span><span class="nb">true</span>
+</code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.client</span><span class="w"> </span><span class="kn">import</span> <span class="n">AuthenticatedClient</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.models.cookie_consent_decision_request</span><span class="w"> </span><span class="kn">import</span> <span class="n">CookieConsentDecisionRequest</span> <span class="c1"># (1)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.api.users</span><span class="w"> </span><span class="kn">import</span> <span class="n">users_me_cookie_consent_update</span> <span class="c1"># (2)</span>
+
+<span class="n">client</span> <span class="o">=</span> <span class="n">AuthenticatedClient</span><span class="p">(</span>
+    <span class="n">base_url</span><span class="o">=</span><span class="s2">&quot;https://api.example.com&quot;</span><span class="p">,</span> <span class="n">token</span><span class="o">=</span><span class="s2">&quot;YOUR_API_TOKEN&quot;</span>
+<span class="p">)</span>
+
+<span class="n">body_data</span> <span class="o">=</span> <span class="n">CookieConsentDecisionRequest</span><span class="p">(</span>
+    <span class="n">analytics</span><span class="o">=</span><span class="n">true</span>
+<span class="p">)</span>
+<span class="n">response</span> <span class="o">=</span> <span class="n">users_me_cookie_consent_update</span><span class="o">.</span><span class="n">sync</span><span class="p">(</span>
+    <span class="n">client</span><span class="o">=</span><span class="n">client</span><span class="p">,</span>
+    <span class="n">body</span><span class="o">=</span><span class="n">body_data</span>
+<span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">response</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<ol>
+<li><strong>Model Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/models/cookie_consent_decision_request.py"><code>CookieConsentDecisionRequest</code></a></li>
+<li><strong>API Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/api/users/users_me_cookie_consent_update.py"><code>users_me_cookie_consent_update</code></a></li>
+</ol>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">usersMeCookieConsentUpdate</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">&#39;waldur-js-client&#39;</span><span class="p">;</span>
+
+<span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">response</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">usersMeCookieConsentUpdate</span><span class="p">({</span>
+<span class="w">  </span><span class="nx">auth</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Token YOUR_API_TOKEN&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">body</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="s2">&quot;analytics&quot;</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">});</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Success:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">response</span><span class="p">);</span>
+<span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s1">&#39;Error:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">error</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>analytics</code></td>
+<td>boolean</td>
+<td>✓</td>
+<td>Whether the person accepts analytics cookies.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tabbed-block">
+<p><strong><code>200</code></strong> - </p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>analytics</code></td>
+<td>boolean</td>
+<td>Whether the person accepted analytics cookies; null until they decide.</td>
+</tr>
+<tr>
+<td><code>version</code></td>
+<td>string</td>
+<td>The cookie policy version the decision was given under. The portal asks again when the published version differs.</td>
+</tr>
+<tr>
+<td><code>modified</code></td>
+<td>string (date-time)</td>
+<td>When the person last changed their decision.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tabbed-block">
+<p>The signed-in user, for their own account and through their own sign-in: not while impersonated, nor with a personal access token or another application's token.</p>
 </div>
 </div>
 </div>

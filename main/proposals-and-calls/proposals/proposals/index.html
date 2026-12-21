@@ -30590,6 +30590,11 @@
 <td></td>
 </tr>
 <tr>
+<td><code>recommended_limits</code></td>
+<td>object (free-form)</td>
+<td>Per-offering slot of a step collecting recommended amounts: the amounts its offering's team recommends of each component the proposal requests, {<component type>: amount}, in the units of the request's limits; recorded on submission. Null on any other slot, and for a reader who may not see them: the applicant team reads them only in a report released to it.</td>
+</tr>
+<tr>
 <td><code>comment</code></td>
 <td>string</td>
 <td></td>
@@ -31499,52 +31504,69 @@
 <tr>
 <th>Field</th>
 <th>Type</th>
+<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>contribution_uuid</code></td>
 <td>string (uuid)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>call_step_uuid</code></td>
 <td>string (uuid)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>step_name</code></td>
 <td>string</td>
+<td></td>
 </tr>
 <tr>
 <td><code>requested_offering_uuid</code></td>
 <td>string (uuid)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>offering_uuid</code></td>
 <td>string (uuid)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>offering_name</code></td>
 <td>string</td>
+<td></td>
 </tr>
 <tr>
 <td><code>status</code></td>
 <td>string</td>
+<td><br><em>Enum: <code>pending</code>, <code>accepted</code>, <code>submitted</code>, <code>declined</code>, <code>withdrawn</code>, <code>expired</code></em></td>
 </tr>
 <tr>
 <td><code>outcome</code></td>
 <td>any</td>
+<td></td>
 </tr>
 <tr>
 <td><code>conditions</code></td>
 <td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>recommended_limits</code></td>
+<td>object (free-form)</td>
+<td>The amounts the offering's team recommends of each component the proposal requests, {<component type>: amount}, in the units of the request's limits; empty when it recommended none. Null on a step not collecting recommended amounts, and for a reader who may not see them.</td>
 </tr>
 <tr>
 <td><code>comment</code></td>
 <td>string</td>
+<td></td>
 </tr>
 <tr>
 <td><code>submitted_at</code></td>
 <td>string (date-time)</td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -32158,6 +32180,11 @@
 <td><code>contributions.conditions</code></td>
 <td>string</td>
 <td></td>
+</tr>
+<tr>
+<td><code>contributions.recommended_limits</code></td>
+<td>object (free-form)</td>
+<td>Per-offering slot of a step collecting recommended amounts: the amounts its offering's team recommends of each component the proposal requests, {<component type>: amount}, in the units of the request's limits; recorded on submission. Null on any other slot, and for a reader who may not see them: the applicant team reads them only in a report released to it.</td>
 </tr>
 <tr>
 <td><code>contributions.comment</code></td>
@@ -33208,6 +33235,11 @@
 <td>string</td>
 <td>Why the order was refused, for a viewer who may read the order; null otherwise.</td>
 </tr>
+<tr>
+<td><code>recommended_limits</code></td>
+<td>object (free-form)</td>
+<td>What the requested offering's team recommends with its technical assessment, per component, {<component type>: amount}, in the units of limits; per requested offering, so every request of the offering shows the same, for the components the request still asks for. Null until it recommends any, and for a reader who may not see them: the applicant team reads them only in a report released to it. The award's amounts are on the proposal's awarded resources.</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -33414,6 +33446,11 @@
 <td><code>order_rejection_comment</code></td>
 <td>string</td>
 <td>Why the order was refused, for a viewer who may read the order; null otherwise.</td>
+</tr>
+<tr>
+<td><code>recommended_limits</code></td>
+<td>object (free-form)</td>
+<td>What the requested offering's team recommends with its technical assessment, per component, {<component type>: amount}, in the units of limits; per requested offering, so every request of the offering shows the same, for the components the request still asks for. Null until it recommends any, and for a reader who may not see them: the applicant team reads them only in a report released to it. The award's amounts are on the proposal's awarded resources.</td>
 </tr>
 </tbody>
 </table>
@@ -34901,6 +34938,11 @@
 <td></td>
 </tr>
 <tr>
+<td><code>recommended_limits</code></td>
+<td>object (free-form)</td>
+<td>Per-offering slot of a step collecting recommended amounts: the amounts its offering's team recommends of each component the proposal requests, {<component type>: amount}, in the units of the request's limits; recorded on submission. Null on any other slot, and for a reader who may not see them: the applicant team reads them only in a report released to it.</td>
+</tr>
+<tr>
 <td><code>comment</code></td>
 <td>string</td>
 <td></td>
@@ -35959,6 +36001,11 @@
 <td><code>contributions.conditions</code></td>
 <td>string</td>
 <td></td>
+</tr>
+<tr>
+<td><code>contributions.recommended_limits</code></td>
+<td>object (free-form)</td>
+<td>Per-offering slot of a step collecting recommended amounts: the amounts its offering's team recommends of each component the proposal requests, {<component type>: amount}, in the units of the request's limits; recorded on submission. Null on any other slot, and for a reader who may not see them: the applicant team reads them only in a report released to it.</td>
 </tr>
 <tr>
 <td><code>contributions.comment</code></td>
@@ -37964,6 +38011,11 @@
 <td></td>
 </tr>
 <tr>
+<td><code>recommended_limits</code></td>
+<td>object (free-form)</td>
+<td>Per-offering slot of a step collecting recommended amounts: the amounts its offering's team recommends of each component the proposal requests, {<component type>: amount}, in the units of the request's limits; recorded on submission. Null on any other slot, and for a reader who may not see them: the applicant team reads them only in a report released to it.</td>
+</tr>
+<tr>
 <td><code>comment</code></td>
 <td>string</td>
 <td></td>
@@ -39540,6 +39592,11 @@
 <td></td>
 </tr>
 <tr>
+<td><code>recommended_limits</code></td>
+<td>object (free-form)</td>
+<td>Per-offering slot of a step collecting recommended amounts: the amounts its offering's team recommends of each component the proposal requests, {<component type>: amount}, in the units of the request's limits; recorded on submission. Null on any other slot, and for a reader who may not see them: the applicant team reads them only in a report released to it.</td>
+</tr>
+<tr>
 <td><code>comment</code></td>
 <td>string</td>
 <td></td>
@@ -39850,6 +39907,11 @@
 <td><code>conditions</code></td>
 <td>string</td>
 <td></td>
+</tr>
+<tr>
+<td><code>recommended_limits</code></td>
+<td>object (free-form)</td>
+<td>Per-offering slot of a step collecting recommended amounts: the amounts its offering's team recommends of each component the proposal requests, {<component type>: amount}, in the units of the request's limits; recorded on submission. Null on any other slot, and for a reader who may not see them: the applicant team reads them only in a report released to it.</td>
 </tr>
 <tr>
 <td><code>comment</code></td>
@@ -44572,6 +44634,11 @@
 <td>string</td>
 <td>Why the order was refused, for a viewer who may read the order; null otherwise.</td>
 </tr>
+<tr>
+<td><code>recommended_limits</code></td>
+<td>object (free-form)</td>
+<td>What the requested offering's team recommends with its technical assessment, per component, {<component type>: amount}, in the units of limits; per requested offering, so every request of the offering shows the same, for the components the request still asks for. Null until it recommends any, and for a reader who may not see them: the applicant team reads them only in a report released to it. The award's amounts are on the proposal's awarded resources.</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -47317,6 +47384,12 @@
 <td>Conditions of a conditional acceptance.<br><em>Constraints: default: ``</em></td>
 </tr>
 <tr>
+<td><code>recommended_limits</code></td>
+<td>object (free-form)</td>
+<td></td>
+<td>On a step collecting recommended amounts, a per-offering slot's recommended amount of each component the proposal requests of the offering, {<component type>: amount}, in the units of the request's limits. Optional; fixed once submitted.</td>
+</tr>
+<tr>
 <td><code>comment</code></td>
 <td>string</td>
 <td></td>
@@ -47415,6 +47488,11 @@
 <td><code>contribution.conditions</code></td>
 <td>string</td>
 <td></td>
+</tr>
+<tr>
+<td><code>contribution.recommended_limits</code></td>
+<td>object (free-form)</td>
+<td>Per-offering slot of a step collecting recommended amounts: the amounts its offering's team recommends of each component the proposal requests, {<component type>: amount}, in the units of the request's limits; recorded on submission. Null on any other slot, and for a reader who may not see them: the applicant team reads them only in a report released to it.</td>
 </tr>
 <tr>
 <td><code>contribution.comment</code></td>
@@ -49083,6 +49161,11 @@
 <td>string</td>
 <td>Why the order was refused, for a viewer who may read the order; null otherwise.</td>
 </tr>
+<tr>
+<td><code>recommended_limits</code></td>
+<td>object (free-form)</td>
+<td>What the requested offering's team recommends with its technical assessment, per component, {<component type>: amount}, in the units of limits; per requested offering, so every request of the offering shows the same, for the components the request still asks for. Null until it recommends any, and for a reader who may not see them: the applicant team reads them only in a report released to it. The award's amounts are on the proposal's awarded resources.</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -49612,6 +49695,11 @@
 <td><code>order_rejection_comment</code></td>
 <td>string</td>
 <td>Why the order was refused, for a viewer who may read the order; null otherwise.</td>
+</tr>
+<tr>
+<td><code>recommended_limits</code></td>
+<td>object (free-form)</td>
+<td>What the requested offering's team recommends with its technical assessment, per component, {<component type>: amount}, in the units of limits; per requested offering, so every request of the offering shows the same, for the components the request still asks for. Null until it recommends any, and for a reader who may not see them: the applicant team reads them only in a report released to it. The award's amounts are on the proposal's awarded resources.</td>
 </tr>
 </tbody>
 </table>
@@ -50374,6 +50462,11 @@
 <td><code>order_rejection_comment</code></td>
 <td>string</td>
 <td>Why the order was refused, for a viewer who may read the order; null otherwise.</td>
+</tr>
+<tr>
+<td><code>recommended_limits</code></td>
+<td>object (free-form)</td>
+<td>What the requested offering's team recommends with its technical assessment, per component, {<component type>: amount}, in the units of limits; per requested offering, so every request of the offering shows the same, for the components the request still asks for. Null until it recommends any, and for a reader who may not see them: the applicant team reads them only in a report released to it. The award's amounts are on the proposal's awarded resources.</td>
 </tr>
 </tbody>
 </table>
