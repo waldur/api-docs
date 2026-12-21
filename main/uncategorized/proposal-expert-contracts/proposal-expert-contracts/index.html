@@ -19657,6 +19657,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#a-calls-experts-and-their-contracts-per-round" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A call's experts and their contracts, per round
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#roles-held-without-a-signed-expert-contract" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -21921,6 +21932,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#a-calls-experts-and-their-contracts-per-round" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A call's experts and their contracts, per round
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#roles-held-without-a-signed-expert-contract" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -22003,6 +22025,11 @@
 <td style="text-align: left;"><strong>Other Actions</strong></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="http-badge http-get">GET</span></td>
+<td style="text-align: left;"><code>/api/proposal-expert-contracts/experts/</code></td>
+<td style="text-align: left;"><a href="#a-calls-experts-and-their-contracts-per-round">A call's experts and their contracts, per round</a></td>
 </tr>
 <tr>
 <td style="text-align: left;"><span class="http-badge http-get">GET</span></td>
@@ -22184,9 +22211,19 @@
 <td></td>
 </tr>
 <tr>
+<td><code>expert_signed_on</code></td>
+<td>string (date)</td>
+<td>When the expert signed the contract; empty while they have not.</td>
+</tr>
+<tr>
+<td><code>ju_signed_on</code></td>
+<td>string (date)</td>
+<td>When the call's managing side signed the contract; empty while it has not.</td>
+</tr>
+<tr>
 <td><code>signed_on</code></td>
 <td>string (date)</td>
-<td>When the contract was fully signed; empty while it is not.</td>
+<td>When the contract was fully signed: the later of the two signatures, once both are recorded; empty while it is not.</td>
 </tr>
 <tr>
 <td><code>reference</code></td>
@@ -22373,9 +22410,19 @@
 <td></td>
 </tr>
 <tr>
+<td><code>expert_signed_on</code></td>
+<td>string (date)</td>
+<td>When the expert signed the contract; empty while they have not.</td>
+</tr>
+<tr>
+<td><code>ju_signed_on</code></td>
+<td>string (date)</td>
+<td>When the call's managing side signed the contract; empty while it has not.</td>
+</tr>
+<tr>
 <td><code>signed_on</code></td>
 <td>string (date)</td>
-<td>When the contract was fully signed; empty while it is not.</td>
+<td>When the contract was fully signed: the later of the two signatures, once both are recorded; empty while it is not.</td>
 </tr>
 <tr>
 <td><code>reference</code></td>
@@ -22541,10 +22588,22 @@
 <td></td>
 </tr>
 <tr>
+<td><code>expert_signed_on</code></td>
+<td>string (date)</td>
+<td></td>
+<td>When the expert signed the contract; empty while they have not.</td>
+</tr>
+<tr>
+<td><code>ju_signed_on</code></td>
+<td>string (date)</td>
+<td></td>
+<td>When the call's managing side signed the contract; empty while it has not.</td>
+</tr>
+<tr>
 <td><code>signed_on</code></td>
 <td>string (date)</td>
 <td></td>
-<td>When the contract was fully signed; empty while it is not.</td>
+<td>When the contract was fully signed: the later of the two signatures, once both are recorded; empty while it is not.</td>
 </tr>
 <tr>
 <td><code>reference</code></td>
@@ -22613,9 +22672,19 @@
 <td></td>
 </tr>
 <tr>
+<td><code>expert_signed_on</code></td>
+<td>string (date)</td>
+<td>When the expert signed the contract; empty while they have not.</td>
+</tr>
+<tr>
+<td><code>ju_signed_on</code></td>
+<td>string (date)</td>
+<td>When the call's managing side signed the contract; empty while it has not.</td>
+</tr>
+<tr>
 <td><code>signed_on</code></td>
 <td>string (date)</td>
-<td>When the contract was fully signed; empty while it is not.</td>
+<td>When the contract was fully signed: the later of the two signatures, once both are recorded; empty while it is not.</td>
 </tr>
 <tr>
 <td><code>reference</code></td>
@@ -22806,10 +22875,22 @@
 <td></td>
 </tr>
 <tr>
+<td><code>expert_signed_on</code></td>
+<td>string (date)</td>
+<td></td>
+<td>When the expert signed the contract; empty while they have not.</td>
+</tr>
+<tr>
+<td><code>ju_signed_on</code></td>
+<td>string (date)</td>
+<td></td>
+<td>When the call's managing side signed the contract; empty while it has not.</td>
+</tr>
+<tr>
 <td><code>signed_on</code></td>
 <td>string (date)</td>
 <td></td>
-<td>When the contract was fully signed; empty while it is not.</td>
+<td>When the contract was fully signed: the later of the two signatures, once both are recorded; empty while it is not.</td>
 </tr>
 <tr>
 <td><code>reference</code></td>
@@ -22878,9 +22959,19 @@
 <td></td>
 </tr>
 <tr>
+<td><code>expert_signed_on</code></td>
+<td>string (date)</td>
+<td>When the expert signed the contract; empty while they have not.</td>
+</tr>
+<tr>
+<td><code>ju_signed_on</code></td>
+<td>string (date)</td>
+<td>When the call's managing side signed the contract; empty while it has not.</td>
+</tr>
+<tr>
 <td><code>signed_on</code></td>
 <td>string (date)</td>
-<td>When the contract was fully signed; empty while it is not.</td>
+<td>When the contract was fully signed: the later of the two signatures, once both are recorded; empty while it is not.</td>
 </tr>
 <tr>
 <td><code>reference</code></td>
@@ -23054,10 +23145,22 @@
 <td></td>
 </tr>
 <tr>
+<td><code>expert_signed_on</code></td>
+<td>string (date)</td>
+<td></td>
+<td>When the expert signed the contract; empty while they have not.</td>
+</tr>
+<tr>
+<td><code>ju_signed_on</code></td>
+<td>string (date)</td>
+<td></td>
+<td>When the call's managing side signed the contract; empty while it has not.</td>
+</tr>
+<tr>
 <td><code>signed_on</code></td>
 <td>string (date)</td>
 <td></td>
-<td>When the contract was fully signed; empty while it is not.</td>
+<td>When the contract was fully signed: the later of the two signatures, once both are recorded; empty while it is not.</td>
 </tr>
 <tr>
 <td><code>reference</code></td>
@@ -23126,9 +23229,19 @@
 <td></td>
 </tr>
 <tr>
+<td><code>expert_signed_on</code></td>
+<td>string (date)</td>
+<td>When the expert signed the contract; empty while they have not.</td>
+</tr>
+<tr>
+<td><code>ju_signed_on</code></td>
+<td>string (date)</td>
+<td>When the call's managing side signed the contract; empty while it has not.</td>
+</tr>
+<tr>
 <td><code>signed_on</code></td>
 <td>string (date)</td>
-<td>When the contract was fully signed; empty while it is not.</td>
+<td>When the contract was fully signed: the later of the two signatures, once both are recorded; empty while it is not.</td>
 </tr>
 <tr>
 <td><code>reference</code></td>
@@ -23274,9 +23387,263 @@
 </div>
 <hr />
 <h2 id="other-actions">Other Actions</h2>
+<h3 id="a-calls-experts-and-their-contracts-per-round">A call's experts and their contracts, per round</h3>
+<p>Every expert named on the call -- a panel member or reviewer of the call or of a round, a panel chair or vice-chair, the holder of an evaluator role on one of its proposals -- or with a contract recorded, one row per round: what they were named for there, the contract covering it with each party's signature, and whether their assignments still wait for it (<code>pending</code>). For the call's managers.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="7:6"><input checked="checked" id="__tabbed_7_1" name="__tabbed_7" type="radio" /><input id="__tabbed_7_2" name="__tabbed_7" type="radio" /><input id="__tabbed_7_3" name="__tabbed_7" type="radio" /><input id="__tabbed_7_4" name="__tabbed_7" type="radio" /><input id="__tabbed_7_5" name="__tabbed_7" type="radio" /><input id="__tabbed_7_6" name="__tabbed_7" type="radio" /><div class="tabbed-labels"><label for="__tabbed_7_1">HTTPie</label><label for="__tabbed_7_2">Python</label><label for="__tabbed_7_3">TypeScript</label><label for="__tabbed_7_4">Query Parameters</label><label for="__tabbed_7_5">Responses</label><label for="__tabbed_7_6">Authorization</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code>http<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>GET<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>https://api.example.com/api/proposal-expert-contracts/experts/<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>Authorization:<span class="s2">&quot;Token YOUR_API_TOKEN&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nv">call_uuid</span><span class="o">==</span><span class="s2">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span>
+</code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.client</span><span class="w"> </span><span class="kn">import</span> <span class="n">AuthenticatedClient</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.api.proposal_expert_contracts</span><span class="w"> </span><span class="kn">import</span> <span class="n">proposal_expert_contracts_experts_list</span> <span class="c1"># (1)</span>
+
+<span class="n">client</span> <span class="o">=</span> <span class="n">AuthenticatedClient</span><span class="p">(</span>
+    <span class="n">base_url</span><span class="o">=</span><span class="s2">&quot;https://api.example.com&quot;</span><span class="p">,</span> <span class="n">token</span><span class="o">=</span><span class="s2">&quot;YOUR_API_TOKEN&quot;</span>
+<span class="p">)</span>
+<span class="n">response</span> <span class="o">=</span> <span class="n">proposal_expert_contracts_experts_list</span><span class="o">.</span><span class="n">sync</span><span class="p">(</span>
+    <span class="n">client</span><span class="o">=</span><span class="n">client</span><span class="p">,</span>
+    <span class="n">call_uuid</span><span class="o">=</span><span class="s2">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span>
+<span class="p">)</span>
+
+<span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">response</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<ol>
+<li><strong>API Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/api/proposal_expert_contracts/proposal_expert_contracts_experts_list.py"><code>proposal_expert_contracts_experts_list</code></a></li>
+</ol>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">proposalExpertContractsExpertsList</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">&#39;waldur-js-client&#39;</span><span class="p">;</span>
+
+<span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">response</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">proposalExpertContractsExpertsList</span><span class="p">({</span>
+<span class="w">  </span><span class="nx">auth</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Token YOUR_API_TOKEN&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">query</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="s2">&quot;call_uuid&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">});</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Success:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">response</span><span class="p">);</span>
+<span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s1">&#39;Error:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">error</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>call_uuid</code></td>
+<td>string (uuid)</td>
+<td>✓</td>
+<td></td>
+</tr>
+<tr>
+<td><code>for_whole_call</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>has_access</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>is_signed</code></td>
+<td>boolean</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>page</code></td>
+<td>integer</td>
+<td></td>
+<td>A page number within the paginated result set.</td>
+</tr>
+<tr>
+<td><code>page_size</code></td>
+<td>integer</td>
+<td></td>
+<td>Number of results to return per page.</td>
+</tr>
+<tr>
+<td><code>query</code></td>
+<td>string</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>round_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>user_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tabbed-block">
+<p><strong><code>200</code></strong> - </p>
+<p>The response body is an array of objects, where each object has the following structure:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>user_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>user_full_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>user_email</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>round_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>round_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>assignments</code></td>
+<td>array of objects</td>
+<td></td>
+</tr>
+<tr>
+<td><code>assignments.kind</code></td>
+<td>string</td>
+<td><br><em>Enum: <code>panel_member</code>, <code>reviewer</code>, <code>panel_chair</code>, <code>panel_vice_chair</code>, <code>evaluator</code></em></td>
+</tr>
+<tr>
+<td><code>assignments.name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>assignments.proposal_uuid</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>assignments.proposal_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>contract_state</code></td>
+<td>string</td>
+<td><br><em>Enum: <code>not_required</code>, <code>none</code>, <code>sent</code>, <code>signed</code></em></td>
+</tr>
+<tr>
+<td><code>pending</code></td>
+<td>boolean</td>
+<td>The expert's assignments here wait for a signed contract and give no access yet.</td>
+</tr>
+<tr>
+<td><code>contract_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>contract_round_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>expert_signed_on</code></td>
+<td>string (date)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>ju_signed_on</code></td>
+<td>string (date)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>signed_on</code></td>
+<td>string (date)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>reference</code></td>
+<td>string</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tabbed-block">
+<p>CALL.UPDATE on the call named in the query or on its managing organisation, checked in the action.</p>
+</div>
+</div>
+</div>
+<hr />
 <h3 id="roles-held-without-a-signed-expert-contract">Roles held without a signed expert contract</h3>
 <p>The panel members' and reviewers' roles of a call -- or of one of its rounds -- whose holder has no signed contract covering where they hold it: granted before the call required contracts, or whose contract was unsigned or removed since.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="7:6"><input checked="checked" id="__tabbed_7_1" name="__tabbed_7" type="radio" /><input id="__tabbed_7_2" name="__tabbed_7" type="radio" /><input id="__tabbed_7_3" name="__tabbed_7" type="radio" /><input id="__tabbed_7_4" name="__tabbed_7" type="radio" /><input id="__tabbed_7_5" name="__tabbed_7" type="radio" /><input id="__tabbed_7_6" name="__tabbed_7" type="radio" /><div class="tabbed-labels"><label for="__tabbed_7_1">HTTPie</label><label for="__tabbed_7_2">Python</label><label for="__tabbed_7_3">TypeScript</label><label for="__tabbed_7_4">Query Parameters</label><label for="__tabbed_7_5">Responses</label><label for="__tabbed_7_6">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="8:6"><input checked="checked" id="__tabbed_8_1" name="__tabbed_8" type="radio" /><input id="__tabbed_8_2" name="__tabbed_8" type="radio" /><input id="__tabbed_8_3" name="__tabbed_8" type="radio" /><input id="__tabbed_8_4" name="__tabbed_8" type="radio" /><input id="__tabbed_8_5" name="__tabbed_8" type="radio" /><input id="__tabbed_8_6" name="__tabbed_8" type="radio" /><div class="tabbed-labels"><label for="__tabbed_8_1">HTTPie</label><label for="__tabbed_8_2">Python</label><label for="__tabbed_8_3">TypeScript</label><label for="__tabbed_8_4">Query Parameters</label><label for="__tabbed_8_5">Responses</label><label for="__tabbed_8_6">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>

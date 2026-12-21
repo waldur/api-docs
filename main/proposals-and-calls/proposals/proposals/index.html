@@ -33894,6 +33894,11 @@
 <td>How well the user's reviewer profile (expertise keywords, recent publications, biography) matches the proposal, from 0 to 1, by the call's matching configuration. Comparable between the candidates of one list only. Null without a reviewer profile, for a profile out of good standing, while reviewer profiles are turned off, and for a role any user may hold.</td>
 </tr>
 <tr>
+<td><code>awaits_expert_contract</code></td>
+<td>boolean</td>
+<td>The call requires a signed expert contract and none of the user's covers the proposal's round: assigned, the role waits for it and gives no access until it is signed. Null for a role anyone may hold, to those who do not oversee the call's evaluators.</td>
+</tr>
+<tr>
 <td><code>availability</code></td>
 <td>any</td>
 <td>Whether the expert is available for the proposal's round: as the call's managers decided it, else as the expert answered it. Null without either.</td>
