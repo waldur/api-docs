@@ -22735,6 +22735,11 @@
 <td></td>
 </tr>
 <tr>
+<td><code>plans.resources_count</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
 <td><code>plans.prices</code></td>
 <td>object (free-form)</td>
 <td></td>
@@ -22747,11 +22752,6 @@
 <tr>
 <td><code>plans.quotas</code></td>
 <td>object (free-form)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>plans.resources_count</code></td>
-<td>integer</td>
 <td></td>
 </tr>
 <tr>
@@ -22836,21 +22836,6 @@
 </tr>
 <tr>
 <td><code>scope_error_message</code></td>
-<td>string</td>
-<td></td>
-</tr>
-<tr>
-<td><code>scope_resource</code></td>
-<td>string (uri)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>scope_resource_uuid</code></td>
-<td>string</td>
-<td></td>
-</tr>
-<tr>
-<td><code>scope_resource_name</code></td>
 <td>string</td>
 <td></td>
 </tr>
@@ -22995,21 +22980,6 @@
 <td></td>
 </tr>
 <tr>
-<td><code>total_customers</code></td>
-<td>integer</td>
-<td></td>
-</tr>
-<tr>
-<td><code>total_cost</code></td>
-<td>integer</td>
-<td></td>
-</tr>
-<tr>
-<td><code>total_cost_estimated</code></td>
-<td>integer</td>
-<td></td>
-</tr>
-<tr>
 <td><code>parent_description</code></td>
 <td>string</td>
 <td></td>
@@ -23100,11 +23070,6 @@
 <td></td>
 </tr>
 <tr>
-<td><code>open_for_proposals</code></td>
-<td>boolean</td>
-<td></td>
-</tr>
-<tr>
 <td><code>supplier_details</code></td>
 <td>any</td>
 <td>The provider organization's contact details (name, address, phone, email, VAT and registration numbers, contact details), with only the fields that are set. The service provider chooses to show them to every signed-in user who can see its offerings; null when it does not, and for anonymous visitors.</td>
@@ -23113,6 +23078,26 @@
 <td><code>aggregated_offering_count</code></td>
 <td>integer</td>
 <td>For an aggregate in a list with collapse_child_offerings: how many of the child offerings it stands for the caller could order, in the organization and project the list is narrowed to (for example the caller's tenants of an OpenStack cloud). Null otherwise.</td>
+</tr>
+<tr>
+<td><code>open_for_proposals</code></td>
+<td>boolean</td>
+<td>Offering can be requested via a proposal in an active call with an open or upcoming round.</td>
+</tr>
+<tr>
+<td><code>scope_resource</code></td>
+<td>string (uri)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>scope_resource_uuid</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>scope_resource_name</code></td>
+<td>string</td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -24063,6 +24048,11 @@
 <td></td>
 </tr>
 <tr>
+<td><code>plans.resources_count</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
 <td><code>plans.prices</code></td>
 <td>object (free-form)</td>
 <td></td>
@@ -24075,11 +24065,6 @@
 <tr>
 <td><code>plans.quotas</code></td>
 <td>object (free-form)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>plans.resources_count</code></td>
-<td>integer</td>
 <td></td>
 </tr>
 <tr>
@@ -24164,21 +24149,6 @@
 </tr>
 <tr>
 <td><code>scope_error_message</code></td>
-<td>string</td>
-<td></td>
-</tr>
-<tr>
-<td><code>scope_resource</code></td>
-<td>string (uri)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>scope_resource_uuid</code></td>
-<td>string</td>
-<td></td>
-</tr>
-<tr>
-<td><code>scope_resource_name</code></td>
 <td>string</td>
 <td></td>
 </tr>
@@ -24323,21 +24293,6 @@
 <td></td>
 </tr>
 <tr>
-<td><code>total_customers</code></td>
-<td>integer</td>
-<td></td>
-</tr>
-<tr>
-<td><code>total_cost</code></td>
-<td>integer</td>
-<td></td>
-</tr>
-<tr>
-<td><code>total_cost_estimated</code></td>
-<td>integer</td>
-<td></td>
-</tr>
-<tr>
 <td><code>parent_description</code></td>
 <td>string</td>
 <td></td>
@@ -24428,11 +24383,6 @@
 <td></td>
 </tr>
 <tr>
-<td><code>open_for_proposals</code></td>
-<td>boolean</td>
-<td></td>
-</tr>
-<tr>
 <td><code>supplier_details</code></td>
 <td>any</td>
 <td>The provider organization's contact details (name, address, phone, email, VAT and registration numbers, contact details), with only the fields that are set. The service provider chooses to show them to every signed-in user who can see its offerings; null when it does not, and for anonymous visitors.</td>
@@ -24441,6 +24391,26 @@
 <td><code>aggregated_offering_count</code></td>
 <td>integer</td>
 <td>For an aggregate in a list with collapse_child_offerings: how many of the child offerings it stands for the caller could order, in the organization and project the list is narrowed to (for example the caller's tenants of an OpenStack cloud). Null otherwise.</td>
+</tr>
+<tr>
+<td><code>open_for_proposals</code></td>
+<td>boolean</td>
+<td>Offering can be requested via a proposal in an active call with an open or upcoming round.</td>
+</tr>
+<tr>
+<td><code>scope_resource</code></td>
+<td>string (uri)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>scope_resource_uuid</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>scope_resource_name</code></td>
+<td>string</td>
+<td></td>
 </tr>
 </tbody>
 </table>

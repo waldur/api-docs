@@ -42814,8 +42814,10 @@
 <span class="normal"> 7</span>
 <span class="normal"> 8</span>
 <span class="normal"> 9</span>
-<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.client</span><span class="w"> </span><span class="kn">import</span> <span class="n">AuthenticatedClient</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.api.financial_reports</span><span class="w"> </span><span class="kn">import</span> <span class="n">financial_reports_list</span> <span class="c1"># (1)</span>
+<span class="normal">10</span>
+<span class="normal">11</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.client</span><span class="w"> </span><span class="kn">import</span> <span class="n">AuthenticatedClient</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.models.financial_report_o_enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">FinancialReportOEnum</span> <span class="c1"># (1)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.api.financial_reports</span><span class="w"> </span><span class="kn">import</span> <span class="n">financial_reports_list</span> <span class="c1"># (2)</span>
 
 <span class="n">client</span> <span class="o">=</span> <span class="n">AuthenticatedClient</span><span class="p">(</span>
     <span class="n">base_url</span><span class="o">=</span><span class="s2">&quot;https://api.example.com&quot;</span><span class="p">,</span> <span class="n">token</span><span class="o">=</span><span class="s2">&quot;YOUR_API_TOKEN&quot;</span>
@@ -42826,6 +42828,7 @@
     <span class="nb">print</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
 <ol>
+<li><strong>Model Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/models/financial_report_o_enum.py"><code>FinancialReportOEnum</code></a></li>
 <li><strong>API Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/api/financial_reports/financial_reports_list.py"><code>financial_reports_list</code></a></li>
 </ol>
 </div>
@@ -42924,7 +42927,7 @@
 <tr>
 <td><code>month</code></td>
 <td>integer</td>
-<td>Filter by month.</td>
+<td></td>
 </tr>
 <tr>
 <td><code>name</code></td>
@@ -42943,8 +42946,8 @@
 </tr>
 <tr>
 <td><code>o</code></td>
-<td>string</td>
-<td>Which field to use when ordering the results.</td>
+<td>array</td>
+<td>Ordering<br><br></td>
 </tr>
 <tr>
 <td><code>organization_group_name</code></td>
@@ -42994,7 +42997,7 @@
 <tr>
 <td><code>year</code></td>
 <td>integer</td>
-<td>Filter by year.</td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -159673,16 +159676,6 @@ On successful completion the task will synchronize quotas with the backend.</p>
 <td>Step size in months for renewal. Only multiples of this value (starting from min_renewal_duration) are valid. Defaults to 1.</td>
 </tr>
 <tr>
-<td><code>has_api_keys</code></td>
-<td>boolean</td>
-<td>Whether the resource owns any API keys, so the portal can offer key management without knowing which backend serves the resource.</td>
-</tr>
-<tr>
-<td><code>api_key_counts</code></td>
-<td>object (free-form)</td>
-<td>How many keys the resource has in each state, deleted ones left out, as {state: count}. States with no keys are absent.</td>
-</tr>
-<tr>
 <td><code>offering_account_settings</code></td>
 <td>any</td>
 <td></td>
@@ -159701,6 +159694,16 @@ On successful completion the task will synchronize quotas with the backend.</p>
 <td><code>offering_release_settings</code></td>
 <td>any</td>
 <td></td>
+</tr>
+<tr>
+<td><code>has_api_keys</code></td>
+<td>boolean</td>
+<td>Whether the resource owns any API keys, so the portal can offer key management without knowing which backend serves the resource.</td>
+</tr>
+<tr>
+<td><code>api_key_counts</code></td>
+<td>object (free-form)</td>
+<td>How many keys the resource has in each state, deleted ones left out, as {state: count}. States with no keys are absent.</td>
 </tr>
 <tr>
 <td><code>delivery_problems</code></td>
@@ -160521,16 +160524,6 @@ On successful completion the task will synchronize quotas with the backend.</p>
 <td>Step size in months for renewal. Only multiples of this value (starting from min_renewal_duration) are valid. Defaults to 1.</td>
 </tr>
 <tr>
-<td><code>has_api_keys</code></td>
-<td>boolean</td>
-<td>Whether the resource owns any API keys, so the portal can offer key management without knowing which backend serves the resource.</td>
-</tr>
-<tr>
-<td><code>api_key_counts</code></td>
-<td>object (free-form)</td>
-<td>How many keys the resource has in each state, deleted ones left out, as {state: count}. States with no keys are absent.</td>
-</tr>
-<tr>
 <td><code>offering_account_settings</code></td>
 <td>any</td>
 <td></td>
@@ -160549,6 +160542,16 @@ On successful completion the task will synchronize quotas with the backend.</p>
 <td><code>offering_release_settings</code></td>
 <td>any</td>
 <td></td>
+</tr>
+<tr>
+<td><code>has_api_keys</code></td>
+<td>boolean</td>
+<td>Whether the resource owns any API keys, so the portal can offer key management without knowing which backend serves the resource.</td>
+</tr>
+<tr>
+<td><code>api_key_counts</code></td>
+<td>object (free-form)</td>
+<td>How many keys the resource has in each state, deleted ones left out, as {state: count}. States with no keys are absent.</td>
 </tr>
 <tr>
 <td><code>delivery_problems</code></td>
@@ -182430,6 +182433,11 @@ On successful completion the task will synchronize quotas with the backend.</p>
 <td>UUIDs of offerings this network may reach. Only offerings the organization consumes and that enable access subnets are accepted.</td>
 </tr>
 <tr>
+<td><code>is_staff_managed</code></td>
+<td>boolean</td>
+<td>Set when staff created the entry. Such entries are read-only for everyone else, regardless of mask width.</td>
+</tr>
+<tr>
 <td><code>scoped_offerings</code></td>
 <td>array of objects</td>
 <td></td>
@@ -182448,11 +182456,6 @@ On successful completion the task will synchronize quotas with the backend.</p>
 <td><code>scoped_offerings.has_live_resources</code></td>
 <td>boolean</td>
 <td></td>
-</tr>
-<tr>
-<td><code>is_staff_managed</code></td>
-<td>boolean</td>
-<td>Set when staff created the entry. Such entries are read-only for everyone else, regardless of mask width.</td>
 </tr>
 </tbody>
 </table>
@@ -182595,6 +182598,11 @@ On successful completion the task will synchronize quotas with the backend.</p>
 <td>UUIDs of offerings this network may reach. Only offerings the organization consumes and that enable access subnets are accepted.</td>
 </tr>
 <tr>
+<td><code>is_staff_managed</code></td>
+<td>boolean</td>
+<td>Set when staff created the entry. Such entries are read-only for everyone else, regardless of mask width.</td>
+</tr>
+<tr>
 <td><code>scoped_offerings</code></td>
 <td>array of objects</td>
 <td></td>
@@ -182613,11 +182621,6 @@ On successful completion the task will synchronize quotas with the backend.</p>
 <td><code>scoped_offerings.has_live_resources</code></td>
 <td>boolean</td>
 <td></td>
-</tr>
-<tr>
-<td><code>is_staff_managed</code></td>
-<td>boolean</td>
-<td>Set when staff created the entry. Such entries are read-only for everyone else, regardless of mask width.</td>
 </tr>
 </tbody>
 </table>
@@ -182805,6 +182808,11 @@ On successful completion the task will synchronize quotas with the backend.</p>
 <td>UUIDs of offerings this network may reach. Only offerings the organization consumes and that enable access subnets are accepted.</td>
 </tr>
 <tr>
+<td><code>is_staff_managed</code></td>
+<td>boolean</td>
+<td>Set when staff created the entry. Such entries are read-only for everyone else, regardless of mask width.</td>
+</tr>
+<tr>
 <td><code>scoped_offerings</code></td>
 <td>array of objects</td>
 <td></td>
@@ -182823,11 +182831,6 @@ On successful completion the task will synchronize quotas with the backend.</p>
 <td><code>scoped_offerings.has_live_resources</code></td>
 <td>boolean</td>
 <td></td>
-</tr>
-<tr>
-<td><code>is_staff_managed</code></td>
-<td>boolean</td>
-<td>Set when staff created the entry. Such entries are read-only for everyone else, regardless of mask width.</td>
 </tr>
 </tbody>
 </table>
@@ -183041,6 +183044,11 @@ On successful completion the task will synchronize quotas with the backend.</p>
 <td>UUIDs of offerings this network may reach. Only offerings the organization consumes and that enable access subnets are accepted.</td>
 </tr>
 <tr>
+<td><code>is_staff_managed</code></td>
+<td>boolean</td>
+<td>Set when staff created the entry. Such entries are read-only for everyone else, regardless of mask width.</td>
+</tr>
+<tr>
 <td><code>scoped_offerings</code></td>
 <td>array of objects</td>
 <td></td>
@@ -183059,11 +183067,6 @@ On successful completion the task will synchronize quotas with the backend.</p>
 <td><code>scoped_offerings.has_live_resources</code></td>
 <td>boolean</td>
 <td></td>
-</tr>
-<tr>
-<td><code>is_staff_managed</code></td>
-<td>boolean</td>
-<td>Set when staff created the entry. Such entries are read-only for everyone else, regardless of mask width.</td>
 </tr>
 </tbody>
 </table>
@@ -183253,6 +183256,11 @@ On successful completion the task will synchronize quotas with the backend.</p>
 <td>UUIDs of offerings this network may reach. Only offerings the organization consumes and that enable access subnets are accepted.</td>
 </tr>
 <tr>
+<td><code>is_staff_managed</code></td>
+<td>boolean</td>
+<td>Set when staff created the entry. Such entries are read-only for everyone else, regardless of mask width.</td>
+</tr>
+<tr>
 <td><code>scoped_offerings</code></td>
 <td>array of objects</td>
 <td></td>
@@ -183271,11 +183279,6 @@ On successful completion the task will synchronize quotas with the backend.</p>
 <td><code>scoped_offerings.has_live_resources</code></td>
 <td>boolean</td>
 <td></td>
-</tr>
-<tr>
-<td><code>is_staff_managed</code></td>
-<td>boolean</td>
-<td>Set when staff created the entry. Such entries are read-only for everyone else, regardless of mask width.</td>
 </tr>
 </tbody>
 </table>
@@ -209737,16 +209740,6 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td>Whether the EU VIES service confirmed the current VAT number.</td>
 </tr>
 <tr>
-<td><code>vat_percent</code></td>
-<td>string (decimal)</td>
-<td>VAT percent calculated from EU VAT rules, when VAT taxation is on.</td>
-</tr>
-<tr>
-<td><code>vat_rule</code></td>
-<td>string</td>
-<td>Which EU VAT rule picked vat_percent, or why it cannot be calculated.</td>
-</tr>
-<tr>
 <td><code>accounting_start_date</code></td>
 <td>string (date-time)</td>
 <td></td>
@@ -210085,6 +210078,16 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td><code>customer_unallocated_credit</code></td>
 <td>string</td>
 <td></td>
+</tr>
+<tr>
+<td><code>vat_percent</code></td>
+<td>string (decimal)</td>
+<td>VAT percent calculated from EU VAT rules, when VAT taxation is on.</td>
+</tr>
+<tr>
+<td><code>vat_rule</code></td>
+<td>string</td>
+<td>Which EU VAT rule picked vat_percent, or why it cannot be calculated.</td>
 </tr>
 <tr>
 <td><code>payment_profiles</code></td>
@@ -210401,16 +210404,6 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td>Whether the EU VIES service confirmed the current VAT number.</td>
 </tr>
 <tr>
-<td><code>vat_percent</code></td>
-<td>string (decimal)</td>
-<td>VAT percent calculated from EU VAT rules, when VAT taxation is on.</td>
-</tr>
-<tr>
-<td><code>vat_rule</code></td>
-<td>string</td>
-<td>Which EU VAT rule picked vat_percent, or why it cannot be calculated.</td>
-</tr>
-<tr>
 <td><code>accounting_start_date</code></td>
 <td>string (date-time)</td>
 <td></td>
@@ -210749,6 +210742,16 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td><code>customer_unallocated_credit</code></td>
 <td>string</td>
 <td></td>
+</tr>
+<tr>
+<td><code>vat_percent</code></td>
+<td>string (decimal)</td>
+<td>VAT percent calculated from EU VAT rules, when VAT taxation is on.</td>
+</tr>
+<tr>
+<td><code>vat_rule</code></td>
+<td>string</td>
+<td>Which EU VAT rule picked vat_percent, or why it cannot be calculated.</td>
 </tr>
 <tr>
 <td><code>payment_profiles</code></td>
@@ -211361,16 +211364,6 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td>Whether the EU VIES service confirmed the current VAT number.</td>
 </tr>
 <tr>
-<td><code>vat_percent</code></td>
-<td>string (decimal)</td>
-<td>VAT percent calculated from EU VAT rules, when VAT taxation is on.</td>
-</tr>
-<tr>
-<td><code>vat_rule</code></td>
-<td>string</td>
-<td>Which EU VAT rule picked vat_percent, or why it cannot be calculated.</td>
-</tr>
-<tr>
 <td><code>accounting_start_date</code></td>
 <td>string (date-time)</td>
 <td></td>
@@ -211709,6 +211702,16 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td><code>customer_unallocated_credit</code></td>
 <td>string</td>
 <td></td>
+</tr>
+<tr>
+<td><code>vat_percent</code></td>
+<td>string (decimal)</td>
+<td>VAT percent calculated from EU VAT rules, when VAT taxation is on.</td>
+</tr>
+<tr>
+<td><code>vat_rule</code></td>
+<td>string</td>
+<td>Which EU VAT rule picked vat_percent, or why it cannot be calculated.</td>
 </tr>
 <tr>
 <td><code>payment_profiles</code></td>
@@ -212471,16 +212474,6 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td>Whether the EU VIES service confirmed the current VAT number.</td>
 </tr>
 <tr>
-<td><code>vat_percent</code></td>
-<td>string (decimal)</td>
-<td>VAT percent calculated from EU VAT rules, when VAT taxation is on.</td>
-</tr>
-<tr>
-<td><code>vat_rule</code></td>
-<td>string</td>
-<td>Which EU VAT rule picked vat_percent, or why it cannot be calculated.</td>
-</tr>
-<tr>
 <td><code>accounting_start_date</code></td>
 <td>string (date-time)</td>
 <td></td>
@@ -212819,6 +212812,16 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td><code>customer_unallocated_credit</code></td>
 <td>string</td>
 <td></td>
+</tr>
+<tr>
+<td><code>vat_percent</code></td>
+<td>string (decimal)</td>
+<td>VAT percent calculated from EU VAT rules, when VAT taxation is on.</td>
+</tr>
+<tr>
+<td><code>vat_rule</code></td>
+<td>string</td>
+<td>Which EU VAT rule picked vat_percent, or why it cannot be calculated.</td>
 </tr>
 <tr>
 <td><code>payment_profiles</code></td>
@@ -213658,16 +213661,6 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td>Whether the EU VIES service confirmed the current VAT number.</td>
 </tr>
 <tr>
-<td><code>vat_percent</code></td>
-<td>string (decimal)</td>
-<td>VAT percent calculated from EU VAT rules, when VAT taxation is on.</td>
-</tr>
-<tr>
-<td><code>vat_rule</code></td>
-<td>string</td>
-<td>Which EU VAT rule picked vat_percent, or why it cannot be calculated.</td>
-</tr>
-<tr>
 <td><code>accounting_start_date</code></td>
 <td>string (date-time)</td>
 <td></td>
@@ -214006,6 +213999,16 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td><code>customer_unallocated_credit</code></td>
 <td>string</td>
 <td></td>
+</tr>
+<tr>
+<td><code>vat_percent</code></td>
+<td>string (decimal)</td>
+<td>VAT percent calculated from EU VAT rules, when VAT taxation is on.</td>
+</tr>
+<tr>
+<td><code>vat_rule</code></td>
+<td>string</td>
+<td>Which EU VAT rule picked vat_percent, or why it cannot be calculated.</td>
 </tr>
 <tr>
 <td><code>payment_profiles</code></td>
@@ -214841,8 +214844,8 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 </tr>
 <tr>
 <td><code>o</code></td>
-<td>string</td>
-<td>Ordering. Sort by a combination of first name, last name, and username.<br><em>Enum: <code>concatenated_name</code>, <code>-concatenated_name</code></em></td>
+<td>array</td>
+<td>Ordering<br><br></td>
 </tr>
 <tr>
 <td><code>organization</code></td>
@@ -215971,49 +215974,40 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <tr>
 <th>Field</th>
 <th>Type</th>
-<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>project_uuid</code></td>
 <td>string (uuid)</td>
-<td></td>
 </tr>
 <tr>
 <td><code>project_name</code></td>
 <td>string</td>
-<td></td>
 </tr>
 <tr>
 <td><code>completion_uuid</code></td>
 <td>string</td>
-<td>Get completion UUID.</td>
 </tr>
 <tr>
 <td><code>completion_percentage</code></td>
 <td>number (double)</td>
-<td>Get completion percentage.</td>
 </tr>
 <tr>
 <td><code>is_completed</code></td>
 <td>boolean</td>
-<td>Get completion status.</td>
 </tr>
 <tr>
 <td><code>requires_review</code></td>
 <td>boolean</td>
-<td>Get review requirement status.</td>
 </tr>
 <tr>
 <td><code>answers_count</code></td>
 <td>integer</td>
-<td>Get count of answers.</td>
 </tr>
 <tr>
 <td><code>unanswered_required_count</code></td>
 <td>integer</td>
-<td>Get count of unanswered required questions shown to the user.</td>
 </tr>
 </tbody>
 </table>
@@ -216188,14 +216182,19 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td></td>
 </tr>
 <tr>
+<td><code>question_options</code></td>
+<td>array of objects</td>
+<td>Get question options for select-type questions.</td>
+</tr>
+<tr>
 <td><code>total_projects</code></td>
 <td>integer</td>
-<td>Get total projects count.</td>
+<td></td>
 </tr>
 <tr>
 <td><code>answered_projects_count</code></td>
 <td>integer</td>
-<td>Get count of projects that answered this question.</td>
+<td></td>
 </tr>
 <tr>
 <td><code>project_answers</code></td>
@@ -216236,11 +216235,6 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td><code>project_answers.requires_review</code></td>
 <td>boolean</td>
 <td></td>
-</tr>
-<tr>
-<td><code>question_options</code></td>
-<td>array of objects</td>
-<td>Get question options for select-type questions.</td>
 </tr>
 </tbody>
 </table>
@@ -223837,8 +223831,8 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 </tr>
 <tr>
 <td><code>o</code></td>
-<td>string</td>
-<td>Ordering. Sort by a combination of first name, last name, and username.<br><em>Enum: <code>concatenated_name</code>, <code>-concatenated_name</code></em></td>
+<td>array</td>
+<td>Ordering<br><br></td>
 </tr>
 <tr>
 <td><code>organization</code></td>
@@ -231256,16 +231250,6 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td></td>
 </tr>
 <tr>
-<td><code>has_passkey</code></td>
-<td>boolean</td>
-<td></td>
-</tr>
-<tr>
-<td><code>passkey_count</code></td>
-<td>integer</td>
-<td></td>
-</tr>
-<tr>
 <td><code>ip_address</code></td>
 <td>string</td>
 <td></td>
@@ -231389,6 +231373,16 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td><code>details</code></td>
 <td>object (free-form)</td>
 <td>Extra details from authentication backend.</td>
+</tr>
+<tr>
+<td><code>has_passkey</code></td>
+<td>boolean</td>
+<td></td>
+</tr>
+<tr>
+<td><code>passkey_count</code></td>
+<td>integer</td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -231848,16 +231842,6 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td></td>
 </tr>
 <tr>
-<td><code>has_passkey</code></td>
-<td>boolean</td>
-<td></td>
-</tr>
-<tr>
-<td><code>passkey_count</code></td>
-<td>integer</td>
-<td></td>
-</tr>
-<tr>
 <td><code>ip_address</code></td>
 <td>string</td>
 <td></td>
@@ -231981,6 +231965,16 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td><code>details</code></td>
 <td>object (free-form)</td>
 <td>Extra details from authentication backend.</td>
+</tr>
+<tr>
+<td><code>has_passkey</code></td>
+<td>boolean</td>
+<td></td>
+</tr>
+<tr>
+<td><code>passkey_count</code></td>
+<td>integer</td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -232664,16 +232658,6 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td></td>
 </tr>
 <tr>
-<td><code>has_passkey</code></td>
-<td>boolean</td>
-<td></td>
-</tr>
-<tr>
-<td><code>passkey_count</code></td>
-<td>integer</td>
-<td></td>
-</tr>
-<tr>
 <td><code>ip_address</code></td>
 <td>string</td>
 <td></td>
@@ -232797,6 +232781,16 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td><code>details</code></td>
 <td>object (free-form)</td>
 <td>Extra details from authentication backend.</td>
+</tr>
+<tr>
+<td><code>has_passkey</code></td>
+<td>boolean</td>
+<td></td>
+</tr>
+<tr>
+<td><code>passkey_count</code></td>
+<td>integer</td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -233898,16 +233892,6 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td></td>
 </tr>
 <tr>
-<td><code>has_passkey</code></td>
-<td>boolean</td>
-<td></td>
-</tr>
-<tr>
-<td><code>passkey_count</code></td>
-<td>integer</td>
-<td></td>
-</tr>
-<tr>
 <td><code>ip_address</code></td>
 <td>string</td>
 <td></td>
@@ -234031,6 +234015,16 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td><code>details</code></td>
 <td>object (free-form)</td>
 <td>Extra details from authentication backend.</td>
+</tr>
+<tr>
+<td><code>has_passkey</code></td>
+<td>boolean</td>
+<td></td>
+</tr>
+<tr>
+<td><code>passkey_count</code></td>
+<td>integer</td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -234776,16 +234770,6 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td></td>
 </tr>
 <tr>
-<td><code>has_passkey</code></td>
-<td>boolean</td>
-<td></td>
-</tr>
-<tr>
-<td><code>passkey_count</code></td>
-<td>integer</td>
-<td></td>
-</tr>
-<tr>
 <td><code>ip_address</code></td>
 <td>string</td>
 <td></td>
@@ -234909,6 +234893,16 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td><code>details</code></td>
 <td>object (free-form)</td>
 <td>Extra details from authentication backend.</td>
+</tr>
+<tr>
+<td><code>has_passkey</code></td>
+<td>boolean</td>
+<td></td>
+</tr>
+<tr>
+<td><code>passkey_count</code></td>
+<td>integer</td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -237194,16 +237188,6 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td></td>
 </tr>
 <tr>
-<td><code>has_passkey</code></td>
-<td>boolean</td>
-<td></td>
-</tr>
-<tr>
-<td><code>passkey_count</code></td>
-<td>integer</td>
-<td></td>
-</tr>
-<tr>
 <td><code>ip_address</code></td>
 <td>string</td>
 <td></td>
@@ -237352,6 +237336,16 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td><code>micro_app_feedback</code></td>
 <td>array of strings</td>
 <td>The micro-apps this user may open that collect feedback.</td>
+</tr>
+<tr>
+<td><code>has_passkey</code></td>
+<td>boolean</td>
+<td></td>
+</tr>
+<tr>
+<td><code>passkey_count</code></td>
+<td>integer</td>
+<td></td>
 </tr>
 <tr>
 <td><code>call_positions</code></td>
@@ -462585,34 +462579,9 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
-<td><code>has_consent</code></td>
-<td>boolean</td>
-<td>Check if the user has active consent for this offering.</td>
-</tr>
-<tr>
-<td><code>requires_reconsent</code></td>
-<td>boolean</td>
-<td>Check if the user needs to re-consent due to ToS changes.</td>
-</tr>
-<tr>
-<td><code>offering_has_active_tos</code></td>
-<td>boolean</td>
-<td></td>
-</tr>
-<tr>
-<td><code>has_compliance_checklist</code></td>
-<td>boolean</td>
-<td>Check if the offering user has a connected compliance checklist completion.</td>
-</tr>
-<tr>
 <td><code>has_initial_password</code></td>
 <td>boolean</td>
 <td>Whether the site agent stored an initial password the user can reveal.</td>
-</tr>
-<tr>
-<td><code>consent_data</code></td>
-<td>object (free-form)</td>
-<td>User consent data including uuid, version, and agreement_date</td>
 </tr>
 <tr>
 <td><code>is_profile_complete</code></td>
@@ -462642,6 +462611,31 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>home_directory</code></td>
 <td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>has_consent</code></td>
+<td>boolean</td>
+<td></td>
+</tr>
+<tr>
+<td><code>requires_reconsent</code></td>
+<td>boolean</td>
+<td></td>
+</tr>
+<tr>
+<td><code>offering_has_active_tos</code></td>
+<td>boolean</td>
+<td></td>
+</tr>
+<tr>
+<td><code>consent_data</code></td>
+<td>object (free-form)</td>
+<td>User consent data including uuid, version, and agreement_date</td>
+</tr>
+<tr>
+<td><code>has_compliance_checklist</code></td>
+<td>boolean</td>
 <td></td>
 </tr>
 </tbody>
@@ -463019,34 +463013,9 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
-<td><code>has_consent</code></td>
-<td>boolean</td>
-<td>Check if the user has active consent for this offering.</td>
-</tr>
-<tr>
-<td><code>requires_reconsent</code></td>
-<td>boolean</td>
-<td>Check if the user needs to re-consent due to ToS changes.</td>
-</tr>
-<tr>
-<td><code>offering_has_active_tos</code></td>
-<td>boolean</td>
-<td></td>
-</tr>
-<tr>
-<td><code>has_compliance_checklist</code></td>
-<td>boolean</td>
-<td>Check if the offering user has a connected compliance checklist completion.</td>
-</tr>
-<tr>
 <td><code>has_initial_password</code></td>
 <td>boolean</td>
 <td>Whether the site agent stored an initial password the user can reveal.</td>
-</tr>
-<tr>
-<td><code>consent_data</code></td>
-<td>object (free-form)</td>
-<td>User consent data including uuid, version, and agreement_date</td>
 </tr>
 <tr>
 <td><code>is_profile_complete</code></td>
@@ -463076,6 +463045,31 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>home_directory</code></td>
 <td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>has_consent</code></td>
+<td>boolean</td>
+<td></td>
+</tr>
+<tr>
+<td><code>requires_reconsent</code></td>
+<td>boolean</td>
+<td></td>
+</tr>
+<tr>
+<td><code>offering_has_active_tos</code></td>
+<td>boolean</td>
+<td></td>
+</tr>
+<tr>
+<td><code>consent_data</code></td>
+<td>object (free-form)</td>
+<td>User consent data including uuid, version, and agreement_date</td>
+</tr>
+<tr>
+<td><code>has_compliance_checklist</code></td>
+<td>boolean</td>
 <td></td>
 </tr>
 </tbody>
@@ -463455,34 +463449,9 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
-<td><code>has_consent</code></td>
-<td>boolean</td>
-<td>Check if the user has active consent for this offering.</td>
-</tr>
-<tr>
-<td><code>requires_reconsent</code></td>
-<td>boolean</td>
-<td>Check if the user needs to re-consent due to ToS changes.</td>
-</tr>
-<tr>
-<td><code>offering_has_active_tos</code></td>
-<td>boolean</td>
-<td></td>
-</tr>
-<tr>
-<td><code>has_compliance_checklist</code></td>
-<td>boolean</td>
-<td>Check if the offering user has a connected compliance checklist completion.</td>
-</tr>
-<tr>
 <td><code>has_initial_password</code></td>
 <td>boolean</td>
 <td>Whether the site agent stored an initial password the user can reveal.</td>
-</tr>
-<tr>
-<td><code>consent_data</code></td>
-<td>object (free-form)</td>
-<td>User consent data including uuid, version, and agreement_date</td>
 </tr>
 <tr>
 <td><code>is_profile_complete</code></td>
@@ -463512,6 +463481,31 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>home_directory</code></td>
 <td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>has_consent</code></td>
+<td>boolean</td>
+<td></td>
+</tr>
+<tr>
+<td><code>requires_reconsent</code></td>
+<td>boolean</td>
+<td></td>
+</tr>
+<tr>
+<td><code>offering_has_active_tos</code></td>
+<td>boolean</td>
+<td></td>
+</tr>
+<tr>
+<td><code>consent_data</code></td>
+<td>object (free-form)</td>
+<td>User consent data including uuid, version, and agreement_date</td>
+</tr>
+<tr>
+<td><code>has_compliance_checklist</code></td>
+<td>boolean</td>
 <td></td>
 </tr>
 </tbody>
@@ -464208,34 +464202,9 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
-<td><code>has_consent</code></td>
-<td>boolean</td>
-<td>Check if the user has active consent for this offering.</td>
-</tr>
-<tr>
-<td><code>requires_reconsent</code></td>
-<td>boolean</td>
-<td>Check if the user needs to re-consent due to ToS changes.</td>
-</tr>
-<tr>
-<td><code>offering_has_active_tos</code></td>
-<td>boolean</td>
-<td></td>
-</tr>
-<tr>
-<td><code>has_compliance_checklist</code></td>
-<td>boolean</td>
-<td>Check if the offering user has a connected compliance checklist completion.</td>
-</tr>
-<tr>
 <td><code>has_initial_password</code></td>
 <td>boolean</td>
 <td>Whether the site agent stored an initial password the user can reveal.</td>
-</tr>
-<tr>
-<td><code>consent_data</code></td>
-<td>object (free-form)</td>
-<td>User consent data including uuid, version, and agreement_date</td>
 </tr>
 <tr>
 <td><code>is_profile_complete</code></td>
@@ -464265,6 +464234,31 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>home_directory</code></td>
 <td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>has_consent</code></td>
+<td>boolean</td>
+<td></td>
+</tr>
+<tr>
+<td><code>requires_reconsent</code></td>
+<td>boolean</td>
+<td></td>
+</tr>
+<tr>
+<td><code>offering_has_active_tos</code></td>
+<td>boolean</td>
+<td></td>
+</tr>
+<tr>
+<td><code>consent_data</code></td>
+<td>object (free-form)</td>
+<td>User consent data including uuid, version, and agreement_date</td>
+</tr>
+<tr>
+<td><code>has_compliance_checklist</code></td>
+<td>boolean</td>
 <td></td>
 </tr>
 </tbody>
@@ -464669,34 +464663,9 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
-<td><code>has_consent</code></td>
-<td>boolean</td>
-<td>Check if the user has active consent for this offering.</td>
-</tr>
-<tr>
-<td><code>requires_reconsent</code></td>
-<td>boolean</td>
-<td>Check if the user needs to re-consent due to ToS changes.</td>
-</tr>
-<tr>
-<td><code>offering_has_active_tos</code></td>
-<td>boolean</td>
-<td></td>
-</tr>
-<tr>
-<td><code>has_compliance_checklist</code></td>
-<td>boolean</td>
-<td>Check if the offering user has a connected compliance checklist completion.</td>
-</tr>
-<tr>
 <td><code>has_initial_password</code></td>
 <td>boolean</td>
 <td>Whether the site agent stored an initial password the user can reveal.</td>
-</tr>
-<tr>
-<td><code>consent_data</code></td>
-<td>object (free-form)</td>
-<td>User consent data including uuid, version, and agreement_date</td>
 </tr>
 <tr>
 <td><code>is_profile_complete</code></td>
@@ -464726,6 +464695,31 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>home_directory</code></td>
 <td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>has_consent</code></td>
+<td>boolean</td>
+<td></td>
+</tr>
+<tr>
+<td><code>requires_reconsent</code></td>
+<td>boolean</td>
+<td></td>
+</tr>
+<tr>
+<td><code>offering_has_active_tos</code></td>
+<td>boolean</td>
+<td></td>
+</tr>
+<tr>
+<td><code>consent_data</code></td>
+<td>object (free-form)</td>
+<td>User consent data including uuid, version, and agreement_date</td>
+</tr>
+<tr>
+<td><code>has_compliance_checklist</code></td>
+<td>boolean</td>
 <td></td>
 </tr>
 </tbody>
@@ -492001,6 +491995,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
+<td><code>plans.resources_count</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
 <td><code>plans.prices</code></td>
 <td>object (free-form)</td>
 <td></td>
@@ -492013,11 +492012,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>plans.quotas</code></td>
 <td>object (free-form)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>plans.resources_count</code></td>
-<td>integer</td>
 <td></td>
 </tr>
 <tr>
@@ -492102,21 +492096,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 </tr>
 <tr>
 <td><code>scope_error_message</code></td>
-<td>string</td>
-<td></td>
-</tr>
-<tr>
-<td><code>scope_resource</code></td>
-<td>string (uri)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>scope_resource_uuid</code></td>
-<td>string</td>
-<td></td>
-</tr>
-<tr>
-<td><code>scope_resource_name</code></td>
 <td>string</td>
 <td></td>
 </tr>
@@ -492261,21 +492240,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
-<td><code>total_customers</code></td>
-<td>integer</td>
-<td></td>
-</tr>
-<tr>
-<td><code>total_cost</code></td>
-<td>integer</td>
-<td></td>
-</tr>
-<tr>
-<td><code>total_cost_estimated</code></td>
-<td>integer</td>
-<td></td>
-</tr>
-<tr>
 <td><code>parent_description</code></td>
 <td>string</td>
 <td></td>
@@ -492366,11 +492330,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
-<td><code>open_for_proposals</code></td>
-<td>boolean</td>
-<td></td>
-</tr>
-<tr>
 <td><code>supplier_details</code></td>
 <td>any</td>
 <td>The provider organization's contact details (name, address, phone, email, VAT and registration numbers, contact details), with only the fields that are set. The service provider chooses to show them to every signed-in user who can see its offerings; null when it does not, and for anonymous visitors.</td>
@@ -492379,6 +492338,26 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>aggregated_offering_count</code></td>
 <td>integer</td>
 <td>For an aggregate in a list with collapse_child_offerings: how many of the child offerings it stands for the caller could order, in the organization and project the list is narrowed to (for example the caller's tenants of an OpenStack cloud). Null otherwise.</td>
+</tr>
+<tr>
+<td><code>open_for_proposals</code></td>
+<td>boolean</td>
+<td>Offering can be requested via a proposal in an active call with an open or upcoming round.</td>
+</tr>
+<tr>
+<td><code>scope_resource</code></td>
+<td>string (uri)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>scope_resource_uuid</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>scope_resource_name</code></td>
+<td>string</td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -493329,6 +493308,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
+<td><code>plans.resources_count</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
 <td><code>plans.prices</code></td>
 <td>object (free-form)</td>
 <td></td>
@@ -493341,11 +493325,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>plans.quotas</code></td>
 <td>object (free-form)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>plans.resources_count</code></td>
-<td>integer</td>
 <td></td>
 </tr>
 <tr>
@@ -493430,21 +493409,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 </tr>
 <tr>
 <td><code>scope_error_message</code></td>
-<td>string</td>
-<td></td>
-</tr>
-<tr>
-<td><code>scope_resource</code></td>
-<td>string (uri)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>scope_resource_uuid</code></td>
-<td>string</td>
-<td></td>
-</tr>
-<tr>
-<td><code>scope_resource_name</code></td>
 <td>string</td>
 <td></td>
 </tr>
@@ -493589,21 +493553,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
-<td><code>total_customers</code></td>
-<td>integer</td>
-<td></td>
-</tr>
-<tr>
-<td><code>total_cost</code></td>
-<td>integer</td>
-<td></td>
-</tr>
-<tr>
-<td><code>total_cost_estimated</code></td>
-<td>integer</td>
-<td></td>
-</tr>
-<tr>
 <td><code>parent_description</code></td>
 <td>string</td>
 <td></td>
@@ -493694,11 +493643,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
-<td><code>open_for_proposals</code></td>
-<td>boolean</td>
-<td></td>
-</tr>
-<tr>
 <td><code>supplier_details</code></td>
 <td>any</td>
 <td>The provider organization's contact details (name, address, phone, email, VAT and registration numbers, contact details), with only the fields that are set. The service provider chooses to show them to every signed-in user who can see its offerings; null when it does not, and for anonymous visitors.</td>
@@ -493707,6 +493651,26 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>aggregated_offering_count</code></td>
 <td>integer</td>
 <td>For an aggregate in a list with collapse_child_offerings: how many of the child offerings it stands for the caller could order, in the organization and project the list is narrowed to (for example the caller's tenants of an OpenStack cloud). Null otherwise.</td>
+</tr>
+<tr>
+<td><code>open_for_proposals</code></td>
+<td>boolean</td>
+<td>Offering can be requested via a proposal in an active call with an open or upcoming round.</td>
+</tr>
+<tr>
+<td><code>scope_resource</code></td>
+<td>string (uri)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>scope_resource_uuid</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>scope_resource_name</code></td>
+<td>string</td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -494785,16 +494749,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Step size in months for renewal. Only multiples of this value (starting from min_renewal_duration) are valid. Defaults to 1.</td>
 </tr>
 <tr>
-<td><code>has_api_keys</code></td>
-<td>boolean</td>
-<td>Whether the resource owns any API keys, so the portal can offer key management without knowing which backend serves the resource.</td>
-</tr>
-<tr>
-<td><code>api_key_counts</code></td>
-<td>object (free-form)</td>
-<td>How many keys the resource has in each state, deleted ones left out, as {state: count}. States with no keys are absent.</td>
-</tr>
-<tr>
 <td><code>offering_account_settings</code></td>
 <td>any</td>
 <td></td>
@@ -494863,6 +494817,16 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>slots.backend_id</code></td>
 <td>string</td>
 <td></td>
+</tr>
+<tr>
+<td><code>has_api_keys</code></td>
+<td>boolean</td>
+<td>Whether the resource owns any API keys, so the portal can offer key management without knowing which backend serves the resource.</td>
+</tr>
+<tr>
+<td><code>api_key_counts</code></td>
+<td>object (free-form)</td>
+<td>How many keys the resource has in each state, deleted ones left out, as {state: count}. States with no keys are absent.</td>
 </tr>
 <tr>
 <td><code>delivery_problems</code></td>
@@ -495683,16 +495647,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Step size in months for renewal. Only multiples of this value (starting from min_renewal_duration) are valid. Defaults to 1.</td>
 </tr>
 <tr>
-<td><code>has_api_keys</code></td>
-<td>boolean</td>
-<td>Whether the resource owns any API keys, so the portal can offer key management without knowing which backend serves the resource.</td>
-</tr>
-<tr>
-<td><code>api_key_counts</code></td>
-<td>object (free-form)</td>
-<td>How many keys the resource has in each state, deleted ones left out, as {state: count}. States with no keys are absent.</td>
-</tr>
-<tr>
 <td><code>offering_account_settings</code></td>
 <td>any</td>
 <td></td>
@@ -495761,6 +495715,16 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>slots.backend_id</code></td>
 <td>string</td>
 <td></td>
+</tr>
+<tr>
+<td><code>has_api_keys</code></td>
+<td>boolean</td>
+<td>Whether the resource owns any API keys, so the portal can offer key management without knowing which backend serves the resource.</td>
+</tr>
+<tr>
+<td><code>api_key_counts</code></td>
+<td>object (free-form)</td>
+<td>How many keys the resource has in each state, deleted ones left out, as {state: count}. States with no keys are absent.</td>
 </tr>
 <tr>
 <td><code>delivery_problems</code></td>
@@ -528603,6 +528567,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
+<td><code>resources_count</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
 <td><code>prices</code></td>
 <td>object (free-form)</td>
 <td></td>
@@ -528615,11 +528584,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>quotas</code></td>
 <td>object (free-form)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>resources_count</code></td>
-<td>integer</td>
 <td></td>
 </tr>
 <tr>
@@ -528928,6 +528892,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
+<td><code>resources_count</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
 <td><code>prices</code></td>
 <td>object (free-form)</td>
 <td></td>
@@ -528940,11 +528909,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>quotas</code></td>
 <td>object (free-form)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>resources_count</code></td>
-<td>integer</td>
 <td></td>
 </tr>
 <tr>
@@ -529322,6 +529286,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
+<td><code>resources_count</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
 <td><code>prices</code></td>
 <td>object (free-form)</td>
 <td></td>
@@ -529334,11 +529303,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>quotas</code></td>
 <td>object (free-form)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>resources_count</code></td>
-<td>integer</td>
 <td></td>
 </tr>
 <tr>
@@ -530302,6 +530266,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
+<td><code>resources_count</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
 <td><code>prices</code></td>
 <td>object (free-form)</td>
 <td></td>
@@ -530314,11 +530283,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>quotas</code></td>
 <td>object (free-form)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>resources_count</code></td>
-<td>integer</td>
 <td></td>
 </tr>
 <tr>
@@ -530698,6 +530662,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
+<td><code>resources_count</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
 <td><code>prices</code></td>
 <td>object (free-form)</td>
 <td></td>
@@ -530710,11 +530679,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>quotas</code></td>
 <td>object (free-form)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>resources_count</code></td>
-<td>integer</td>
 <td></td>
 </tr>
 <tr>
@@ -532783,6 +532747,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
+<td><code>plans.resources_count</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
 <td><code>plans.prices</code></td>
 <td>object (free-form)</td>
 <td></td>
@@ -532795,11 +532764,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>plans.quotas</code></td>
 <td>object (free-form)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>plans.resources_count</code></td>
-<td>integer</td>
 <td></td>
 </tr>
 <tr>
@@ -532884,21 +532848,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 </tr>
 <tr>
 <td><code>scope_error_message</code></td>
-<td>string</td>
-<td></td>
-</tr>
-<tr>
-<td><code>scope_resource</code></td>
-<td>string (uri)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>scope_resource_uuid</code></td>
-<td>string</td>
-<td></td>
-</tr>
-<tr>
-<td><code>scope_resource_name</code></td>
 <td>string</td>
 <td></td>
 </tr>
@@ -533043,21 +532992,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
-<td><code>total_customers</code></td>
-<td>integer</td>
-<td></td>
-</tr>
-<tr>
-<td><code>total_cost</code></td>
-<td>integer</td>
-<td></td>
-</tr>
-<tr>
-<td><code>total_cost_estimated</code></td>
-<td>integer</td>
-<td></td>
-</tr>
-<tr>
 <td><code>parent_description</code></td>
 <td>string</td>
 <td></td>
@@ -533148,11 +533082,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
-<td><code>open_for_proposals</code></td>
-<td>boolean</td>
-<td></td>
-</tr>
-<tr>
 <td><code>supplier_details</code></td>
 <td>any</td>
 <td>The provider organization's contact details (name, address, phone, email, VAT and registration numbers, contact details), with only the fields that are set. The service provider chooses to show them to every signed-in user who can see its offerings; null when it does not, and for anonymous visitors.</td>
@@ -533220,6 +533149,26 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>promotion_campaigns.service_provider</code></td>
 <td>string (uri)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>open_for_proposals</code></td>
+<td>boolean</td>
+<td>Offering can be requested via a proposal in an active call with an open or upcoming round.</td>
+</tr>
+<tr>
+<td><code>scope_resource</code></td>
+<td>string (uri)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>scope_resource_uuid</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>scope_resource_name</code></td>
+<td>string</td>
 <td></td>
 </tr>
 </tbody>
@@ -534172,6 +534121,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
+<td><code>plans.resources_count</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
 <td><code>plans.prices</code></td>
 <td>object (free-form)</td>
 <td></td>
@@ -534184,11 +534138,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>plans.quotas</code></td>
 <td>object (free-form)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>plans.resources_count</code></td>
-<td>integer</td>
 <td></td>
 </tr>
 <tr>
@@ -534273,21 +534222,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 </tr>
 <tr>
 <td><code>scope_error_message</code></td>
-<td>string</td>
-<td></td>
-</tr>
-<tr>
-<td><code>scope_resource</code></td>
-<td>string (uri)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>scope_resource_uuid</code></td>
-<td>string</td>
-<td></td>
-</tr>
-<tr>
-<td><code>scope_resource_name</code></td>
 <td>string</td>
 <td></td>
 </tr>
@@ -534432,21 +534366,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
-<td><code>total_customers</code></td>
-<td>integer</td>
-<td></td>
-</tr>
-<tr>
-<td><code>total_cost</code></td>
-<td>integer</td>
-<td></td>
-</tr>
-<tr>
-<td><code>total_cost_estimated</code></td>
-<td>integer</td>
-<td></td>
-</tr>
-<tr>
 <td><code>parent_description</code></td>
 <td>string</td>
 <td></td>
@@ -534537,11 +534456,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
-<td><code>open_for_proposals</code></td>
-<td>boolean</td>
-<td></td>
-</tr>
-<tr>
 <td><code>supplier_details</code></td>
 <td>any</td>
 <td>The provider organization's contact details (name, address, phone, email, VAT and registration numbers, contact details), with only the fields that are set. The service provider chooses to show them to every signed-in user who can see its offerings; null when it does not, and for anonymous visitors.</td>
@@ -534609,6 +534523,26 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>promotion_campaigns.service_provider</code></td>
 <td>string (uri)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>open_for_proposals</code></td>
+<td>boolean</td>
+<td>Offering can be requested via a proposal in an active call with an open or upcoming round.</td>
+</tr>
+<tr>
+<td><code>scope_resource</code></td>
+<td>string (uri)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>scope_resource_uuid</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>scope_resource_name</code></td>
+<td>string</td>
 <td></td>
 </tr>
 </tbody>
@@ -535488,6 +535422,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
+<td><code>resources_count</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
 <td><code>prices</code></td>
 <td>object (free-form)</td>
 <td></td>
@@ -535500,11 +535439,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>quotas</code></td>
 <td>object (free-form)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>resources_count</code></td>
-<td>integer</td>
 <td></td>
 </tr>
 <tr>
@@ -535817,6 +535751,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
+<td><code>resources_count</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
 <td><code>prices</code></td>
 <td>object (free-form)</td>
 <td></td>
@@ -535829,11 +535768,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>quotas</code></td>
 <td>object (free-form)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>resources_count</code></td>
-<td>integer</td>
 <td></td>
 </tr>
 <tr>
@@ -542771,16 +542705,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Whether the EU VIES service confirmed the current VAT number.</td>
 </tr>
 <tr>
-<td><code>vat_percent</code></td>
-<td>string (decimal)</td>
-<td>VAT percent calculated from EU VAT rules, when VAT taxation is on.</td>
-</tr>
-<tr>
-<td><code>vat_rule</code></td>
-<td>string</td>
-<td>Which EU VAT rule picked vat_percent, or why it cannot be calculated.</td>
-</tr>
-<tr>
 <td><code>accounting_start_date</code></td>
 <td>string (date-time)</td>
 <td></td>
@@ -543119,6 +543043,16 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>customer_unallocated_credit</code></td>
 <td>string</td>
 <td></td>
+</tr>
+<tr>
+<td><code>vat_percent</code></td>
+<td>string (decimal)</td>
+<td>VAT percent calculated from EU VAT rules, when VAT taxation is on.</td>
+</tr>
+<tr>
+<td><code>vat_rule</code></td>
+<td>string</td>
+<td>Which EU VAT rule picked vat_percent, or why it cannot be calculated.</td>
 </tr>
 <tr>
 <td><code>payment_profiles</code></td>
@@ -548245,13 +548179,13 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
-<td><code>customer_credit</code></td>
-<td>string</td>
+<td><code>billing_price_estimate</code></td>
+<td>any</td>
 <td></td>
 </tr>
 <tr>
-<td><code>billing_price_estimate</code></td>
-<td>any</td>
+<td><code>customer_credit</code></td>
+<td>string</td>
 <td></td>
 </tr>
 </tbody>
@@ -548488,13 +548422,13 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
-<td><code>customer_credit</code></td>
-<td>string</td>
+<td><code>billing_price_estimate</code></td>
+<td>any</td>
 <td></td>
 </tr>
 <tr>
-<td><code>billing_price_estimate</code></td>
-<td>any</td>
+<td><code>customer_credit</code></td>
+<td>string</td>
 <td></td>
 </tr>
 </tbody>
@@ -548763,13 +548697,13 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
-<td><code>customer_credit</code></td>
-<td>string</td>
+<td><code>billing_price_estimate</code></td>
+<td>any</td>
 <td></td>
 </tr>
 <tr>
-<td><code>billing_price_estimate</code></td>
-<td>any</td>
+<td><code>customer_credit</code></td>
+<td>string</td>
 <td></td>
 </tr>
 </tbody>
@@ -549063,13 +548997,13 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
-<td><code>customer_credit</code></td>
-<td>string</td>
+<td><code>billing_price_estimate</code></td>
+<td>any</td>
 <td></td>
 </tr>
 <tr>
-<td><code>billing_price_estimate</code></td>
-<td>any</td>
+<td><code>customer_credit</code></td>
+<td>string</td>
 <td></td>
 </tr>
 </tbody>
@@ -549339,13 +549273,13 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
-<td><code>customer_credit</code></td>
-<td>string</td>
+<td><code>billing_price_estimate</code></td>
+<td>any</td>
 <td></td>
 </tr>
 <tr>
-<td><code>billing_price_estimate</code></td>
-<td>any</td>
+<td><code>customer_credit</code></td>
+<td>string</td>
 <td></td>
 </tr>
 </tbody>
@@ -553697,16 +553631,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
-<td><code>project_credit</code></td>
-<td>string</td>
-<td></td>
-</tr>
-<tr>
-<td><code>customer_credit</code></td>
-<td>string</td>
-<td></td>
-</tr>
-<tr>
 <td><code>resource</code></td>
 <td>string (uuid)</td>
 <td></td>
@@ -553724,6 +553648,16 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>billing_price_estimate</code></td>
 <td>any</td>
+<td></td>
+</tr>
+<tr>
+<td><code>customer_credit</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>project_credit</code></td>
+<td>string</td>
 <td></td>
 </tr>
 </tbody>
@@ -553960,16 +553894,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
-<td><code>project_credit</code></td>
-<td>string</td>
-<td></td>
-</tr>
-<tr>
-<td><code>customer_credit</code></td>
-<td>string</td>
-<td></td>
-</tr>
-<tr>
 <td><code>resource</code></td>
 <td>string (uuid)</td>
 <td></td>
@@ -553987,6 +553911,16 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>billing_price_estimate</code></td>
 <td>any</td>
+<td></td>
+</tr>
+<tr>
+<td><code>customer_credit</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>project_credit</code></td>
+<td>string</td>
 <td></td>
 </tr>
 </tbody>
@@ -554267,16 +554201,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
-<td><code>project_credit</code></td>
-<td>string</td>
-<td></td>
-</tr>
-<tr>
-<td><code>customer_credit</code></td>
-<td>string</td>
-<td></td>
-</tr>
-<tr>
 <td><code>resource</code></td>
 <td>string (uuid)</td>
 <td></td>
@@ -554294,6 +554218,16 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>billing_price_estimate</code></td>
 <td>any</td>
+<td></td>
+</tr>
+<tr>
+<td><code>customer_credit</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>project_credit</code></td>
+<td>string</td>
 <td></td>
 </tr>
 </tbody>
@@ -554600,16 +554534,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
-<td><code>project_credit</code></td>
-<td>string</td>
-<td></td>
-</tr>
-<tr>
-<td><code>customer_credit</code></td>
-<td>string</td>
-<td></td>
-</tr>
-<tr>
 <td><code>resource</code></td>
 <td>string (uuid)</td>
 <td></td>
@@ -554627,6 +554551,16 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>billing_price_estimate</code></td>
 <td>any</td>
+<td></td>
+</tr>
+<tr>
+<td><code>customer_credit</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>project_credit</code></td>
+<td>string</td>
 <td></td>
 </tr>
 </tbody>
@@ -554909,16 +554843,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
-<td><code>project_credit</code></td>
-<td>string</td>
-<td></td>
-</tr>
-<tr>
-<td><code>customer_credit</code></td>
-<td>string</td>
-<td></td>
-</tr>
-<tr>
 <td><code>resource</code></td>
 <td>string (uuid)</td>
 <td></td>
@@ -554936,6 +554860,16 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>billing_price_estimate</code></td>
 <td>any</td>
+<td></td>
+</tr>
+<tr>
+<td><code>customer_credit</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>project_credit</code></td>
+<td>string</td>
 <td></td>
 </tr>
 </tbody>
@@ -558247,16 +558181,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Step size in months for renewal. Only multiples of this value (starting from min_renewal_duration) are valid. Defaults to 1.</td>
 </tr>
 <tr>
-<td><code>has_api_keys</code></td>
-<td>boolean</td>
-<td>Whether the resource owns any API keys, so the portal can offer key management without knowing which backend serves the resource.</td>
-</tr>
-<tr>
-<td><code>api_key_counts</code></td>
-<td>object (free-form)</td>
-<td>How many keys the resource has in each state, deleted ones left out, as {state: count}. States with no keys are absent.</td>
-</tr>
-<tr>
 <td><code>offering_account_settings</code></td>
 <td>any</td>
 <td></td>
@@ -558275,6 +558199,16 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>offering_release_settings</code></td>
 <td>any</td>
 <td></td>
+</tr>
+<tr>
+<td><code>has_api_keys</code></td>
+<td>boolean</td>
+<td>Whether the resource owns any API keys, so the portal can offer key management without knowing which backend serves the resource.</td>
+</tr>
+<tr>
+<td><code>api_key_counts</code></td>
+<td>object (free-form)</td>
+<td>How many keys the resource has in each state, deleted ones left out, as {state: count}. States with no keys are absent.</td>
 </tr>
 <tr>
 <td><code>delivery_problems</code></td>
@@ -560281,6 +560215,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
+<td><code>plans.resources_count</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
 <td><code>plans.prices</code></td>
 <td>object (free-form)</td>
 <td></td>
@@ -560293,11 +560232,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>plans.quotas</code></td>
 <td>object (free-form)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>plans.resources_count</code></td>
-<td>integer</td>
 <td></td>
 </tr>
 <tr>
@@ -560382,21 +560316,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 </tr>
 <tr>
 <td><code>scope_error_message</code></td>
-<td>string</td>
-<td></td>
-</tr>
-<tr>
-<td><code>scope_resource</code></td>
-<td>string (uri)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>scope_resource_uuid</code></td>
-<td>string</td>
-<td></td>
-</tr>
-<tr>
-<td><code>scope_resource_name</code></td>
 <td>string</td>
 <td></td>
 </tr>
@@ -560546,21 +560465,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
-<td><code>total_customers</code></td>
-<td>integer</td>
-<td></td>
-</tr>
-<tr>
-<td><code>total_cost</code></td>
-<td>integer</td>
-<td></td>
-</tr>
-<tr>
-<td><code>total_cost_estimated</code></td>
-<td>integer</td>
-<td></td>
-</tr>
-<tr>
 <td><code>parent_description</code></td>
 <td>string</td>
 <td></td>
@@ -560642,6 +560546,36 @@ PUT /api/user-invitations/{uuid}/  </p>
 </tr>
 <tr>
 <td><code>template_version</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
+<td><code>total_cost</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
+<td><code>total_cost_estimated</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
+<td><code>scope_resource</code></td>
+<td>string (uri)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>scope_resource_uuid</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>scope_resource_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>total_customers</code></td>
 <td>integer</td>
 <td></td>
 </tr>
@@ -561645,6 +561579,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
+<td><code>plans.resources_count</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
 <td><code>plans.prices</code></td>
 <td>object (free-form)</td>
 <td></td>
@@ -561657,11 +561596,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>plans.quotas</code></td>
 <td>object (free-form)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>plans.resources_count</code></td>
-<td>integer</td>
 <td></td>
 </tr>
 <tr>
@@ -561746,21 +561680,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 </tr>
 <tr>
 <td><code>scope_error_message</code></td>
-<td>string</td>
-<td></td>
-</tr>
-<tr>
-<td><code>scope_resource</code></td>
-<td>string (uri)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>scope_resource_uuid</code></td>
-<td>string</td>
-<td></td>
-</tr>
-<tr>
-<td><code>scope_resource_name</code></td>
 <td>string</td>
 <td></td>
 </tr>
@@ -561910,21 +561829,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
-<td><code>total_customers</code></td>
-<td>integer</td>
-<td></td>
-</tr>
-<tr>
-<td><code>total_cost</code></td>
-<td>integer</td>
-<td></td>
-</tr>
-<tr>
-<td><code>total_cost_estimated</code></td>
-<td>integer</td>
-<td></td>
-</tr>
-<tr>
 <td><code>parent_description</code></td>
 <td>string</td>
 <td></td>
@@ -562006,6 +561910,36 @@ PUT /api/user-invitations/{uuid}/  </p>
 </tr>
 <tr>
 <td><code>template_version</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
+<td><code>total_cost</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
+<td><code>total_cost_estimated</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
+<td><code>scope_resource</code></td>
+<td>string (uri)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>scope_resource_uuid</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>scope_resource_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>total_customers</code></td>
 <td>integer</td>
 <td></td>
 </tr>
@@ -564373,6 +564307,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
+<td><code>plans.resources_count</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
 <td><code>plans.prices</code></td>
 <td>object (free-form)</td>
 <td></td>
@@ -564385,11 +564324,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>plans.quotas</code></td>
 <td>object (free-form)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>plans.resources_count</code></td>
-<td>integer</td>
 <td></td>
 </tr>
 <tr>
@@ -564474,21 +564408,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 </tr>
 <tr>
 <td><code>scope_error_message</code></td>
-<td>string</td>
-<td></td>
-</tr>
-<tr>
-<td><code>scope_resource</code></td>
-<td>string (uri)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>scope_resource_uuid</code></td>
-<td>string</td>
-<td></td>
-</tr>
-<tr>
-<td><code>scope_resource_name</code></td>
 <td>string</td>
 <td></td>
 </tr>
@@ -564638,21 +564557,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
-<td><code>total_customers</code></td>
-<td>integer</td>
-<td></td>
-</tr>
-<tr>
-<td><code>total_cost</code></td>
-<td>integer</td>
-<td></td>
-</tr>
-<tr>
-<td><code>total_cost_estimated</code></td>
-<td>integer</td>
-<td></td>
-</tr>
-<tr>
 <td><code>parent_description</code></td>
 <td>string</td>
 <td></td>
@@ -564734,6 +564638,36 @@ PUT /api/user-invitations/{uuid}/  </p>
 </tr>
 <tr>
 <td><code>template_version</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
+<td><code>total_cost</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
+<td><code>total_cost_estimated</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
+<td><code>scope_resource</code></td>
+<td>string (uri)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>scope_resource_uuid</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>scope_resource_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>total_customers</code></td>
 <td>integer</td>
 <td></td>
 </tr>
@@ -566981,16 +566915,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
-<td><code>has_passkey</code></td>
-<td>boolean</td>
-<td></td>
-</tr>
-<tr>
-<td><code>passkey_count</code></td>
-<td>integer</td>
-<td></td>
-</tr>
-<tr>
 <td><code>ip_address</code></td>
 <td>string</td>
 <td></td>
@@ -567114,6 +567038,16 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>details</code></td>
 <td>object (free-form)</td>
 <td>Extra details from authentication backend.</td>
+</tr>
+<tr>
+<td><code>has_passkey</code></td>
+<td>boolean</td>
+<td></td>
+</tr>
+<tr>
+<td><code>passkey_count</code></td>
+<td>integer</td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -574231,6 +574165,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
+<td><code>plans.resources_count</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
 <td><code>plans.prices</code></td>
 <td>object (free-form)</td>
 <td></td>
@@ -574243,11 +574182,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>plans.quotas</code></td>
 <td>object (free-form)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>plans.resources_count</code></td>
-<td>integer</td>
 <td></td>
 </tr>
 <tr>
@@ -574332,21 +574266,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 </tr>
 <tr>
 <td><code>scope_error_message</code></td>
-<td>string</td>
-<td></td>
-</tr>
-<tr>
-<td><code>scope_resource</code></td>
-<td>string (uri)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>scope_resource_uuid</code></td>
-<td>string</td>
-<td></td>
-</tr>
-<tr>
-<td><code>scope_resource_name</code></td>
 <td>string</td>
 <td></td>
 </tr>
@@ -574491,21 +574410,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
-<td><code>total_customers</code></td>
-<td>integer</td>
-<td></td>
-</tr>
-<tr>
-<td><code>total_cost</code></td>
-<td>integer</td>
-<td></td>
-</tr>
-<tr>
-<td><code>total_cost_estimated</code></td>
-<td>integer</td>
-<td></td>
-</tr>
-<tr>
 <td><code>parent_description</code></td>
 <td>string</td>
 <td></td>
@@ -574596,11 +574500,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
-<td><code>open_for_proposals</code></td>
-<td>boolean</td>
-<td></td>
-</tr>
-<tr>
 <td><code>supplier_details</code></td>
 <td>any</td>
 <td>The provider organization's contact details (name, address, phone, email, VAT and registration numbers, contact details), with only the fields that are set. The service provider chooses to show them to every signed-in user who can see its offerings; null when it does not, and for anonymous visitors.</td>
@@ -574668,6 +574567,26 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>promotion_campaigns.service_provider</code></td>
 <td>string (uri)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>open_for_proposals</code></td>
+<td>boolean</td>
+<td>Offering can be requested via a proposal in an active call with an open or upcoming round.</td>
+</tr>
+<tr>
+<td><code>scope_resource</code></td>
+<td>string (uri)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>scope_resource_uuid</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>scope_resource_name</code></td>
+<td>string</td>
 <td></td>
 </tr>
 </tbody>
@@ -581885,16 +581804,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Step size in months for renewal. Only multiples of this value (starting from min_renewal_duration) are valid. Defaults to 1.</td>
 </tr>
 <tr>
-<td><code>has_api_keys</code></td>
-<td>boolean</td>
-<td>Whether the resource owns any API keys, so the portal can offer key management without knowing which backend serves the resource.</td>
-</tr>
-<tr>
-<td><code>api_key_counts</code></td>
-<td>object (free-form)</td>
-<td>How many keys the resource has in each state, deleted ones left out, as {state: count}. States with no keys are absent.</td>
-</tr>
-<tr>
 <td><code>offering_account_settings</code></td>
 <td>any</td>
 <td></td>
@@ -581913,6 +581822,16 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>offering_release_settings</code></td>
 <td>any</td>
 <td></td>
+</tr>
+<tr>
+<td><code>has_api_keys</code></td>
+<td>boolean</td>
+<td>Whether the resource owns any API keys, so the portal can offer key management without knowing which backend serves the resource.</td>
+</tr>
+<tr>
+<td><code>api_key_counts</code></td>
+<td>object (free-form)</td>
+<td>How many keys the resource has in each state, deleted ones left out, as {state: count}. States with no keys are absent.</td>
 </tr>
 <tr>
 <td><code>delivery_problems</code></td>
@@ -592211,16 +592130,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Step size in months for renewal. Only multiples of this value (starting from min_renewal_duration) are valid. Defaults to 1.</td>
 </tr>
 <tr>
-<td><code>has_api_keys</code></td>
-<td>boolean</td>
-<td>Whether the resource owns any API keys, so the portal can offer key management without knowing which backend serves the resource.</td>
-</tr>
-<tr>
-<td><code>api_key_counts</code></td>
-<td>object (free-form)</td>
-<td>How many keys the resource has in each state, deleted ones left out, as {state: count}. States with no keys are absent.</td>
-</tr>
-<tr>
 <td><code>offering_account_settings</code></td>
 <td>any</td>
 <td></td>
@@ -592239,6 +592148,16 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>offering_release_settings</code></td>
 <td>any</td>
 <td></td>
+</tr>
+<tr>
+<td><code>has_api_keys</code></td>
+<td>boolean</td>
+<td>Whether the resource owns any API keys, so the portal can offer key management without knowing which backend serves the resource.</td>
+</tr>
+<tr>
+<td><code>api_key_counts</code></td>
+<td>object (free-form)</td>
+<td>How many keys the resource has in each state, deleted ones left out, as {state: count}. States with no keys are absent.</td>
 </tr>
 <tr>
 <td><code>delivery_problems</code></td>
@@ -593060,16 +592979,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Step size in months for renewal. Only multiples of this value (starting from min_renewal_duration) are valid. Defaults to 1.</td>
 </tr>
 <tr>
-<td><code>has_api_keys</code></td>
-<td>boolean</td>
-<td>Whether the resource owns any API keys, so the portal can offer key management without knowing which backend serves the resource.</td>
-</tr>
-<tr>
-<td><code>api_key_counts</code></td>
-<td>object (free-form)</td>
-<td>How many keys the resource has in each state, deleted ones left out, as {state: count}. States with no keys are absent.</td>
-</tr>
-<tr>
 <td><code>offering_account_settings</code></td>
 <td>any</td>
 <td></td>
@@ -593088,6 +592997,16 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>offering_release_settings</code></td>
 <td>any</td>
 <td></td>
+</tr>
+<tr>
+<td><code>has_api_keys</code></td>
+<td>boolean</td>
+<td>Whether the resource owns any API keys, so the portal can offer key management without knowing which backend serves the resource.</td>
+</tr>
+<tr>
+<td><code>api_key_counts</code></td>
+<td>object (free-form)</td>
+<td>How many keys the resource has in each state, deleted ones left out, as {state: count}. States with no keys are absent.</td>
 </tr>
 <tr>
 <td><code>delivery_problems</code></td>
@@ -597385,6 +597304,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
+<td><code>plans.resources_count</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
 <td><code>plans.prices</code></td>
 <td>object (free-form)</td>
 <td></td>
@@ -597397,11 +597321,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>plans.quotas</code></td>
 <td>object (free-form)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>plans.resources_count</code></td>
-<td>integer</td>
 <td></td>
 </tr>
 <tr>
@@ -597486,21 +597405,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 </tr>
 <tr>
 <td><code>scope_error_message</code></td>
-<td>string</td>
-<td></td>
-</tr>
-<tr>
-<td><code>scope_resource</code></td>
-<td>string (uri)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>scope_resource_uuid</code></td>
-<td>string</td>
-<td></td>
-</tr>
-<tr>
-<td><code>scope_resource_name</code></td>
 <td>string</td>
 <td></td>
 </tr>
@@ -597645,21 +597549,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
-<td><code>total_customers</code></td>
-<td>integer</td>
-<td></td>
-</tr>
-<tr>
-<td><code>total_cost</code></td>
-<td>integer</td>
-<td></td>
-</tr>
-<tr>
-<td><code>total_cost_estimated</code></td>
-<td>integer</td>
-<td></td>
-</tr>
-<tr>
 <td><code>parent_description</code></td>
 <td>string</td>
 <td></td>
@@ -597750,11 +597639,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
-<td><code>open_for_proposals</code></td>
-<td>boolean</td>
-<td></td>
-</tr>
-<tr>
 <td><code>supplier_details</code></td>
 <td>any</td>
 <td>The provider organization's contact details (name, address, phone, email, VAT and registration numbers, contact details), with only the fields that are set. The service provider chooses to show them to every signed-in user who can see its offerings; null when it does not, and for anonymous visitors.</td>
@@ -597822,6 +597706,26 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>promotion_campaigns.service_provider</code></td>
 <td>string (uri)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>open_for_proposals</code></td>
+<td>boolean</td>
+<td>Offering can be requested via a proposal in an active call with an open or upcoming round.</td>
+</tr>
+<tr>
+<td><code>scope_resource</code></td>
+<td>string (uri)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>scope_resource_uuid</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>scope_resource_name</code></td>
+<td>string</td>
 <td></td>
 </tr>
 </tbody>
@@ -599503,16 +599407,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Step size in months for renewal. Only multiples of this value (starting from min_renewal_duration) are valid. Defaults to 1.</td>
 </tr>
 <tr>
-<td><code>has_api_keys</code></td>
-<td>boolean</td>
-<td>Whether the resource owns any API keys, so the portal can offer key management without knowing which backend serves the resource.</td>
-</tr>
-<tr>
-<td><code>api_key_counts</code></td>
-<td>object (free-form)</td>
-<td>How many keys the resource has in each state, deleted ones left out, as {state: count}. States with no keys are absent.</td>
-</tr>
-<tr>
 <td><code>offering_account_settings</code></td>
 <td>any</td>
 <td></td>
@@ -599531,6 +599425,16 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>offering_release_settings</code></td>
 <td>any</td>
 <td></td>
+</tr>
+<tr>
+<td><code>has_api_keys</code></td>
+<td>boolean</td>
+<td>Whether the resource owns any API keys, so the portal can offer key management without knowing which backend serves the resource.</td>
+</tr>
+<tr>
+<td><code>api_key_counts</code></td>
+<td>object (free-form)</td>
+<td>How many keys the resource has in each state, deleted ones left out, as {state: count}. States with no keys are absent.</td>
 </tr>
 <tr>
 <td><code>delivery_problems</code></td>
@@ -606175,11 +606079,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
-<td><code>resources_count</code></td>
-<td>integer</td>
-<td></td>
-</tr>
-<tr>
 <td><code>components</code></td>
 <td>array of objects</td>
 <td></td>
@@ -606515,6 +606414,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
+<td><code>plans.resources_count</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
 <td><code>plans.prices</code></td>
 <td>object (free-form)</td>
 <td></td>
@@ -606527,11 +606431,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>plans.quotas</code></td>
 <td>object (free-form)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>plans.resources_count</code></td>
-<td>integer</td>
 <td></td>
 </tr>
 <tr>
@@ -606582,6 +606481,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>billing_price_estimate</code></td>
 <td>any</td>
+<td></td>
+</tr>
+<tr>
+<td><code>resources_count</code></td>
+<td>integer</td>
 <td></td>
 </tr>
 </tbody>
@@ -618676,6 +618580,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
+<td><code>plans.resources_count</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
 <td><code>plans.prices</code></td>
 <td>object (free-form)</td>
 <td></td>
@@ -618688,11 +618597,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>plans.quotas</code></td>
 <td>object (free-form)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>plans.resources_count</code></td>
-<td>integer</td>
 <td></td>
 </tr>
 <tr>
@@ -618777,21 +618681,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 </tr>
 <tr>
 <td><code>scope_error_message</code></td>
-<td>string</td>
-<td></td>
-</tr>
-<tr>
-<td><code>scope_resource</code></td>
-<td>string (uri)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>scope_resource_uuid</code></td>
-<td>string</td>
-<td></td>
-</tr>
-<tr>
-<td><code>scope_resource_name</code></td>
 <td>string</td>
 <td></td>
 </tr>
@@ -618936,21 +618825,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
-<td><code>total_customers</code></td>
-<td>integer</td>
-<td></td>
-</tr>
-<tr>
-<td><code>total_cost</code></td>
-<td>integer</td>
-<td></td>
-</tr>
-<tr>
-<td><code>total_cost_estimated</code></td>
-<td>integer</td>
-<td></td>
-</tr>
-<tr>
 <td><code>parent_description</code></td>
 <td>string</td>
 <td></td>
@@ -619041,11 +618915,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
-<td><code>open_for_proposals</code></td>
-<td>boolean</td>
-<td></td>
-</tr>
-<tr>
 <td><code>supplier_details</code></td>
 <td>any</td>
 <td>The provider organization's contact details (name, address, phone, email, VAT and registration numbers, contact details), with only the fields that are set. The service provider chooses to show them to every signed-in user who can see its offerings; null when it does not, and for anonymous visitors.</td>
@@ -619113,6 +618982,26 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>promotion_campaigns.service_provider</code></td>
 <td>string (uri)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>open_for_proposals</code></td>
+<td>boolean</td>
+<td>Offering can be requested via a proposal in an active call with an open or upcoming round.</td>
+</tr>
+<tr>
+<td><code>scope_resource</code></td>
+<td>string (uri)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>scope_resource_uuid</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>scope_resource_name</code></td>
+<td>string</td>
 <td></td>
 </tr>
 </tbody>
@@ -620492,16 +620381,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Step size in months for renewal. Only multiples of this value (starting from min_renewal_duration) are valid. Defaults to 1.</td>
 </tr>
 <tr>
-<td><code>has_api_keys</code></td>
-<td>boolean</td>
-<td>Whether the resource owns any API keys, so the portal can offer key management without knowing which backend serves the resource.</td>
-</tr>
-<tr>
-<td><code>api_key_counts</code></td>
-<td>object (free-form)</td>
-<td>How many keys the resource has in each state, deleted ones left out, as {state: count}. States with no keys are absent.</td>
-</tr>
-<tr>
 <td><code>offering_account_settings</code></td>
 <td>any</td>
 <td></td>
@@ -620520,6 +620399,16 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>offering_release_settings</code></td>
 <td>any</td>
 <td></td>
+</tr>
+<tr>
+<td><code>has_api_keys</code></td>
+<td>boolean</td>
+<td>Whether the resource owns any API keys, so the portal can offer key management without knowing which backend serves the resource.</td>
+</tr>
+<tr>
+<td><code>api_key_counts</code></td>
+<td>object (free-form)</td>
+<td>How many keys the resource has in each state, deleted ones left out, as {state: count}. States with no keys are absent.</td>
 </tr>
 <tr>
 <td><code>delivery_problems</code></td>
@@ -622553,16 +622442,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Step size in months for renewal. Only multiples of this value (starting from min_renewal_duration) are valid. Defaults to 1.</td>
 </tr>
 <tr>
-<td><code>has_api_keys</code></td>
-<td>boolean</td>
-<td>Whether the resource owns any API keys, so the portal can offer key management without knowing which backend serves the resource.</td>
-</tr>
-<tr>
-<td><code>api_key_counts</code></td>
-<td>object (free-form)</td>
-<td>How many keys the resource has in each state, deleted ones left out, as {state: count}. States with no keys are absent.</td>
-</tr>
-<tr>
 <td><code>offering_account_settings</code></td>
 <td>any</td>
 <td></td>
@@ -622581,6 +622460,16 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>offering_release_settings</code></td>
 <td>any</td>
 <td></td>
+</tr>
+<tr>
+<td><code>has_api_keys</code></td>
+<td>boolean</td>
+<td>Whether the resource owns any API keys, so the portal can offer key management without knowing which backend serves the resource.</td>
+</tr>
+<tr>
+<td><code>api_key_counts</code></td>
+<td>object (free-form)</td>
+<td>How many keys the resource has in each state, deleted ones left out, as {state: count}. States with no keys are absent.</td>
 </tr>
 <tr>
 <td><code>delivery_problems</code></td>
@@ -623673,16 +623562,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Step size in months for renewal. Only multiples of this value (starting from min_renewal_duration) are valid. Defaults to 1.</td>
 </tr>
 <tr>
-<td><code>has_api_keys</code></td>
-<td>boolean</td>
-<td>Whether the resource owns any API keys, so the portal can offer key management without knowing which backend serves the resource.</td>
-</tr>
-<tr>
-<td><code>api_key_counts</code></td>
-<td>object (free-form)</td>
-<td>How many keys the resource has in each state, deleted ones left out, as {state: count}. States with no keys are absent.</td>
-</tr>
-<tr>
 <td><code>offering_account_settings</code></td>
 <td>any</td>
 <td></td>
@@ -623701,6 +623580,16 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>offering_release_settings</code></td>
 <td>any</td>
 <td></td>
+</tr>
+<tr>
+<td><code>has_api_keys</code></td>
+<td>boolean</td>
+<td>Whether the resource owns any API keys, so the portal can offer key management without knowing which backend serves the resource.</td>
+</tr>
+<tr>
+<td><code>api_key_counts</code></td>
+<td>object (free-form)</td>
+<td>How many keys the resource has in each state, deleted ones left out, as {state: count}. States with no keys are absent.</td>
 </tr>
 <tr>
 <td><code>delivery_problems</code></td>
@@ -625710,16 +625599,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Step size in months for renewal. Only multiples of this value (starting from min_renewal_duration) are valid. Defaults to 1.</td>
 </tr>
 <tr>
-<td><code>has_api_keys</code></td>
-<td>boolean</td>
-<td>Whether the resource owns any API keys, so the portal can offer key management without knowing which backend serves the resource.</td>
-</tr>
-<tr>
-<td><code>api_key_counts</code></td>
-<td>object (free-form)</td>
-<td>How many keys the resource has in each state, deleted ones left out, as {state: count}. States with no keys are absent.</td>
-</tr>
-<tr>
 <td><code>offering_account_settings</code></td>
 <td>any</td>
 <td></td>
@@ -625738,6 +625617,16 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>offering_release_settings</code></td>
 <td>any</td>
 <td></td>
+</tr>
+<tr>
+<td><code>has_api_keys</code></td>
+<td>boolean</td>
+<td>Whether the resource owns any API keys, so the portal can offer key management without knowing which backend serves the resource.</td>
+</tr>
+<tr>
+<td><code>api_key_counts</code></td>
+<td>object (free-form)</td>
+<td>How many keys the resource has in each state, deleted ones left out, as {state: count}. States with no keys are absent.</td>
 </tr>
 <tr>
 <td><code>delivery_problems</code></td>
@@ -628020,6 +627909,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
+<td><code>plans.resources_count</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
 <td><code>plans.prices</code></td>
 <td>object (free-form)</td>
 <td></td>
@@ -628032,11 +627926,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>plans.quotas</code></td>
 <td>object (free-form)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>plans.resources_count</code></td>
-<td>integer</td>
 <td></td>
 </tr>
 <tr>
@@ -628121,21 +628010,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 </tr>
 <tr>
 <td><code>scope_error_message</code></td>
-<td>string</td>
-<td></td>
-</tr>
-<tr>
-<td><code>scope_resource</code></td>
-<td>string (uri)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>scope_resource_uuid</code></td>
-<td>string</td>
-<td></td>
-</tr>
-<tr>
-<td><code>scope_resource_name</code></td>
 <td>string</td>
 <td></td>
 </tr>
@@ -628280,21 +628154,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
-<td><code>total_customers</code></td>
-<td>integer</td>
-<td></td>
-</tr>
-<tr>
-<td><code>total_cost</code></td>
-<td>integer</td>
-<td></td>
-</tr>
-<tr>
-<td><code>total_cost_estimated</code></td>
-<td>integer</td>
-<td></td>
-</tr>
-<tr>
 <td><code>parent_description</code></td>
 <td>string</td>
 <td></td>
@@ -628385,11 +628244,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
-<td><code>open_for_proposals</code></td>
-<td>boolean</td>
-<td></td>
-</tr>
-<tr>
 <td><code>supplier_details</code></td>
 <td>any</td>
 <td>The provider organization's contact details (name, address, phone, email, VAT and registration numbers, contact details), with only the fields that are set. The service provider chooses to show them to every signed-in user who can see its offerings; null when it does not, and for anonymous visitors.</td>
@@ -628457,6 +628311,26 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>promotion_campaigns.service_provider</code></td>
 <td>string (uri)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>open_for_proposals</code></td>
+<td>boolean</td>
+<td>Offering can be requested via a proposal in an active call with an open or upcoming round.</td>
+</tr>
+<tr>
+<td><code>scope_resource</code></td>
+<td>string (uri)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>scope_resource_uuid</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>scope_resource_name</code></td>
+<td>string</td>
 <td></td>
 </tr>
 </tbody>
@@ -635734,16 +635608,6 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Step size in months for renewal. Only multiples of this value (starting from min_renewal_duration) are valid. Defaults to 1.</td>
 </tr>
 <tr>
-<td><code>has_api_keys</code></td>
-<td>boolean</td>
-<td>Whether the resource owns any API keys, so the portal can offer key management without knowing which backend serves the resource.</td>
-</tr>
-<tr>
-<td><code>api_key_counts</code></td>
-<td>object (free-form)</td>
-<td>How many keys the resource has in each state, deleted ones left out, as {state: count}. States with no keys are absent.</td>
-</tr>
-<tr>
 <td><code>offering_account_settings</code></td>
 <td>any</td>
 <td></td>
@@ -635762,6 +635626,16 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>offering_release_settings</code></td>
 <td>any</td>
 <td></td>
+</tr>
+<tr>
+<td><code>has_api_keys</code></td>
+<td>boolean</td>
+<td>Whether the resource owns any API keys, so the portal can offer key management without knowing which backend serves the resource.</td>
+</tr>
+<tr>
+<td><code>api_key_counts</code></td>
+<td>object (free-form)</td>
+<td>How many keys the resource has in each state, deleted ones left out, as {state: count}. States with no keys are absent.</td>
 </tr>
 <tr>
 <td><code>delivery_problems</code></td>
@@ -676550,7 +676424,7 @@ those agents and <code>summary.consumer_stats_available</code> is false.</p>
 <td><code>call_uuid</code></td>
 <td>string (uuid)</td>
 <td></td>
-<td>The call the form is picked for: its own forms are listed, other calls' own forms are not. Without it, the own forms of the calls the caller configures are listed.</td>
+<td>The call the form is picked for: its own forms are listed, marked owned_by_call, other calls' own forms are not. Without it, the own forms of the calls the caller configures are listed.</td>
 </tr>
 <tr>
 <td><code>checklist_type</code></td>
@@ -676653,36 +676527,49 @@ those agents and <code>summary.consumer_stats_available</code> is false.</p>
 <tr>
 <th>Field</th>
 <th>Type</th>
+<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>uuid</code></td>
 <td>string (uuid)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>name</code></td>
 <td>string</td>
+<td></td>
 </tr>
 <tr>
 <td><code>description</code></td>
 <td>string</td>
+<td></td>
 </tr>
 <tr>
 <td><code>checklist_type</code></td>
 <td>string</td>
+<td></td>
 </tr>
 <tr>
 <td><code>questions_count</code></td>
 <td>integer</td>
+<td></td>
 </tr>
 <tr>
 <td><code>category_name</code></td>
 <td>string</td>
+<td></td>
 </tr>
 <tr>
 <td><code>category_uuid</code></td>
 <td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>owned_by_call</code></td>
+<td>boolean</td>
+<td>Whether the form belongs to the call named in call_uuid and no other call uses it, so the call's managers edit its questions. False without call_uuid, or for a call the caller does not configure.</td>
 </tr>
 </tbody>
 </table>
@@ -688040,7 +687927,7 @@ those agents and <code>summary.consumer_stats_available</code> is false.</p>
 <tr>
 <td><code>call_uuid</code></td>
 <td>string (uuid)</td>
-<td>The call the form is picked for: its own forms are listed, other calls' own forms are not. Without it, the own forms of the calls the caller configures are listed.</td>
+<td>The call the form is picked for: its own forms are listed, marked owned_by_call, other calls' own forms are not. Without it, the own forms of the calls the caller configures are listed.</td>
 </tr>
 <tr>
 <td><code>customer</code></td>
@@ -688123,24 +688010,34 @@ those agents and <code>summary.consumer_stats_available</code> is false.</p>
 <tr>
 <th>Field</th>
 <th>Type</th>
+<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>uuid</code></td>
 <td>string (uuid)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>name</code></td>
 <td>string</td>
+<td></td>
 </tr>
 <tr>
 <td><code>description</code></td>
 <td>string</td>
+<td></td>
 </tr>
 <tr>
 <td><code>checklist_type</code></td>
 <td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>owned_by_call</code></td>
+<td>boolean</td>
+<td>Whether the form belongs to the call named in call_uuid and no other call uses it, so the call's managers edit its questions. False without call_uuid, or for a call the caller does not configure.</td>
 </tr>
 </tbody>
 </table>
