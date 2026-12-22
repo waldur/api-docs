@@ -229873,7 +229873,7 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <hr />
 <h2 id="core-structure-roles-other-actions">Other Actions</h2>
 <h3 id="core-structure-roles-role-hygiene-report">Role hygiene report</h3>
-<p>Staff-only. Reports roles whose name is not a machine code, whose scope or organization binding is wrong, that are silently global, or that carry permissions inert for their scope. Read-only.</p>
+<p>Staff-only. Reports roles whose name is not a machine code, whose scope or organization binding is wrong, that are silently global, that carry permissions inert for their scope, or that can add people to a project but not grant the member role. Read-only.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="8:5"><input checked="checked" id="core-structure-roles-__tabbed_8_1" name="core-structure-roles-__tabbed_8" type="radio" /><input id="core-structure-roles-__tabbed_8_2" name="core-structure-roles-__tabbed_8" type="radio" /><input id="core-structure-roles-__tabbed_8_3" name="core-structure-roles-__tabbed_8" type="radio" /><input id="core-structure-roles-__tabbed_8_4" name="core-structure-roles-__tabbed_8" type="radio" /><input id="core-structure-roles-__tabbed_8_5" name="core-structure-roles-__tabbed_8" type="radio" /><div class="tabbed-labels"><label for="core-structure-roles-__tabbed_8_1">HTTPie</label><label for="core-structure-roles-__tabbed_8_2">Python</label><label for="core-structure-roles-__tabbed_8_3">TypeScript</label><label for="core-structure-roles-__tabbed_8_4">Responses</label><label for="core-structure-roles-__tabbed_8_5">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -667647,56 +667647,6 @@ those agents and <code>summary.consumer_stats_available</code> is false.</p>
 <td></td>
 </tr>
 <tr>
-<td><code>component_rules</code></td>
-<td>array of objects</td>
-<td>What a proposal may request of each component of the call's accepted offerings, in the component's unit and per its limit period.</td>
-</tr>
-<tr>
-<td><code>component_rules.uuid</code></td>
-<td>string (uuid)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>component_rules.requested_offering_uuid</code></td>
-<td>string (uuid)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>component_rules.component_type</code></td>
-<td>string</td>
-<td>Type of the offering component: one billed by its limit that the call offering's plan prices.</td>
-</tr>
-<tr>
-<td><code>component_rules.measured_unit</code></td>
-<td>string</td>
-<td></td>
-</tr>
-<tr>
-<td><code>component_rules.limit_period</code></td>
-<td>string</td>
-<td></td>
-</tr>
-<tr>
-<td><code>component_rules.min_per_proposal</code></td>
-<td>number (double)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>component_rules.max_per_proposal</code></td>
-<td>number (double)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>component_rules.default_amount</code></td>
-<td>number (double)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>component_rules.is_fixed</code></td>
-<td>boolean</td>
-<td>Every proposal requests exactly default_amount; the applicant cannot change it.</td>
-</tr>
-<tr>
 <td><code>fixed_duration_in_days</code></td>
 <td>integer</td>
 <td></td>
@@ -668105,6 +668055,56 @@ those agents and <code>summary.consumer_stats_available</code> is false.</p>
 <td><code>template_latest_version</code></td>
 <td>integer</td>
 <td>The template's current version.</td>
+</tr>
+<tr>
+<td><code>component_rules</code></td>
+<td>array of objects</td>
+<td>What a proposal may request of each component of the call's accepted offerings, in the component's unit and per its limit period.</td>
+</tr>
+<tr>
+<td><code>component_rules.uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>component_rules.requested_offering_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>component_rules.component_type</code></td>
+<td>string</td>
+<td>Type of the offering component: one billed by its limit that the call offering's plan prices.</td>
+</tr>
+<tr>
+<td><code>component_rules.measured_unit</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>component_rules.limit_period</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>component_rules.min_per_proposal</code></td>
+<td>number (double)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>component_rules.max_per_proposal</code></td>
+<td>number (double)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>component_rules.default_amount</code></td>
+<td>number (double)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>component_rules.is_fixed</code></td>
+<td>boolean</td>
+<td>Every proposal requests exactly default_amount; the applicant cannot change it.</td>
 </tr>
 </tbody>
 </table>
@@ -668895,56 +668895,6 @@ those agents and <code>summary.consumer_stats_available</code> is false.</p>
 <td></td>
 </tr>
 <tr>
-<td><code>component_rules</code></td>
-<td>array of objects</td>
-<td>What a proposal may request of each component of the call's accepted offerings, in the component's unit and per its limit period.</td>
-</tr>
-<tr>
-<td><code>component_rules.uuid</code></td>
-<td>string (uuid)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>component_rules.requested_offering_uuid</code></td>
-<td>string (uuid)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>component_rules.component_type</code></td>
-<td>string</td>
-<td>Type of the offering component: one billed by its limit that the call offering's plan prices.</td>
-</tr>
-<tr>
-<td><code>component_rules.measured_unit</code></td>
-<td>string</td>
-<td></td>
-</tr>
-<tr>
-<td><code>component_rules.limit_period</code></td>
-<td>string</td>
-<td></td>
-</tr>
-<tr>
-<td><code>component_rules.min_per_proposal</code></td>
-<td>number (double)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>component_rules.max_per_proposal</code></td>
-<td>number (double)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>component_rules.default_amount</code></td>
-<td>number (double)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>component_rules.is_fixed</code></td>
-<td>boolean</td>
-<td>Every proposal requests exactly default_amount; the applicant cannot change it.</td>
-</tr>
-<tr>
 <td><code>fixed_duration_in_days</code></td>
 <td>integer</td>
 <td></td>
@@ -669353,6 +669303,56 @@ those agents and <code>summary.consumer_stats_available</code> is false.</p>
 <td><code>template_latest_version</code></td>
 <td>integer</td>
 <td>The template's current version.</td>
+</tr>
+<tr>
+<td><code>component_rules</code></td>
+<td>array of objects</td>
+<td>What a proposal may request of each component of the call's accepted offerings, in the component's unit and per its limit period.</td>
+</tr>
+<tr>
+<td><code>component_rules.uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>component_rules.requested_offering_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>component_rules.component_type</code></td>
+<td>string</td>
+<td>Type of the offering component: one billed by its limit that the call offering's plan prices.</td>
+</tr>
+<tr>
+<td><code>component_rules.measured_unit</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>component_rules.limit_period</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>component_rules.min_per_proposal</code></td>
+<td>number (double)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>component_rules.max_per_proposal</code></td>
+<td>number (double)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>component_rules.default_amount</code></td>
+<td>number (double)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>component_rules.is_fixed</code></td>
+<td>boolean</td>
+<td>Every proposal requests exactly default_amount; the applicant cannot change it.</td>
 </tr>
 </tbody>
 </table>
@@ -670529,56 +670529,6 @@ those agents and <code>summary.consumer_stats_available</code> is false.</p>
 <td></td>
 </tr>
 <tr>
-<td><code>component_rules</code></td>
-<td>array of objects</td>
-<td>What a proposal may request of each component of the call's accepted offerings, in the component's unit and per its limit period.</td>
-</tr>
-<tr>
-<td><code>component_rules.uuid</code></td>
-<td>string (uuid)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>component_rules.requested_offering_uuid</code></td>
-<td>string (uuid)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>component_rules.component_type</code></td>
-<td>string</td>
-<td>Type of the offering component: one billed by its limit that the call offering's plan prices.</td>
-</tr>
-<tr>
-<td><code>component_rules.measured_unit</code></td>
-<td>string</td>
-<td></td>
-</tr>
-<tr>
-<td><code>component_rules.limit_period</code></td>
-<td>string</td>
-<td></td>
-</tr>
-<tr>
-<td><code>component_rules.min_per_proposal</code></td>
-<td>number (double)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>component_rules.max_per_proposal</code></td>
-<td>number (double)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>component_rules.default_amount</code></td>
-<td>number (double)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>component_rules.is_fixed</code></td>
-<td>boolean</td>
-<td>Every proposal requests exactly default_amount; the applicant cannot change it.</td>
-</tr>
-<tr>
 <td><code>fixed_duration_in_days</code></td>
 <td>integer</td>
 <td></td>
@@ -670987,6 +670937,56 @@ those agents and <code>summary.consumer_stats_available</code> is false.</p>
 <td><code>template_latest_version</code></td>
 <td>integer</td>
 <td>The template's current version.</td>
+</tr>
+<tr>
+<td><code>component_rules</code></td>
+<td>array of objects</td>
+<td>What a proposal may request of each component of the call's accepted offerings, in the component's unit and per its limit period.</td>
+</tr>
+<tr>
+<td><code>component_rules.uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>component_rules.requested_offering_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>component_rules.component_type</code></td>
+<td>string</td>
+<td>Type of the offering component: one billed by its limit that the call offering's plan prices.</td>
+</tr>
+<tr>
+<td><code>component_rules.measured_unit</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>component_rules.limit_period</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>component_rules.min_per_proposal</code></td>
+<td>number (double)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>component_rules.max_per_proposal</code></td>
+<td>number (double)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>component_rules.default_amount</code></td>
+<td>number (double)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>component_rules.is_fixed</code></td>
+<td>boolean</td>
+<td>Every proposal requests exactly default_amount; the applicant cannot change it.</td>
 </tr>
 </tbody>
 </table>
@@ -672393,56 +672393,6 @@ those agents and <code>summary.consumer_stats_available</code> is false.</p>
 <td></td>
 </tr>
 <tr>
-<td><code>component_rules</code></td>
-<td>array of objects</td>
-<td>What a proposal may request of each component of the call's accepted offerings, in the component's unit and per its limit period.</td>
-</tr>
-<tr>
-<td><code>component_rules.uuid</code></td>
-<td>string (uuid)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>component_rules.requested_offering_uuid</code></td>
-<td>string (uuid)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>component_rules.component_type</code></td>
-<td>string</td>
-<td>Type of the offering component: one billed by its limit that the call offering's plan prices.</td>
-</tr>
-<tr>
-<td><code>component_rules.measured_unit</code></td>
-<td>string</td>
-<td></td>
-</tr>
-<tr>
-<td><code>component_rules.limit_period</code></td>
-<td>string</td>
-<td></td>
-</tr>
-<tr>
-<td><code>component_rules.min_per_proposal</code></td>
-<td>number (double)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>component_rules.max_per_proposal</code></td>
-<td>number (double)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>component_rules.default_amount</code></td>
-<td>number (double)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>component_rules.is_fixed</code></td>
-<td>boolean</td>
-<td>Every proposal requests exactly default_amount; the applicant cannot change it.</td>
-</tr>
-<tr>
 <td><code>fixed_duration_in_days</code></td>
 <td>integer</td>
 <td></td>
@@ -672851,6 +672801,56 @@ those agents and <code>summary.consumer_stats_available</code> is false.</p>
 <td><code>template_latest_version</code></td>
 <td>integer</td>
 <td>The template's current version.</td>
+</tr>
+<tr>
+<td><code>component_rules</code></td>
+<td>array of objects</td>
+<td>What a proposal may request of each component of the call's accepted offerings, in the component's unit and per its limit period.</td>
+</tr>
+<tr>
+<td><code>component_rules.uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>component_rules.requested_offering_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>component_rules.component_type</code></td>
+<td>string</td>
+<td>Type of the offering component: one billed by its limit that the call offering's plan prices.</td>
+</tr>
+<tr>
+<td><code>component_rules.measured_unit</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>component_rules.limit_period</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>component_rules.min_per_proposal</code></td>
+<td>number (double)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>component_rules.max_per_proposal</code></td>
+<td>number (double)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>component_rules.default_amount</code></td>
+<td>number (double)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>component_rules.is_fixed</code></td>
+<td>boolean</td>
+<td>Every proposal requests exactly default_amount; the applicant cannot change it.</td>
 </tr>
 </tbody>
 </table>
@@ -674029,56 +674029,6 @@ those agents and <code>summary.consumer_stats_available</code> is false.</p>
 <td></td>
 </tr>
 <tr>
-<td><code>component_rules</code></td>
-<td>array of objects</td>
-<td>What a proposal may request of each component of the call's accepted offerings, in the component's unit and per its limit period.</td>
-</tr>
-<tr>
-<td><code>component_rules.uuid</code></td>
-<td>string (uuid)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>component_rules.requested_offering_uuid</code></td>
-<td>string (uuid)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>component_rules.component_type</code></td>
-<td>string</td>
-<td>Type of the offering component: one billed by its limit that the call offering's plan prices.</td>
-</tr>
-<tr>
-<td><code>component_rules.measured_unit</code></td>
-<td>string</td>
-<td></td>
-</tr>
-<tr>
-<td><code>component_rules.limit_period</code></td>
-<td>string</td>
-<td></td>
-</tr>
-<tr>
-<td><code>component_rules.min_per_proposal</code></td>
-<td>number (double)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>component_rules.max_per_proposal</code></td>
-<td>number (double)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>component_rules.default_amount</code></td>
-<td>number (double)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>component_rules.is_fixed</code></td>
-<td>boolean</td>
-<td>Every proposal requests exactly default_amount; the applicant cannot change it.</td>
-</tr>
-<tr>
 <td><code>fixed_duration_in_days</code></td>
 <td>integer</td>
 <td></td>
@@ -674487,6 +674437,56 @@ those agents and <code>summary.consumer_stats_available</code> is false.</p>
 <td><code>template_latest_version</code></td>
 <td>integer</td>
 <td>The template's current version.</td>
+</tr>
+<tr>
+<td><code>component_rules</code></td>
+<td>array of objects</td>
+<td>What a proposal may request of each component of the call's accepted offerings, in the component's unit and per its limit period.</td>
+</tr>
+<tr>
+<td><code>component_rules.uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>component_rules.requested_offering_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>component_rules.component_type</code></td>
+<td>string</td>
+<td>Type of the offering component: one billed by its limit that the call offering's plan prices.</td>
+</tr>
+<tr>
+<td><code>component_rules.measured_unit</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>component_rules.limit_period</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>component_rules.min_per_proposal</code></td>
+<td>number (double)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>component_rules.max_per_proposal</code></td>
+<td>number (double)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>component_rules.default_amount</code></td>
+<td>number (double)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>component_rules.is_fixed</code></td>
+<td>boolean</td>
+<td>Every proposal requests exactly default_amount; the applicant cannot change it.</td>
 </tr>
 </tbody>
 </table>
@@ -695891,56 +695891,6 @@ those agents and <code>summary.consumer_stats_available</code> is false.</p>
 <td></td>
 </tr>
 <tr>
-<td><code>component_rules</code></td>
-<td>array of objects</td>
-<td>What a proposal may request of each component of the call's accepted offerings, in the component's unit and per its limit period.</td>
-</tr>
-<tr>
-<td><code>component_rules.uuid</code></td>
-<td>string (uuid)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>component_rules.requested_offering_uuid</code></td>
-<td>string (uuid)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>component_rules.component_type</code></td>
-<td>string</td>
-<td>Type of the offering component: one billed by its limit that the call offering's plan prices.</td>
-</tr>
-<tr>
-<td><code>component_rules.measured_unit</code></td>
-<td>string</td>
-<td></td>
-</tr>
-<tr>
-<td><code>component_rules.limit_period</code></td>
-<td>string</td>
-<td></td>
-</tr>
-<tr>
-<td><code>component_rules.min_per_proposal</code></td>
-<td>number (double)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>component_rules.max_per_proposal</code></td>
-<td>number (double)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>component_rules.default_amount</code></td>
-<td>number (double)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>component_rules.is_fixed</code></td>
-<td>boolean</td>
-<td>Every proposal requests exactly default_amount; the applicant cannot change it.</td>
-</tr>
-<tr>
 <td><code>fixed_duration_in_days</code></td>
 <td>integer</td>
 <td></td>
@@ -696349,6 +696299,56 @@ those agents and <code>summary.consumer_stats_available</code> is false.</p>
 <td><code>template_latest_version</code></td>
 <td>integer</td>
 <td>The template's current version.</td>
+</tr>
+<tr>
+<td><code>component_rules</code></td>
+<td>array of objects</td>
+<td>What a proposal may request of each component of the call's accepted offerings, in the component's unit and per its limit period.</td>
+</tr>
+<tr>
+<td><code>component_rules.uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>component_rules.requested_offering_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>component_rules.component_type</code></td>
+<td>string</td>
+<td>Type of the offering component: one billed by its limit that the call offering's plan prices.</td>
+</tr>
+<tr>
+<td><code>component_rules.measured_unit</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>component_rules.limit_period</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>component_rules.min_per_proposal</code></td>
+<td>number (double)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>component_rules.max_per_proposal</code></td>
+<td>number (double)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>component_rules.default_amount</code></td>
+<td>number (double)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>component_rules.is_fixed</code></td>
+<td>boolean</td>
+<td>Every proposal requests exactly default_amount; the applicant cannot change it.</td>
 </tr>
 </tbody>
 </table>
@@ -710668,56 +710668,6 @@ those agents and <code>summary.consumer_stats_available</code> is false.</p>
 <td></td>
 </tr>
 <tr>
-<td><code>component_rules</code></td>
-<td>array of objects</td>
-<td>What a proposal may request of each component of the call's accepted offerings, in the component's unit and per its limit period.</td>
-</tr>
-<tr>
-<td><code>component_rules.uuid</code></td>
-<td>string (uuid)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>component_rules.requested_offering_uuid</code></td>
-<td>string (uuid)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>component_rules.component_type</code></td>
-<td>string</td>
-<td>Type of the offering component: one billed by its limit that the call offering's plan prices.</td>
-</tr>
-<tr>
-<td><code>component_rules.measured_unit</code></td>
-<td>string</td>
-<td></td>
-</tr>
-<tr>
-<td><code>component_rules.limit_period</code></td>
-<td>string</td>
-<td></td>
-</tr>
-<tr>
-<td><code>component_rules.min_per_proposal</code></td>
-<td>number (double)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>component_rules.max_per_proposal</code></td>
-<td>number (double)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>component_rules.default_amount</code></td>
-<td>number (double)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>component_rules.is_fixed</code></td>
-<td>boolean</td>
-<td>Every proposal requests exactly default_amount; the applicant cannot change it.</td>
-</tr>
-<tr>
 <td><code>fixed_duration_in_days</code></td>
 <td>integer</td>
 <td></td>
@@ -711126,6 +711076,56 @@ those agents and <code>summary.consumer_stats_available</code> is false.</p>
 <td><code>template_latest_version</code></td>
 <td>integer</td>
 <td>The template's current version.</td>
+</tr>
+<tr>
+<td><code>component_rules</code></td>
+<td>array of objects</td>
+<td>What a proposal may request of each component of the call's accepted offerings, in the component's unit and per its limit period.</td>
+</tr>
+<tr>
+<td><code>component_rules.uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>component_rules.requested_offering_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>component_rules.component_type</code></td>
+<td>string</td>
+<td>Type of the offering component: one billed by its limit that the call offering's plan prices.</td>
+</tr>
+<tr>
+<td><code>component_rules.measured_unit</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>component_rules.limit_period</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>component_rules.min_per_proposal</code></td>
+<td>number (double)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>component_rules.max_per_proposal</code></td>
+<td>number (double)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>component_rules.default_amount</code></td>
+<td>number (double)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>component_rules.is_fixed</code></td>
+<td>boolean</td>
+<td>Every proposal requests exactly default_amount; the applicant cannot change it.</td>
 </tr>
 </tbody>
 </table>
@@ -726363,56 +726363,6 @@ those agents and <code>summary.consumer_stats_available</code> is false.</p>
 <td></td>
 </tr>
 <tr>
-<td><code>component_rules</code></td>
-<td>array of objects</td>
-<td>What a proposal may request of each component of the call's accepted offerings, in the component's unit and per its limit period.</td>
-</tr>
-<tr>
-<td><code>component_rules.uuid</code></td>
-<td>string (uuid)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>component_rules.requested_offering_uuid</code></td>
-<td>string (uuid)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>component_rules.component_type</code></td>
-<td>string</td>
-<td>Type of the offering component: one billed by its limit that the call offering's plan prices.</td>
-</tr>
-<tr>
-<td><code>component_rules.measured_unit</code></td>
-<td>string</td>
-<td></td>
-</tr>
-<tr>
-<td><code>component_rules.limit_period</code></td>
-<td>string</td>
-<td></td>
-</tr>
-<tr>
-<td><code>component_rules.min_per_proposal</code></td>
-<td>number (double)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>component_rules.max_per_proposal</code></td>
-<td>number (double)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>component_rules.default_amount</code></td>
-<td>number (double)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>component_rules.is_fixed</code></td>
-<td>boolean</td>
-<td>Every proposal requests exactly default_amount; the applicant cannot change it.</td>
-</tr>
-<tr>
 <td><code>fixed_duration_in_days</code></td>
 <td>integer</td>
 <td>Fixed duration in days that applies to all proposals in this call</td>
@@ -726476,6 +726426,56 @@ those agents and <code>summary.consumer_stats_available</code> is false.</p>
 <td><code>project_name_template</code></td>
 <td>string</td>
 <td>Name given to the project an accepted proposal creates. Placeholders: {proposal_name}, {proposal_slug}, {call_prefix}, {call_slug}, {call_name}, {round_start}, {round_slug}, {org_slug}, {year}. Empty means {call_prefix} - {round_start} - {proposal_name}.</td>
+</tr>
+<tr>
+<td><code>component_rules</code></td>
+<td>array of objects</td>
+<td>What a proposal may request of each component of the call's accepted offerings, in the component's unit and per its limit period.</td>
+</tr>
+<tr>
+<td><code>component_rules.uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>component_rules.requested_offering_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>component_rules.component_type</code></td>
+<td>string</td>
+<td>Type of the offering component: one billed by its limit that the call offering's plan prices.</td>
+</tr>
+<tr>
+<td><code>component_rules.measured_unit</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>component_rules.limit_period</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>component_rules.min_per_proposal</code></td>
+<td>number (double)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>component_rules.max_per_proposal</code></td>
+<td>number (double)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>component_rules.default_amount</code></td>
+<td>number (double)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>component_rules.is_fixed</code></td>
+<td>boolean</td>
+<td>Every proposal requests exactly default_amount; the applicant cannot change it.</td>
 </tr>
 </tbody>
 </table>
@@ -727272,56 +727272,6 @@ those agents and <code>summary.consumer_stats_available</code> is false.</p>
 <td></td>
 </tr>
 <tr>
-<td><code>component_rules</code></td>
-<td>array of objects</td>
-<td>What a proposal may request of each component of the call's accepted offerings, in the component's unit and per its limit period.</td>
-</tr>
-<tr>
-<td><code>component_rules.uuid</code></td>
-<td>string (uuid)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>component_rules.requested_offering_uuid</code></td>
-<td>string (uuid)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>component_rules.component_type</code></td>
-<td>string</td>
-<td>Type of the offering component: one billed by its limit that the call offering's plan prices.</td>
-</tr>
-<tr>
-<td><code>component_rules.measured_unit</code></td>
-<td>string</td>
-<td></td>
-</tr>
-<tr>
-<td><code>component_rules.limit_period</code></td>
-<td>string</td>
-<td></td>
-</tr>
-<tr>
-<td><code>component_rules.min_per_proposal</code></td>
-<td>number (double)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>component_rules.max_per_proposal</code></td>
-<td>number (double)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>component_rules.default_amount</code></td>
-<td>number (double)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>component_rules.is_fixed</code></td>
-<td>boolean</td>
-<td>Every proposal requests exactly default_amount; the applicant cannot change it.</td>
-</tr>
-<tr>
 <td><code>fixed_duration_in_days</code></td>
 <td>integer</td>
 <td>Fixed duration in days that applies to all proposals in this call</td>
@@ -727385,6 +727335,56 @@ those agents and <code>summary.consumer_stats_available</code> is false.</p>
 <td><code>project_name_template</code></td>
 <td>string</td>
 <td>Name given to the project an accepted proposal creates. Placeholders: {proposal_name}, {proposal_slug}, {call_prefix}, {call_slug}, {call_name}, {round_start}, {round_slug}, {org_slug}, {year}. Empty means {call_prefix} - {round_start} - {proposal_name}.</td>
+</tr>
+<tr>
+<td><code>component_rules</code></td>
+<td>array of objects</td>
+<td>What a proposal may request of each component of the call's accepted offerings, in the component's unit and per its limit period.</td>
+</tr>
+<tr>
+<td><code>component_rules.uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>component_rules.requested_offering_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>component_rules.component_type</code></td>
+<td>string</td>
+<td>Type of the offering component: one billed by its limit that the call offering's plan prices.</td>
+</tr>
+<tr>
+<td><code>component_rules.measured_unit</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>component_rules.limit_period</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>component_rules.min_per_proposal</code></td>
+<td>number (double)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>component_rules.max_per_proposal</code></td>
+<td>number (double)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>component_rules.default_amount</code></td>
+<td>number (double)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>component_rules.is_fixed</code></td>
+<td>boolean</td>
+<td>Every proposal requests exactly default_amount; the applicant cannot change it.</td>
 </tr>
 </tbody>
 </table>
@@ -743924,6 +743924,11 @@ those agents and <code>summary.consumer_stats_available</code> is false.</p>
 <td></td>
 </tr>
 <tr>
+<td><code>is_additional</code></td>
+<td>boolean</td>
+<td>Whether this is a further assessment of an offering whose own slot holds another: shown with its author, it decides nothing.</td>
+</tr>
+<tr>
 <td><code>requested_offering_uuid</code></td>
 <td>string (uuid)</td>
 <td></td>
@@ -744933,6 +744938,16 @@ those agents and <code>summary.consumer_stats_available</code> is false.</p>
 <td></td>
 </tr>
 <tr>
+<td><code>is_additional</code></td>
+<td>boolean</td>
+<td>Whether this is a further assessment of an offering whose own slot holds another.</td>
+</tr>
+<tr>
+<td><code>contributor_full_name</code></td>
+<td>string</td>
+<td>Who wrote the assessment. Null while nobody has, and for a reader who may not know who contributed.</td>
+</tr>
+<tr>
 <td><code>status</code></td>
 <td>string</td>
 <td><br><em>Enum: <code>pending</code>, <code>accepted</code>, <code>submitted</code>, <code>declined</code>, <code>withdrawn</code>, <code>expired</code></em></td>
@@ -745529,6 +745544,11 @@ those agents and <code>summary.consumer_stats_available</code> is false.</p>
 <td><code>contributions.is_per_offering</code></td>
 <td>boolean</td>
 <td></td>
+</tr>
+<tr>
+<td><code>contributions.is_additional</code></td>
+<td>boolean</td>
+<td>Whether this is a further assessment of an offering whose own slot holds another: shown with its author, it decides nothing.</td>
 </tr>
 <tr>
 <td><code>contributions.requested_offering_uuid</code></td>
@@ -748312,6 +748332,11 @@ those agents and <code>summary.consumer_stats_available</code> is false.</p>
 <td></td>
 </tr>
 <tr>
+<td><code>is_additional</code></td>
+<td>boolean</td>
+<td>Whether this is a further assessment of an offering whose own slot holds another: shown with its author, it decides nothing.</td>
+</tr>
+<tr>
 <td><code>requested_offering_uuid</code></td>
 <td>string (uuid)</td>
 <td></td>
@@ -749395,6 +749420,11 @@ those agents and <code>summary.consumer_stats_available</code> is false.</p>
 <td><code>contributions.is_per_offering</code></td>
 <td>boolean</td>
 <td></td>
+</tr>
+<tr>
+<td><code>contributions.is_additional</code></td>
+<td>boolean</td>
+<td>Whether this is a further assessment of an offering whose own slot holds another: shown with its author, it decides nothing.</td>
 </tr>
 <tr>
 <td><code>contributions.requested_offering_uuid</code></td>
@@ -751420,6 +751450,11 @@ those agents and <code>summary.consumer_stats_available</code> is false.</p>
 <td></td>
 </tr>
 <tr>
+<td><code>is_additional</code></td>
+<td>boolean</td>
+<td>Whether this is a further assessment of an offering whose own slot holds another: shown with its author, it decides nothing.</td>
+</tr>
+<tr>
 <td><code>requested_offering_uuid</code></td>
 <td>string (uuid)</td>
 <td></td>
@@ -753016,6 +753051,11 @@ those agents and <code>summary.consumer_stats_available</code> is false.</p>
 <td></td>
 </tr>
 <tr>
+<td><code>is_additional</code></td>
+<td>boolean</td>
+<td>Whether this is a further assessment of an offering whose own slot holds another: shown with its author, it decides nothing.</td>
+</tr>
+<tr>
 <td><code>requested_offering_uuid</code></td>
 <td>string (uuid)</td>
 <td></td>
@@ -753346,6 +753386,11 @@ those agents and <code>summary.consumer_stats_available</code> is false.</p>
 <td><code>is_per_offering</code></td>
 <td>boolean</td>
 <td></td>
+</tr>
+<tr>
+<td><code>is_additional</code></td>
+<td>boolean</td>
+<td>Whether this is a further assessment of an offering whose own slot holds another: shown with its author, it decides nothing.</td>
 </tr>
 <tr>
 <td><code>requested_offering_uuid</code></td>
@@ -754249,6 +754294,11 @@ those agents and <code>summary.consumer_stats_available</code> is false.</p>
 <td><code>is_per_offering</code></td>
 <td>boolean</td>
 <td></td>
+</tr>
+<tr>
+<td><code>is_additional</code></td>
+<td>boolean</td>
+<td>Whether this is a further assessment of an offering whose own slot holds another: shown with its author, it decides nothing.</td>
 </tr>
 <tr>
 <td><code>requested_offering_uuid</code></td>
@@ -761278,6 +761328,11 @@ those agents and <code>summary.consumer_stats_available</code> is false.</p>
 <td><code>contribution.is_per_offering</code></td>
 <td>boolean</td>
 <td></td>
+</tr>
+<tr>
+<td><code>contribution.is_additional</code></td>
+<td>boolean</td>
+<td>Whether this is a further assessment of an offering whose own slot holds another: shown with its author, it decides nothing.</td>
 </tr>
 <tr>
 <td><code>contribution.requested_offering_uuid</code></td>
