@@ -24895,51 +24895,6 @@
 <td></td>
 </tr>
 <tr>
-<td><code>proposals</code></td>
-<td>array of objects</td>
-<td></td>
-</tr>
-<tr>
-<td><code>proposals.uuid</code></td>
-<td>string (uuid)</td>
-<td></td>
-</tr>
-<tr>
-<td><code>proposals.slug</code></td>
-<td>string</td>
-<td></td>
-</tr>
-<tr>
-<td><code>proposals.name</code></td>
-<td>string</td>
-<td></td>
-</tr>
-<tr>
-<td><code>proposals.state</code></td>
-<td>any</td>
-<td></td>
-</tr>
-<tr>
-<td><code>proposals.reviews</code></td>
-<td>array of anys</td>
-<td>Return serialized reviews based on user permissions and visibility settings. - Staff and call managers see all reviews. - Reviewers see their own reviews only, as on /api/proposal-reviews/   (filter_reviews_for_user): reviewers judge independently. - Submitters see submitted reviews if visibility is enabled.</td>
-</tr>
-<tr>
-<td><code>proposals.approved_by_name</code></td>
-<td>string</td>
-<td></td>
-</tr>
-<tr>
-<td><code>proposals.created_by_name</code></td>
-<td>string</td>
-<td></td>
-</tr>
-<tr>
-<td><code>proposals.created</code></td>
-<td>string (date-time)</td>
-<td></td>
-</tr>
-<tr>
 <td><code>panel_chair_uuid</code></td>
 <td>string (uuid)</td>
 <td></td>
@@ -24973,6 +24928,26 @@
 <td><code>has_proposals</code></td>
 <td>boolean</td>
 <td>Whether the round holds any proposal, in any state. A round with proposals cannot be deleted. Unlike the proposals list, which leaves out what the viewer may not see, this counts every one.</td>
+</tr>
+<tr>
+<td><code>results_forced_reason</code></td>
+<td>string</td>
+<td>Why results were published while some proposals of the round still had no decision.</td>
+</tr>
+<tr>
+<td><code>adoption_note</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>adoption_document</code></td>
+<td>string (uri)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>undecided_at_round_completion</code></td>
+<td>any</td>
+<td>Overrides the call's rule for proposals still without a decision when the round is completed. Empty: the call's rule applies.</td>
 </tr>
 <tr>
 <td><code>round_steps</code></td>
@@ -25090,24 +25065,49 @@
 <td></td>
 </tr>
 <tr>
-<td><code>results_forced_reason</code></td>
-<td>string</td>
-<td>Why results were published while some proposals of the round still had no decision.</td>
+<td><code>proposals</code></td>
+<td>array of objects</td>
+<td></td>
 </tr>
 <tr>
-<td><code>adoption_note</code></td>
+<td><code>proposals.uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>proposals.slug</code></td>
 <td>string</td>
 <td></td>
 </tr>
 <tr>
-<td><code>adoption_document</code></td>
-<td>string (uri)</td>
+<td><code>proposals.name</code></td>
+<td>string</td>
 <td></td>
 </tr>
 <tr>
-<td><code>undecided_at_round_completion</code></td>
+<td><code>proposals.state</code></td>
 <td>any</td>
-<td>Overrides the call's rule for proposals still without a decision when the round is completed. Empty: the call's rule applies.</td>
+<td></td>
+</tr>
+<tr>
+<td><code>proposals.reviews</code></td>
+<td>array of anys</td>
+<td>Return serialized reviews based on user permissions and visibility settings. - Staff and call managers see all reviews. - Reviewers see their own reviews only, as on /api/proposal-reviews/   (filter_reviews_for_user): reviewers judge independently. - Submitters see submitted reviews if visibility is enabled.</td>
+</tr>
+<tr>
+<td><code>proposals.approved_by_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>proposals.created_by_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>proposals.created</code></td>
+<td>string (date-time)</td>
+<td></td>
 </tr>
 </tbody>
 </table>
