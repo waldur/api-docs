@@ -28612,6 +28612,11 @@
 <td>The requesting user's profile value the question's autofill source names, to suggest as the answer. Null when the question has no autofill source or an answer, or the value is empty.</td>
 </tr>
 <tr>
+<td><code>questions.prefill</code></td>
+<td>any</td>
+<td>The answer an earlier step gave, to start this question from. Null unless the question is set to be pre-filled, has no answer yet and the requesting user fills in the form.</td>
+</tr>
+<tr>
 <td><code>questions.hidden_from_applicant</code></td>
 <td>boolean</td>
 <td>Keep the question's answers from the applicant team, such as a confidential note to the call team in an evaluation form. On a section it applies to every question in it.</td>
@@ -28777,6 +28782,11 @@
 <td><code>questions.sum_of</code></td>
 <td>array of string (uuid)s</td>
 <td>Questions of the same checklist whose answers this NUMBER question adds up: NUMBER, RATING, or SINGLE_SELECT questions whose options are all numbers. Its answer is worked out whenever one of them is saved, and cannot be given directly. Empty for a question answered as usual.</td>
+</tr>
+<tr>
+<td><code>questions.prefill_from</code></td>
+<td>string (uuid)</td>
+<td>Question of an earlier step's form whose answer this question starts from while it has none. The step must be among the inputs of the step this question is asked at.</td>
 </tr>
 <tr>
 <td><code>questions.description</code></td>
@@ -29047,6 +29057,11 @@
 <td><code>initial_visible_questions.sum_of</code></td>
 <td>array of string (uuid)s</td>
 <td>Questions of the same checklist whose answers this NUMBER question adds up: NUMBER, RATING, or SINGLE_SELECT questions whose options are all numbers. Its answer is worked out whenever one of them is saved, and cannot be given directly. Empty for a question answered as usual.</td>
+</tr>
+<tr>
+<td><code>initial_visible_questions.prefill_from</code></td>
+<td>string (uuid)</td>
+<td>Question of an earlier step's form whose answer this question starts from while it has none. The step must be among the inputs of the step this question is asked at.</td>
 </tr>
 <tr>
 <td><code>initial_visible_questions.description</code></td>
