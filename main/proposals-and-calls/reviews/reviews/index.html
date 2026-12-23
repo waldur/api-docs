@@ -22341,17 +22341,27 @@
 <tr>
 <td><code>review_end_date</code></td>
 <td>string (date-time)</td>
-<td>When the review is due, or None when nothing sets a deadline.  The deadline of the step the review contributes to. A review whose step has none -- not started yet, or with no duration -- falls back to the round's review duration from its creation, as before steps had deadlines. A review created by accepting an assignment is also due no earlier than its assignment batch's deadline, so extending the batch deadline moves the deadline of the reviews accepted from it.</td>
+<td>When the review is due, or None when nothing sets a deadline.  The deadline of the step the review contributes to. A review whose step has none -- not started yet, or with no duration -- falls back to the round's review duration from its creation, as before steps had deadlines. A review created by accepting an assignment is also due no earlier than its assignment batch's deadline, so extending the batch deadline moves the deadline of the reviews accepted from it.  A review reopened for its reviewer is due when it was reopened for, whatever its step's deadline was.</td>
 </tr>
 <tr>
 <td><code>summary_score</code></td>
 <td>number (double)</td>
-<td>The review's overall score, on score_scale; null until rated. When the step has criteria, it is their weighted average.</td>
+<td>The review's overall score, on score_scale; null until rated. When the step has criteria, it is their weighted average, or on a call that sums them their weighted sum, up to summary_score_max.</td>
+</tr>
+<tr>
+<td><code>summary_score_max</code></td>
+<td>number (double)</td>
+<td>The highest summary_score the review can have: the scale's highest score, times the number of criteria where they are summed.</td>
 </tr>
 <tr>
 <td><code>score_scale</code></td>
 <td>any</td>
 <td>The scale the review is scored on, its call's: every score is a number from min to max in steps of step.</td>
+</tr>
+<tr>
+<td><code>score_aggregation</code></td>
+<td>any</td>
+<td>How criteria_scores make summary_score: their weighted average, or their weighted sum.</td>
 </tr>
 <tr>
 <td><code>criteria</code></td>
@@ -22381,7 +22391,7 @@
 <tr>
 <td><code>criteria_scores</code></td>
 <td>object (free-form)</td>
-<td>Score per criterion, on score_scale, keyed by criterion UUID. Writing it replaces the scores, and summary_score becomes their weighted average, rounded half up to the nearest score of the scale.</td>
+<td>Score per criterion, on score_scale, keyed by criterion UUID. Writing it replaces the scores, and summary_score becomes their weighted average, rounded half up to the nearest score of the scale, or their weighted sum on a call that sums them.</td>
 </tr>
 <tr>
 <td><code>summary_public_comment</code></td>
@@ -22502,6 +22512,11 @@
 <td><code>submitted_at</code></td>
 <td>string (date-time)</td>
 <td>When the reviewer submitted the review. Empty while it is not submitted, and for reviews submitted before this was recorded.</td>
+</tr>
+<tr>
+<td><code>reopening</code></td>
+<td>any</td>
+<td>The latest time the call's managers reopened the review for its reviewer, with what is to change. Null when they never did, and for a reader not told of it: the applicant team, and the other reviewers. While it is being revised, whoever reads it as an input of their own step reads no scores or comments.</td>
 </tr>
 <tr>
 <td><code>created</code></td>
@@ -22719,17 +22734,27 @@
 <tr>
 <td><code>review_end_date</code></td>
 <td>string (date-time)</td>
-<td>When the review is due, or None when nothing sets a deadline.  The deadline of the step the review contributes to. A review whose step has none -- not started yet, or with no duration -- falls back to the round's review duration from its creation, as before steps had deadlines. A review created by accepting an assignment is also due no earlier than its assignment batch's deadline, so extending the batch deadline moves the deadline of the reviews accepted from it.</td>
+<td>When the review is due, or None when nothing sets a deadline.  The deadline of the step the review contributes to. A review whose step has none -- not started yet, or with no duration -- falls back to the round's review duration from its creation, as before steps had deadlines. A review created by accepting an assignment is also due no earlier than its assignment batch's deadline, so extending the batch deadline moves the deadline of the reviews accepted from it.  A review reopened for its reviewer is due when it was reopened for, whatever its step's deadline was.</td>
 </tr>
 <tr>
 <td><code>summary_score</code></td>
 <td>number (double)</td>
-<td>The review's overall score, on score_scale; null until rated. When the step has criteria, it is their weighted average.</td>
+<td>The review's overall score, on score_scale; null until rated. When the step has criteria, it is their weighted average, or on a call that sums them their weighted sum, up to summary_score_max.</td>
+</tr>
+<tr>
+<td><code>summary_score_max</code></td>
+<td>number (double)</td>
+<td>The highest summary_score the review can have: the scale's highest score, times the number of criteria where they are summed.</td>
 </tr>
 <tr>
 <td><code>score_scale</code></td>
 <td>any</td>
 <td>The scale the review is scored on, its call's: every score is a number from min to max in steps of step.</td>
+</tr>
+<tr>
+<td><code>score_aggregation</code></td>
+<td>any</td>
+<td>How criteria_scores make summary_score: their weighted average, or their weighted sum.</td>
 </tr>
 <tr>
 <td><code>criteria</code></td>
@@ -22759,7 +22784,7 @@
 <tr>
 <td><code>criteria_scores</code></td>
 <td>object (free-form)</td>
-<td>Score per criterion, on score_scale, keyed by criterion UUID. Writing it replaces the scores, and summary_score becomes their weighted average, rounded half up to the nearest score of the scale.</td>
+<td>Score per criterion, on score_scale, keyed by criterion UUID. Writing it replaces the scores, and summary_score becomes their weighted average, rounded half up to the nearest score of the scale, or their weighted sum on a call that sums them.</td>
 </tr>
 <tr>
 <td><code>summary_public_comment</code></td>
@@ -22880,6 +22905,11 @@
 <td><code>submitted_at</code></td>
 <td>string (date-time)</td>
 <td>When the reviewer submitted the review. Empty while it is not submitted, and for reviews submitted before this was recorded.</td>
+</tr>
+<tr>
+<td><code>reopening</code></td>
+<td>any</td>
+<td>The latest time the call's managers reopened the review for its reviewer, with what is to change. Null when they never did, and for a reader not told of it: the applicant team, and the other reviewers. While it is being revised, whoever reads it as an input of their own step reads no scores or comments.</td>
 </tr>
 <tr>
 <td><code>created</code></td>
@@ -23011,13 +23041,13 @@
 <td><code>summary_score</code></td>
 <td>number (double)</td>
 <td></td>
-<td>The review's overall score, on score_scale; null until rated. When the step has criteria, it is their weighted average.</td>
+<td>The review's overall score, on score_scale; null until rated. When the step has criteria, it is their weighted average, or on a call that sums them their weighted sum, up to summary_score_max.</td>
 </tr>
 <tr>
 <td><code>criteria_scores</code></td>
 <td>object (free-form)</td>
 <td></td>
-<td>Score per criterion, on score_scale, keyed by criterion UUID. Writing it replaces the scores, and summary_score becomes their weighted average, rounded half up to the nearest score of the scale.</td>
+<td>Score per criterion, on score_scale, keyed by criterion UUID. Writing it replaces the scores, and summary_score becomes their weighted average, rounded half up to the nearest score of the scale, or their weighted sum on a call that sums them.</td>
 </tr>
 <tr>
 <td><code>summary_public_comment</code></td>
@@ -23165,17 +23195,27 @@
 <tr>
 <td><code>review_end_date</code></td>
 <td>string (date-time)</td>
-<td>When the review is due, or None when nothing sets a deadline.  The deadline of the step the review contributes to. A review whose step has none -- not started yet, or with no duration -- falls back to the round's review duration from its creation, as before steps had deadlines. A review created by accepting an assignment is also due no earlier than its assignment batch's deadline, so extending the batch deadline moves the deadline of the reviews accepted from it.</td>
+<td>When the review is due, or None when nothing sets a deadline.  The deadline of the step the review contributes to. A review whose step has none -- not started yet, or with no duration -- falls back to the round's review duration from its creation, as before steps had deadlines. A review created by accepting an assignment is also due no earlier than its assignment batch's deadline, so extending the batch deadline moves the deadline of the reviews accepted from it.  A review reopened for its reviewer is due when it was reopened for, whatever its step's deadline was.</td>
 </tr>
 <tr>
 <td><code>summary_score</code></td>
 <td>number (double)</td>
-<td>The review's overall score, on score_scale; null until rated. When the step has criteria, it is their weighted average.</td>
+<td>The review's overall score, on score_scale; null until rated. When the step has criteria, it is their weighted average, or on a call that sums them their weighted sum, up to summary_score_max.</td>
+</tr>
+<tr>
+<td><code>summary_score_max</code></td>
+<td>number (double)</td>
+<td>The highest summary_score the review can have: the scale's highest score, times the number of criteria where they are summed.</td>
 </tr>
 <tr>
 <td><code>score_scale</code></td>
 <td>any</td>
 <td>The scale the review is scored on, its call's: every score is a number from min to max in steps of step.</td>
+</tr>
+<tr>
+<td><code>score_aggregation</code></td>
+<td>any</td>
+<td>How criteria_scores make summary_score: their weighted average, or their weighted sum.</td>
 </tr>
 <tr>
 <td><code>criteria</code></td>
@@ -23205,7 +23245,7 @@
 <tr>
 <td><code>criteria_scores</code></td>
 <td>object (free-form)</td>
-<td>Score per criterion, on score_scale, keyed by criterion UUID. Writing it replaces the scores, and summary_score becomes their weighted average, rounded half up to the nearest score of the scale.</td>
+<td>Score per criterion, on score_scale, keyed by criterion UUID. Writing it replaces the scores, and summary_score becomes their weighted average, rounded half up to the nearest score of the scale, or their weighted sum on a call that sums them.</td>
 </tr>
 <tr>
 <td><code>summary_public_comment</code></td>
@@ -23326,6 +23366,11 @@
 <td><code>submitted_at</code></td>
 <td>string (date-time)</td>
 <td>When the reviewer submitted the review. Empty while it is not submitted, and for reviews submitted before this was recorded.</td>
+</tr>
+<tr>
+<td><code>reopening</code></td>
+<td>any</td>
+<td>The latest time the call's managers reopened the review for its reviewer, with what is to change. Null when they never did, and for a reader not told of it: the applicant team, and the other reviewers. While it is being revised, whoever reads it as an input of their own step reads no scores or comments.</td>
 </tr>
 <tr>
 <td><code>created</code></td>
@@ -23482,13 +23527,13 @@
 <td><code>summary_score</code></td>
 <td>number (double)</td>
 <td></td>
-<td>The review's overall score, on score_scale; null until rated. When the step has criteria, it is their weighted average.</td>
+<td>The review's overall score, on score_scale; null until rated. When the step has criteria, it is their weighted average, or on a call that sums them their weighted sum, up to summary_score_max.</td>
 </tr>
 <tr>
 <td><code>criteria_scores</code></td>
 <td>object (free-form)</td>
 <td></td>
-<td>Score per criterion, on score_scale, keyed by criterion UUID. Writing it replaces the scores, and summary_score becomes their weighted average, rounded half up to the nearest score of the scale.</td>
+<td>Score per criterion, on score_scale, keyed by criterion UUID. Writing it replaces the scores, and summary_score becomes their weighted average, rounded half up to the nearest score of the scale, or their weighted sum on a call that sums them.</td>
 </tr>
 <tr>
 <td><code>summary_public_comment</code></td>
@@ -23636,17 +23681,27 @@
 <tr>
 <td><code>review_end_date</code></td>
 <td>string (date-time)</td>
-<td>When the review is due, or None when nothing sets a deadline.  The deadline of the step the review contributes to. A review whose step has none -- not started yet, or with no duration -- falls back to the round's review duration from its creation, as before steps had deadlines. A review created by accepting an assignment is also due no earlier than its assignment batch's deadline, so extending the batch deadline moves the deadline of the reviews accepted from it.</td>
+<td>When the review is due, or None when nothing sets a deadline.  The deadline of the step the review contributes to. A review whose step has none -- not started yet, or with no duration -- falls back to the round's review duration from its creation, as before steps had deadlines. A review created by accepting an assignment is also due no earlier than its assignment batch's deadline, so extending the batch deadline moves the deadline of the reviews accepted from it.  A review reopened for its reviewer is due when it was reopened for, whatever its step's deadline was.</td>
 </tr>
 <tr>
 <td><code>summary_score</code></td>
 <td>number (double)</td>
-<td>The review's overall score, on score_scale; null until rated. When the step has criteria, it is their weighted average.</td>
+<td>The review's overall score, on score_scale; null until rated. When the step has criteria, it is their weighted average, or on a call that sums them their weighted sum, up to summary_score_max.</td>
+</tr>
+<tr>
+<td><code>summary_score_max</code></td>
+<td>number (double)</td>
+<td>The highest summary_score the review can have: the scale's highest score, times the number of criteria where they are summed.</td>
 </tr>
 <tr>
 <td><code>score_scale</code></td>
 <td>any</td>
 <td>The scale the review is scored on, its call's: every score is a number from min to max in steps of step.</td>
+</tr>
+<tr>
+<td><code>score_aggregation</code></td>
+<td>any</td>
+<td>How criteria_scores make summary_score: their weighted average, or their weighted sum.</td>
 </tr>
 <tr>
 <td><code>criteria</code></td>
@@ -23676,7 +23731,7 @@
 <tr>
 <td><code>criteria_scores</code></td>
 <td>object (free-form)</td>
-<td>Score per criterion, on score_scale, keyed by criterion UUID. Writing it replaces the scores, and summary_score becomes their weighted average, rounded half up to the nearest score of the scale.</td>
+<td>Score per criterion, on score_scale, keyed by criterion UUID. Writing it replaces the scores, and summary_score becomes their weighted average, rounded half up to the nearest score of the scale, or their weighted sum on a call that sums them.</td>
 </tr>
 <tr>
 <td><code>summary_public_comment</code></td>
@@ -23797,6 +23852,11 @@
 <td><code>submitted_at</code></td>
 <td>string (date-time)</td>
 <td>When the reviewer submitted the review. Empty while it is not submitted, and for reviews submitted before this was recorded.</td>
+</tr>
+<tr>
+<td><code>reopening</code></td>
+<td>any</td>
+<td>The latest time the call's managers reopened the review for its reviewer, with what is to change. Null when they never did, and for a reader not told of it: the applicant team, and the other reviewers. While it is being revised, whoever reads it as an input of their own step reads no scores or comments.</td>
 </tr>
 <tr>
 <td><code>created</code></td>
@@ -23937,13 +23997,13 @@
 <td><code>summary_score</code></td>
 <td>number (double)</td>
 <td></td>
-<td>The review's overall score, on score_scale; null until rated. When the step has criteria, it is their weighted average.</td>
+<td>The review's overall score, on score_scale; null until rated. When the step has criteria, it is their weighted average, or on a call that sums them their weighted sum, up to summary_score_max.</td>
 </tr>
 <tr>
 <td><code>criteria_scores</code></td>
 <td>object (free-form)</td>
 <td></td>
-<td>Score per criterion, on score_scale, keyed by criterion UUID. Writing it replaces the scores, and summary_score becomes their weighted average, rounded half up to the nearest score of the scale.</td>
+<td>Score per criterion, on score_scale, keyed by criterion UUID. Writing it replaces the scores, and summary_score becomes their weighted average, rounded half up to the nearest score of the scale, or their weighted sum on a call that sums them.</td>
 </tr>
 <tr>
 <td><code>summary_public_comment</code></td>
@@ -24091,17 +24151,27 @@
 <tr>
 <td><code>review_end_date</code></td>
 <td>string (date-time)</td>
-<td>When the review is due, or None when nothing sets a deadline.  The deadline of the step the review contributes to. A review whose step has none -- not started yet, or with no duration -- falls back to the round's review duration from its creation, as before steps had deadlines. A review created by accepting an assignment is also due no earlier than its assignment batch's deadline, so extending the batch deadline moves the deadline of the reviews accepted from it.</td>
+<td>When the review is due, or None when nothing sets a deadline.  The deadline of the step the review contributes to. A review whose step has none -- not started yet, or with no duration -- falls back to the round's review duration from its creation, as before steps had deadlines. A review created by accepting an assignment is also due no earlier than its assignment batch's deadline, so extending the batch deadline moves the deadline of the reviews accepted from it.  A review reopened for its reviewer is due when it was reopened for, whatever its step's deadline was.</td>
 </tr>
 <tr>
 <td><code>summary_score</code></td>
 <td>number (double)</td>
-<td>The review's overall score, on score_scale; null until rated. When the step has criteria, it is their weighted average.</td>
+<td>The review's overall score, on score_scale; null until rated. When the step has criteria, it is their weighted average, or on a call that sums them their weighted sum, up to summary_score_max.</td>
+</tr>
+<tr>
+<td><code>summary_score_max</code></td>
+<td>number (double)</td>
+<td>The highest summary_score the review can have: the scale's highest score, times the number of criteria where they are summed.</td>
 </tr>
 <tr>
 <td><code>score_scale</code></td>
 <td>any</td>
 <td>The scale the review is scored on, its call's: every score is a number from min to max in steps of step.</td>
+</tr>
+<tr>
+<td><code>score_aggregation</code></td>
+<td>any</td>
+<td>How criteria_scores make summary_score: their weighted average, or their weighted sum.</td>
 </tr>
 <tr>
 <td><code>criteria</code></td>
@@ -24131,7 +24201,7 @@
 <tr>
 <td><code>criteria_scores</code></td>
 <td>object (free-form)</td>
-<td>Score per criterion, on score_scale, keyed by criterion UUID. Writing it replaces the scores, and summary_score becomes their weighted average, rounded half up to the nearest score of the scale.</td>
+<td>Score per criterion, on score_scale, keyed by criterion UUID. Writing it replaces the scores, and summary_score becomes their weighted average, rounded half up to the nearest score of the scale, or their weighted sum on a call that sums them.</td>
 </tr>
 <tr>
 <td><code>summary_public_comment</code></td>
@@ -24252,6 +24322,11 @@
 <td><code>submitted_at</code></td>
 <td>string (date-time)</td>
 <td>When the reviewer submitted the review. Empty while it is not submitted, and for reviews submitted before this was recorded.</td>
+</tr>
+<tr>
+<td><code>reopening</code></td>
+<td>any</td>
+<td>The latest time the call's managers reopened the review for its reviewer, with what is to change. Null when they never did, and for a reader not told of it: the applicant team, and the other reviewers. While it is being revised, whoever reads it as an input of their own step reads no scores or comments.</td>
 </tr>
 <tr>
 <td><code>created</code></td>
@@ -24951,7 +25026,7 @@
 <td><code>summary_score</code></td>
 <td>number (double)</td>
 <td></td>
-<td>The review's overall score, on the review's score_scale.</td>
+<td>The review's overall score, on the review's score_scale. Worked out from criteria_scores when the step has criteria.</td>
 </tr>
 <tr>
 <td><code>criteria_scores</code></td>

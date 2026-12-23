@@ -22277,6 +22277,66 @@
 <td></td>
 </tr>
 <tr>
+<td><code>step_scores</code></td>
+<td>array of objects</td>
+<td>What the call's assessment steps scored the proposal, and whether it is below a step's passing line. Listed on a call that sums its criteria, and for steps with a passing line; empty otherwise, and for readers outside the call team.</td>
+</tr>
+<tr>
+<td><code>step_scores.step_uuid</code></td>
+<td>string</td>
+<td>UUID of the call's step.</td>
+</tr>
+<tr>
+<td><code>step_scores.step_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>step_scores.score</code></td>
+<td>number (double)</td>
+<td>The score the step's submitted work gave the proposal.</td>
+</tr>
+<tr>
+<td><code>step_scores.max_score</code></td>
+<td>number (double)</td>
+<td>The highest the score could be; null when a rating question sets none, or a mean is taken over different ones.</td>
+</tr>
+<tr>
+<td><code>step_scores.passing_score_total</code></td>
+<td>number (double)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>step_scores.passing_score_per_criterion</code></td>
+<td>number (double)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>step_scores.below_passing_line</code></td>
+<td>boolean</td>
+<td>Whether the proposal is below the step's passing line; null on a step without one. It blocks and rejects nothing.</td>
+</tr>
+<tr>
+<td><code>step_scores.failures</code></td>
+<td>array of objects</td>
+<td>What is below the passing line.</td>
+</tr>
+<tr>
+<td><code>step_scores.failures.criterion</code></td>
+<td>string</td>
+<td>The criterion, or rating question, scored too low; null when it is the step's score.</td>
+</tr>
+<tr>
+<td><code>step_scores.failures.score</code></td>
+<td>number (double)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>step_scores.failures.required</code></td>
+<td>number (double)</td>
+<td>The passing line.</td>
+</tr>
+<tr>
 <td><code>created_by_name</code></td>
 <td>string</td>
 <td></td>
@@ -22539,6 +22599,66 @@
 <td><code>notes</code></td>
 <td>string</td>
 <td></td>
+</tr>
+<tr>
+<td><code>step_scores</code></td>
+<td>array of objects</td>
+<td>What the call's assessment steps scored the proposal, and whether it is below a step's passing line. Listed on a call that sums its criteria, and for steps with a passing line; empty otherwise, and for readers outside the call team.</td>
+</tr>
+<tr>
+<td><code>step_scores.step_uuid</code></td>
+<td>string</td>
+<td>UUID of the call's step.</td>
+</tr>
+<tr>
+<td><code>step_scores.step_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>step_scores.score</code></td>
+<td>number (double)</td>
+<td>The score the step's submitted work gave the proposal.</td>
+</tr>
+<tr>
+<td><code>step_scores.max_score</code></td>
+<td>number (double)</td>
+<td>The highest the score could be; null when a rating question sets none, or a mean is taken over different ones.</td>
+</tr>
+<tr>
+<td><code>step_scores.passing_score_total</code></td>
+<td>number (double)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>step_scores.passing_score_per_criterion</code></td>
+<td>number (double)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>step_scores.below_passing_line</code></td>
+<td>boolean</td>
+<td>Whether the proposal is below the step's passing line; null on a step without one. It blocks and rejects nothing.</td>
+</tr>
+<tr>
+<td><code>step_scores.failures</code></td>
+<td>array of objects</td>
+<td>What is below the passing line.</td>
+</tr>
+<tr>
+<td><code>step_scores.failures.criterion</code></td>
+<td>string</td>
+<td>The criterion, or rating question, scored too low; null when it is the step's score.</td>
+</tr>
+<tr>
+<td><code>step_scores.failures.score</code></td>
+<td>number (double)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>step_scores.failures.required</code></td>
+<td>number (double)</td>
+<td>The passing line.</td>
 </tr>
 <tr>
 <td><code>created_by_name</code></td>
@@ -22868,6 +22988,66 @@
 <td></td>
 </tr>
 <tr>
+<td><code>step_scores</code></td>
+<td>array of objects</td>
+<td>What the call's assessment steps scored the proposal, and whether it is below a step's passing line. Listed on a call that sums its criteria, and for steps with a passing line; empty otherwise, and for readers outside the call team.</td>
+</tr>
+<tr>
+<td><code>step_scores.step_uuid</code></td>
+<td>string</td>
+<td>UUID of the call's step.</td>
+</tr>
+<tr>
+<td><code>step_scores.step_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>step_scores.score</code></td>
+<td>number (double)</td>
+<td>The score the step's submitted work gave the proposal.</td>
+</tr>
+<tr>
+<td><code>step_scores.max_score</code></td>
+<td>number (double)</td>
+<td>The highest the score could be; null when a rating question sets none, or a mean is taken over different ones.</td>
+</tr>
+<tr>
+<td><code>step_scores.passing_score_total</code></td>
+<td>number (double)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>step_scores.passing_score_per_criterion</code></td>
+<td>number (double)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>step_scores.below_passing_line</code></td>
+<td>boolean</td>
+<td>Whether the proposal is below the step's passing line; null on a step without one. It blocks and rejects nothing.</td>
+</tr>
+<tr>
+<td><code>step_scores.failures</code></td>
+<td>array of objects</td>
+<td>What is below the passing line.</td>
+</tr>
+<tr>
+<td><code>step_scores.failures.criterion</code></td>
+<td>string</td>
+<td>The criterion, or rating question, scored too low; null when it is the step's score.</td>
+</tr>
+<tr>
+<td><code>step_scores.failures.score</code></td>
+<td>number (double)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>step_scores.failures.required</code></td>
+<td>number (double)</td>
+<td>The passing line.</td>
+</tr>
+<tr>
 <td><code>created_by_name</code></td>
 <td>string</td>
 <td></td>
@@ -23194,6 +23374,66 @@
 <td><code>notes</code></td>
 <td>string</td>
 <td></td>
+</tr>
+<tr>
+<td><code>step_scores</code></td>
+<td>array of objects</td>
+<td>What the call's assessment steps scored the proposal, and whether it is below a step's passing line. Listed on a call that sums its criteria, and for steps with a passing line; empty otherwise, and for readers outside the call team.</td>
+</tr>
+<tr>
+<td><code>step_scores.step_uuid</code></td>
+<td>string</td>
+<td>UUID of the call's step.</td>
+</tr>
+<tr>
+<td><code>step_scores.step_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>step_scores.score</code></td>
+<td>number (double)</td>
+<td>The score the step's submitted work gave the proposal.</td>
+</tr>
+<tr>
+<td><code>step_scores.max_score</code></td>
+<td>number (double)</td>
+<td>The highest the score could be; null when a rating question sets none, or a mean is taken over different ones.</td>
+</tr>
+<tr>
+<td><code>step_scores.passing_score_total</code></td>
+<td>number (double)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>step_scores.passing_score_per_criterion</code></td>
+<td>number (double)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>step_scores.below_passing_line</code></td>
+<td>boolean</td>
+<td>Whether the proposal is below the step's passing line; null on a step without one. It blocks and rejects nothing.</td>
+</tr>
+<tr>
+<td><code>step_scores.failures</code></td>
+<td>array of objects</td>
+<td>What is below the passing line.</td>
+</tr>
+<tr>
+<td><code>step_scores.failures.criterion</code></td>
+<td>string</td>
+<td>The criterion, or rating question, scored too low; null when it is the step's score.</td>
+</tr>
+<tr>
+<td><code>step_scores.failures.score</code></td>
+<td>number (double)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>step_scores.failures.required</code></td>
+<td>number (double)</td>
+<td>The passing line.</td>
 </tr>
 <tr>
 <td><code>created_by_name</code></td>

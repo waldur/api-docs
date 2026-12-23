@@ -25072,7 +25072,7 @@
 <tr>
 <td><code>open_change_requests.due_at</code></td>
 <td>string (date-time)</td>
-<td>When the changes are due. Past it, the request lapses and the step returns to its actor.</td>
+<td>When the changes are due. Past it, a request to the applicant lapses and the step returns to its actor; a reopened contribution stays open.</td>
 </tr>
 <tr>
 <td><code>open_change_requests.is_open</code></td>
@@ -25730,7 +25730,7 @@
 <tr>
 <td><code>open_change_requests.due_at</code></td>
 <td>string (date-time)</td>
-<td>When the changes are due. Past it, the request lapses and the step returns to its actor.</td>
+<td>When the changes are due. Past it, a request to the applicant lapses and the step returns to its actor; a reopened contribution stays open.</td>
 </tr>
 <tr>
 <td><code>open_change_requests.is_open</code></td>
@@ -26438,7 +26438,7 @@
 <tr>
 <td><code>open_change_requests.due_at</code></td>
 <td>string (date-time)</td>
-<td>When the changes are due. Past it, the request lapses and the step returns to its actor.</td>
+<td>When the changes are due. Past it, a request to the applicant lapses and the step returns to its actor; a reopened contribution stays open.</td>
 </tr>
 <tr>
 <td><code>open_change_requests.is_open</code></td>
@@ -28831,7 +28831,7 @@
 <tr>
 <td><code>due_at</code></td>
 <td>string (date-time)</td>
-<td>When the changes are due. Past it, the request lapses and the step returns to its actor.</td>
+<td>When the changes are due. Past it, a request to the applicant lapses and the step returns to its actor; a reopened contribution stays open.</td>
 </tr>
 <tr>
 <td><code>is_open</code></td>
@@ -30741,6 +30741,11 @@
 <td>string</td>
 <td></td>
 </tr>
+<tr>
+<td><code>reopening</code></td>
+<td>any</td>
+<td>The latest time the call's managers reopened the contribution. Null when they never did, and for a reader not told of it: the applicant team, and its contributor's peers unless they work from it.</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -32362,6 +32367,11 @@
 <td><code>contributions.delegation_candidates.full_name</code></td>
 <td>string</td>
 <td></td>
+</tr>
+<tr>
+<td><code>contributions.reopening</code></td>
+<td>any</td>
+<td>The latest time the call's managers reopened the contribution. Null when they never did, and for a reader not told of it: the applicant team, and its contributor's peers unless they work from it.</td>
 </tr>
 <tr>
 <td><code>contributions.user_uuid</code></td>
@@ -35155,6 +35165,11 @@
 <td></td>
 </tr>
 <tr>
+<td><code>reopening</code></td>
+<td>any</td>
+<td>The latest time the call's managers reopened the contribution. Null when they never did, and for a reader not told of it: the applicant team, and its contributor's peers unless they work from it.</td>
+</tr>
+<tr>
 <td><code>user_uuid</code></td>
 <td>string (uuid)</td>
 <td></td>
@@ -36250,6 +36265,11 @@
 <td></td>
 </tr>
 <tr>
+<td><code>contributions.reopening</code></td>
+<td>any</td>
+<td>The latest time the call's managers reopened the contribution. Null when they never did, and for a reader not told of it: the applicant team, and its contributor's peers unless they work from it.</td>
+</tr>
+<tr>
 <td><code>contributions.user_uuid</code></td>
 <td>string (uuid)</td>
 <td></td>
@@ -36382,17 +36402,27 @@
 <tr>
 <td><code>reviews.review_end_date</code></td>
 <td>string (date-time)</td>
-<td>When the review is due, or None when nothing sets a deadline.  The deadline of the step the review contributes to. A review whose step has none -- not started yet, or with no duration -- falls back to the round's review duration from its creation, as before steps had deadlines. A review created by accepting an assignment is also due no earlier than its assignment batch's deadline, so extending the batch deadline moves the deadline of the reviews accepted from it.</td>
+<td>When the review is due, or None when nothing sets a deadline.  The deadline of the step the review contributes to. A review whose step has none -- not started yet, or with no duration -- falls back to the round's review duration from its creation, as before steps had deadlines. A review created by accepting an assignment is also due no earlier than its assignment batch's deadline, so extending the batch deadline moves the deadline of the reviews accepted from it.  A review reopened for its reviewer is due when it was reopened for, whatever its step's deadline was.</td>
 </tr>
 <tr>
 <td><code>reviews.summary_score</code></td>
 <td>number (double)</td>
-<td>The review's overall score, on score_scale; null until rated. When the step has criteria, it is their weighted average.</td>
+<td>The review's overall score, on score_scale; null until rated. When the step has criteria, it is their weighted average, or on a call that sums them their weighted sum, up to summary_score_max.</td>
+</tr>
+<tr>
+<td><code>reviews.summary_score_max</code></td>
+<td>number (double)</td>
+<td>The highest summary_score the review can have: the scale's highest score, times the number of criteria where they are summed.</td>
 </tr>
 <tr>
 <td><code>reviews.score_scale</code></td>
 <td>any</td>
 <td>The scale the review is scored on, its call's: every score is a number from min to max in steps of step.</td>
+</tr>
+<tr>
+<td><code>reviews.score_aggregation</code></td>
+<td>any</td>
+<td>How criteria_scores make summary_score: their weighted average, or their weighted sum.</td>
 </tr>
 <tr>
 <td><code>reviews.criteria</code></td>
@@ -36422,7 +36452,7 @@
 <tr>
 <td><code>reviews.criteria_scores</code></td>
 <td>object (free-form)</td>
-<td>Score per criterion, on score_scale, keyed by criterion UUID. Writing it replaces the scores, and summary_score becomes their weighted average, rounded half up to the nearest score of the scale.</td>
+<td>Score per criterion, on score_scale, keyed by criterion UUID. Writing it replaces the scores, and summary_score becomes their weighted average, rounded half up to the nearest score of the scale, or their weighted sum on a call that sums them.</td>
 </tr>
 <tr>
 <td><code>reviews.summary_public_comment</code></td>
@@ -36543,6 +36573,11 @@
 <td><code>reviews.submitted_at</code></td>
 <td>string (date-time)</td>
 <td>When the reviewer submitted the review. Empty while it is not submitted, and for reviews submitted before this was recorded.</td>
+</tr>
+<tr>
+<td><code>reviews.reopening</code></td>
+<td>any</td>
+<td>The latest time the call's managers reopened the review for its reviewer, with what is to change. Null when they never did, and for a reader not told of it: the applicant team, and the other reviewers. While it is being revised, whoever reads it as an input of their own step reads no scores or comments.</td>
 </tr>
 <tr>
 <td><code>reviews.created</code></td>
@@ -37662,6 +37697,11 @@
 <td>The active step's score against its minimum score threshold, before anyone decides: below it, only declining is possible. Null without a threshold, once the step is no longer active, and for readers outside the call team, the step's own evaluators included.</td>
 </tr>
 <tr>
+<td><code>step_score</code></td>
+<td>any</td>
+<td>What the assessment step's submitted work scored the proposal, out of what, and whether it is below the step's passing line. On a call that sums its criteria, and on a step with a passing line; null otherwise, while nothing is scored, and for readers outside the call team, the step's own evaluators included.</td>
+</tr>
+<tr>
 <td><code>decided_automatically</code></td>
 <td>boolean</td>
 <td>Whether the system took this allocation decision itself, on a call whose decision decides automatically.</td>
@@ -38276,6 +38316,11 @@
 <td><code>delegation_candidates.full_name</code></td>
 <td>string</td>
 <td></td>
+</tr>
+<tr>
+<td><code>reopening</code></td>
+<td>any</td>
+<td>The latest time the call's managers reopened the contribution. Null when they never did, and for a reader not told of it: the applicant team, and its contributor's peers unless they work from it.</td>
 </tr>
 </tbody>
 </table>
@@ -39316,7 +39361,7 @@
 <tr>
 <td><code>due_at</code></td>
 <td>string (date-time)</td>
-<td>When the changes are due. Past it, the request lapses and the step returns to its actor.</td>
+<td>When the changes are due. Past it, a request to the applicant lapses and the step returns to its actor; a reopened contribution stays open.</td>
 </tr>
 <tr>
 <td><code>is_open</code></td>
@@ -39878,6 +39923,11 @@
 <td>string</td>
 <td></td>
 </tr>
+<tr>
+<td><code>reopening</code></td>
+<td>any</td>
+<td>The latest time the call's managers reopened the contribution. Null when they never did, and for a reader not told of it: the applicant team, and its contributor's peers unless they work from it.</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -40214,6 +40264,11 @@
 <td><code>delegation_candidates.full_name</code></td>
 <td>string</td>
 <td></td>
+</tr>
+<tr>
+<td><code>reopening</code></td>
+<td>any</td>
+<td>The latest time the call's managers reopened the contribution. Null when they never did, and for a reader not told of it: the applicant team, and its contributor's peers unless they work from it.</td>
 </tr>
 </tbody>
 </table>
@@ -41122,6 +41177,11 @@
 <td><code>delegation_candidates.full_name</code></td>
 <td>string</td>
 <td></td>
+</tr>
+<tr>
+<td><code>reopening</code></td>
+<td>any</td>
+<td>The latest time the call's managers reopened the contribution. Null when they never did, and for a reader not told of it: the applicant team, and its contributor's peers unless they work from it.</td>
 </tr>
 </tbody>
 </table>
@@ -43237,6 +43297,11 @@
 <td>The active step's score against its minimum score threshold, before anyone decides: below it, only declining is possible. Null without a threshold, once the step is no longer active, and for readers outside the call team, the step's own evaluators included.</td>
 </tr>
 <tr>
+<td><code>step_score</code></td>
+<td>any</td>
+<td>What the assessment step's submitted work scored the proposal, out of what, and whether it is below the step's passing line. On a call that sums its criteria, and on a step with a passing line; null otherwise, while nothing is scored, and for readers outside the call team, the step's own evaluators included.</td>
+</tr>
+<tr>
 <td><code>decided_automatically</code></td>
 <td>boolean</td>
 <td>Whether the system took this allocation decision itself, on a call whose decision decides automatically.</td>
@@ -43291,7 +43356,7 @@
 </div>
 <hr />
 <h3 id="reopen-contribution">Reopen contribution</h3>
-<p>Reopen a submitted contribution -- one offering's technical assessment, say -- for its contributor to revise and submit again. While its step is active, or completed with the proposal waiting to be advanced by hand, in which case the step becomes active again. Its answers are kept; its outcome counts again once resubmitted. Not for reviews. For the call's managers and organizers, and staff. The applicant is not told.</p>
+<p>Reopen a submitted contribution -- one offering's technical assessment, say -- for its contributor to revise and submit again, by due_at. While its step is active, or completed with the proposal waiting to be advanced by hand, in which case the step becomes active again; or completed with the proposal past it, until the allocation decision is made: the step then stays completed and the proposal where it is, and a change of the step's outcome is recorded once the contribution is resubmitted. Its answers are kept; its outcome counts again once resubmitted. Still open when the decision is made, it stands as it was submitted. A review is named by review_uuid, or by its contribution: it returns to in_review with its scores and comments kept, and its reviewer submits it as before. For the call's managers and organizers, and staff. The applicant is not told.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="64:7"><input checked="checked" id="__tabbed_64_1" name="__tabbed_64" type="radio" /><input id="__tabbed_64_2" name="__tabbed_64" type="radio" /><input id="__tabbed_64_3" name="__tabbed_64" type="radio" /><input id="__tabbed_64_4" name="__tabbed_64" type="radio" /><input id="__tabbed_64_5" name="__tabbed_64" type="radio" /><input id="__tabbed_64_6" name="__tabbed_64" type="radio" /><input id="__tabbed_64_7" name="__tabbed_64" type="radio" /><div class="tabbed-labels"><label for="__tabbed_64_1">HTTPie</label><label for="__tabbed_64_2">Python</label><label for="__tabbed_64_3">TypeScript</label><label for="__tabbed_64_4">Path Parameters</label><label for="__tabbed_64_5">Request Body (required)</label><label for="__tabbed_64_6">Responses</label><label for="__tabbed_64_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -43299,12 +43364,10 @@
 <span class="normal">2</span>
 <span class="normal">3</span>
 <span class="normal">4</span>
-<span class="normal">5</span>
-<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code>http<span class="w"> </span><span class="se">\</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code>http<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>POST<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>https://api.example.com/api/proposal-proposals/a1b2c3d4-e5f6-7890-abcd-ef1234567890/reopen_contribution/<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>Authorization:<span class="s2">&quot;Token YOUR_API_TOKEN&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span><span class="nv">contribution_uuid</span><span class="o">=</span><span class="s2">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span><span class="nv">message</span><span class="o">=</span><span class="s2">&quot;string-value&quot;</span>
 </code></pre></div></td></tr></table></div>
 </div>
@@ -43326,8 +43389,7 @@
 <span class="normal">15</span>
 <span class="normal">16</span>
 <span class="normal">17</span>
-<span class="normal">18</span>
-<span class="normal">19</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.client</span><span class="w"> </span><span class="kn">import</span> <span class="n">AuthenticatedClient</span>
+<span class="normal">18</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.client</span><span class="w"> </span><span class="kn">import</span> <span class="n">AuthenticatedClient</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.models.reopen_contribution_request</span><span class="w"> </span><span class="kn">import</span> <span class="n">ReopenContributionRequest</span> <span class="c1"># (1)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.api.proposal_proposals</span><span class="w"> </span><span class="kn">import</span> <span class="n">proposal_proposals_reopen_contribution</span> <span class="c1"># (2)</span>
 
@@ -43336,7 +43398,6 @@
 <span class="p">)</span>
 
 <span class="n">body_data</span> <span class="o">=</span> <span class="n">ReopenContributionRequest</span><span class="p">(</span>
-    <span class="n">contribution_uuid</span><span class="o">=</span><span class="s2">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span><span class="p">,</span>
     <span class="n">message</span><span class="o">=</span><span class="s2">&quot;string-value&quot;</span>
 <span class="p">)</span>
 <span class="n">response</span> <span class="o">=</span> <span class="n">proposal_proposals_reopen_contribution</span><span class="o">.</span><span class="n">sync</span><span class="p">(</span>
@@ -43368,8 +43429,7 @@
 <span class="normal">13</span>
 <span class="normal">14</span>
 <span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">proposalProposalsReopenContribution</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">&#39;waldur-js-client&#39;</span><span class="p">;</span>
+<span class="normal">16</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">proposalProposalsReopenContribution</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">&#39;waldur-js-client&#39;</span><span class="p">;</span>
 
 <span class="k">try</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">response</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">proposalProposalsReopenContribution</span><span class="p">({</span>
@@ -43378,7 +43438,6 @@
 <span class="w">    </span><span class="s2">&quot;uuid&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span>
 <span class="w">  </span><span class="p">},</span>
 <span class="w">  </span><span class="nx">body</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="s2">&quot;contribution_uuid&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span><span class="p">,</span>
 <span class="w">    </span><span class="s2">&quot;message&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;string-value&quot;</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">});</span>
@@ -43420,14 +43479,26 @@
 <tr>
 <td><code>contribution_uuid</code></td>
 <td>string (uuid)</td>
-<td>✓</td>
 <td></td>
+<td>The contribution to reopen.</td>
+</tr>
+<tr>
+<td><code>review_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+<td>The review to reopen, in place of its contribution_uuid.</td>
 </tr>
 <tr>
 <td><code>message</code></td>
 <td>string</td>
 <td>✓</td>
 <td>What is to change, for the contributor. Never shown to the applicant.</td>
+</tr>
+<tr>
+<td><code>due_at</code></td>
+<td>string (date-time)</td>
+<td></td>
+<td>When the revised contribution is due, in the future. By default with its step while that is active, else, and for a review, after the step's duration, counted from now.</td>
 </tr>
 </tbody>
 </table>
@@ -43486,7 +43557,7 @@
 <tr>
 <td><code>due_at</code></td>
 <td>string (date-time)</td>
-<td>When the changes are due. Past it, the request lapses and the step returns to its actor.</td>
+<td>When the changes are due. Past it, a request to the applicant lapses and the step returns to its actor; a reopened contribution stays open.</td>
 </tr>
 <tr>
 <td><code>is_open</code></td>
@@ -43940,6 +44011,11 @@
 <td>The active step's score against its minimum score threshold, before anyone decides: below it, only declining is possible. Null without a threshold, once the step is no longer active, and for readers outside the call team, the step's own evaluators included.</td>
 </tr>
 <tr>
+<td><code>step_score</code></td>
+<td>any</td>
+<td>What the assessment step's submitted work scored the proposal, out of what, and whether it is below the step's passing line. On a call that sums its criteria, and on a step with a passing line; null otherwise, while nothing is scored, and for readers outside the call team, the step's own evaluators included.</td>
+</tr>
+<tr>
 <td><code>decided_automatically</code></td>
 <td>boolean</td>
 <td>Whether the system took this allocation decision itself, on a call whose decision decides automatically.</td>
@@ -44207,7 +44283,7 @@
 <tr>
 <td><code>due_at</code></td>
 <td>string (date-time)</td>
-<td>When the changes are due. Past it, the request lapses and the step returns to its actor.</td>
+<td>When the changes are due. Past it, a request to the applicant lapses and the step returns to its actor; a reopened contribution stays open.</td>
 </tr>
 <tr>
 <td><code>is_open</code></td>
@@ -46724,7 +46800,7 @@
 <tr>
 <td><code>open_change_requests.due_at</code></td>
 <td>string (date-time)</td>
-<td>When the changes are due. Past it, the request lapses and the step returns to its actor.</td>
+<td>When the changes are due. Past it, a request to the applicant lapses and the step returns to its actor; a reopened contribution stays open.</td>
 </tr>
 <tr>
 <td><code>open_change_requests.is_open</code></td>
@@ -47782,7 +47858,7 @@
 <tr>
 <td><code>due_at</code></td>
 <td>string (date-time)</td>
-<td>When the changes are due. Past it, the request lapses and the step returns to its actor.</td>
+<td>When the changes are due. Past it, a request to the applicant lapses and the step returns to its actor; a reopened contribution stays open.</td>
 </tr>
 <tr>
 <td><code>is_open</code></td>
@@ -48156,6 +48232,11 @@
 <td><code>contribution.delegation_candidates.full_name</code></td>
 <td>string</td>
 <td></td>
+</tr>
+<tr>
+<td><code>contribution.reopening</code></td>
+<td>any</td>
+<td>The latest time the call's managers reopened the contribution. Null when they never did, and for a reader not told of it: the applicant team, and its contributor's peers unless they work from it.</td>
 </tr>
 <tr>
 <td><code>step_completed</code></td>
