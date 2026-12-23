@@ -919775,7 +919775,7 @@ refused, the answer is 400 with the blockers and nothing is queued.</p>
 <hr />
 <h2 id="uncategorized-marketplace-site-agent-delivery-health-marketplace-site-agent-delivery-health-core-crud">Core CRUD</h2>
 <h3 id="uncategorized-marketplace-site-agent-delivery-health-marketplace-site-agent-delivery-health-site-agent-delivery-health-per-offering">Site agent delivery health per offering</h3>
-<p>For each site agent offering: resources whose reported QoS disagrees with their pause or downscale, resources that never confirm the syncs asked of them, paused or downscaled resources that cannot be checked, and its agents with their version and last run. Read from what agents report; nothing is changed. Staff and support only.</p>
+<p>For each site agent offering: resources whose reported QoS disagrees with their pause or downscale, resources that never confirm the syncs asked of them, paused or downscaled resources that cannot be checked, the progress of the periodic resync, and its agents with their version and last run. Read from what agents report; nothing is changed. Staff and support only.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:6"><input checked="checked" id="uncategorized-marketplace-site-agent-delivery-health-marketplace-site-agent-delivery-health-__tabbed_1_1" name="uncategorized-marketplace-site-agent-delivery-health-marketplace-site-agent-delivery-health-__tabbed_1" type="radio" /><input id="uncategorized-marketplace-site-agent-delivery-health-marketplace-site-agent-delivery-health-__tabbed_1_2" name="uncategorized-marketplace-site-agent-delivery-health-marketplace-site-agent-delivery-health-__tabbed_1" type="radio" /><input id="uncategorized-marketplace-site-agent-delivery-health-marketplace-site-agent-delivery-health-__tabbed_1_3" name="uncategorized-marketplace-site-agent-delivery-health-marketplace-site-agent-delivery-health-__tabbed_1" type="radio" /><input id="uncategorized-marketplace-site-agent-delivery-health-marketplace-site-agent-delivery-health-__tabbed_1_4" name="uncategorized-marketplace-site-agent-delivery-health-marketplace-site-agent-delivery-health-__tabbed_1" type="radio" /><input id="uncategorized-marketplace-site-agent-delivery-health-marketplace-site-agent-delivery-health-__tabbed_1_5" name="uncategorized-marketplace-site-agent-delivery-health-marketplace-site-agent-delivery-health-__tabbed_1" type="radio" /><input id="uncategorized-marketplace-site-agent-delivery-health-marketplace-site-agent-delivery-health-__tabbed_1_6" name="uncategorized-marketplace-site-agent-delivery-health-marketplace-site-agent-delivery-health-__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="uncategorized-marketplace-site-agent-delivery-health-marketplace-site-agent-delivery-health-__tabbed_1_1">HTTPie</label><label for="uncategorized-marketplace-site-agent-delivery-health-marketplace-site-agent-delivery-health-__tabbed_1_2">Python</label><label for="uncategorized-marketplace-site-agent-delivery-health-marketplace-site-agent-delivery-health-__tabbed_1_3">TypeScript</label><label for="uncategorized-marketplace-site-agent-delivery-health-marketplace-site-agent-delivery-health-__tabbed_1_4">Query Parameters</label><label for="uncategorized-marketplace-site-agent-delivery-health-marketplace-site-agent-delivery-health-__tabbed_1_5">Responses</label><label for="uncategorized-marketplace-site-agent-delivery-health-marketplace-site-agent-delivery-health-__tabbed_1_6">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -919939,6 +919939,11 @@ refused, the answer is 400 with the blockers and nothing is queued.</p>
 <td><code>takes_sync_requests</code></td>
 <td>boolean</td>
 <td>Whether a site agent of the offering receives requests to synchronize all of its resources.</td>
+</tr>
+<tr>
+<td><code>sync</code></td>
+<td>any</td>
+<td>Progress of the periodic sync of the offering's resources.</td>
 </tr>
 </tbody>
 </table>
