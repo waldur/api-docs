@@ -13239,6 +13239,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#import-backend-ids" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Import backend ids
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#set-the-id-of-the-ticket-a-vendor-opened-for-the-report-a-blank-id-clears-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Set the id of the ticket a vendor opened for the report. A blank id clears it
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -21975,6 +21997,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#import-backend-ids" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Import backend ids
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#set-the-id-of-the-ticket-a-vendor-opened-for-the-report-a-blank-id-clears-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Set the id of the ticket a vendor opened for the report. A blank id clears it
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -22062,6 +22106,16 @@
 <td style="text-align: left;"><span class="http-badge http-post">POST</span></td>
 <td style="text-align: left;"><code>/api/feedback-reports/export/</code></td>
 <td style="text-align: left;"><a href="#export">Export</a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="http-badge http-post">POST</span></td>
+<td style="text-align: left;"><code>/api/feedback-reports/import_backend_ids/</code></td>
+<td style="text-align: left;"><a href="#import-backend-ids">Import backend ids</a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="http-badge http-post">POST</span></td>
+<td style="text-align: left;"><code>/api/feedback-reports/{uuid}/set_backend_id/</code></td>
+<td style="text-align: left;"><a href="#set-the-id-of-the-ticket-a-vendor-opened-for-the-report-a-blank-id-clears-it">Set the id of the ticket a vendor opened for the report. A blank id clears it</a></td>
 </tr>
 </tbody>
 </table>
@@ -22152,6 +22206,11 @@
 <td></td>
 </tr>
 <tr>
+<td><code>backend_id</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
 <td><code>backend_version</code></td>
 <td>array</td>
 <td></td>
@@ -22184,6 +22243,11 @@
 <tr>
 <td><code>frontend_version</code></td>
 <td>array</td>
+<td></td>
+</tr>
+<tr>
+<td><code>has_backend_id</code></td>
+<td>boolean</td>
 <td></td>
 </tr>
 <tr>
@@ -22383,6 +22447,11 @@
 </tr>
 <tr>
 <td><code>issue_key</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>backend_id</code></td>
 <td>string</td>
 <td></td>
 </tr>
@@ -22617,6 +22686,11 @@
 </tr>
 <tr>
 <td><code>issue_key</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>backend_id</code></td>
 <td>string</td>
 <td></td>
 </tr>
@@ -23132,6 +23206,11 @@
 <td>string</td>
 <td></td>
 </tr>
+<tr>
+<td><code>backend_id</code></td>
+<td>string</td>
+<td></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -23325,6 +23404,11 @@
 <td></td>
 </tr>
 <tr>
+<td><code>backend_id</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
 <td><code>backend_version</code></td>
 <td>array</td>
 <td></td>
@@ -23372,6 +23456,11 @@
 <tr>
 <td><code>frontend_version</code></td>
 <td>array</td>
+<td></td>
+</tr>
+<tr>
+<td><code>has_backend_id</code></td>
+<td>boolean</td>
 <td></td>
 </tr>
 <tr>
@@ -23829,6 +23918,11 @@
 <td>string</td>
 <td></td>
 </tr>
+<tr>
+<td><code>backend_id</code></td>
+<td>string</td>
+<td></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -23935,6 +24029,11 @@
 <td></td>
 </tr>
 <tr>
+<td><code>backend_id</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
 <td><code>backend_version</code></td>
 <td>array</td>
 <td></td>
@@ -23967,6 +24066,11 @@
 <tr>
 <td><code>frontend_version</code></td>
 <td>array</td>
+<td></td>
+</tr>
+<tr>
+<td><code>has_backend_id</code></td>
+<td>boolean</td>
 <td></td>
 </tr>
 <tr>
@@ -24086,6 +24190,484 @@
 </div>
 <div class="tabbed-block">
 <p><strong><code>200</code></strong> - </p>
+</div>
+<div class="tabbed-block">
+<p>Staff only.</p>
+</div>
+</div>
+</div>
+<hr />
+<h3 id="import-backend-ids">Import backend ids</h3>
+<p>Set vendor ticket ids from a list of rows. Each row gets a status: set, unchanged, conflict (the report has a different id), unknown (no such report) or invalid. A dry run changes nothing; otherwise set rows, and conflict rows with overwrite, are applied together.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="10:6"><input checked="checked" id="__tabbed_10_1" name="__tabbed_10" type="radio" /><input id="__tabbed_10_2" name="__tabbed_10" type="radio" /><input id="__tabbed_10_3" name="__tabbed_10" type="radio" /><input id="__tabbed_10_4" name="__tabbed_10" type="radio" /><input id="__tabbed_10_5" name="__tabbed_10" type="radio" /><input id="__tabbed_10_6" name="__tabbed_10" type="radio" /><div class="tabbed-labels"><label for="__tabbed_10_1">HTTPie</label><label for="__tabbed_10_2">Python</label><label for="__tabbed_10_3">TypeScript</label><label for="__tabbed_10_4">Request Body (required)</label><label for="__tabbed_10_5">Responses</label><label for="__tabbed_10_6">Authorization</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code>http<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>POST<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>https://api.example.com/api/feedback-reports/import_backend_ids/<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>Authorization:<span class="s2">&quot;Token YOUR_API_TOKEN&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>rows:<span class="o">=</span><span class="s1">&#39;[]&#39;</span>
+</code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.client</span><span class="w"> </span><span class="kn">import</span> <span class="n">AuthenticatedClient</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.models.feedback_report_backend_id_import_request</span><span class="w"> </span><span class="kn">import</span> <span class="n">FeedbackReportBackendIdImportRequest</span> <span class="c1"># (1)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.api.feedback_reports</span><span class="w"> </span><span class="kn">import</span> <span class="n">feedback_reports_import_backend_ids</span> <span class="c1"># (2)</span>
+
+<span class="n">client</span> <span class="o">=</span> <span class="n">AuthenticatedClient</span><span class="p">(</span>
+    <span class="n">base_url</span><span class="o">=</span><span class="s2">&quot;https://api.example.com&quot;</span><span class="p">,</span> <span class="n">token</span><span class="o">=</span><span class="s2">&quot;YOUR_API_TOKEN&quot;</span>
+<span class="p">)</span>
+
+<span class="n">body_data</span> <span class="o">=</span> <span class="n">FeedbackReportBackendIdImportRequest</span><span class="p">(</span>
+    <span class="n">rows</span><span class="o">=</span><span class="p">[]</span>
+<span class="p">)</span>
+<span class="n">response</span> <span class="o">=</span> <span class="n">feedback_reports_import_backend_ids</span><span class="o">.</span><span class="n">sync</span><span class="p">(</span>
+    <span class="n">client</span><span class="o">=</span><span class="n">client</span><span class="p">,</span>
+    <span class="n">body</span><span class="o">=</span><span class="n">body_data</span>
+<span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">response</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<ol>
+<li><strong>Model Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/models/feedback_report_backend_id_import_request.py"><code>FeedbackReportBackendIdImportRequest</code></a></li>
+<li><strong>API Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/api/feedback_reports/feedback_reports_import_backend_ids.py"><code>feedback_reports_import_backend_ids</code></a></li>
+</ol>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">feedbackReportsImportBackendIds</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">&#39;waldur-js-client&#39;</span><span class="p">;</span>
+
+<span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">response</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">feedbackReportsImportBackendIds</span><span class="p">({</span>
+<span class="w">  </span><span class="nx">auth</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Token YOUR_API_TOKEN&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">body</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="s2">&quot;rows&quot;</span><span class="o">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">});</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Success:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">response</span><span class="p">);</span>
+<span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s1">&#39;Error:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">error</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rows</code></td>
+<td>array of objects</td>
+<td>✓</td>
+<td></td>
+</tr>
+<tr>
+<td><code>rows.uuid</code></td>
+<td>string (uuid)</td>
+<td>✓</td>
+<td></td>
+</tr>
+<tr>
+<td><code>rows.backend_id</code></td>
+<td>string</td>
+<td>✓</td>
+<td>Blank leaves the report as it is.</td>
+</tr>
+<tr>
+<td><code>dry_run</code></td>
+<td>boolean</td>
+<td></td>
+<td><br><em>Constraints: default: <code>False</code></em></td>
+</tr>
+<tr>
+<td><code>overwrite</code></td>
+<td>boolean</td>
+<td></td>
+<td>Replace a different id a report already has.<br><em>Constraints: default: <code>False</code></em></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tabbed-block">
+<p><strong><code>200</code></strong> - </p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dry_run</code></td>
+<td>boolean</td>
+<td></td>
+</tr>
+<tr>
+<td><code>rows</code></td>
+<td>array of objects</td>
+<td></td>
+</tr>
+<tr>
+<td><code>rows.index</code></td>
+<td>integer</td>
+<td>The row's position, from 0.</td>
+</tr>
+<tr>
+<td><code>rows.uuid</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>rows.backend_id</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>rows.current_backend_id</code></td>
+<td>string</td>
+<td>The report's id before the import.</td>
+</tr>
+<tr>
+<td><code>rows.status</code></td>
+<td>string</td>
+<td><br><em>Enum: <code>set</code>, <code>unchanged</code>, <code>conflict</code>, <code>unknown</code>, <code>invalid</code></em></td>
+</tr>
+<tr>
+<td><code>rows.applied</code></td>
+<td>boolean</td>
+<td></td>
+</tr>
+<tr>
+<td><code>rows.error</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>counts</code></td>
+<td>object (free-form)</td>
+<td>Number of rows per status.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tabbed-block">
+<p>Staff only.</p>
+</div>
+</div>
+</div>
+<hr />
+<h3 id="set-the-id-of-the-ticket-a-vendor-opened-for-the-report-a-blank-id-clears-it">Set the id of the ticket a vendor opened for the report. A blank id clears it</h3>
+<p>Set the id of the ticket a vendor opened for the report. A blank id clears it.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="11:7"><input checked="checked" id="__tabbed_11_1" name="__tabbed_11" type="radio" /><input id="__tabbed_11_2" name="__tabbed_11" type="radio" /><input id="__tabbed_11_3" name="__tabbed_11" type="radio" /><input id="__tabbed_11_4" name="__tabbed_11" type="radio" /><input id="__tabbed_11_5" name="__tabbed_11" type="radio" /><input id="__tabbed_11_6" name="__tabbed_11" type="radio" /><input id="__tabbed_11_7" name="__tabbed_11" type="radio" /><div class="tabbed-labels"><label for="__tabbed_11_1">HTTPie</label><label for="__tabbed_11_2">Python</label><label for="__tabbed_11_3">TypeScript</label><label for="__tabbed_11_4">Path Parameters</label><label for="__tabbed_11_5">Request Body (required)</label><label for="__tabbed_11_6">Responses</label><label for="__tabbed_11_7">Authorization</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code>http<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>POST<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>https://api.example.com/api/feedback-reports/a1b2c3d4-e5f6-7890-abcd-ef1234567890/set_backend_id/<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>Authorization:<span class="s2">&quot;Token YOUR_API_TOKEN&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nv">backend_id</span><span class="o">=</span><span class="s2">&quot;ext-a1b2c3d4&quot;</span>
+</code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.client</span><span class="w"> </span><span class="kn">import</span> <span class="n">AuthenticatedClient</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.models.feedback_report_backend_id_request</span><span class="w"> </span><span class="kn">import</span> <span class="n">FeedbackReportBackendIdRequest</span> <span class="c1"># (1)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.api.feedback_reports</span><span class="w"> </span><span class="kn">import</span> <span class="n">feedback_reports_set_backend_id</span> <span class="c1"># (2)</span>
+
+<span class="n">client</span> <span class="o">=</span> <span class="n">AuthenticatedClient</span><span class="p">(</span>
+    <span class="n">base_url</span><span class="o">=</span><span class="s2">&quot;https://api.example.com&quot;</span><span class="p">,</span> <span class="n">token</span><span class="o">=</span><span class="s2">&quot;YOUR_API_TOKEN&quot;</span>
+<span class="p">)</span>
+
+<span class="n">body_data</span> <span class="o">=</span> <span class="n">FeedbackReportBackendIdRequest</span><span class="p">(</span>
+    <span class="n">backend_id</span><span class="o">=</span><span class="s2">&quot;ext-a1b2c3d4&quot;</span>
+<span class="p">)</span>
+<span class="n">response</span> <span class="o">=</span> <span class="n">feedback_reports_set_backend_id</span><span class="o">.</span><span class="n">sync</span><span class="p">(</span>
+    <span class="n">uuid</span><span class="o">=</span><span class="s2">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span><span class="p">,</span>
+    <span class="n">client</span><span class="o">=</span><span class="n">client</span><span class="p">,</span>
+    <span class="n">body</span><span class="o">=</span><span class="n">body_data</span>
+<span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">response</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<ol>
+<li><strong>Model Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/models/feedback_report_backend_id_request.py"><code>FeedbackReportBackendIdRequest</code></a></li>
+<li><strong>API Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/api/feedback_reports/feedback_reports_set_backend_id.py"><code>feedback_reports_set_backend_id</code></a></li>
+</ol>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">feedbackReportsSetBackendId</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">&#39;waldur-js-client&#39;</span><span class="p">;</span>
+
+<span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">response</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">feedbackReportsSetBackendId</span><span class="p">({</span>
+<span class="w">  </span><span class="nx">auth</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Token YOUR_API_TOKEN&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">path</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="s2">&quot;uuid&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nx">body</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="s2">&quot;backend_id&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;ext-a1b2c3d4&quot;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">});</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Success:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">response</span><span class="p">);</span>
+<span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s1">&#39;Error:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">error</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>uuid</code></td>
+<td>string (uuid)</td>
+<td>✓</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tabbed-block">
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>backend_id</code></td>
+<td>string</td>
+<td>✓</td>
+<td>The vendor's ticket id; blank clears it.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tabbed-block">
+<p><strong><code>200</code></strong> - </p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>created</code></td>
+<td>string (date-time)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>collector_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>collector_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>organization_names</code></td>
+<td>array of strings</td>
+<td></td>
+</tr>
+<tr>
+<td><code>sentiment</code></td>
+<td>string</td>
+<td><br><em>Enum: <code>positive</code>, <code>negative</code>, <code>idea</code></em></td>
+</tr>
+<tr>
+<td><code>comment</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>context</code></td>
+<td>object (free-form)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>screenshot</code></td>
+<td>string (uri)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>state</code></td>
+<td>string</td>
+<td><br><em>Enum: <code>new</code>, <code>triaged</code>, <code>planned</code>, <code>done</code>, <code>wont_fix</code>, <code>duplicate</code></em></td>
+</tr>
+<tr>
+<td><code>resolution_message</code></td>
+<td>string</td>
+<td>Shown to the author.</td>
+</tr>
+<tr>
+<td><code>closed_at</code></td>
+<td>string (date-time)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>user_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>user_full_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>user_email</code></td>
+<td>string (email)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>organization_uuids</code></td>
+<td>object (free-form)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>backend_version</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>screenshot_shareable</code></td>
+<td>boolean</td>
+<td>Staff looked at the screenshot and found nothing in it that may not leave the deployment.</td>
+</tr>
+<tr>
+<td><code>assignee</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>assignee_full_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>tags</code></td>
+<td>array of strings</td>
+<td></td>
+</tr>
+<tr>
+<td><code>internal_note</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>duplicate_of</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>issue_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>issue_key</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>backend_id</code></td>
+<td>string</td>
+<td></td>
+</tr>
+</tbody>
+</table>
 </div>
 <div class="tabbed-block">
 <p>Staff only.</p>

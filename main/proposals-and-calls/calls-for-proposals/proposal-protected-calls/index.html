@@ -43422,7 +43422,7 @@
 <tr>
 <td><code>totals.reviews_closed_on_decision</code></td>
 <td>integer</td>
-<td>Closed unsubmitted when the proposal was accepted, rejected or canceled.</td>
+<td>Closed unsubmitted when the proposal was accepted, rejected or canceled, or when its step was completed without them.</td>
 </tr>
 <tr>
 <td><code>totals.reviews_overdue</code></td>
@@ -43517,7 +43517,7 @@
 <tr>
 <td><code>reviewers.reviews_closed_on_decision</code></td>
 <td>integer</td>
-<td>Closed unsubmitted when the proposal was accepted, rejected or canceled.</td>
+<td>Closed unsubmitted when the proposal was accepted, rejected or canceled, or when its step was completed without them.</td>
 </tr>
 <tr>
 <td><code>reviewers.reviews_overdue</code></td>
@@ -48381,6 +48381,11 @@
 <td></td>
 </tr>
 <tr>
+<td><code>steps.approved_by_step</code></td>
+<td>string</td>
+<td>The input step whose contributors approve this step's contribution before it completes; null when nobody does.</td>
+</tr>
+<tr>
 <td><code>steps.is_allocation_decision</code></td>
 <td>boolean</td>
 <td></td>
@@ -51089,6 +51094,16 @@
 <td></td>
 </tr>
 <tr>
+<td><code>approved_by_step</code></td>
+<td>string (uuid)</td>
+<td>One of the input steps, whose contributors, other than the author, approve this step's contribution or return it to be revised before the step completes. The step takes one contribution, written by a person.</td>
+</tr>
+<tr>
+<td><code>approved_by_step_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
 <td><code>contributors_warning</code></td>
 <td>string</td>
 <td>Why the call cannot give the step the contributions it needs: the evaluator role, call role or reviewer pool it takes them from has fewer people than its minimum. Null when it can.</td>
@@ -51759,6 +51774,16 @@
 <tr>
 <td><code>input_steps_names</code></td>
 <td>array of strings</td>
+<td></td>
+</tr>
+<tr>
+<td><code>approved_by_step</code></td>
+<td>string (uuid)</td>
+<td>One of the input steps, whose contributors, other than the author, approve this step's contribution or return it to be revised before the step completes. The step takes one contribution, written by a person.</td>
+</tr>
+<tr>
+<td><code>approved_by_step_name</code></td>
+<td>string</td>
 <td></td>
 </tr>
 <tr>
@@ -65704,6 +65729,12 @@
 <td>Explanation for the outcome, recorded on each proposal.<br><em>Constraints: default: ``</em></td>
 </tr>
 <tr>
+<td><code>gate_override_reason</code></td>
+<td>string</td>
+<td></td>
+<td>Completes the step also on proposals without all the contributions or approvals it asks for, for this reason, recorded on each. A proposal with no work submitted is still refused.<br><em>Constraints: default: ``</em></td>
+</tr>
+<tr>
 <td><code>due_at</code></td>
 <td>string (date-time)</td>
 <td></td>
@@ -70866,6 +70897,18 @@
 <td>With an outcome on a step its assigned reviewers review: the score of each review, in order, one review per score; each passes the step's threshold by default.</td>
 </tr>
 <tr>
+<td><code>actions.override_gates</code></td>
+<td>string</td>
+<td></td>
+<td>With an outcome: complete the step without the last of its required reviews, or without the approvals of its contribution, for this reason.</td>
+</tr>
+<tr>
+<td><code>actions.return_contribution</code></td>
+<td>string</td>
+<td></td>
+<td>The step's contribution is submitted, and returned by one of those asked to approve it with this comment.</td>
+</tr>
+<tr>
 <td><code>actions.delegate</code></td>
 <td>object</td>
 <td></td>
@@ -71762,6 +71805,12 @@
 <td>Earlier steps of the call whose outputs this step's contributors and completer read; on an applicant step, whose public parts the applicant reads.</td>
 </tr>
 <tr>
+<td><code>approved_by_step</code></td>
+<td>string (uuid)</td>
+<td></td>
+<td>One of the input steps, whose contributors, other than the author, approve this step's contribution or return it to be revised before the step completes. The step takes one contribution, written by a person.</td>
+</tr>
+<tr>
 <td><code>release_to_applicant</code></td>
 <td>boolean</td>
 <td></td>
@@ -72173,6 +72222,16 @@
 <tr>
 <td><code>input_steps_names</code></td>
 <td>array of strings</td>
+<td></td>
+</tr>
+<tr>
+<td><code>approved_by_step</code></td>
+<td>string (uuid)</td>
+<td>One of the input steps, whose contributors, other than the author, approve this step's contribution or return it to be revised before the step completes. The step takes one contribution, written by a person.</td>
+</tr>
+<tr>
+<td><code>approved_by_step_name</code></td>
+<td>string</td>
 <td></td>
 </tr>
 <tr>
@@ -72924,6 +72983,16 @@
 <tr>
 <td><code>input_steps_names</code></td>
 <td>array of strings</td>
+<td></td>
+</tr>
+<tr>
+<td><code>approved_by_step</code></td>
+<td>string (uuid)</td>
+<td>One of the input steps, whose contributors, other than the author, approve this step's contribution or return it to be revised before the step completes. The step takes one contribution, written by a person.</td>
+</tr>
+<tr>
+<td><code>approved_by_step_name</code></td>
+<td>string</td>
 <td></td>
 </tr>
 <tr>
@@ -76445,6 +76514,12 @@
 <td>Earlier steps of the call whose outputs this step's contributors and completer read; on an applicant step, whose public parts the applicant reads.</td>
 </tr>
 <tr>
+<td><code>approved_by_step</code></td>
+<td>string (uuid)</td>
+<td></td>
+<td>One of the input steps, whose contributors, other than the author, approve this step's contribution or return it to be revised before the step completes. The step takes one contribution, written by a person.</td>
+</tr>
+<tr>
 <td><code>release_to_applicant</code></td>
 <td>boolean</td>
 <td></td>
@@ -76856,6 +76931,16 @@
 <tr>
 <td><code>input_steps_names</code></td>
 <td>array of strings</td>
+<td></td>
+</tr>
+<tr>
+<td><code>approved_by_step</code></td>
+<td>string (uuid)</td>
+<td>One of the input steps, whose contributors, other than the author, approve this step's contribution or return it to be revised before the step completes. The step takes one contribution, written by a person.</td>
+</tr>
+<tr>
+<td><code>approved_by_step_name</code></td>
+<td>string</td>
 <td></td>
 </tr>
 <tr>
@@ -81414,6 +81499,12 @@
 <td>Earlier steps of the call whose outputs this step's contributors and completer read; on an applicant step, whose public parts the applicant reads.</td>
 </tr>
 <tr>
+<td><code>approved_by_step</code></td>
+<td>string (uuid)</td>
+<td></td>
+<td>One of the input steps, whose contributors, other than the author, approve this step's contribution or return it to be revised before the step completes. The step takes one contribution, written by a person.</td>
+</tr>
+<tr>
 <td><code>release_to_applicant</code></td>
 <td>boolean</td>
 <td></td>
@@ -81825,6 +81916,16 @@
 <tr>
 <td><code>input_steps_names</code></td>
 <td>array of strings</td>
+<td></td>
+</tr>
+<tr>
+<td><code>approved_by_step</code></td>
+<td>string (uuid)</td>
+<td>One of the input steps, whose contributors, other than the author, approve this step's contribution or return it to be revised before the step completes. The step takes one contribution, written by a person.</td>
+</tr>
+<tr>
+<td><code>approved_by_step_name</code></td>
+<td>string</td>
 <td></td>
 </tr>
 <tr>
@@ -84764,6 +84865,16 @@
 <tr>
 <td><code>input_steps_names</code></td>
 <td>array of strings</td>
+<td></td>
+</tr>
+<tr>
+<td><code>approved_by_step</code></td>
+<td>string (uuid)</td>
+<td>One of the input steps, whose contributors, other than the author, approve this step's contribution or return it to be revised before the step completes. The step takes one contribution, written by a person.</td>
+</tr>
+<tr>
+<td><code>approved_by_step_name</code></td>
+<td>string</td>
 <td></td>
 </tr>
 <tr>
