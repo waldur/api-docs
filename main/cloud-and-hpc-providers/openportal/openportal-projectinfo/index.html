@@ -22919,7 +22919,7 @@
 <span class="w">  </span>PUT<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>https://api.example.com/api/openportal-projectinfo/a1b2c3d4-e5f6-7890-abcd-ef1234567890/set_allowed_destinations/<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>Authorization:<span class="s2">&quot;Token YOUR_API_TOKEN&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span><span class="nv">project</span><span class="o">=</span><span class="s2">&quot;https://api.example.com/api/project/a1b2c3d4-e5f6-7890-abcd-ef1234567890/&quot;</span>
+<span class="w">  </span><span class="nv">allowed_destinations</span><span class="o">=</span><span class="s2">&quot;string-value&quot;</span>
 </code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
@@ -22941,15 +22941,15 @@
 <span class="normal">16</span>
 <span class="normal">17</span>
 <span class="normal">18</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.client</span><span class="w"> </span><span class="kn">import</span> <span class="n">AuthenticatedClient</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.models.project_info_request</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProjectInfoRequest</span> <span class="c1"># (1)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.models.set_allowed_destinations_request</span><span class="w"> </span><span class="kn">import</span> <span class="n">SetAllowedDestinationsRequest</span> <span class="c1"># (1)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.api.openportal_projectinfo</span><span class="w"> </span><span class="kn">import</span> <span class="n">openportal_projectinfo_set_allowed_destinations_update</span> <span class="c1"># (2)</span>
 
 <span class="n">client</span> <span class="o">=</span> <span class="n">AuthenticatedClient</span><span class="p">(</span>
     <span class="n">base_url</span><span class="o">=</span><span class="s2">&quot;https://api.example.com&quot;</span><span class="p">,</span> <span class="n">token</span><span class="o">=</span><span class="s2">&quot;YOUR_API_TOKEN&quot;</span>
 <span class="p">)</span>
 
-<span class="n">body_data</span> <span class="o">=</span> <span class="n">ProjectInfoRequest</span><span class="p">(</span>
-    <span class="n">project</span><span class="o">=</span><span class="s2">&quot;https://api.example.com/api/project/a1b2c3d4-e5f6-7890-abcd-ef1234567890/&quot;</span>
+<span class="n">body_data</span> <span class="o">=</span> <span class="n">SetAllowedDestinationsRequest</span><span class="p">(</span>
+    <span class="n">allowed_destinations</span><span class="o">=</span><span class="s2">&quot;string-value&quot;</span>
 <span class="p">)</span>
 <span class="n">response</span> <span class="o">=</span> <span class="n">openportal_projectinfo_set_allowed_destinations_update</span><span class="o">.</span><span class="n">sync</span><span class="p">(</span>
     <span class="n">project</span><span class="o">=</span><span class="s2">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span><span class="p">,</span>
@@ -22960,7 +22960,7 @@
 <span class="nb">print</span><span class="p">(</span><span class="n">response</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
 <ol>
-<li><strong>Model Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/models/project_info_request.py"><code>ProjectInfoRequest</code></a></li>
+<li><strong>Model Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/models/set_allowed_destinations_request.py"><code>SetAllowedDestinationsRequest</code></a></li>
 <li><strong>API Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/api/openportal_projectinfo/openportal_projectinfo_set_allowed_destinations_update.py"><code>openportal_projectinfo_set_allowed_destinations_update</code></a></li>
 </ol>
 </div>
@@ -22989,7 +22989,7 @@
 <span class="w">    </span><span class="s2">&quot;project&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span>
 <span class="w">  </span><span class="p">},</span>
 <span class="w">  </span><span class="nx">body</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="s2">&quot;project&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;https://api.example.com/api/project/a1b2c3d4-e5f6-7890-abcd-ef1234567890/&quot;</span>
+<span class="w">    </span><span class="s2">&quot;allowed_destinations&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;string-value&quot;</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">});</span>
 <span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Success:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">response</span><span class="p">);</span>
@@ -23030,22 +23030,10 @@
 </thead>
 <tbody>
 <tr>
-<td><code>project</code></td>
-<td>string (uri)</td>
-<td>✓</td>
-<td></td>
-</tr>
-<tr>
-<td><code>shortname</code></td>
-<td>string</td>
-<td></td>
-<td>A short, unique name for the project. It will be used to form the local username of any users in the project on any systems. Should only contain lower-case letters and digits and must start with a letter.</td>
-</tr>
-<tr>
 <td><code>allowed_destinations</code></td>
 <td>string</td>
-<td></td>
-<td>A comma-separated list of allowable destinations of instances that              can be attached to this project. For example, a project may only allow              'brics.aip1.*', meaning that only instances that start with 'brics.aip1.'              can be attached to this project.</td>
+<td>✓</td>
+<td>Comma-separated patterns, such as 'brics.aip1.*'. Null or an empty string lifts the restriction.</td>
 </tr>
 </tbody>
 </table>
@@ -23106,7 +23094,7 @@
 <span class="w">  </span>PUT<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>https://api.example.com/api/openportal-projectinfo/a1b2c3d4-e5f6-7890-abcd-ef1234567890/set_shortname/<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>Authorization:<span class="s2">&quot;Token YOUR_API_TOKEN&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span><span class="nv">project</span><span class="o">=</span><span class="s2">&quot;https://api.example.com/api/project/a1b2c3d4-e5f6-7890-abcd-ef1234567890/&quot;</span>
+<span class="w">  </span><span class="nv">shortname</span><span class="o">=</span><span class="s2">&quot;string-value&quot;</span>
 </code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
@@ -23128,15 +23116,15 @@
 <span class="normal">16</span>
 <span class="normal">17</span>
 <span class="normal">18</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.client</span><span class="w"> </span><span class="kn">import</span> <span class="n">AuthenticatedClient</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.models.project_info_request</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProjectInfoRequest</span> <span class="c1"># (1)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.models.set_project_shortname_request</span><span class="w"> </span><span class="kn">import</span> <span class="n">SetProjectShortnameRequest</span> <span class="c1"># (1)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.api.openportal_projectinfo</span><span class="w"> </span><span class="kn">import</span> <span class="n">openportal_projectinfo_set_shortname_update</span> <span class="c1"># (2)</span>
 
 <span class="n">client</span> <span class="o">=</span> <span class="n">AuthenticatedClient</span><span class="p">(</span>
     <span class="n">base_url</span><span class="o">=</span><span class="s2">&quot;https://api.example.com&quot;</span><span class="p">,</span> <span class="n">token</span><span class="o">=</span><span class="s2">&quot;YOUR_API_TOKEN&quot;</span>
 <span class="p">)</span>
 
-<span class="n">body_data</span> <span class="o">=</span> <span class="n">ProjectInfoRequest</span><span class="p">(</span>
-    <span class="n">project</span><span class="o">=</span><span class="s2">&quot;https://api.example.com/api/project/a1b2c3d4-e5f6-7890-abcd-ef1234567890/&quot;</span>
+<span class="n">body_data</span> <span class="o">=</span> <span class="n">SetProjectShortnameRequest</span><span class="p">(</span>
+    <span class="n">shortname</span><span class="o">=</span><span class="s2">&quot;string-value&quot;</span>
 <span class="p">)</span>
 <span class="n">response</span> <span class="o">=</span> <span class="n">openportal_projectinfo_set_shortname_update</span><span class="o">.</span><span class="n">sync</span><span class="p">(</span>
     <span class="n">project</span><span class="o">=</span><span class="s2">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span><span class="p">,</span>
@@ -23147,7 +23135,7 @@
 <span class="nb">print</span><span class="p">(</span><span class="n">response</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
 <ol>
-<li><strong>Model Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/models/project_info_request.py"><code>ProjectInfoRequest</code></a></li>
+<li><strong>Model Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/models/set_project_shortname_request.py"><code>SetProjectShortnameRequest</code></a></li>
 <li><strong>API Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/api/openportal_projectinfo/openportal_projectinfo_set_shortname_update.py"><code>openportal_projectinfo_set_shortname_update</code></a></li>
 </ol>
 </div>
@@ -23176,7 +23164,7 @@
 <span class="w">    </span><span class="s2">&quot;project&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span>
 <span class="w">  </span><span class="p">},</span>
 <span class="w">  </span><span class="nx">body</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="s2">&quot;project&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;https://api.example.com/api/project/a1b2c3d4-e5f6-7890-abcd-ef1234567890/&quot;</span>
+<span class="w">    </span><span class="s2">&quot;shortname&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;string-value&quot;</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">});</span>
 <span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Success:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">response</span><span class="p">);</span>
@@ -23217,22 +23205,10 @@
 </thead>
 <tbody>
 <tr>
-<td><code>project</code></td>
-<td>string (uri)</td>
-<td>✓</td>
-<td></td>
-</tr>
-<tr>
 <td><code>shortname</code></td>
 <td>string</td>
-<td></td>
+<td>✓</td>
 <td>A short, unique name for the project. It will be used to form the local username of any users in the project on any systems. Should only contain lower-case letters and digits and must start with a letter.</td>
-</tr>
-<tr>
-<td><code>allowed_destinations</code></td>
-<td>string</td>
-<td></td>
-<td>A comma-separated list of allowable destinations of instances that              can be attached to this project. For example, a project may only allow              'brics.aip1.*', meaning that only instances that start with 'brics.aip1.'              can be attached to this project.</td>
 </tr>
 </tbody>
 </table>

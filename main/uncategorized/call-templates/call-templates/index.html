@@ -24156,6 +24156,31 @@
 <td></td>
 </tr>
 <tr>
+<td><code>steps.evaluation_tracks</code></td>
+<td>array of objects</td>
+<td>The evaluation tracks the step gives proposals.</td>
+</tr>
+<tr>
+<td><code>steps.evaluation_tracks.key</code></td>
+<td>string</td>
+<td>Identifier of the track; derived from its name when left out.</td>
+</tr>
+<tr>
+<td><code>steps.evaluation_tracks.name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>steps.evaluation_tracks.is_default</code></td>
+<td>boolean</td>
+<td>The track of a proposal nobody picks one for.</td>
+</tr>
+<tr>
+<td><code>steps.evaluation_tracks.for_resubmissions</code></td>
+<td>boolean</td>
+<td>The track of a proposal nobody picks one for, once it is confirmed to resubmit an earlier one.</td>
+</tr>
+<tr>
 <td><code>steps.input_steps</code></td>
 <td>array of strings</td>
 <td></td>
@@ -24289,6 +24314,11 @@
 <td><code>steps.release_to_applicant</code></td>
 <td>boolean</td>
 <td></td>
+</tr>
+<tr>
+<td><code>steps.starts_from_resubmission</code></td>
+<td>boolean</td>
+<td>Whether the step's report on a resubmission starts from the one on the earlier proposal.</td>
 </tr>
 <tr>
 <td><code>steps.collects_reviewer_suggestions</code></td>
@@ -24729,6 +24759,11 @@
 <td><code>notifications.always_sent.customised</code></td>
 <td>boolean</td>
 <td>Whether the call words one of them itself.</td>
+</tr>
+<tr>
+<td><code>notifications.always_sent.switched_off</code></td>
+<td>array of strings</td>
+<td>Those of the mail types the call switched off.</td>
 </tr>
 <tr>
 <td><code>notifications.customised</code></td>
