@@ -88760,7 +88760,7 @@ which only upgrades your CPU and RAM. This option is reversible.</p>
 <tr>
 <td><code>address</code></td>
 <td>string</td>
-<td></td>
+<td>Address</td>
 </tr>
 <tr>
 <td><code>backend_id</code></td>
@@ -157796,7 +157796,7 @@ On successful completion the task will synchronize quotas with the backend.</p>
 </tr>
 <tr>
 <td><code>role</code></td>
-<td>string</td>
+<td>integer</td>
 <td></td>
 </tr>
 <tr>
@@ -754309,6 +754309,11 @@ those agents and <code>summary.consumer_stats_available</code> is false.</p>
 <td>When the step's report was released to the applicant.</td>
 </tr>
 <tr>
+<td><code>is_completer</code></td>
+<td>boolean</td>
+<td>Whether the caller holds the role that completes the step, while it is active. False for staff and those overseeing the call who do not hold it, though they may complete the step too.</td>
+</tr>
+<tr>
 <td><code>can_release</code></td>
 <td>boolean</td>
 <td>Whether the caller may release the step's report to the applicant now: its completer or those overseeing the call, once the step is completed and not yet released.</td>
@@ -761908,6 +761913,11 @@ those agents and <code>summary.consumer_stats_available</code> is false.</p>
 <td>When the step's report was released to the applicant.</td>
 </tr>
 <tr>
+<td><code>is_completer</code></td>
+<td>boolean</td>
+<td>Whether the caller holds the role that completes the step, while it is active. False for staff and those overseeing the call who do not hold it, though they may complete the step too.</td>
+</tr>
+<tr>
 <td><code>can_release</code></td>
 <td>boolean</td>
 <td>Whether the caller may release the step's report to the applicant now: its completer or those overseeing the call, once the step is completed and not yet released.</td>
@@ -762680,6 +762690,11 @@ those agents and <code>summary.consumer_stats_available</code> is false.</p>
 <td><code>released_at</code></td>
 <td>string (date-time)</td>
 <td>When the step's report was released to the applicant.</td>
+</tr>
+<tr>
+<td><code>is_completer</code></td>
+<td>boolean</td>
+<td>Whether the caller holds the role that completes the step, while it is active. False for staff and those overseeing the call who do not hold it, though they may complete the step too.</td>
 </tr>
 <tr>
 <td><code>can_release</code></td>

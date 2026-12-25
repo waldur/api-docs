@@ -39162,6 +39162,11 @@
 <td>When the step's report was released to the applicant.</td>
 </tr>
 <tr>
+<td><code>is_completer</code></td>
+<td>boolean</td>
+<td>Whether the caller holds the role that completes the step, while it is active. False for staff and those overseeing the call who do not hold it, though they may complete the step too.</td>
+</tr>
+<tr>
 <td><code>can_release</code></td>
 <td>boolean</td>
 <td>Whether the caller may release the step's report to the applicant now: its completer or those overseeing the call, once the step is completed and not yet released.</td>
@@ -46761,6 +46766,11 @@
 <td>When the step's report was released to the applicant.</td>
 </tr>
 <tr>
+<td><code>is_completer</code></td>
+<td>boolean</td>
+<td>Whether the caller holds the role that completes the step, while it is active. False for staff and those overseeing the call who do not hold it, though they may complete the step too.</td>
+</tr>
+<tr>
 <td><code>can_release</code></td>
 <td>boolean</td>
 <td>Whether the caller may release the step's report to the applicant now: its completer or those overseeing the call, once the step is completed and not yet released.</td>
@@ -47533,6 +47543,11 @@
 <td><code>released_at</code></td>
 <td>string (date-time)</td>
 <td>When the step's report was released to the applicant.</td>
+</tr>
+<tr>
+<td><code>is_completer</code></td>
+<td>boolean</td>
+<td>Whether the caller holds the role that completes the step, while it is active. False for staff and those overseeing the call who do not hold it, though they may complete the step too.</td>
 </tr>
 <tr>
 <td><code>can_release</code></td>
