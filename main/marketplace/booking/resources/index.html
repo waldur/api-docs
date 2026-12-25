@@ -22015,6 +22015,11 @@
 </thead>
 <tbody>
 <tr>
+<td><code>award_call_uuid</code></td>
+<td>string (uuid)</td>
+<td>Matches only what the caller sees as its provider.</td>
+</tr>
+<tr>
 <td><code>backend_id</code></td>
 <td>string</td>
 <td>Backend ID</td>
@@ -22060,6 +22065,11 @@
 <td>Downscaled</td>
 </tr>
 <tr>
+<td><code>effective_end_date_before</code></td>
+<td>string (date)</td>
+<td>Resources whose resource_effective_end_date is on or before this date. A resource without an end date never matches.</td>
+</tr>
+<tr>
 <td><code>field</code></td>
 <td>array</td>
 <td></td>
@@ -22068,6 +22078,11 @@
 <td><code>flavor_name</code></td>
 <td>string</td>
 <td>Flavor name</td>
+</tr>
+<tr>
+<td><code>from_award</code></td>
+<td>boolean</td>
+<td>Resources an awarded proposal is given, once their order is approved: those waiting for approval and those refused are left out. Matches only what the caller sees as its provider.</td>
 </tr>
 <tr>
 <td><code>has_terminate_date</code></td>
@@ -23035,6 +23050,11 @@
 <td>How many keys the resource has in each state, deleted ones left out, as {state: count}. States with no keys are absent.</td>
 </tr>
 <tr>
+<td><code>award</code></td>
+<td>any</td>
+<td></td>
+</tr>
+<tr>
 <td><code>delivery_problems</code></td>
 <td>array of objects</td>
 <td></td>
@@ -23931,6 +23951,11 @@
 <td><code>api_key_counts</code></td>
 <td>object (free-form)</td>
 <td>How many keys the resource has in each state, deleted ones left out, as {state: count}. States with no keys are absent.</td>
+</tr>
+<tr>
+<td><code>award</code></td>
+<td>any</td>
+<td></td>
 </tr>
 <tr>
 <td><code>delivery_problems</code></td>
