@@ -39282,6 +39282,11 @@
 <td>What the active step lacks that the caller may complete it without by giving gate_override_reason, e.g. '2 of 3 required reviews submitted'. Null when it lacks nothing of the kind, when no work is in yet, and for anyone but the call's managers and organizers, and staff.</td>
 </tr>
 <tr>
+<td><code>nothing_submitted</code></td>
+<td>boolean</td>
+<td>For whoever may complete the active step: it is short of what it asks for and nothing has been submitted to it yet, so it can only be declined, not even completed with gate_override_reason. False for everyone else.</td>
+</tr>
+<tr>
 <td><code>gate_override_reason</code></td>
 <td>string</td>
 <td>Why the call's managers completed the step without all of its work or approvals; null for readers outside the call team.</td>
@@ -46891,6 +46896,11 @@
 <td>What the active step lacks that the caller may complete it without by giving gate_override_reason, e.g. '2 of 3 required reviews submitted'. Null when it lacks nothing of the kind, when no work is in yet, and for anyone but the call's managers and organizers, and staff.</td>
 </tr>
 <tr>
+<td><code>nothing_submitted</code></td>
+<td>boolean</td>
+<td>For whoever may complete the active step: it is short of what it asks for and nothing has been submitted to it yet, so it can only be declined, not even completed with gate_override_reason. False for everyone else.</td>
+</tr>
+<tr>
 <td><code>gate_override_reason</code></td>
 <td>string</td>
 <td>Why the call's managers completed the step without all of its work or approvals; null for readers outside the call team.</td>
@@ -47673,6 +47683,11 @@
 <td><code>override_needed</code></td>
 <td>string</td>
 <td>What the active step lacks that the caller may complete it without by giving gate_override_reason, e.g. '2 of 3 required reviews submitted'. Null when it lacks nothing of the kind, when no work is in yet, and for anyone but the call's managers and organizers, and staff.</td>
+</tr>
+<tr>
+<td><code>nothing_submitted</code></td>
+<td>boolean</td>
+<td>For whoever may complete the active step: it is short of what it asks for and nothing has been submitted to it yet, so it can only be declined, not even completed with gate_override_reason. False for everyone else.</td>
 </tr>
 <tr>
 <td><code>gate_override_reason</code></td>
