@@ -48773,6 +48773,11 @@
 <td>The track of a proposal nobody picks one for, once it is confirmed to resubmit an earlier one.</td>
 </tr>
 <tr>
+<td><code>steps.evaluation_tracks.priority</code></td>
+<td>integer</td>
+<td>The track's proposals come before those of a track with a higher number or none, in the round's ranking and in the allocation in submission order. Left out when the track has none.</td>
+</tr>
+<tr>
 <td><code>steps.input_steps</code></td>
 <td>array of strings</td>
 <td></td>
@@ -51631,6 +51636,11 @@
 <td>The track of a proposal nobody picks one for, once it is confirmed to resubmit an earlier one.</td>
 </tr>
 <tr>
+<td><code>evaluation_tracks.priority</code></td>
+<td>integer</td>
+<td>The track's proposals come before those of a track with a higher number or none, in the round's ranking and in the allocation in submission order. Left out when the track has none.</td>
+</tr>
+<tr>
 <td><code>include_award_response</code></td>
 <td>boolean</td>
 <td>Allocation decision: require applicant award response after decision.</td>
@@ -52342,6 +52352,11 @@
 <td><code>evaluation_tracks.for_resubmissions</code></td>
 <td>boolean</td>
 <td>The track of a proposal nobody picks one for, once it is confirmed to resubmit an earlier one.</td>
+</tr>
+<tr>
+<td><code>evaluation_tracks.priority</code></td>
+<td>integer</td>
+<td>The track's proposals come before those of a track with a higher number or none, in the round's ranking and in the allocation in submission order. Left out when the track has none.</td>
 </tr>
 <tr>
 <td><code>include_award_response</code></td>
@@ -54146,6 +54161,11 @@
 <td><code>evaluation_tracks.for_resubmissions</code></td>
 <td>boolean</td>
 <td>The track of a proposal nobody picks one for, once it is confirmed to resubmit an earlier one.</td>
+</tr>
+<tr>
+<td><code>evaluation_tracks.priority</code></td>
+<td>integer</td>
+<td>The track's proposals come before those of a track with a higher number or none, in the round's ranking and in the allocation in submission order. Left out when the track has none.</td>
 </tr>
 <tr>
 <td><code>proposal_uuids</code></td>
@@ -64297,6 +64317,11 @@
 <td></td>
 </tr>
 <tr>
+<td><code>plan.evaluation_track_name</code></td>
+<td>string</td>
+<td>The proposal's evaluation track; the proposals of one with a priority come first. Null without one, or when the caller is not shown it.</td>
+</tr>
+<tr>
 <td><code>plan.score</code></td>
 <td>number (double)</td>
 <td></td>
@@ -72466,6 +72491,11 @@
 <td>The track of a proposal nobody picks one for, once it is confirmed to resubmit an earlier one.</td>
 </tr>
 <tr>
+<td><code>next.steps.evaluation_tracks.priority</code></td>
+<td>integer</td>
+<td>The track's proposals come before those of a track with a higher number or none, in the round's ranking and in the allocation in submission order. Left out when the track has none.</td>
+</tr>
+<tr>
 <td><code>next.steps.can_release</code></td>
 <td>boolean</td>
 <td></td>
@@ -73153,6 +73183,12 @@
 <td>The track of a proposal nobody picks one for, once it is confirmed to resubmit an earlier one.</td>
 </tr>
 <tr>
+<td><code>evaluation_tracks.priority</code></td>
+<td>integer</td>
+<td></td>
+<td>The track's proposals come before those of a track with a higher number or none, in the round's ranking and in the allocation in submission order. Left out when the track has none.</td>
+</tr>
+<tr>
 <td><code>include_award_response</code></td>
 <td>boolean</td>
 <td></td>
@@ -73599,6 +73635,11 @@
 <td><code>evaluation_tracks.for_resubmissions</code></td>
 <td>boolean</td>
 <td>The track of a proposal nobody picks one for, once it is confirmed to resubmit an earlier one.</td>
+</tr>
+<tr>
+<td><code>evaluation_tracks.priority</code></td>
+<td>integer</td>
+<td>The track's proposals come before those of a track with a higher number or none, in the round's ranking and in the allocation in submission order. Left out when the track has none.</td>
 </tr>
 <tr>
 <td><code>include_award_response</code></td>
@@ -74390,6 +74431,11 @@
 <td><code>evaluation_tracks.for_resubmissions</code></td>
 <td>boolean</td>
 <td>The track of a proposal nobody picks one for, once it is confirmed to resubmit an earlier one.</td>
+</tr>
+<tr>
+<td><code>evaluation_tracks.priority</code></td>
+<td>integer</td>
+<td>The track's proposals come before those of a track with a higher number or none, in the round's ranking and in the allocation in submission order. Left out when the track has none.</td>
 </tr>
 <tr>
 <td><code>include_award_response</code></td>
@@ -78171,6 +78217,12 @@
 <td>The track of a proposal nobody picks one for, once it is confirmed to resubmit an earlier one.</td>
 </tr>
 <tr>
+<td><code>evaluation_tracks.priority</code></td>
+<td>integer</td>
+<td></td>
+<td>The track's proposals come before those of a track with a higher number or none, in the round's ranking and in the allocation in submission order. Left out when the track has none.</td>
+</tr>
+<tr>
 <td><code>include_award_response</code></td>
 <td>boolean</td>
 <td></td>
@@ -78617,6 +78669,11 @@
 <td><code>evaluation_tracks.for_resubmissions</code></td>
 <td>boolean</td>
 <td>The track of a proposal nobody picks one for, once it is confirmed to resubmit an earlier one.</td>
+</tr>
+<tr>
+<td><code>evaluation_tracks.priority</code></td>
+<td>integer</td>
+<td>The track's proposals come before those of a track with a higher number or none, in the round's ranking and in the allocation in submission order. Left out when the track has none.</td>
 </tr>
 <tr>
 <td><code>include_award_response</code></td>
@@ -83233,6 +83290,12 @@
 <td>The track of a proposal nobody picks one for, once it is confirmed to resubmit an earlier one.</td>
 </tr>
 <tr>
+<td><code>evaluation_tracks.priority</code></td>
+<td>integer</td>
+<td></td>
+<td>The track's proposals come before those of a track with a higher number or none, in the round's ranking and in the allocation in submission order. Left out when the track has none.</td>
+</tr>
+<tr>
 <td><code>include_award_response</code></td>
 <td>boolean</td>
 <td></td>
@@ -83679,6 +83742,11 @@
 <td><code>evaluation_tracks.for_resubmissions</code></td>
 <td>boolean</td>
 <td>The track of a proposal nobody picks one for, once it is confirmed to resubmit an earlier one.</td>
+</tr>
+<tr>
+<td><code>evaluation_tracks.priority</code></td>
+<td>integer</td>
+<td>The track's proposals come before those of a track with a higher number or none, in the round's ranking and in the allocation in submission order. Left out when the track has none.</td>
 </tr>
 <tr>
 <td><code>include_award_response</code></td>
@@ -86663,6 +86731,11 @@
 <td><code>evaluation_tracks.for_resubmissions</code></td>
 <td>boolean</td>
 <td>The track of a proposal nobody picks one for, once it is confirmed to resubmit an earlier one.</td>
+</tr>
+<tr>
+<td><code>evaluation_tracks.priority</code></td>
+<td>integer</td>
+<td>The track's proposals come before those of a track with a higher number or none, in the round's ranking and in the allocation in submission order. Left out when the track has none.</td>
 </tr>
 <tr>
 <td><code>include_award_response</code></td>
