@@ -45197,6 +45197,41 @@
 <td>When this answer was last saved.</td>
 </tr>
 <tr>
+<td><code>team</code></td>
+<td>array of objects</td>
+<td>Active roles on the project, one entry per user and role. Null when the current user may not list the project's team. Loaded only when requested with field=team.</td>
+</tr>
+<tr>
+<td><code>team.user_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_full_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_username</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_email</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.role_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.role_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
 <td><code>billing_price_estimate</code></td>
 <td>any</td>
 <td></td>

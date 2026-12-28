@@ -22193,6 +22193,11 @@
 <td>Filter events related to a user: Feed scope, actor (context.user_uuid), or affected user (context.affected_user_uuid), or an invitation addressed to their email. Combined with OR. Staff/support may target any user; others only themselves.</td>
 </tr>
 <tr>
+<td><code>role_uuid</code></td>
+<td>string (uuid)</td>
+<td>Role UUID. Matches changes to the role's definition, not its grants.</td>
+</tr>
+<tr>
 <td><code>scope</code></td>
 <td>string (uri)</td>
 <td>Filter by scope URL.</td>

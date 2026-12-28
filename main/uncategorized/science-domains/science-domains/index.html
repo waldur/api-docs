@@ -23340,24 +23340,79 @@
 <tr>
 <th>Field</th>
 <th>Type</th>
+<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>created_domains</code></td>
 <td>integer</td>
+<td></td>
 </tr>
 <tr>
 <td><code>created_subdomains</code></td>
 <td>integer</td>
+<td></td>
 </tr>
 <tr>
 <td><code>skipped_domains</code></td>
 <td>integer</td>
+<td></td>
 </tr>
 <tr>
 <td><code>skipped_subdomains</code></td>
 <td>integer</td>
+<td></td>
+</tr>
+<tr>
+<td><code>already_loaded</code></td>
+<td>array of objects</td>
+<td>Skipped because the portal already had them: the domains with the code and the name the preset gives them.</td>
+</tr>
+<tr>
+<td><code>already_loaded.code</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>already_loaded.name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>already_loaded.loaded_subdomains_count</code></td>
+<td>integer</td>
+<td>Number of the preset's sub-domains the domain already had, matched by code whatever their names.</td>
+</tr>
+<tr>
+<td><code>conflicts</code></td>
+<td>array of objects</td>
+<td>Skipped because something else holds the code: a domain, with all its sub-domains, when a domain with another name does, and a sub-domain when one under another domain does. A sub-domain the same domain has under another name is skipped but not listed.</td>
+</tr>
+<tr>
+<td><code>conflicts.code</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>conflicts.existing_name</code></td>
+<td>string</td>
+<td>Name of the domain or sub-domain that already holds the code, the first by name if several do.</td>
+</tr>
+<tr>
+<td><code>conflicts.existing_domain_code</code></td>
+<td>string</td>
+<td>Code of the domain the existing sub-domain is under. Null when the conflict is about a domain.</td>
+</tr>
+<tr>
+<td><code>conflicts.existing_domain_name</code></td>
+<td>string</td>
+<td>Name of the domain the existing sub-domain is under. Null when the conflict is about a domain.</td>
+</tr>
+<tr>
+<td><code>conflicts.preset_name</code></td>
+<td>string</td>
+<td>Name the preset gives to the domain or sub-domain with this code.</td>
 </tr>
 </tbody>
 </table>

@@ -65577,6 +65577,11 @@ which only upgrades your CPU and RAM. This option is reversible.</p>
 <td>Slug</td>
 </tr>
 <tr>
+<td><code>staff_notes</code></td>
+<td>string</td>
+<td>Staff notes contain the given text. Only staff and support users may filter by it; for others it matches nothing.</td>
+</tr>
+<tr>
 <td><code>start_date_after</code></td>
 <td>string (date)</td>
 <td>Return projects whose start date is on or after the given date.</td>
@@ -65594,7 +65599,7 @@ which only upgrades your CPU and RAM. This option is reversible.</p>
 <tr>
 <td><code>user_role</code></td>
 <td>string</td>
-<td>Role name or UUID; narrows user_uuid_with_active_role to that role and its organization copies.</td>
+<td>Role name or UUID, with its organization copies. Narrows user_uuid_with_active_role to that role; on its own, projects where anyone holds it. Only teams the current user may list are searched.</td>
 </tr>
 <tr>
 <td><code>user_uuid</code></td>
@@ -65930,6 +65935,41 @@ which only upgrades your CPU and RAM. This option is reversible.</p>
 <td><code>project_metadata.modified</code></td>
 <td>string (date-time)</td>
 <td>When this answer was last saved.</td>
+</tr>
+<tr>
+<td><code>team</code></td>
+<td>array of objects</td>
+<td>Active roles on the project, one entry per user and role. Null when the current user may not list the project's team. Loaded only when requested with field=team.</td>
+</tr>
+<tr>
+<td><code>team.user_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_full_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_username</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_email</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.role_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.role_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>billing_price_estimate</code></td>
@@ -66399,6 +66439,41 @@ which only upgrades your CPU and RAM. This option is reversible.</p>
 <td><code>project_metadata.modified</code></td>
 <td>string (date-time)</td>
 <td>When this answer was last saved.</td>
+</tr>
+<tr>
+<td><code>team</code></td>
+<td>array of objects</td>
+<td>Active roles on the project, one entry per user and role. Null when the current user may not list the project's team. Loaded only when requested with field=team.</td>
+</tr>
+<tr>
+<td><code>team.user_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_full_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_username</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_email</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.role_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.role_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>billing_price_estimate</code></td>
@@ -66996,6 +67071,41 @@ which only upgrades your CPU and RAM. This option is reversible.</p>
 <td><code>project_metadata.modified</code></td>
 <td>string (date-time)</td>
 <td>When this answer was last saved.</td>
+</tr>
+<tr>
+<td><code>team</code></td>
+<td>array of objects</td>
+<td>Active roles on the project, one entry per user and role. Null when the current user may not list the project's team. Loaded only when requested with field=team.</td>
+</tr>
+<tr>
+<td><code>team.user_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_full_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_username</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_email</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.role_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.role_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>billing_price_estimate</code></td>
@@ -67746,6 +67856,41 @@ which only upgrades your CPU and RAM. This option is reversible.</p>
 <td>When this answer was last saved.</td>
 </tr>
 <tr>
+<td><code>team</code></td>
+<td>array of objects</td>
+<td>Active roles on the project, one entry per user and role. Null when the current user may not list the project's team. Loaded only when requested with field=team.</td>
+</tr>
+<tr>
+<td><code>team.user_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_full_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_username</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_email</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.role_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.role_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
 <td><code>billing_price_estimate</code></td>
 <td>any</td>
 <td></td>
@@ -68343,6 +68488,41 @@ which only upgrades your CPU and RAM. This option is reversible.</p>
 <td><code>project_metadata.modified</code></td>
 <td>string (date-time)</td>
 <td>When this answer was last saved.</td>
+</tr>
+<tr>
+<td><code>team</code></td>
+<td>array of objects</td>
+<td>Active roles on the project, one entry per user and role. Null when the current user may not list the project's team. Loaded only when requested with field=team.</td>
+</tr>
+<tr>
+<td><code>team.user_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_full_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_username</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_email</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.role_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.role_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>billing_price_estimate</code></td>
@@ -71069,6 +71249,11 @@ which only upgrades your CPU and RAM. This option is reversible.</p>
 <td>Slug</td>
 </tr>
 <tr>
+<td><code>staff_notes</code></td>
+<td>string</td>
+<td>Staff notes contain the given text. Only staff and support users may filter by it; for others it matches nothing.</td>
+</tr>
+<tr>
 <td><code>start_date_after</code></td>
 <td>string (date)</td>
 <td>Return projects whose start date is on or after the given date.</td>
@@ -71086,7 +71271,7 @@ which only upgrades your CPU and RAM. This option is reversible.</p>
 <tr>
 <td><code>user_role</code></td>
 <td>string</td>
-<td>Role name or UUID; narrows user_uuid_with_active_role to that role and its organization copies.</td>
+<td>Role name or UUID, with its organization copies. Narrows user_uuid_with_active_role to that role; on its own, projects where anyone holds it. Only teams the current user may list are searched.</td>
 </tr>
 <tr>
 <td><code>user_uuid</code></td>
@@ -71806,6 +71991,41 @@ which only upgrades your CPU and RAM. This option is reversible.</p>
 <td>When this answer was last saved.</td>
 </tr>
 <tr>
+<td><code>team</code></td>
+<td>array of objects</td>
+<td>Active roles on the project, one entry per user and role. Null when the current user may not list the project's team. Loaded only when requested with field=team.</td>
+</tr>
+<tr>
+<td><code>team.user_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_full_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_username</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_email</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.role_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.role_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
 <td><code>billing_price_estimate</code></td>
 <td>any</td>
 <td></td>
@@ -72294,6 +72514,41 @@ which only upgrades your CPU and RAM. This option is reversible.</p>
 <td><code>project_metadata.modified</code></td>
 <td>string (date-time)</td>
 <td>When this answer was last saved.</td>
+</tr>
+<tr>
+<td><code>team</code></td>
+<td>array of objects</td>
+<td>Active roles on the project, one entry per user and role. Null when the current user may not list the project's team. Loaded only when requested with field=team.</td>
+</tr>
+<tr>
+<td><code>team.user_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_full_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_username</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_email</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.role_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.role_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>billing_price_estimate</code></td>
@@ -192614,7 +192869,7 @@ On successful completion the task will synchronize quotas with the backend.</p>
 </div>
 <div class="tabbed-block">
 <p>Any signed-in user.</p>
-<p>Invitations to scopes where the caller holds the scope's create permission, those of organizations where they hold INVITATION.LIST, and pending ones sent to their email; staff, support and holders of INVITATION.LIST site-wide see all.</p>
+<p>Invitations to scopes where the caller holds the scope's create permission or which they oversee (a call's managers its proposals), those of organizations where they hold INVITATION.LIST, and pending ones sent to their email; staff, support and holders of INVITATION.LIST site-wide see all.</p>
 </div>
 </div>
 </div>
@@ -192859,7 +193114,7 @@ On successful completion the task will synchronize quotas with the backend.</p>
 </div>
 <div class="tabbed-block">
 <p>Any signed-in user.</p>
-<p>Invitations to scopes where the caller holds the scope's create permission, those of organizations where they hold INVITATION.LIST, and pending ones sent to their email; staff, support and holders of INVITATION.LIST site-wide see all.</p>
+<p>Invitations to scopes where the caller holds the scope's create permission or which they oversee (a call's managers its proposals), those of organizations where they hold INVITATION.LIST, and pending ones sent to their email; staff, support and holders of INVITATION.LIST site-wide see all.</p>
 </div>
 </div>
 </div>
@@ -202962,6 +203217,11 @@ On successful completion the task will synchronize quotas with the backend.</p>
 <td><code>related_user_uuid</code></td>
 <td>string (uuid)</td>
 <td>Filter events related to a user: Feed scope, actor (context.user_uuid), or affected user (context.affected_user_uuid), or an invitation addressed to their email. Combined with OR. Staff/support may target any user; others only themselves.</td>
+</tr>
+<tr>
+<td><code>role_uuid</code></td>
+<td>string (uuid)</td>
+<td>Role UUID. Matches changes to the role's definition, not its grants.</td>
 </tr>
 <tr>
 <td><code>scope</code></td>
@@ -220096,6 +220356,11 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td>Slug</td>
 </tr>
 <tr>
+<td><code>staff_notes</code></td>
+<td>string</td>
+<td>Staff notes contain the given text. Only staff and support users may filter by it; for others it matches nothing.</td>
+</tr>
+<tr>
 <td><code>start_date_after</code></td>
 <td>string (date)</td>
 <td>Return projects whose start date is on or after the given date.</td>
@@ -220113,7 +220378,7 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <tr>
 <td><code>user_role</code></td>
 <td>string</td>
-<td>Role name or UUID; narrows user_uuid_with_active_role to that role and its organization copies.</td>
+<td>Role name or UUID, with its organization copies. Narrows user_uuid_with_active_role to that role; on its own, projects where anyone holds it. Only teams the current user may list are searched.</td>
 </tr>
 <tr>
 <td><code>user_uuid</code></td>
@@ -220449,6 +220714,41 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td><code>project_metadata.modified</code></td>
 <td>string (date-time)</td>
 <td>When this answer was last saved.</td>
+</tr>
+<tr>
+<td><code>team</code></td>
+<td>array of objects</td>
+<td>Active roles on the project, one entry per user and role. Null when the current user may not list the project's team. Loaded only when requested with field=team.</td>
+</tr>
+<tr>
+<td><code>team.user_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_full_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_username</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_email</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.role_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.role_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>billing_price_estimate</code></td>
@@ -220918,6 +221218,41 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td><code>project_metadata.modified</code></td>
 <td>string (date-time)</td>
 <td>When this answer was last saved.</td>
+</tr>
+<tr>
+<td><code>team</code></td>
+<td>array of objects</td>
+<td>Active roles on the project, one entry per user and role. Null when the current user may not list the project's team. Loaded only when requested with field=team.</td>
+</tr>
+<tr>
+<td><code>team.user_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_full_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_username</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_email</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.role_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.role_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>billing_price_estimate</code></td>
@@ -221515,6 +221850,41 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td><code>project_metadata.modified</code></td>
 <td>string (date-time)</td>
 <td>When this answer was last saved.</td>
+</tr>
+<tr>
+<td><code>team</code></td>
+<td>array of objects</td>
+<td>Active roles on the project, one entry per user and role. Null when the current user may not list the project's team. Loaded only when requested with field=team.</td>
+</tr>
+<tr>
+<td><code>team.user_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_full_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_username</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_email</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.role_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.role_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>billing_price_estimate</code></td>
@@ -222265,6 +222635,41 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td>When this answer was last saved.</td>
 </tr>
 <tr>
+<td><code>team</code></td>
+<td>array of objects</td>
+<td>Active roles on the project, one entry per user and role. Null when the current user may not list the project's team. Loaded only when requested with field=team.</td>
+</tr>
+<tr>
+<td><code>team.user_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_full_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_username</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_email</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.role_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.role_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
 <td><code>billing_price_estimate</code></td>
 <td>any</td>
 <td></td>
@@ -222864,6 +223269,41 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td>When this answer was last saved.</td>
 </tr>
 <tr>
+<td><code>team</code></td>
+<td>array of objects</td>
+<td>Active roles on the project, one entry per user and role. Null when the current user may not list the project's team. Loaded only when requested with field=team.</td>
+</tr>
+<tr>
+<td><code>team.user_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_full_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_username</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_email</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.role_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.role_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
 <td><code>billing_price_estimate</code></td>
 <td>any</td>
 <td></td>
@@ -223453,6 +223893,41 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td><code>project_metadata.modified</code></td>
 <td>string (date-time)</td>
 <td>When this answer was last saved.</td>
+</tr>
+<tr>
+<td><code>team</code></td>
+<td>array of objects</td>
+<td>Active roles on the project, one entry per user and role. Null when the current user may not list the project's team. Loaded only when requested with field=team.</td>
+</tr>
+<tr>
+<td><code>team.user_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_full_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_username</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_email</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.role_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.role_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>billing_price_estimate</code></td>
@@ -224995,6 +225470,41 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td><code>project_metadata.modified</code></td>
 <td>string (date-time)</td>
 <td>When this answer was last saved.</td>
+</tr>
+<tr>
+<td><code>team</code></td>
+<td>array of objects</td>
+<td>Active roles on the project, one entry per user and role. Null when the current user may not list the project's team. Loaded only when requested with field=team.</td>
+</tr>
+<tr>
+<td><code>team.user_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_full_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_username</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_email</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.role_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.role_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>billing_price_estimate</code></td>
@@ -227313,6 +227823,11 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td>Slug</td>
 </tr>
 <tr>
+<td><code>staff_notes</code></td>
+<td>string</td>
+<td>Staff notes contain the given text. Only staff and support users may filter by it; for others it matches nothing.</td>
+</tr>
+<tr>
 <td><code>start_date_after</code></td>
 <td>string (date)</td>
 <td>Return projects whose start date is on or after the given date.</td>
@@ -227330,7 +227845,7 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <tr>
 <td><code>user_role</code></td>
 <td>string</td>
-<td>Role name or UUID; narrows user_uuid_with_active_role to that role and its organization copies.</td>
+<td>Role name or UUID, with its organization copies. Narrows user_uuid_with_active_role to that role; on its own, projects where anyone holds it. Only teams the current user may list are searched.</td>
 </tr>
 <tr>
 <td><code>user_uuid</code></td>
@@ -579339,6 +579854,41 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>When this answer was last saved.</td>
 </tr>
 <tr>
+<td><code>team</code></td>
+<td>array of objects</td>
+<td>Active roles on the project, one entry per user and role. Null when the current user may not list the project's team. Loaded only when requested with field=team.</td>
+</tr>
+<tr>
+<td><code>team.user_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_full_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_username</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_email</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.role_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.role_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
 <td><code>billing_price_estimate</code></td>
 <td>any</td>
 <td></td>
@@ -603806,6 +604356,12 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Slug</td>
 </tr>
 <tr>
+<td><code>staff_notes</code></td>
+<td>string</td>
+<td></td>
+<td>Staff notes contain the given text. Only staff and support users may filter by it; for others it matches nothing.</td>
+</tr>
+<tr>
 <td><code>start_date_after</code></td>
 <td>string (date)</td>
 <td></td>
@@ -603827,7 +604383,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>user_role</code></td>
 <td>string</td>
 <td></td>
-<td>Role name or UUID; narrows user_uuid_with_active_role to that role and its organization copies.</td>
+<td>Role name or UUID, with its organization copies. Narrows user_uuid_with_active_role to that role; on its own, projects where anyone holds it. Only teams the current user may list are searched.</td>
 </tr>
 <tr>
 <td><code>user_uuid_with_active_role</code></td>
@@ -607919,6 +608475,11 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>Slug</td>
 </tr>
 <tr>
+<td><code>staff_notes</code></td>
+<td>string</td>
+<td>Staff notes contain the given text. Only staff and support users may filter by it; for others it matches nothing.</td>
+</tr>
+<tr>
 <td><code>start_date_after</code></td>
 <td>string (date)</td>
 <td>Return projects whose start date is on or after the given date.</td>
@@ -607936,7 +608497,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td><code>user_role</code></td>
 <td>string</td>
-<td>Role name or UUID; narrows user_uuid_with_active_role to that role and its organization copies.</td>
+<td>Role name or UUID, with its organization copies. Narrows user_uuid_with_active_role to that role; on its own, projects where anyone holds it. Only teams the current user may list are searched.</td>
 </tr>
 <tr>
 <td><code>user_uuid_with_active_role</code></td>
@@ -608267,6 +608828,41 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>project_metadata.modified</code></td>
 <td>string (date-time)</td>
 <td>When this answer was last saved.</td>
+</tr>
+<tr>
+<td><code>team</code></td>
+<td>array of objects</td>
+<td>Active roles on the project, one entry per user and role. Null when the current user may not list the project's team. Loaded only when requested with field=team.</td>
+</tr>
+<tr>
+<td><code>team.user_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_full_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_username</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_email</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.role_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.role_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>billing_price_estimate</code></td>
@@ -967439,24 +968035,79 @@ disabled on this viewset, and the change gets its own audit event.</p>
 <tr>
 <th>Field</th>
 <th>Type</th>
+<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>created_domains</code></td>
 <td>integer</td>
+<td></td>
 </tr>
 <tr>
 <td><code>created_subdomains</code></td>
 <td>integer</td>
+<td></td>
 </tr>
 <tr>
 <td><code>skipped_domains</code></td>
 <td>integer</td>
+<td></td>
 </tr>
 <tr>
 <td><code>skipped_subdomains</code></td>
 <td>integer</td>
+<td></td>
+</tr>
+<tr>
+<td><code>already_loaded</code></td>
+<td>array of objects</td>
+<td>Skipped because the portal already had them: the domains with the code and the name the preset gives them.</td>
+</tr>
+<tr>
+<td><code>already_loaded.code</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>already_loaded.name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>already_loaded.loaded_subdomains_count</code></td>
+<td>integer</td>
+<td>Number of the preset's sub-domains the domain already had, matched by code whatever their names.</td>
+</tr>
+<tr>
+<td><code>conflicts</code></td>
+<td>array of objects</td>
+<td>Skipped because something else holds the code: a domain, with all its sub-domains, when a domain with another name does, and a sub-domain when one under another domain does. A sub-domain the same domain has under another name is skipped but not listed.</td>
+</tr>
+<tr>
+<td><code>conflicts.code</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>conflicts.existing_name</code></td>
+<td>string</td>
+<td>Name of the domain or sub-domain that already holds the code, the first by name if several do.</td>
+</tr>
+<tr>
+<td><code>conflicts.existing_domain_code</code></td>
+<td>string</td>
+<td>Code of the domain the existing sub-domain is under. Null when the conflict is about a domain.</td>
+</tr>
+<tr>
+<td><code>conflicts.existing_domain_name</code></td>
+<td>string</td>
+<td>Name of the domain the existing sub-domain is under. Null when the conflict is about a domain.</td>
+</tr>
+<tr>
+<td><code>conflicts.preset_name</code></td>
+<td>string</td>
+<td>Name the preset gives to the domain or sub-domain with this code.</td>
 </tr>
 </tbody>
 </table>

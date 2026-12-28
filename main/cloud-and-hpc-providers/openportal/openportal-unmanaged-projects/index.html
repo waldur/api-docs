@@ -22796,6 +22796,11 @@
 <td>Slug</td>
 </tr>
 <tr>
+<td><code>staff_notes</code></td>
+<td>string</td>
+<td>Staff notes contain the given text. Only staff and support users may filter by it; for others it matches nothing.</td>
+</tr>
+<tr>
 <td><code>start_date_after</code></td>
 <td>string (date)</td>
 <td>Return projects whose start date is on or after the given date.</td>
@@ -22813,7 +22818,7 @@
 <tr>
 <td><code>user_role</code></td>
 <td>string</td>
-<td>Role name or UUID; narrows user_uuid_with_active_role to that role and its organization copies.</td>
+<td>Role name or UUID, with its organization copies. Narrows user_uuid_with_active_role to that role; on its own, projects where anyone holds it. Only teams the current user may list are searched.</td>
 </tr>
 <tr>
 <td><code>user_uuid</code></td>
@@ -23149,6 +23154,41 @@
 <td><code>project_metadata.modified</code></td>
 <td>string (date-time)</td>
 <td>When this answer was last saved.</td>
+</tr>
+<tr>
+<td><code>team</code></td>
+<td>array of objects</td>
+<td>Active roles on the project, one entry per user and role. Null when the current user may not list the project's team. Loaded only when requested with field=team.</td>
+</tr>
+<tr>
+<td><code>team.user_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_full_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_username</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_email</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.role_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.role_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>billing_price_estimate</code></td>
@@ -23618,6 +23658,41 @@
 <td><code>project_metadata.modified</code></td>
 <td>string (date-time)</td>
 <td>When this answer was last saved.</td>
+</tr>
+<tr>
+<td><code>team</code></td>
+<td>array of objects</td>
+<td>Active roles on the project, one entry per user and role. Null when the current user may not list the project's team. Loaded only when requested with field=team.</td>
+</tr>
+<tr>
+<td><code>team.user_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_full_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_username</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_email</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.role_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.role_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>billing_price_estimate</code></td>
@@ -24215,6 +24290,41 @@
 <td><code>project_metadata.modified</code></td>
 <td>string (date-time)</td>
 <td>When this answer was last saved.</td>
+</tr>
+<tr>
+<td><code>team</code></td>
+<td>array of objects</td>
+<td>Active roles on the project, one entry per user and role. Null when the current user may not list the project's team. Loaded only when requested with field=team.</td>
+</tr>
+<tr>
+<td><code>team.user_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_full_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_username</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_email</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.role_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.role_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>billing_price_estimate</code></td>
@@ -24965,6 +25075,41 @@
 <td>When this answer was last saved.</td>
 </tr>
 <tr>
+<td><code>team</code></td>
+<td>array of objects</td>
+<td>Active roles on the project, one entry per user and role. Null when the current user may not list the project's team. Loaded only when requested with field=team.</td>
+</tr>
+<tr>
+<td><code>team.user_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_full_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_username</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_email</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.role_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.role_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
 <td><code>billing_price_estimate</code></td>
 <td>any</td>
 <td></td>
@@ -25562,6 +25707,41 @@
 <td><code>project_metadata.modified</code></td>
 <td>string (date-time)</td>
 <td>When this answer was last saved.</td>
+</tr>
+<tr>
+<td><code>team</code></td>
+<td>array of objects</td>
+<td>Active roles on the project, one entry per user and role. Null when the current user may not list the project's team. Loaded only when requested with field=team.</td>
+</tr>
+<tr>
+<td><code>team.user_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_full_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_username</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_email</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.role_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.role_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>billing_price_estimate</code></td>
@@ -28288,6 +28468,11 @@
 <td>Slug</td>
 </tr>
 <tr>
+<td><code>staff_notes</code></td>
+<td>string</td>
+<td>Staff notes contain the given text. Only staff and support users may filter by it; for others it matches nothing.</td>
+</tr>
+<tr>
 <td><code>start_date_after</code></td>
 <td>string (date)</td>
 <td>Return projects whose start date is on or after the given date.</td>
@@ -28305,7 +28490,7 @@
 <tr>
 <td><code>user_role</code></td>
 <td>string</td>
-<td>Role name or UUID; narrows user_uuid_with_active_role to that role and its organization copies.</td>
+<td>Role name or UUID, with its organization copies. Narrows user_uuid_with_active_role to that role; on its own, projects where anyone holds it. Only teams the current user may list are searched.</td>
 </tr>
 <tr>
 <td><code>user_uuid</code></td>
@@ -29025,6 +29210,41 @@
 <td>When this answer was last saved.</td>
 </tr>
 <tr>
+<td><code>team</code></td>
+<td>array of objects</td>
+<td>Active roles on the project, one entry per user and role. Null when the current user may not list the project's team. Loaded only when requested with field=team.</td>
+</tr>
+<tr>
+<td><code>team.user_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_full_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_username</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_email</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.role_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.role_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
 <td><code>billing_price_estimate</code></td>
 <td>any</td>
 <td></td>
@@ -29513,6 +29733,41 @@
 <td><code>project_metadata.modified</code></td>
 <td>string (date-time)</td>
 <td>When this answer was last saved.</td>
+</tr>
+<tr>
+<td><code>team</code></td>
+<td>array of objects</td>
+<td>Active roles on the project, one entry per user and role. Null when the current user may not list the project's team. Loaded only when requested with field=team.</td>
+</tr>
+<tr>
+<td><code>team.user_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_full_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_username</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.user_email</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.role_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>team.role_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>billing_price_estimate</code></td>
