@@ -245371,7 +245371,7 @@ Requires staff permissions.</p>
 <td>string</td>
 </tr>
 <tr>
-<td><code>OS_NOTIFICATIONS_ENABLED</code></td>
+<td><code>PUSH_NOTIFICATIONS_ENABLED</code></td>
 <td>boolean</td>
 </tr>
 <tr>
@@ -247201,7 +247201,7 @@ Requires staff permissions.</p>
 <td></td>
 </tr>
 <tr>
-<td><code>OS_NOTIFICATIONS_ENABLED</code></td>
+<td><code>PUSH_NOTIFICATIONS_ENABLED</code></td>
 <td>boolean</td>
 <td></td>
 </tr>
@@ -681269,7 +681269,7 @@ those agents and <code>summary.consumer_stats_available</code> is false.</p>
 </div>
 <hr />
 <h3 id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-preview-a-mail-of-the-call">Preview a mail of the call</h3>
-<p>The mail a notification rule's cell -- step, trigger and recipient -- or a mail type would send, rendered with the real templates and the call's own wording, on a synthetic proposal of the call: subject, text and HTML. Nothing is sent or kept, and no real person is named. For those who configure the call, staff and support.</p>
+<p>The mail a notification rule's cell -- step, trigger and recipient -- a mail sent without a rule, or a mail type would send, rendered with the real templates and the call's own wording, on a synthetic proposal of the call: subject, text and HTML. Nothing is sent or kept, and no real person is named. For those who configure the call, staff and support.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="33:7"><input checked="checked" id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_33_1" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_33" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_33_2" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_33" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_33_3" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_33" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_33_4" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_33" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_33_5" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_33" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_33_6" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_33" type="radio" /><input id="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_33_7" name="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_33" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_33_1">HTTPie</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_33_2">Python</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_33_3">TypeScript</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_33_4">Path Parameters</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_33_5">Query Parameters</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_33_6">Responses</label><label for="proposals-and-calls-calls-for-proposals-proposal-protected-calls-__tabbed_33_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -681377,6 +681377,11 @@ those agents and <code>summary.consumer_stats_available</code> is false.</p>
 <td><code>days_before</code></td>
 <td>integer</td>
 <td></td>
+</tr>
+<tr>
+<td><code>event</code></td>
+<td>string</td>
+<td>The event of a mail sent without a rule, as the workflow description names it in <code>always_sent</code>. Tells apart the mails that share a mail type; <code>mail_type</code> and <code>variant</code> choose among those one event sends.</td>
 </tr>
 <tr>
 <td><code>mail_type</code></td>
@@ -700870,6 +700875,12 @@ those agents and <code>summary.consumer_stats_available</code> is false.</p>
 <td></td>
 </tr>
 <tr>
+<td><code>event</code></td>
+<td>string</td>
+<td></td>
+<td>The event of a mail sent without a rule, as the workflow description names it in <code>always_sent</code>. Tells apart the mails that share a mail type; <code>mail_type</code> and <code>variant</code> choose among those one event sends.</td>
+</tr>
+<tr>
 <td><code>round</code></td>
 <td>string (uuid)</td>
 <td></td>
@@ -701147,6 +701158,12 @@ those agents and <code>summary.consumer_stats_available</code> is false.</p>
 <td>string</td>
 <td></td>
 <td></td>
+</tr>
+<tr>
+<td><code>event</code></td>
+<td>string</td>
+<td></td>
+<td>The event of a mail sent without a rule, as the workflow description names it in <code>always_sent</code>. Tells apart the mails that share a mail type; <code>mail_type</code> and <code>variant</code> choose among those one event sends.</td>
 </tr>
 <tr>
 <td><code>round</code></td>
