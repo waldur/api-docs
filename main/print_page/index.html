@@ -66094,6 +66094,16 @@ which only upgrades your CPU and RAM. This option is reversible.</p>
 <td></td>
 </tr>
 <tr>
+<td><code>membership_review_enabled</code></td>
+<td>boolean</td>
+<td>Review project members every quarter. Empty follows the organization.</td>
+</tr>
+<tr>
+<td><code>customer_membership_review_enabled</code></td>
+<td>boolean</td>
+<td>The organization's setting, followed while the project's own is empty.</td>
+</tr>
+<tr>
 <td><code>image</code></td>
 <td>string (uri)</td>
 <td></td>
@@ -66598,6 +66608,16 @@ which only upgrades your CPU and RAM. This option is reversible.</p>
 <td></td>
 </tr>
 <tr>
+<td><code>membership_review_enabled</code></td>
+<td>boolean</td>
+<td>Review project members every quarter. Empty follows the organization.</td>
+</tr>
+<tr>
+<td><code>customer_membership_review_enabled</code></td>
+<td>boolean</td>
+<td>The organization's setting, followed while the project's own is empty.</td>
+</tr>
+<tr>
 <td><code>image</code></td>
 <td>string (uri)</td>
 <td></td>
@@ -67019,6 +67039,12 @@ which only upgrades your CPU and RAM. This option is reversible.</p>
 <td></td>
 </tr>
 <tr>
+<td><code>membership_review_enabled</code></td>
+<td>boolean</td>
+<td></td>
+<td>Review project members every quarter. Empty follows the organization.</td>
+</tr>
+<tr>
 <td><code>image</code></td>
 <td>string (binary)</td>
 <td></td>
@@ -67228,6 +67254,16 @@ which only upgrades your CPU and RAM. This option is reversible.</p>
 <td><code>is_industry</code></td>
 <td>boolean</td>
 <td></td>
+</tr>
+<tr>
+<td><code>membership_review_enabled</code></td>
+<td>boolean</td>
+<td>Review project members every quarter. Empty follows the organization.</td>
+</tr>
+<tr>
+<td><code>customer_membership_review_enabled</code></td>
+<td>boolean</td>
+<td>The organization's setting, followed while the project's own is empty.</td>
 </tr>
 <tr>
 <td><code>image</code></td>
@@ -67802,6 +67838,12 @@ which only upgrades your CPU and RAM. This option is reversible.</p>
 <td></td>
 </tr>
 <tr>
+<td><code>membership_review_enabled</code></td>
+<td>boolean</td>
+<td></td>
+<td>Review project members every quarter. Empty follows the organization.</td>
+</tr>
+<tr>
 <td><code>image</code></td>
 <td>string (binary)</td>
 <td></td>
@@ -68011,6 +68053,16 @@ which only upgrades your CPU and RAM. This option is reversible.</p>
 <td><code>is_industry</code></td>
 <td>boolean</td>
 <td></td>
+</tr>
+<tr>
+<td><code>membership_review_enabled</code></td>
+<td>boolean</td>
+<td>Review project members every quarter. Empty follows the organization.</td>
+</tr>
+<tr>
+<td><code>customer_membership_review_enabled</code></td>
+<td>boolean</td>
+<td>The organization's setting, followed while the project's own is empty.</td>
 </tr>
 <tr>
 <td><code>image</code></td>
@@ -68436,6 +68488,12 @@ which only upgrades your CPU and RAM. This option is reversible.</p>
 <td></td>
 </tr>
 <tr>
+<td><code>membership_review_enabled</code></td>
+<td>boolean</td>
+<td></td>
+<td>Review project members every quarter. Empty follows the organization.</td>
+</tr>
+<tr>
 <td><code>image</code></td>
 <td>string (binary)</td>
 <td></td>
@@ -68645,6 +68703,16 @@ which only upgrades your CPU and RAM. This option is reversible.</p>
 <td><code>is_industry</code></td>
 <td>boolean</td>
 <td></td>
+</tr>
+<tr>
+<td><code>membership_review_enabled</code></td>
+<td>boolean</td>
+<td>Review project members every quarter. Empty follows the organization.</td>
+</tr>
+<tr>
+<td><code>customer_membership_review_enabled</code></td>
+<td>boolean</td>
+<td>The organization's setting, followed while the project's own is empty.</td>
 </tr>
 <tr>
 <td><code>image</code></td>
@@ -72148,6 +72216,16 @@ which only upgrades your CPU and RAM. This option is reversible.</p>
 <td></td>
 </tr>
 <tr>
+<td><code>membership_review_enabled</code></td>
+<td>boolean</td>
+<td>Review project members every quarter. Empty follows the organization.</td>
+</tr>
+<tr>
+<td><code>customer_membership_review_enabled</code></td>
+<td>boolean</td>
+<td>The organization's setting, followed while the project's own is empty.</td>
+</tr>
+<tr>
 <td><code>image</code></td>
 <td>string (uri)</td>
 <td></td>
@@ -72671,6 +72749,16 @@ which only upgrades your CPU and RAM. This option is reversible.</p>
 <td><code>is_industry</code></td>
 <td>boolean</td>
 <td></td>
+</tr>
+<tr>
+<td><code>membership_review_enabled</code></td>
+<td>boolean</td>
+<td>Review project members every quarter. Empty follows the organization.</td>
+</tr>
+<tr>
+<td><code>customer_membership_review_enabled</code></td>
+<td>boolean</td>
+<td>The organization's setting, followed while the project's own is empty.</td>
 </tr>
 <tr>
 <td><code>image</code></td>
@@ -136617,78 +136705,6 @@ which only upgrades your CPU and RAM. This option is reversible.</p>
 <td>Volume type name to use when creating volumes.</td>
 </tr>
 <tr>
-<td><code>security_groups</code></td>
-<td>array of objects</td>
-<td></td>
-<td><br><em>Constraints: write-only</em></td>
-</tr>
-<tr>
-<td><code>security_groups.name</code></td>
-<td>string</td>
-<td>✓</td>
-<td></td>
-</tr>
-<tr>
-<td><code>security_groups.description</code></td>
-<td>string</td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td><code>security_groups.rules</code></td>
-<td>array of objects</td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td><code>security_groups.rules.ethertype</code></td>
-<td>any</td>
-<td></td>
-<td>IP protocol version - either 'IPv4' or 'IPv6'</td>
-</tr>
-<tr>
-<td><code>security_groups.rules.direction</code></td>
-<td>any</td>
-<td></td>
-<td>Traffic direction - either 'ingress' (incoming) or 'egress' (outgoing)</td>
-</tr>
-<tr>
-<td><code>security_groups.rules.protocol</code></td>
-<td>string</td>
-<td></td>
-<td>Network protocol: 'tcp', 'udp', 'icmp', empty (any) or an IANA protocol number 0-255 (e.g. '112' for VRRP).</td>
-</tr>
-<tr>
-<td><code>security_groups.rules.from_port</code></td>
-<td>integer</td>
-<td></td>
-<td>Starting port number in the range (1-65535)</td>
-</tr>
-<tr>
-<td><code>security_groups.rules.to_port</code></td>
-<td>integer</td>
-<td></td>
-<td>Ending port number in the range (1-65535)</td>
-</tr>
-<tr>
-<td><code>security_groups.rules.cidr</code></td>
-<td>string</td>
-<td></td>
-<td>CIDR notation for the source/destination network address range</td>
-</tr>
-<tr>
-<td><code>security_groups.rules.description</code></td>
-<td>string</td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td><code>security_groups.rules.remote_group</code></td>
-<td>string (uri)</td>
-<td></td>
-<td>Remote security group that this rule references, if any</td>
-</tr>
-<tr>
 <td><code>skip_creation_of_default_subnet</code></td>
 <td>boolean</td>
 <td></td>
@@ -137116,78 +137132,6 @@ which only upgrades your CPU and RAM. This option is reversible.</p>
 <td>string</td>
 <td></td>
 <td>Volume type name to use when creating volumes.</td>
-</tr>
-<tr>
-<td><code>security_groups</code></td>
-<td>array of objects</td>
-<td></td>
-<td><br><em>Constraints: write-only</em></td>
-</tr>
-<tr>
-<td><code>security_groups.name</code></td>
-<td>string</td>
-<td>✓</td>
-<td></td>
-</tr>
-<tr>
-<td><code>security_groups.description</code></td>
-<td>string</td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td><code>security_groups.rules</code></td>
-<td>array of objects</td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td><code>security_groups.rules.ethertype</code></td>
-<td>any</td>
-<td></td>
-<td>IP protocol version - either 'IPv4' or 'IPv6'</td>
-</tr>
-<tr>
-<td><code>security_groups.rules.direction</code></td>
-<td>any</td>
-<td></td>
-<td>Traffic direction - either 'ingress' (incoming) or 'egress' (outgoing)</td>
-</tr>
-<tr>
-<td><code>security_groups.rules.protocol</code></td>
-<td>string</td>
-<td></td>
-<td>Network protocol: 'tcp', 'udp', 'icmp', empty (any) or an IANA protocol number 0-255 (e.g. '112' for VRRP).</td>
-</tr>
-<tr>
-<td><code>security_groups.rules.from_port</code></td>
-<td>integer</td>
-<td></td>
-<td>Starting port number in the range (1-65535)</td>
-</tr>
-<tr>
-<td><code>security_groups.rules.to_port</code></td>
-<td>integer</td>
-<td></td>
-<td>Ending port number in the range (1-65535)</td>
-</tr>
-<tr>
-<td><code>security_groups.rules.cidr</code></td>
-<td>string</td>
-<td></td>
-<td>CIDR notation for the source/destination network address range</td>
-</tr>
-<tr>
-<td><code>security_groups.rules.description</code></td>
-<td>string</td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td><code>security_groups.rules.remote_group</code></td>
-<td>string (uri)</td>
-<td></td>
-<td>Remote security group that this rule references, if any</td>
 </tr>
 <tr>
 <td><code>skip_creation_of_default_subnet</code></td>
@@ -190081,44 +190025,94 @@ On successful completion the task will synchronize quotas with the backend.</p>
 <tr>
 <th>Field</th>
 <th>Type</th>
+<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>url</code></td>
 <td>string (uri)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>uuid</code></td>
 <td>string (uuid)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>reviewer_full_name</code></td>
 <td>string</td>
+<td></td>
 </tr>
 <tr>
 <td><code>reviewer_uuid</code></td>
 <td>string (uuid)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>is_pending</code></td>
 <td>boolean</td>
+<td></td>
 </tr>
 <tr>
 <td><code>created</code></td>
 <td>string (date-time)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>closed</code></td>
 <td>string (date-time)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>confirmed_members</code></td>
+<td>array of objects</td>
+<td>Who was on the team when the review was completed.</td>
+</tr>
+<tr>
+<td><code>confirmed_members.uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>confirmed_members.full_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>confirmed_members.email</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>removed_members</code></td>
+<td>array of objects</td>
+<td>Who lost their role while the review was open.</td>
+</tr>
+<tr>
+<td><code>removed_members.uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>removed_members.full_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>removed_members.email</code></td>
+<td>string</td>
+<td></td>
 </tr>
 <tr>
 <td><code>customer_uuid</code></td>
 <td>string (uuid)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>customer_name</code></td>
 <td>string</td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -190225,44 +190219,94 @@ On successful completion the task will synchronize quotas with the backend.</p>
 <tr>
 <th>Field</th>
 <th>Type</th>
+<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>url</code></td>
 <td>string (uri)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>uuid</code></td>
 <td>string (uuid)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>reviewer_full_name</code></td>
 <td>string</td>
+<td></td>
 </tr>
 <tr>
 <td><code>reviewer_uuid</code></td>
 <td>string (uuid)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>is_pending</code></td>
 <td>boolean</td>
+<td></td>
 </tr>
 <tr>
 <td><code>created</code></td>
 <td>string (date-time)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>closed</code></td>
 <td>string (date-time)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>confirmed_members</code></td>
+<td>array of objects</td>
+<td>Who was on the team when the review was completed.</td>
+</tr>
+<tr>
+<td><code>confirmed_members.uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>confirmed_members.full_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>confirmed_members.email</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>removed_members</code></td>
+<td>array of objects</td>
+<td>Who lost their role while the review was open.</td>
+</tr>
+<tr>
+<td><code>removed_members.uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>removed_members.full_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>removed_members.email</code></td>
+<td>string</td>
+<td></td>
 </tr>
 <tr>
 <td><code>customer_uuid</code></td>
 <td>string (uuid)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>customer_name</code></td>
 <td>string</td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -190485,6 +190529,11 @@ On successful completion the task will synchronize quotas with the backend.</p>
 </thead>
 <tbody>
 <tr>
+<td><code>assigned_to_me</code></td>
+<td>boolean</td>
+<td>Only the reviews that ask the current user</td>
+</tr>
+<tr>
 <td><code>closed</code></td>
 <td>string (date-time)</td>
 <td></td>
@@ -190530,44 +190579,104 @@ On successful completion the task will synchronize quotas with the backend.</p>
 <tr>
 <th>Field</th>
 <th>Type</th>
+<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>url</code></td>
 <td>string (uri)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>uuid</code></td>
 <td>string (uuid)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>reviewer_full_name</code></td>
 <td>string</td>
+<td></td>
 </tr>
 <tr>
 <td><code>reviewer_uuid</code></td>
 <td>string (uuid)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>is_pending</code></td>
 <td>boolean</td>
+<td></td>
 </tr>
 <tr>
 <td><code>created</code></td>
 <td>string (date-time)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>closed</code></td>
 <td>string (date-time)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>confirmed_members</code></td>
+<td>array of objects</td>
+<td>Who was on the team when the review was completed.</td>
+</tr>
+<tr>
+<td><code>confirmed_members.uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>confirmed_members.full_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>confirmed_members.email</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>removed_members</code></td>
+<td>array of objects</td>
+<td>Who lost their role while the review was open.</td>
+</tr>
+<tr>
+<td><code>removed_members.uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>removed_members.full_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>removed_members.email</code></td>
+<td>string</td>
+<td></td>
 </tr>
 <tr>
 <td><code>project_uuid</code></td>
 <td>string (uuid)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>project_name</code></td>
 <td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>is_overdue</code></td>
+<td>boolean</td>
+<td>Still pending a month after it opened. From then on it also reaches the people in the organization who may remove members.</td>
+</tr>
+<tr>
+<td><code>show_popup</code></td>
+<td>boolean</td>
+<td>Whether the organization shows the review as a pop-up.</td>
 </tr>
 </tbody>
 </table>
@@ -190674,44 +190783,104 @@ On successful completion the task will synchronize quotas with the backend.</p>
 <tr>
 <th>Field</th>
 <th>Type</th>
+<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>url</code></td>
 <td>string (uri)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>uuid</code></td>
 <td>string (uuid)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>reviewer_full_name</code></td>
 <td>string</td>
+<td></td>
 </tr>
 <tr>
 <td><code>reviewer_uuid</code></td>
 <td>string (uuid)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>is_pending</code></td>
 <td>boolean</td>
+<td></td>
 </tr>
 <tr>
 <td><code>created</code></td>
 <td>string (date-time)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>closed</code></td>
 <td>string (date-time)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>confirmed_members</code></td>
+<td>array of objects</td>
+<td>Who was on the team when the review was completed.</td>
+</tr>
+<tr>
+<td><code>confirmed_members.uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>confirmed_members.full_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>confirmed_members.email</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>removed_members</code></td>
+<td>array of objects</td>
+<td>Who lost their role while the review was open.</td>
+</tr>
+<tr>
+<td><code>removed_members.uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>removed_members.full_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>removed_members.email</code></td>
+<td>string</td>
+<td></td>
 </tr>
 <tr>
 <td><code>project_uuid</code></td>
 <td>string (uuid)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>project_name</code></td>
 <td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>is_overdue</code></td>
+<td>boolean</td>
+<td>Still pending a month after it opened. From then on it also reaches the people in the organization who may remove members.</td>
+</tr>
+<tr>
+<td><code>show_popup</code></td>
+<td>boolean</td>
+<td>Whether the organization shows the review as a pop-up.</td>
 </tr>
 </tbody>
 </table>
@@ -190817,7 +190986,7 @@ On successful completion the task will synchronize quotas with the backend.</p>
 <p><strong><code>200</code></strong> - No response body</p>
 </div>
 <div class="tabbed-block">
-<p>Who sees the review: staff, global support, and holders of PROJECT.REVIEW_MEMBERSHIP on its project, the project's organization or site-wide.</p>
+<p>Who sees the review: staff, global support, and holders of PROJECT.DELETE_PERMISSION on its project, the project's organization or site-wide.</p>
 </div>
 </div>
 </div>
@@ -191767,7 +191936,11 @@ On successful completion the task will synchronize quotas with the backend.</p>
 </table>
 </div>
 <div class="tabbed-block">
-<p>Staff, or a caller who may grant roles in the invitation's scope: who holds the scope's create permission (such as PROJECT.CREATE_PERMISSION) on the scope, its project, its organization or site-wide, or for a call on the call's managing organization; who holds CUSTOMER.CREATE_PERMISSION on its organization; or who oversees the scope, as a call's managers oversee its proposals. Nobody may for a deleted project.</p>
+<p>All of:</p>
+<ul>
+<li>Staff, or a caller who may grant roles in the invitation's scope: who holds the scope's create permission (such as PROJECT.CREATE_PERMISSION) on the scope, its project, its organization or site-wide, or for a call on the call's managing organization; who holds CUSTOMER.CREATE_PERMISSION on its organization; or who oversees the scope, as a call's managers oversee its proposals. Nobody may for a deleted project.</li>
+<li>For an invitation that creates a project, also staff or PROJECT.CREATE_PERMISSION on its organization.</li>
+</ul>
 </div>
 </div>
 </div>
@@ -192042,7 +192215,11 @@ On successful completion the task will synchronize quotas with the backend.</p>
 </table>
 </div>
 <div class="tabbed-block">
-<p>Staff, or a caller who may grant roles in the invitation's scope: who holds the scope's create permission (such as PROJECT.CREATE_PERMISSION) on the scope, its project, its organization or site-wide, or for a call on the call's managing organization; who holds CUSTOMER.CREATE_PERMISSION on its organization; or who oversees the scope, as a call's managers oversee its proposals. Nobody may for a deleted project.</p>
+<p>All of:</p>
+<ul>
+<li>Staff, or a caller who may grant roles in the invitation's scope: who holds the scope's create permission (such as PROJECT.CREATE_PERMISSION) on the scope, its project, its organization or site-wide, or for a call on the call's managing organization; who holds CUSTOMER.CREATE_PERMISSION on its organization; or who oversees the scope, as a call's managers oversee its proposals. Nobody may for a deleted project.</li>
+<li>For an invitation that creates a project, also staff or PROJECT.CREATE_PERMISSION on its organization.</li>
+</ul>
 </div>
 </div>
 </div>
@@ -192317,7 +192494,11 @@ On successful completion the task will synchronize quotas with the backend.</p>
 </table>
 </div>
 <div class="tabbed-block">
-<p>Staff, or a caller who may grant roles in the invitation's scope: who holds the scope's create permission (such as PROJECT.CREATE_PERMISSION) on the scope, its project, its organization or site-wide, or for a call on the call's managing organization; who holds CUSTOMER.CREATE_PERMISSION on its organization; or who oversees the scope, as a call's managers oversee its proposals. Nobody may for a deleted project.</p>
+<p>All of:</p>
+<ul>
+<li>Staff, or a caller who may grant roles in the invitation's scope: who holds the scope's create permission (such as PROJECT.CREATE_PERMISSION) on the scope, its project, its organization or site-wide, or for a call on the call's managing organization; who holds CUSTOMER.CREATE_PERMISSION on its organization; or who oversees the scope, as a call's managers oversee its proposals. Nobody may for a deleted project.</li>
+<li>For an invitation that creates a project, also staff or PROJECT.CREATE_PERMISSION on its organization.</li>
+</ul>
 </div>
 </div>
 </div>
@@ -194669,7 +194850,7 @@ On successful completion the task will synchronize quotas with the backend.</p>
 </div>
 <hr />
 <h3 id="core-invitations-and-permissions-user-invitations-cancel-an-invitation">Cancel an invitation</h3>
-<p>Cancels a pending or planned (pending_project) invitation.</p>
+<p>Cancels a pending or planned (pending_project) invitation. Once a proposal is submitted, its applicant cannot cancel an invitation to its team that a call manager or staff sent.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="10:6"><input checked="checked" id="core-invitations-and-permissions-user-invitations-__tabbed_10_1" name="core-invitations-and-permissions-user-invitations-__tabbed_10" type="radio" /><input id="core-invitations-and-permissions-user-invitations-__tabbed_10_2" name="core-invitations-and-permissions-user-invitations-__tabbed_10" type="radio" /><input id="core-invitations-and-permissions-user-invitations-__tabbed_10_3" name="core-invitations-and-permissions-user-invitations-__tabbed_10" type="radio" /><input id="core-invitations-and-permissions-user-invitations-__tabbed_10_4" name="core-invitations-and-permissions-user-invitations-__tabbed_10" type="radio" /><input id="core-invitations-and-permissions-user-invitations-__tabbed_10_5" name="core-invitations-and-permissions-user-invitations-__tabbed_10" type="radio" /><input id="core-invitations-and-permissions-user-invitations-__tabbed_10_6" name="core-invitations-and-permissions-user-invitations-__tabbed_10" type="radio" /><div class="tabbed-labels"><label for="core-invitations-and-permissions-user-invitations-__tabbed_10_1">HTTPie</label><label for="core-invitations-and-permissions-user-invitations-__tabbed_10_2">Python</label><label for="core-invitations-and-permissions-user-invitations-__tabbed_10_3">TypeScript</label><label for="core-invitations-and-permissions-user-invitations-__tabbed_10_4">Path Parameters</label><label for="core-invitations-and-permissions-user-invitations-__tabbed_10_5">Responses</label><label for="core-invitations-and-permissions-user-invitations-__tabbed_10_6">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -210127,6 +210308,11 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 </tr>
 <tr>
 <td style="text-align: left;"><span class="http-badge http-post">POST</span></td>
+<td style="text-align: left;"><code>/api/customers/{uuid}/membership-review/</code></td>
+<td style="text-align: left;"><a href="#core-structure-customers-update-membership-review-settings">Update membership review settings</a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="http-badge http-post">POST</span></td>
 <td style="text-align: left;"><code>/api/customers/{uuid}/project-digest-config/preview/</code></td>
 <td style="text-align: left;"><a href="#core-structure-customers-preview-digest-for-a-project">Preview digest for a project</a></td>
 </tr>
@@ -210507,6 +210693,21 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td><code>allow_project_invitations_before_start</code></td>
 <td>boolean</td>
 <td>When enabled, project invitations are sent and can be accepted before the project's start date. Turning this on sends invitations that are already waiting. Turning it off does not withdraw invitations already sent. Resource orders still wait for the start date. An invitation sent early stays valid until the invitation lifetime has passed after the start date.</td>
+</tr>
+<tr>
+<td><code>membership_review_enabled</code></td>
+<td>boolean</td>
+<td>Every quarter, the people who may remove members of a project confirm who still belongs to it. A project's own setting wins.</td>
+</tr>
+<tr>
+<td><code>membership_review_popup</code></td>
+<td>boolean</td>
+<td>Show a due membership review as a pop-up when a reviewer opens the project, once per session.</td>
+</tr>
+<tr>
+<td><code>membership_review_emails</code></td>
+<td>boolean</td>
+<td>Email reviewers when a membership review is due and when it is overdue.</td>
 </tr>
 <tr>
 <td><code>user_email_patterns</code></td>
@@ -211173,6 +211374,21 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td>When enabled, project invitations are sent and can be accepted before the project's start date. Turning this on sends invitations that are already waiting. Turning it off does not withdraw invitations already sent. Resource orders still wait for the start date. An invitation sent early stays valid until the invitation lifetime has passed after the start date.</td>
 </tr>
 <tr>
+<td><code>membership_review_enabled</code></td>
+<td>boolean</td>
+<td>Every quarter, the people who may remove members of a project confirm who still belongs to it. A project's own setting wins.</td>
+</tr>
+<tr>
+<td><code>membership_review_popup</code></td>
+<td>boolean</td>
+<td>Show a due membership review as a pop-up when a reviewer opens the project, once per session.</td>
+</tr>
+<tr>
+<td><code>membership_review_emails</code></td>
+<td>boolean</td>
+<td>Email reviewers when a membership review is due and when it is overdue.</td>
+</tr>
+<tr>
 <td><code>user_email_patterns</code></td>
 <td>array of strings</td>
 <td></td>
@@ -211747,6 +211963,24 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td>When enabled, project invitations are sent and can be accepted before the project's start date. Turning this on sends invitations that are already waiting. Turning it off does not withdraw invitations already sent. Resource orders still wait for the start date. An invitation sent early stays valid until the invitation lifetime has passed after the start date.</td>
 </tr>
 <tr>
+<td><code>membership_review_enabled</code></td>
+<td>boolean</td>
+<td></td>
+<td>Every quarter, the people who may remove members of a project confirm who still belongs to it. A project's own setting wins.</td>
+</tr>
+<tr>
+<td><code>membership_review_popup</code></td>
+<td>boolean</td>
+<td></td>
+<td>Show a due membership review as a pop-up when a reviewer opens the project, once per session.</td>
+</tr>
+<tr>
+<td><code>membership_review_emails</code></td>
+<td>boolean</td>
+<td></td>
+<td>Email reviewers when a membership review is due and when it is overdue.</td>
+</tr>
+<tr>
 <td><code>user_email_patterns</code></td>
 <td>array of strings</td>
 <td></td>
@@ -212131,6 +212365,21 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td><code>allow_project_invitations_before_start</code></td>
 <td>boolean</td>
 <td>When enabled, project invitations are sent and can be accepted before the project's start date. Turning this on sends invitations that are already waiting. Turning it off does not withdraw invitations already sent. Resource orders still wait for the start date. An invitation sent early stays valid until the invitation lifetime has passed after the start date.</td>
+</tr>
+<tr>
+<td><code>membership_review_enabled</code></td>
+<td>boolean</td>
+<td>Every quarter, the people who may remove members of a project confirm who still belongs to it. A project's own setting wins.</td>
+</tr>
+<tr>
+<td><code>membership_review_popup</code></td>
+<td>boolean</td>
+<td>Show a due membership review as a pop-up when a reviewer opens the project, once per session.</td>
+</tr>
+<tr>
+<td><code>membership_review_emails</code></td>
+<td>boolean</td>
+<td>Email reviewers when a membership review is due and when it is overdue.</td>
 </tr>
 <tr>
 <td><code>user_email_patterns</code></td>
@@ -212857,6 +213106,24 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td>When enabled, project invitations are sent and can be accepted before the project's start date. Turning this on sends invitations that are already waiting. Turning it off does not withdraw invitations already sent. Resource orders still wait for the start date. An invitation sent early stays valid until the invitation lifetime has passed after the start date.</td>
 </tr>
 <tr>
+<td><code>membership_review_enabled</code></td>
+<td>boolean</td>
+<td></td>
+<td>Every quarter, the people who may remove members of a project confirm who still belongs to it. A project's own setting wins.</td>
+</tr>
+<tr>
+<td><code>membership_review_popup</code></td>
+<td>boolean</td>
+<td></td>
+<td>Show a due membership review as a pop-up when a reviewer opens the project, once per session.</td>
+</tr>
+<tr>
+<td><code>membership_review_emails</code></td>
+<td>boolean</td>
+<td></td>
+<td>Email reviewers when a membership review is due and when it is overdue.</td>
+</tr>
+<tr>
 <td><code>user_email_patterns</code></td>
 <td>array of strings</td>
 <td></td>
@@ -213241,6 +213508,21 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td><code>allow_project_invitations_before_start</code></td>
 <td>boolean</td>
 <td>When enabled, project invitations are sent and can be accepted before the project's start date. Turning this on sends invitations that are already waiting. Turning it off does not withdraw invitations already sent. Resource orders still wait for the start date. An invitation sent early stays valid until the invitation lifetime has passed after the start date.</td>
+</tr>
+<tr>
+<td><code>membership_review_enabled</code></td>
+<td>boolean</td>
+<td>Every quarter, the people who may remove members of a project confirm who still belongs to it. A project's own setting wins.</td>
+</tr>
+<tr>
+<td><code>membership_review_popup</code></td>
+<td>boolean</td>
+<td>Show a due membership review as a pop-up when a reviewer opens the project, once per session.</td>
+</tr>
+<tr>
+<td><code>membership_review_emails</code></td>
+<td>boolean</td>
+<td>Email reviewers when a membership review is due and when it is overdue.</td>
 </tr>
 <tr>
 <td><code>user_email_patterns</code></td>
@@ -214044,6 +214326,24 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td>When enabled, project invitations are sent and can be accepted before the project's start date. Turning this on sends invitations that are already waiting. Turning it off does not withdraw invitations already sent. Resource orders still wait for the start date. An invitation sent early stays valid until the invitation lifetime has passed after the start date.</td>
 </tr>
 <tr>
+<td><code>membership_review_enabled</code></td>
+<td>boolean</td>
+<td></td>
+<td>Every quarter, the people who may remove members of a project confirm who still belongs to it. A project's own setting wins.</td>
+</tr>
+<tr>
+<td><code>membership_review_popup</code></td>
+<td>boolean</td>
+<td></td>
+<td>Show a due membership review as a pop-up when a reviewer opens the project, once per session.</td>
+</tr>
+<tr>
+<td><code>membership_review_emails</code></td>
+<td>boolean</td>
+<td></td>
+<td>Email reviewers when a membership review is due and when it is overdue.</td>
+</tr>
+<tr>
 <td><code>user_email_patterns</code></td>
 <td>array of strings</td>
 <td></td>
@@ -214428,6 +214728,21 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td><code>allow_project_invitations_before_start</code></td>
 <td>boolean</td>
 <td>When enabled, project invitations are sent and can be accepted before the project's start date. Turning this on sends invitations that are already waiting. Turning it off does not withdraw invitations already sent. Resource orders still wait for the start date. An invitation sent early stays valid until the invitation lifetime has passed after the start date.</td>
+</tr>
+<tr>
+<td><code>membership_review_enabled</code></td>
+<td>boolean</td>
+<td>Every quarter, the people who may remove members of a project confirm who still belongs to it. A project's own setting wins.</td>
+</tr>
+<tr>
+<td><code>membership_review_popup</code></td>
+<td>boolean</td>
+<td>Show a due membership review as a pop-up when a reviewer opens the project, once per session.</td>
+</tr>
+<tr>
+<td><code>membership_review_emails</code></td>
+<td>boolean</td>
+<td>Email reviewers when a membership review is due and when it is overdue.</td>
 </tr>
 <tr>
 <td><code>user_email_patterns</code></td>
@@ -218737,9 +219052,175 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 </div>
 </div>
 <hr />
+<h3 id="core-structure-customers-update-membership-review-settings">Update membership review settings</h3>
+<p>Switch quarterly project membership reviews, their pop-up and their emails on or off. Owners and staff may.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="27:7"><input checked="checked" id="core-structure-customers-__tabbed_27_1" name="core-structure-customers-__tabbed_27" type="radio" /><input id="core-structure-customers-__tabbed_27_2" name="core-structure-customers-__tabbed_27" type="radio" /><input id="core-structure-customers-__tabbed_27_3" name="core-structure-customers-__tabbed_27" type="radio" /><input id="core-structure-customers-__tabbed_27_4" name="core-structure-customers-__tabbed_27" type="radio" /><input id="core-structure-customers-__tabbed_27_5" name="core-structure-customers-__tabbed_27" type="radio" /><input id="core-structure-customers-__tabbed_27_6" name="core-structure-customers-__tabbed_27" type="radio" /><input id="core-structure-customers-__tabbed_27_7" name="core-structure-customers-__tabbed_27" type="radio" /><div class="tabbed-labels"><label for="core-structure-customers-__tabbed_27_1">HTTPie</label><label for="core-structure-customers-__tabbed_27_2">Python</label><label for="core-structure-customers-__tabbed_27_3">TypeScript</label><label for="core-structure-customers-__tabbed_27_4">Path Parameters</label><label for="core-structure-customers-__tabbed_27_5">Request Body</label><label for="core-structure-customers-__tabbed_27_6">Responses</label><label for="core-structure-customers-__tabbed_27_7">Authorization</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code>http<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>POST<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>https://api.example.com/api/customers/a1b2c3d4-e5f6-7890-abcd-ef1234567890/membership-review/<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>Authorization:<span class="s2">&quot;Token YOUR_API_TOKEN&quot;</span>
+</code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.client</span><span class="w"> </span><span class="kn">import</span> <span class="n">AuthenticatedClient</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.models.customer_membership_review_request</span><span class="w"> </span><span class="kn">import</span> <span class="n">CustomerMembershipReviewRequest</span> <span class="c1"># (1)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.api.customers</span><span class="w"> </span><span class="kn">import</span> <span class="n">customers_membership_review</span> <span class="c1"># (2)</span>
+
+<span class="n">client</span> <span class="o">=</span> <span class="n">AuthenticatedClient</span><span class="p">(</span>
+    <span class="n">base_url</span><span class="o">=</span><span class="s2">&quot;https://api.example.com&quot;</span><span class="p">,</span> <span class="n">token</span><span class="o">=</span><span class="s2">&quot;YOUR_API_TOKEN&quot;</span>
+<span class="p">)</span>
+
+<span class="n">body_data</span> <span class="o">=</span> <span class="n">CustomerMembershipReviewRequest</span><span class="p">()</span>
+<span class="n">response</span> <span class="o">=</span> <span class="n">customers_membership_review</span><span class="o">.</span><span class="n">sync</span><span class="p">(</span>
+    <span class="n">uuid</span><span class="o">=</span><span class="s2">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span><span class="p">,</span>
+    <span class="n">client</span><span class="o">=</span><span class="n">client</span><span class="p">,</span>
+    <span class="n">body</span><span class="o">=</span><span class="n">body_data</span>
+<span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">response</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<ol>
+<li><strong>Model Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/models/customer_membership_review_request.py"><code>CustomerMembershipReviewRequest</code></a></li>
+<li><strong>API Source:</strong> <a href="https://github.com/waldur/py-client/blob/main/waldur_api_client/api/customers/customers_membership_review.py"><code>customers_membership_review</code></a></li>
+</ol>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">customersMembershipReview</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">&#39;waldur-js-client&#39;</span><span class="p">;</span>
+
+<span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">response</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">customersMembershipReview</span><span class="p">({</span>
+<span class="w">  </span><span class="nx">auth</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Token YOUR_API_TOKEN&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">path</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="s2">&quot;uuid&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">});</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Success:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">response</span><span class="p">);</span>
+<span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s1">&#39;Error:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">error</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>uuid</code></td>
+<td>string (uuid)</td>
+<td>✓</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tabbed-block">
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>membership_review_enabled</code></td>
+<td>boolean</td>
+<td></td>
+<td>Every quarter, the people who may remove members of a project confirm who still belongs to it. A project's own setting wins.</td>
+</tr>
+<tr>
+<td><code>membership_review_popup</code></td>
+<td>boolean</td>
+<td></td>
+<td>Show a due membership review as a pop-up when a reviewer opens the project, once per session.</td>
+</tr>
+<tr>
+<td><code>membership_review_emails</code></td>
+<td>boolean</td>
+<td></td>
+<td>Email reviewers when a membership review is due and when it is overdue.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tabbed-block">
+<p><strong><code>200</code></strong> - </p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>membership_review_enabled</code></td>
+<td>boolean</td>
+<td>Every quarter, the people who may remove members of a project confirm who still belongs to it. A project's own setting wins.</td>
+</tr>
+<tr>
+<td><code>membership_review_popup</code></td>
+<td>boolean</td>
+<td>Show a due membership review as a pop-up when a reviewer opens the project, once per session.</td>
+</tr>
+<tr>
+<td><code>membership_review_emails</code></td>
+<td>boolean</td>
+<td>Email reviewers when a membership review is due and when it is overdue.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tabbed-block">
+<p>The <code>CUSTOMER.OWNER</code> role on the customer.</p>
+<p>A request acting as staff always meets the permission and role requirements.</p>
+</div>
+</div>
+</div>
+<hr />
 <h3 id="core-structure-customers-preview-digest-for-a-project">Preview digest for a project</h3>
 <p>Returns rendered HTML preview of the digest for a specific project.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="27:7"><input checked="checked" id="core-structure-customers-__tabbed_27_1" name="core-structure-customers-__tabbed_27" type="radio" /><input id="core-structure-customers-__tabbed_27_2" name="core-structure-customers-__tabbed_27" type="radio" /><input id="core-structure-customers-__tabbed_27_3" name="core-structure-customers-__tabbed_27" type="radio" /><input id="core-structure-customers-__tabbed_27_4" name="core-structure-customers-__tabbed_27" type="radio" /><input id="core-structure-customers-__tabbed_27_5" name="core-structure-customers-__tabbed_27" type="radio" /><input id="core-structure-customers-__tabbed_27_6" name="core-structure-customers-__tabbed_27" type="radio" /><input id="core-structure-customers-__tabbed_27_7" name="core-structure-customers-__tabbed_27" type="radio" /><div class="tabbed-labels"><label for="core-structure-customers-__tabbed_27_1">HTTPie</label><label for="core-structure-customers-__tabbed_27_2">Python</label><label for="core-structure-customers-__tabbed_27_3">TypeScript</label><label for="core-structure-customers-__tabbed_27_4">Path Parameters</label><label for="core-structure-customers-__tabbed_27_5">Request Body (required)</label><label for="core-structure-customers-__tabbed_27_6">Responses</label><label for="core-structure-customers-__tabbed_27_7">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="28:7"><input checked="checked" id="core-structure-customers-__tabbed_28_1" name="core-structure-customers-__tabbed_28" type="radio" /><input id="core-structure-customers-__tabbed_28_2" name="core-structure-customers-__tabbed_28" type="radio" /><input id="core-structure-customers-__tabbed_28_3" name="core-structure-customers-__tabbed_28" type="radio" /><input id="core-structure-customers-__tabbed_28_4" name="core-structure-customers-__tabbed_28" type="radio" /><input id="core-structure-customers-__tabbed_28_5" name="core-structure-customers-__tabbed_28" type="radio" /><input id="core-structure-customers-__tabbed_28_6" name="core-structure-customers-__tabbed_28" type="radio" /><input id="core-structure-customers-__tabbed_28_7" name="core-structure-customers-__tabbed_28" type="radio" /><div class="tabbed-labels"><label for="core-structure-customers-__tabbed_28_1">HTTPie</label><label for="core-structure-customers-__tabbed_28_2">Python</label><label for="core-structure-customers-__tabbed_28_3">TypeScript</label><label for="core-structure-customers-__tabbed_28_4">Path Parameters</label><label for="core-structure-customers-__tabbed_28_5">Request Body (required)</label><label for="core-structure-customers-__tabbed_28_6">Responses</label><label for="core-structure-customers-__tabbed_28_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -218899,7 +219380,7 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <hr />
 <h3 id="core-structure-customers-send-a-test-digest-email">Send a test digest email</h3>
 <p>Send a test digest email to the requesting user. When nothing is sent, <code>sent</code> is false and <code>detail</code> says why.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="28:6"><input checked="checked" id="core-structure-customers-__tabbed_28_1" name="core-structure-customers-__tabbed_28" type="radio" /><input id="core-structure-customers-__tabbed_28_2" name="core-structure-customers-__tabbed_28" type="radio" /><input id="core-structure-customers-__tabbed_28_3" name="core-structure-customers-__tabbed_28" type="radio" /><input id="core-structure-customers-__tabbed_28_4" name="core-structure-customers-__tabbed_28" type="radio" /><input id="core-structure-customers-__tabbed_28_5" name="core-structure-customers-__tabbed_28" type="radio" /><input id="core-structure-customers-__tabbed_28_6" name="core-structure-customers-__tabbed_28" type="radio" /><div class="tabbed-labels"><label for="core-structure-customers-__tabbed_28_1">HTTPie</label><label for="core-structure-customers-__tabbed_28_2">Python</label><label for="core-structure-customers-__tabbed_28_3">TypeScript</label><label for="core-structure-customers-__tabbed_28_4">Path Parameters</label><label for="core-structure-customers-__tabbed_28_5">Responses</label><label for="core-structure-customers-__tabbed_28_6">Authorization</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="29:6"><input checked="checked" id="core-structure-customers-__tabbed_29_1" name="core-structure-customers-__tabbed_29" type="radio" /><input id="core-structure-customers-__tabbed_29_2" name="core-structure-customers-__tabbed_29" type="radio" /><input id="core-structure-customers-__tabbed_29_3" name="core-structure-customers-__tabbed_29" type="radio" /><input id="core-structure-customers-__tabbed_29_4" name="core-structure-customers-__tabbed_29" type="radio" /><input id="core-structure-customers-__tabbed_29_5" name="core-structure-customers-__tabbed_29" type="radio" /><input id="core-structure-customers-__tabbed_29_6" name="core-structure-customers-__tabbed_29" type="radio" /><div class="tabbed-labels"><label for="core-structure-customers-__tabbed_29_1">HTTPie</label><label for="core-structure-customers-__tabbed_29_2">Python</label><label for="core-structure-customers-__tabbed_29_3">TypeScript</label><label for="core-structure-customers-__tabbed_29_4">Path Parameters</label><label for="core-structure-customers-__tabbed_29_5">Responses</label><label for="core-structure-customers-__tabbed_29_6">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -220903,6 +221384,16 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td></td>
 </tr>
 <tr>
+<td><code>membership_review_enabled</code></td>
+<td>boolean</td>
+<td>Review project members every quarter. Empty follows the organization.</td>
+</tr>
+<tr>
+<td><code>customer_membership_review_enabled</code></td>
+<td>boolean</td>
+<td>The organization's setting, followed while the project's own is empty.</td>
+</tr>
+<tr>
 <td><code>image</code></td>
 <td>string (uri)</td>
 <td></td>
@@ -221407,6 +221898,16 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td></td>
 </tr>
 <tr>
+<td><code>membership_review_enabled</code></td>
+<td>boolean</td>
+<td>Review project members every quarter. Empty follows the organization.</td>
+</tr>
+<tr>
+<td><code>customer_membership_review_enabled</code></td>
+<td>boolean</td>
+<td>The organization's setting, followed while the project's own is empty.</td>
+</tr>
+<tr>
 <td><code>image</code></td>
 <td>string (uri)</td>
 <td></td>
@@ -221828,6 +222329,12 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td></td>
 </tr>
 <tr>
+<td><code>membership_review_enabled</code></td>
+<td>boolean</td>
+<td></td>
+<td>Review project members every quarter. Empty follows the organization.</td>
+</tr>
+<tr>
 <td><code>image</code></td>
 <td>string (binary)</td>
 <td></td>
@@ -222037,6 +222544,16 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td><code>is_industry</code></td>
 <td>boolean</td>
 <td></td>
+</tr>
+<tr>
+<td><code>membership_review_enabled</code></td>
+<td>boolean</td>
+<td>Review project members every quarter. Empty follows the organization.</td>
+</tr>
+<tr>
+<td><code>customer_membership_review_enabled</code></td>
+<td>boolean</td>
+<td>The organization's setting, followed while the project's own is empty.</td>
 </tr>
 <tr>
 <td><code>image</code></td>
@@ -222611,6 +223128,12 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td></td>
 </tr>
 <tr>
+<td><code>membership_review_enabled</code></td>
+<td>boolean</td>
+<td></td>
+<td>Review project members every quarter. Empty follows the organization.</td>
+</tr>
+<tr>
 <td><code>image</code></td>
 <td>string (binary)</td>
 <td></td>
@@ -222820,6 +223343,16 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td><code>is_industry</code></td>
 <td>boolean</td>
 <td></td>
+</tr>
+<tr>
+<td><code>membership_review_enabled</code></td>
+<td>boolean</td>
+<td>Review project members every quarter. Empty follows the organization.</td>
+</tr>
+<tr>
+<td><code>customer_membership_review_enabled</code></td>
+<td>boolean</td>
+<td>The organization's setting, followed while the project's own is empty.</td>
 </tr>
 <tr>
 <td><code>image</code></td>
@@ -223245,6 +223778,12 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td></td>
 </tr>
 <tr>
+<td><code>membership_review_enabled</code></td>
+<td>boolean</td>
+<td></td>
+<td>Review project members every quarter. Empty follows the organization.</td>
+</tr>
+<tr>
 <td><code>image</code></td>
 <td>string (binary)</td>
 <td></td>
@@ -223454,6 +223993,16 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td><code>is_industry</code></td>
 <td>boolean</td>
 <td></td>
+</tr>
+<tr>
+<td><code>membership_review_enabled</code></td>
+<td>boolean</td>
+<td>Review project members every quarter. Empty follows the organization.</td>
+</tr>
+<tr>
+<td><code>customer_membership_review_enabled</code></td>
+<td>boolean</td>
+<td>The organization's setting, followed while the project's own is empty.</td>
 </tr>
 <tr>
 <td><code>image</code></td>
@@ -224080,6 +224629,16 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td><code>is_industry</code></td>
 <td>boolean</td>
 <td></td>
+</tr>
+<tr>
+<td><code>membership_review_enabled</code></td>
+<td>boolean</td>
+<td>Review project members every quarter. Empty follows the organization.</td>
+</tr>
+<tr>
+<td><code>customer_membership_review_enabled</code></td>
+<td>boolean</td>
+<td>The organization's setting, followed while the project's own is empty.</td>
 </tr>
 <tr>
 <td><code>image</code></td>
@@ -225657,6 +226216,16 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td><code>is_industry</code></td>
 <td>boolean</td>
 <td></td>
+</tr>
+<tr>
+<td><code>membership_review_enabled</code></td>
+<td>boolean</td>
+<td>Review project members every quarter. Empty follows the organization.</td>
+</tr>
+<tr>
+<td><code>customer_membership_review_enabled</code></td>
+<td>boolean</td>
+<td>The organization's setting, followed while the project's own is empty.</td>
 </tr>
 <tr>
 <td><code>image</code></td>
@@ -543738,6 +544307,21 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td>When enabled, project invitations are sent and can be accepted before the project's start date. Turning this on sends invitations that are already waiting. Turning it off does not withdraw invitations already sent. Resource orders still wait for the start date. An invitation sent early stays valid until the invitation lifetime has passed after the start date.</td>
 </tr>
 <tr>
+<td><code>membership_review_enabled</code></td>
+<td>boolean</td>
+<td>Every quarter, the people who may remove members of a project confirm who still belongs to it. A project's own setting wins.</td>
+</tr>
+<tr>
+<td><code>membership_review_popup</code></td>
+<td>boolean</td>
+<td>Show a due membership review as a pop-up when a reviewer opens the project, once per session.</td>
+</tr>
+<tr>
+<td><code>membership_review_emails</code></td>
+<td>boolean</td>
+<td>Email reviewers when a membership review is due and when it is overdue.</td>
+</tr>
+<tr>
 <td><code>user_email_patterns</code></td>
 <td>array of strings</td>
 <td></td>
@@ -580062,6 +580646,16 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td></td>
 </tr>
 <tr>
+<td><code>membership_review_enabled</code></td>
+<td>boolean</td>
+<td>Review project members every quarter. Empty follows the organization.</td>
+</tr>
+<tr>
+<td><code>customer_membership_review_enabled</code></td>
+<td>boolean</td>
+<td>The organization's setting, followed while the project's own is empty.</td>
+</tr>
+<tr>
 <td><code>image</code></td>
 <td>string (uri)</td>
 <td></td>
@@ -609036,6 +609630,16 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>is_industry</code></td>
 <td>boolean</td>
 <td></td>
+</tr>
+<tr>
+<td><code>membership_review_enabled</code></td>
+<td>boolean</td>
+<td>Review project members every quarter. Empty follows the organization.</td>
+</tr>
+<tr>
+<td><code>customer_membership_review_enabled</code></td>
+<td>boolean</td>
+<td>The organization's setting, followed while the project's own is empty.</td>
 </tr>
 <tr>
 <td><code>image</code></td>
@@ -674657,12 +675261,6 @@ those agents and <code>summary.consumer_stats_available</code> is false.</p>
 <td>string</td>
 <td></td>
 <td>Name given to the project an accepted proposal creates. Placeholders: {proposal_name}, {proposal_slug}, {call_prefix}, {call_slug}, {call_name}, {round_start}, {round_slug}, {org_slug}, {year}. Empty means {call_prefix} - {round_start} - {proposal_name}.</td>
-</tr>
-<tr>
-<td><code>created_by</code></td>
-<td>string (uri)</td>
-<td></td>
-<td></td>
 </tr>
 <tr>
 <td><code>reference_code</code></td>
@@ -929782,7 +930380,7 @@ refused, the answer is 400 with the blockers and nothing is queued.</p>
 <hr />
 <h2 id="uncategorized-marketplace-resource-projects-marketplace-resource-projects-other-actions">Other Actions</h2>
 <h3 id="uncategorized-marketplace-resource-projects-marketplace-resource-projects-recover-a-soft-deleted-resource-project">Recover a soft-deleted resource project</h3>
-<p>Flips is_removed back to False on a previously soft-deleted resource project. Optionally restores the team members captured at soft-delete time, or sends them new invitations. Pass ?include_removed=true on the lookup so the soft-deleted row can be resolved.</p>
+<p>Flips is_removed back to False on a previously soft-deleted resource project. Optionally restores the team members captured at soft-delete time, or sends them new invitations.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="11:7"><input checked="checked" id="uncategorized-marketplace-resource-projects-marketplace-resource-projects-__tabbed_11_1" name="uncategorized-marketplace-resource-projects-marketplace-resource-projects-__tabbed_11" type="radio" /><input id="uncategorized-marketplace-resource-projects-marketplace-resource-projects-__tabbed_11_2" name="uncategorized-marketplace-resource-projects-marketplace-resource-projects-__tabbed_11" type="radio" /><input id="uncategorized-marketplace-resource-projects-marketplace-resource-projects-__tabbed_11_3" name="uncategorized-marketplace-resource-projects-marketplace-resource-projects-__tabbed_11" type="radio" /><input id="uncategorized-marketplace-resource-projects-marketplace-resource-projects-__tabbed_11_4" name="uncategorized-marketplace-resource-projects-marketplace-resource-projects-__tabbed_11" type="radio" /><input id="uncategorized-marketplace-resource-projects-marketplace-resource-projects-__tabbed_11_5" name="uncategorized-marketplace-resource-projects-marketplace-resource-projects-__tabbed_11" type="radio" /><input id="uncategorized-marketplace-resource-projects-marketplace-resource-projects-__tabbed_11_6" name="uncategorized-marketplace-resource-projects-marketplace-resource-projects-__tabbed_11" type="radio" /><input id="uncategorized-marketplace-resource-projects-marketplace-resource-projects-__tabbed_11_7" name="uncategorized-marketplace-resource-projects-marketplace-resource-projects-__tabbed_11" type="radio" /><div class="tabbed-labels"><label for="uncategorized-marketplace-resource-projects-marketplace-resource-projects-__tabbed_11_1">HTTPie</label><label for="uncategorized-marketplace-resource-projects-marketplace-resource-projects-__tabbed_11_2">Python</label><label for="uncategorized-marketplace-resource-projects-marketplace-resource-projects-__tabbed_11_3">TypeScript</label><label for="uncategorized-marketplace-resource-projects-marketplace-resource-projects-__tabbed_11_4">Path Parameters</label><label for="uncategorized-marketplace-resource-projects-marketplace-resource-projects-__tabbed_11_5">Request Body</label><label for="uncategorized-marketplace-resource-projects-marketplace-resource-projects-__tabbed_11_6">Responses</label><label for="uncategorized-marketplace-resource-projects-marketplace-resource-projects-__tabbed_11_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">

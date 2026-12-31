@@ -23513,6 +23513,21 @@
 <td>When enabled, project invitations are sent and can be accepted before the project's start date. Turning this on sends invitations that are already waiting. Turning it off does not withdraw invitations already sent. Resource orders still wait for the start date. An invitation sent early stays valid until the invitation lifetime has passed after the start date.</td>
 </tr>
 <tr>
+<td><code>membership_review_enabled</code></td>
+<td>boolean</td>
+<td>Every quarter, the people who may remove members of a project confirm who still belongs to it. A project's own setting wins.</td>
+</tr>
+<tr>
+<td><code>membership_review_popup</code></td>
+<td>boolean</td>
+<td>Show a due membership review as a pop-up when a reviewer opens the project, once per session.</td>
+</tr>
+<tr>
+<td><code>membership_review_emails</code></td>
+<td>boolean</td>
+<td>Email reviewers when a membership review is due and when it is overdue.</td>
+</tr>
+<tr>
 <td><code>user_email_patterns</code></td>
 <td>array of strings</td>
 <td></td>

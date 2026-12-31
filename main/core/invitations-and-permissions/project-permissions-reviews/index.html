@@ -22323,6 +22323,11 @@
 </thead>
 <tbody>
 <tr>
+<td><code>assigned_to_me</code></td>
+<td>boolean</td>
+<td>Only the reviews that ask the current user</td>
+</tr>
+<tr>
 <td><code>closed</code></td>
 <td>string (date-time)</td>
 <td></td>
@@ -22368,44 +22373,104 @@
 <tr>
 <th>Field</th>
 <th>Type</th>
+<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>url</code></td>
 <td>string (uri)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>uuid</code></td>
 <td>string (uuid)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>reviewer_full_name</code></td>
 <td>string</td>
+<td></td>
 </tr>
 <tr>
 <td><code>reviewer_uuid</code></td>
 <td>string (uuid)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>is_pending</code></td>
 <td>boolean</td>
+<td></td>
 </tr>
 <tr>
 <td><code>created</code></td>
 <td>string (date-time)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>closed</code></td>
 <td>string (date-time)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>confirmed_members</code></td>
+<td>array of objects</td>
+<td>Who was on the team when the review was completed.</td>
+</tr>
+<tr>
+<td><code>confirmed_members.uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>confirmed_members.full_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>confirmed_members.email</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>removed_members</code></td>
+<td>array of objects</td>
+<td>Who lost their role while the review was open.</td>
+</tr>
+<tr>
+<td><code>removed_members.uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>removed_members.full_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>removed_members.email</code></td>
+<td>string</td>
+<td></td>
 </tr>
 <tr>
 <td><code>project_uuid</code></td>
 <td>string (uuid)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>project_name</code></td>
 <td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>is_overdue</code></td>
+<td>boolean</td>
+<td>Still pending a month after it opened. From then on it also reaches the people in the organization who may remove members.</td>
+</tr>
+<tr>
+<td><code>show_popup</code></td>
+<td>boolean</td>
+<td>Whether the organization shows the review as a pop-up.</td>
 </tr>
 </tbody>
 </table>
@@ -22512,44 +22577,104 @@
 <tr>
 <th>Field</th>
 <th>Type</th>
+<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>url</code></td>
 <td>string (uri)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>uuid</code></td>
 <td>string (uuid)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>reviewer_full_name</code></td>
 <td>string</td>
+<td></td>
 </tr>
 <tr>
 <td><code>reviewer_uuid</code></td>
 <td>string (uuid)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>is_pending</code></td>
 <td>boolean</td>
+<td></td>
 </tr>
 <tr>
 <td><code>created</code></td>
 <td>string (date-time)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>closed</code></td>
 <td>string (date-time)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>confirmed_members</code></td>
+<td>array of objects</td>
+<td>Who was on the team when the review was completed.</td>
+</tr>
+<tr>
+<td><code>confirmed_members.uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>confirmed_members.full_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>confirmed_members.email</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>removed_members</code></td>
+<td>array of objects</td>
+<td>Who lost their role while the review was open.</td>
+</tr>
+<tr>
+<td><code>removed_members.uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>removed_members.full_name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>removed_members.email</code></td>
+<td>string</td>
+<td></td>
 </tr>
 <tr>
 <td><code>project_uuid</code></td>
 <td>string (uuid)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>project_name</code></td>
 <td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>is_overdue</code></td>
+<td>boolean</td>
+<td>Still pending a month after it opened. From then on it also reaches the people in the organization who may remove members.</td>
+</tr>
+<tr>
+<td><code>show_popup</code></td>
+<td>boolean</td>
+<td>Whether the organization shows the review as a pop-up.</td>
 </tr>
 </tbody>
 </table>
@@ -22655,7 +22780,7 @@
 <p><strong><code>200</code></strong> - No response body</p>
 </div>
 <div class="tabbed-block">
-<p>Who sees the review: staff, global support, and holders of PROJECT.REVIEW_MEMBERSHIP on its project, the project's organization or site-wide.</p>
+<p>Who sees the review: staff, global support, and holders of PROJECT.DELETE_PERMISSION on its project, the project's organization or site-wide.</p>
 </div>
 </div>
 </div>
