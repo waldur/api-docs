@@ -2124,10 +2124,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#submit-checklist-answers" class="md-nav__link">
+  <a href="#submit-answers" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Submit checklist answers
+        Submit answers
       
     </span>
   </a>
@@ -22618,10 +22618,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#submit-checklist-answers" class="md-nav__link">
+  <a href="#submit-answers" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Submit checklist answers
+        Submit answers
       
     </span>
   </a>
@@ -22790,7 +22790,7 @@
 <tr>
 <td style="text-align: left;"><span class="http-badge http-post">POST</span></td>
 <td style="text-align: left;"><code>/api/openportal-unmanaged-projects/{uuid}/submit_answers/</code></td>
-<td style="text-align: left;"><a href="#submit-checklist-answers">Submit checklist answers</a></td>
+<td style="text-align: left;"><a href="#submit-answers">Submit answers</a></td>
 </tr>
 <tr>
 <td style="text-align: left;"><span class="http-badge http-post">POST</span></td>
@@ -30307,15 +30307,15 @@
 </div>
 </div>
 <hr />
-<h3 id="submit-checklist-answers">Submit checklist answers</h3>
-<p>Submit checklist answers.</p>
+<h3 id="submit-answers">Submit answers</h3>
+<p>Submit checklist answers. An answer sent with expected_modified is saved only if nobody changed it since: otherwise nothing is saved, and the 409 names each such answer as it is now.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="21:7"><input checked="checked" id="__tabbed_21_1" name="__tabbed_21" type="radio" /><input id="__tabbed_21_2" name="__tabbed_21" type="radio" /><input id="__tabbed_21_3" name="__tabbed_21" type="radio" /><input id="__tabbed_21_4" name="__tabbed_21" type="radio" /><input id="__tabbed_21_5" name="__tabbed_21" type="radio" /><input id="__tabbed_21_6" name="__tabbed_21" type="radio" /><input id="__tabbed_21_7" name="__tabbed_21" type="radio" /><div class="tabbed-labels"><label for="__tabbed_21_1">HTTPie</label><label for="__tabbed_21_2">Python</label><label for="__tabbed_21_3">TypeScript</label><label for="__tabbed_21_4">Path Parameters</label><label for="__tabbed_21_5">Request Body (required)</label><label for="__tabbed_21_6">Responses</label><label for="__tabbed_21_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
 <span class="normal">3</span>
-<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="s1">&#39;[{&quot;question_uuid&quot;: &quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;, &quot;answer_data&quot;: null}]&#39;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>http<span class="w"> </span><span class="se">\</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="s1">&#39;[{&quot;question_uuid&quot;: &quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;, &quot;answer_data&quot;: null, &quot;expected_modified&quot;: &quot;2023-10-01T12:00:00Z&quot;}]&#39;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>http<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>POST<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>https://api.example.com/api/openportal-unmanaged-projects/a1b2c3d4-e5f6-7890-abcd-ef1234567890/submit_answers/<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>Authorization:<span class="s2">&quot;Token YOUR_API_TOKEN&quot;</span>
@@ -30372,7 +30372,7 @@
 <span class="w">  </span><span class="nx">path</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="s2">&quot;uuid&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span>
 <span class="w">  </span><span class="p">},</span>
-<span class="w">  </span><span class="nx">body</span><span class="o">:</span><span class="w"> </span><span class="p">[{</span><span class="s2">&quot;question_uuid&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;answer_data&quot;</span><span class="o">:</span><span class="w"> </span><span class="kc">null</span><span class="p">}]</span>
+<span class="w">  </span><span class="nx">body</span><span class="o">:</span><span class="w"> </span><span class="p">[{</span><span class="s2">&quot;question_uuid&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;answer_data&quot;</span><span class="o">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;expected_modified&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;2023-10-01T12:00:00Z&quot;</span><span class="p">}]</span>
 <span class="p">});</span>
 <span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Success:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">response</span><span class="p">);</span>
 <span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
@@ -30406,6 +30406,7 @@
 <th>Field</th>
 <th>Type</th>
 <th>Required</th>
+<th>Description</th>
 </tr>
 </thead>
 <tbody>
@@ -30413,11 +30414,19 @@
 <td><code>question_uuid</code></td>
 <td>string (uuid)</td>
 <td>✓</td>
+<td></td>
 </tr>
 <tr>
 <td><code>answer_data</code></td>
 <td>any</td>
 <td>✓</td>
+<td></td>
+</tr>
+<tr>
+<td><code>expected_modified</code></td>
+<td>string (date-time)</td>
+<td></td>
+<td>The modified time of the answer the sender started from, or null for a question that had none. If the answer was changed, cleared or first given since, nothing is saved and the request is refused with 409. Left out, the answer is replaced whatever it is.</td>
 </tr>
 </tbody>
 </table>
@@ -30429,48 +30438,74 @@
 <tr>
 <th>Field</th>
 <th>Type</th>
+<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>detail</code></td>
 <td>string</td>
+<td></td>
 </tr>
 <tr>
 <td><code>completion</code></td>
 <td>object</td>
+<td></td>
 </tr>
 <tr>
 <td><code>completion.uuid</code></td>
 <td>string (uuid)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>completion.is_completed</code></td>
 <td>boolean</td>
+<td></td>
 </tr>
 <tr>
 <td><code>completion.completion_percentage</code></td>
 <td>number (double)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>completion.unanswered_required_questions</code></td>
 <td>array of anys</td>
+<td></td>
 </tr>
 <tr>
 <td><code>completion.checklist_name</code></td>
 <td>string</td>
+<td></td>
 </tr>
 <tr>
 <td><code>completion.checklist_description</code></td>
 <td>string</td>
+<td></td>
 </tr>
 <tr>
 <td><code>completion.created</code></td>
 <td>string (date-time)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>completion.modified</code></td>
 <td>string (date-time)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>answers</code></td>
+<td>array of objects</td>
+<td>The version of each answer sent, now it is saved.</td>
+</tr>
+<tr>
+<td><code>answers.question_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>answers.modified</code></td>
+<td>string (date-time)</td>
+<td>When the answer was saved, to send as expected_modified with the next change of it. Null for a cleared answer.</td>
 </tr>
 </tbody>
 </table>
@@ -30478,6 +30513,39 @@
 <p><strong><code>400</code></strong> - </p>
 <hr />
 <p><strong><code>404</code></strong> - </p>
+<hr />
+<p><strong><code>409</code></strong> - </p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>detail</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>conflicts</code></td>
+<td>array of objects</td>
+<td></td>
+</tr>
+<tr>
+<td><code>conflicts.question_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>conflicts.existing_answer</code></td>
+<td>any</td>
+<td>The answer as it is now, as the checklist shows it, with who saved it. Null when it was cleared.</td>
+</tr>
+</tbody>
+</table>
 </div>
 <div class="tabbed-block">
 <p>Staff, the organization's owners, the project's managers, and holders of PROJECT.UPDATE_METADATA on the project, its organization or site-wide.</p>

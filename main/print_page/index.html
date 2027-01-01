@@ -65655,7 +65655,7 @@ which only upgrades your CPU and RAM. This option is reversible.</p>
 <tr>
 <td style="text-align: left;"><span class="http-badge http-post">POST</span></td>
 <td style="text-align: left;"><code>/api/openportal-unmanaged-projects/{uuid}/submit_answers/</code></td>
-<td style="text-align: left;"><a href="#cloud-and-hpc-providers-openportal-openportal-unmanaged-projects-submit-checklist-answers">Submit checklist answers</a></td>
+<td style="text-align: left;"><a href="#cloud-and-hpc-providers-openportal-openportal-unmanaged-projects-submit-answers">Submit answers</a></td>
 </tr>
 <tr>
 <td style="text-align: left;"><span class="http-badge http-post">POST</span></td>
@@ -73172,15 +73172,15 @@ which only upgrades your CPU and RAM. This option is reversible.</p>
 </div>
 </div>
 <hr />
-<h3 id="cloud-and-hpc-providers-openportal-openportal-unmanaged-projects-submit-checklist-answers">Submit checklist answers</h3>
-<p>Submit checklist answers.</p>
+<h3 id="cloud-and-hpc-providers-openportal-openportal-unmanaged-projects-submit-answers">Submit answers</h3>
+<p>Submit checklist answers. An answer sent with expected_modified is saved only if nobody changed it since: otherwise nothing is saved, and the 409 names each such answer as it is now.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="21:7"><input checked="checked" id="cloud-and-hpc-providers-openportal-openportal-unmanaged-projects-__tabbed_21_1" name="cloud-and-hpc-providers-openportal-openportal-unmanaged-projects-__tabbed_21" type="radio" /><input id="cloud-and-hpc-providers-openportal-openportal-unmanaged-projects-__tabbed_21_2" name="cloud-and-hpc-providers-openportal-openportal-unmanaged-projects-__tabbed_21" type="radio" /><input id="cloud-and-hpc-providers-openportal-openportal-unmanaged-projects-__tabbed_21_3" name="cloud-and-hpc-providers-openportal-openportal-unmanaged-projects-__tabbed_21" type="radio" /><input id="cloud-and-hpc-providers-openportal-openportal-unmanaged-projects-__tabbed_21_4" name="cloud-and-hpc-providers-openportal-openportal-unmanaged-projects-__tabbed_21" type="radio" /><input id="cloud-and-hpc-providers-openportal-openportal-unmanaged-projects-__tabbed_21_5" name="cloud-and-hpc-providers-openportal-openportal-unmanaged-projects-__tabbed_21" type="radio" /><input id="cloud-and-hpc-providers-openportal-openportal-unmanaged-projects-__tabbed_21_6" name="cloud-and-hpc-providers-openportal-openportal-unmanaged-projects-__tabbed_21" type="radio" /><input id="cloud-and-hpc-providers-openportal-openportal-unmanaged-projects-__tabbed_21_7" name="cloud-and-hpc-providers-openportal-openportal-unmanaged-projects-__tabbed_21" type="radio" /><div class="tabbed-labels"><label for="cloud-and-hpc-providers-openportal-openportal-unmanaged-projects-__tabbed_21_1">HTTPie</label><label for="cloud-and-hpc-providers-openportal-openportal-unmanaged-projects-__tabbed_21_2">Python</label><label for="cloud-and-hpc-providers-openportal-openportal-unmanaged-projects-__tabbed_21_3">TypeScript</label><label for="cloud-and-hpc-providers-openportal-openportal-unmanaged-projects-__tabbed_21_4">Path Parameters</label><label for="cloud-and-hpc-providers-openportal-openportal-unmanaged-projects-__tabbed_21_5">Request Body (required)</label><label for="cloud-and-hpc-providers-openportal-openportal-unmanaged-projects-__tabbed_21_6">Responses</label><label for="cloud-and-hpc-providers-openportal-openportal-unmanaged-projects-__tabbed_21_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
 <span class="normal">3</span>
-<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="s1">&#39;[{&quot;question_uuid&quot;: &quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;, &quot;answer_data&quot;: null}]&#39;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>http<span class="w"> </span><span class="se">\</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="s1">&#39;[{&quot;question_uuid&quot;: &quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;, &quot;answer_data&quot;: null, &quot;expected_modified&quot;: &quot;2023-10-01T12:00:00Z&quot;}]&#39;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>http<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>POST<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>https://api.example.com/api/openportal-unmanaged-projects/a1b2c3d4-e5f6-7890-abcd-ef1234567890/submit_answers/<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>Authorization:<span class="s2">&quot;Token YOUR_API_TOKEN&quot;</span>
@@ -73237,7 +73237,7 @@ which only upgrades your CPU and RAM. This option is reversible.</p>
 <span class="w">  </span><span class="nx">path</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="s2">&quot;uuid&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span>
 <span class="w">  </span><span class="p">},</span>
-<span class="w">  </span><span class="nx">body</span><span class="o">:</span><span class="w"> </span><span class="p">[{</span><span class="s2">&quot;question_uuid&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;answer_data&quot;</span><span class="o">:</span><span class="w"> </span><span class="kc">null</span><span class="p">}]</span>
+<span class="w">  </span><span class="nx">body</span><span class="o">:</span><span class="w"> </span><span class="p">[{</span><span class="s2">&quot;question_uuid&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;answer_data&quot;</span><span class="o">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;expected_modified&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;2023-10-01T12:00:00Z&quot;</span><span class="p">}]</span>
 <span class="p">});</span>
 <span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Success:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">response</span><span class="p">);</span>
 <span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
@@ -73271,6 +73271,7 @@ which only upgrades your CPU and RAM. This option is reversible.</p>
 <th>Field</th>
 <th>Type</th>
 <th>Required</th>
+<th>Description</th>
 </tr>
 </thead>
 <tbody>
@@ -73278,11 +73279,19 @@ which only upgrades your CPU and RAM. This option is reversible.</p>
 <td><code>question_uuid</code></td>
 <td>string (uuid)</td>
 <td>✓</td>
+<td></td>
 </tr>
 <tr>
 <td><code>answer_data</code></td>
 <td>any</td>
 <td>✓</td>
+<td></td>
+</tr>
+<tr>
+<td><code>expected_modified</code></td>
+<td>string (date-time)</td>
+<td></td>
+<td>The modified time of the answer the sender started from, or null for a question that had none. If the answer was changed, cleared or first given since, nothing is saved and the request is refused with 409. Left out, the answer is replaced whatever it is.</td>
 </tr>
 </tbody>
 </table>
@@ -73294,48 +73303,74 @@ which only upgrades your CPU and RAM. This option is reversible.</p>
 <tr>
 <th>Field</th>
 <th>Type</th>
+<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>detail</code></td>
 <td>string</td>
+<td></td>
 </tr>
 <tr>
 <td><code>completion</code></td>
 <td>object</td>
+<td></td>
 </tr>
 <tr>
 <td><code>completion.uuid</code></td>
 <td>string (uuid)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>completion.is_completed</code></td>
 <td>boolean</td>
+<td></td>
 </tr>
 <tr>
 <td><code>completion.completion_percentage</code></td>
 <td>number (double)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>completion.unanswered_required_questions</code></td>
 <td>array of anys</td>
+<td></td>
 </tr>
 <tr>
 <td><code>completion.checklist_name</code></td>
 <td>string</td>
+<td></td>
 </tr>
 <tr>
 <td><code>completion.checklist_description</code></td>
 <td>string</td>
+<td></td>
 </tr>
 <tr>
 <td><code>completion.created</code></td>
 <td>string (date-time)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>completion.modified</code></td>
 <td>string (date-time)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>answers</code></td>
+<td>array of objects</td>
+<td>The version of each answer sent, now it is saved.</td>
+</tr>
+<tr>
+<td><code>answers.question_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>answers.modified</code></td>
+<td>string (date-time)</td>
+<td>When the answer was saved, to send as expected_modified with the next change of it. Null for a cleared answer.</td>
 </tr>
 </tbody>
 </table>
@@ -73343,6 +73378,39 @@ which only upgrades your CPU and RAM. This option is reversible.</p>
 <p><strong><code>400</code></strong> - </p>
 <hr />
 <p><strong><code>404</code></strong> - </p>
+<hr />
+<p><strong><code>409</code></strong> - </p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>detail</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>conflicts</code></td>
+<td>array of objects</td>
+<td></td>
+</tr>
+<tr>
+<td><code>conflicts.question_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>conflicts.existing_answer</code></td>
+<td>any</td>
+<td>The answer as it is now, as the checklist shows it, with who saved it. Null when it was cleared.</td>
+</tr>
+</tbody>
+</table>
 </div>
 <div class="tabbed-block">
 <p>Staff, the organization's owners, the project's managers, and holders of PROJECT.UPDATE_METADATA on the project, its organization or site-wide.</p>
@@ -136714,7 +136782,7 @@ which only upgrades your CPU and RAM. This option is reversible.</p>
 <td><code>skip_creation_of_default_router</code></td>
 <td>boolean</td>
 <td></td>
-<td><br><em>Constraints: default: <code>False</code></em></td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -137143,7 +137211,7 @@ which only upgrades your CPU and RAM. This option is reversible.</p>
 <td><code>skip_creation_of_default_router</code></td>
 <td>boolean</td>
 <td></td>
-<td><br><em>Constraints: default: <code>False</code></em></td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -220915,7 +220983,7 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <tr>
 <td style="text-align: left;"><span class="http-badge http-post">POST</span></td>
 <td style="text-align: left;"><code>/api/projects/{uuid}/submit_answers/</code></td>
-<td style="text-align: left;"><a href="#core-structure-projects-submit-checklist-answers">Submit checklist answers</a></td>
+<td style="text-align: left;"><a href="#core-structure-projects-submit-answers">Submit answers</a></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Remote Actions &amp; Sync</strong></td>
@@ -228043,15 +228111,15 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 </div>
 </div>
 <hr />
-<h3 id="core-structure-projects-submit-checklist-answers">Submit checklist answers</h3>
-<p>Submit checklist answers.</p>
+<h3 id="core-structure-projects-submit-answers">Submit answers</h3>
+<p>Submit checklist answers. An answer sent with expected_modified is saved only if nobody changed it since: otherwise nothing is saved, and the 409 names each such answer as it is now.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="19:7"><input checked="checked" id="core-structure-projects-__tabbed_19_1" name="core-structure-projects-__tabbed_19" type="radio" /><input id="core-structure-projects-__tabbed_19_2" name="core-structure-projects-__tabbed_19" type="radio" /><input id="core-structure-projects-__tabbed_19_3" name="core-structure-projects-__tabbed_19" type="radio" /><input id="core-structure-projects-__tabbed_19_4" name="core-structure-projects-__tabbed_19" type="radio" /><input id="core-structure-projects-__tabbed_19_5" name="core-structure-projects-__tabbed_19" type="radio" /><input id="core-structure-projects-__tabbed_19_6" name="core-structure-projects-__tabbed_19" type="radio" /><input id="core-structure-projects-__tabbed_19_7" name="core-structure-projects-__tabbed_19" type="radio" /><div class="tabbed-labels"><label for="core-structure-projects-__tabbed_19_1">HTTPie</label><label for="core-structure-projects-__tabbed_19_2">Python</label><label for="core-structure-projects-__tabbed_19_3">TypeScript</label><label for="core-structure-projects-__tabbed_19_4">Path Parameters</label><label for="core-structure-projects-__tabbed_19_5">Request Body (required)</label><label for="core-structure-projects-__tabbed_19_6">Responses</label><label for="core-structure-projects-__tabbed_19_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
 <span class="normal">3</span>
-<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="s1">&#39;[{&quot;question_uuid&quot;: &quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;, &quot;answer_data&quot;: null}]&#39;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>http<span class="w"> </span><span class="se">\</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="s1">&#39;[{&quot;question_uuid&quot;: &quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;, &quot;answer_data&quot;: null, &quot;expected_modified&quot;: &quot;2023-10-01T12:00:00Z&quot;}]&#39;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>http<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>POST<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>https://api.example.com/api/projects/a1b2c3d4-e5f6-7890-abcd-ef1234567890/submit_answers/<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>Authorization:<span class="s2">&quot;Token YOUR_API_TOKEN&quot;</span>
@@ -228108,7 +228176,7 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <span class="w">  </span><span class="nx">path</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="s2">&quot;uuid&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span>
 <span class="w">  </span><span class="p">},</span>
-<span class="w">  </span><span class="nx">body</span><span class="o">:</span><span class="w"> </span><span class="p">[{</span><span class="s2">&quot;question_uuid&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;answer_data&quot;</span><span class="o">:</span><span class="w"> </span><span class="kc">null</span><span class="p">}]</span>
+<span class="w">  </span><span class="nx">body</span><span class="o">:</span><span class="w"> </span><span class="p">[{</span><span class="s2">&quot;question_uuid&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;answer_data&quot;</span><span class="o">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;expected_modified&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;2023-10-01T12:00:00Z&quot;</span><span class="p">}]</span>
 <span class="p">});</span>
 <span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Success:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">response</span><span class="p">);</span>
 <span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
@@ -228142,6 +228210,7 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <th>Field</th>
 <th>Type</th>
 <th>Required</th>
+<th>Description</th>
 </tr>
 </thead>
 <tbody>
@@ -228149,11 +228218,19 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <td><code>question_uuid</code></td>
 <td>string (uuid)</td>
 <td>✓</td>
+<td></td>
 </tr>
 <tr>
 <td><code>answer_data</code></td>
 <td>any</td>
 <td>✓</td>
+<td></td>
+</tr>
+<tr>
+<td><code>expected_modified</code></td>
+<td>string (date-time)</td>
+<td></td>
+<td>The modified time of the answer the sender started from, or null for a question that had none. If the answer was changed, cleared or first given since, nothing is saved and the request is refused with 409. Left out, the answer is replaced whatever it is.</td>
 </tr>
 </tbody>
 </table>
@@ -228165,48 +228242,74 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <tr>
 <th>Field</th>
 <th>Type</th>
+<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>detail</code></td>
 <td>string</td>
+<td></td>
 </tr>
 <tr>
 <td><code>completion</code></td>
 <td>object</td>
+<td></td>
 </tr>
 <tr>
 <td><code>completion.uuid</code></td>
 <td>string (uuid)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>completion.is_completed</code></td>
 <td>boolean</td>
+<td></td>
 </tr>
 <tr>
 <td><code>completion.completion_percentage</code></td>
 <td>number (double)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>completion.unanswered_required_questions</code></td>
 <td>array of anys</td>
+<td></td>
 </tr>
 <tr>
 <td><code>completion.checklist_name</code></td>
 <td>string</td>
+<td></td>
 </tr>
 <tr>
 <td><code>completion.checklist_description</code></td>
 <td>string</td>
+<td></td>
 </tr>
 <tr>
 <td><code>completion.created</code></td>
 <td>string (date-time)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>completion.modified</code></td>
 <td>string (date-time)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>answers</code></td>
+<td>array of objects</td>
+<td>The version of each answer sent, now it is saved.</td>
+</tr>
+<tr>
+<td><code>answers.question_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>answers.modified</code></td>
+<td>string (date-time)</td>
+<td>When the answer was saved, to send as expected_modified with the next change of it. Null for a cleared answer.</td>
 </tr>
 </tbody>
 </table>
@@ -228214,6 +228317,39 @@ deliverable and writable -- see waldur_core.logging.availability.</p>
 <p><strong><code>400</code></strong> - </p>
 <hr />
 <p><strong><code>404</code></strong> - </p>
+<hr />
+<p><strong><code>409</code></strong> - </p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>detail</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>conflicts</code></td>
+<td>array of objects</td>
+<td></td>
+</tr>
+<tr>
+<td><code>conflicts.question_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>conflicts.existing_answer</code></td>
+<td>any</td>
+<td>The answer as it is now, as the checklist shows it, with who saved it. Null when it was cleared.</td>
+</tr>
+</tbody>
+</table>
 </div>
 <div class="tabbed-block">
 <p>Staff, the organization's owners, the project's managers, and holders of PROJECT.UPDATE_METADATA on the project, its organization or site-wide.</p>
@@ -463555,7 +463691,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <td style="text-align: left;"><span class="http-badge http-post">POST</span></td>
 <td style="text-align: left;"><code>/api/marketplace-offering-users/{uuid}/submit_answers/</code></td>
-<td style="text-align: left;"><a href="#marketplace-accounts-offering-users-submit-checklist-answers">Submit checklist answers</a></td>
+<td style="text-align: left;"><a href="#marketplace-accounts-offering-users-submit-answers">Submit answers</a></td>
 </tr>
 <tr>
 <td style="text-align: left;"><span class="http-badge http-post">POST</span></td>
@@ -470826,15 +470962,15 @@ PUT /api/user-invitations/{uuid}/  </p>
 </div>
 </div>
 <hr />
-<h3 id="marketplace-accounts-offering-users-submit-checklist-answers">Submit checklist answers</h3>
-<p>Submit checklist answers.</p>
+<h3 id="marketplace-accounts-offering-users-submit-answers">Submit answers</h3>
+<p>Submit checklist answers. An answer sent with expected_modified is saved only if nobody changed it since: otherwise nothing is saved, and the 409 names each such answer as it is now.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="33:7"><input checked="checked" id="marketplace-accounts-offering-users-__tabbed_33_1" name="marketplace-accounts-offering-users-__tabbed_33" type="radio" /><input id="marketplace-accounts-offering-users-__tabbed_33_2" name="marketplace-accounts-offering-users-__tabbed_33" type="radio" /><input id="marketplace-accounts-offering-users-__tabbed_33_3" name="marketplace-accounts-offering-users-__tabbed_33" type="radio" /><input id="marketplace-accounts-offering-users-__tabbed_33_4" name="marketplace-accounts-offering-users-__tabbed_33" type="radio" /><input id="marketplace-accounts-offering-users-__tabbed_33_5" name="marketplace-accounts-offering-users-__tabbed_33" type="radio" /><input id="marketplace-accounts-offering-users-__tabbed_33_6" name="marketplace-accounts-offering-users-__tabbed_33" type="radio" /><input id="marketplace-accounts-offering-users-__tabbed_33_7" name="marketplace-accounts-offering-users-__tabbed_33" type="radio" /><div class="tabbed-labels"><label for="marketplace-accounts-offering-users-__tabbed_33_1">HTTPie</label><label for="marketplace-accounts-offering-users-__tabbed_33_2">Python</label><label for="marketplace-accounts-offering-users-__tabbed_33_3">TypeScript</label><label for="marketplace-accounts-offering-users-__tabbed_33_4">Path Parameters</label><label for="marketplace-accounts-offering-users-__tabbed_33_5">Request Body (required)</label><label for="marketplace-accounts-offering-users-__tabbed_33_6">Responses</label><label for="marketplace-accounts-offering-users-__tabbed_33_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
 <span class="normal">3</span>
-<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="s1">&#39;[{&quot;question_uuid&quot;: &quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;, &quot;answer_data&quot;: null}]&#39;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>http<span class="w"> </span><span class="se">\</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="s1">&#39;[{&quot;question_uuid&quot;: &quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;, &quot;answer_data&quot;: null, &quot;expected_modified&quot;: &quot;2023-10-01T12:00:00Z&quot;}]&#39;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>http<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>POST<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>https://api.example.com/api/marketplace-offering-users/a1b2c3d4-e5f6-7890-abcd-ef1234567890/submit_answers/<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>Authorization:<span class="s2">&quot;Token YOUR_API_TOKEN&quot;</span>
@@ -470891,7 +471027,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 <span class="w">  </span><span class="nx">path</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="s2">&quot;uuid&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span>
 <span class="w">  </span><span class="p">},</span>
-<span class="w">  </span><span class="nx">body</span><span class="o">:</span><span class="w"> </span><span class="p">[{</span><span class="s2">&quot;question_uuid&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;answer_data&quot;</span><span class="o">:</span><span class="w"> </span><span class="kc">null</span><span class="p">}]</span>
+<span class="w">  </span><span class="nx">body</span><span class="o">:</span><span class="w"> </span><span class="p">[{</span><span class="s2">&quot;question_uuid&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;answer_data&quot;</span><span class="o">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;expected_modified&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;2023-10-01T12:00:00Z&quot;</span><span class="p">}]</span>
 <span class="p">});</span>
 <span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Success:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">response</span><span class="p">);</span>
 <span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
@@ -470925,6 +471061,7 @@ PUT /api/user-invitations/{uuid}/  </p>
 <th>Field</th>
 <th>Type</th>
 <th>Required</th>
+<th>Description</th>
 </tr>
 </thead>
 <tbody>
@@ -470932,11 +471069,19 @@ PUT /api/user-invitations/{uuid}/  </p>
 <td><code>question_uuid</code></td>
 <td>string (uuid)</td>
 <td>✓</td>
+<td></td>
 </tr>
 <tr>
 <td><code>answer_data</code></td>
 <td>any</td>
 <td>✓</td>
+<td></td>
+</tr>
+<tr>
+<td><code>expected_modified</code></td>
+<td>string (date-time)</td>
+<td></td>
+<td>The modified time of the answer the sender started from, or null for a question that had none. If the answer was changed, cleared or first given since, nothing is saved and the request is refused with 409. Left out, the answer is replaced whatever it is.</td>
 </tr>
 </tbody>
 </table>
@@ -470948,48 +471093,74 @@ PUT /api/user-invitations/{uuid}/  </p>
 <tr>
 <th>Field</th>
 <th>Type</th>
+<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>detail</code></td>
 <td>string</td>
+<td></td>
 </tr>
 <tr>
 <td><code>completion</code></td>
 <td>object</td>
+<td></td>
 </tr>
 <tr>
 <td><code>completion.uuid</code></td>
 <td>string (uuid)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>completion.is_completed</code></td>
 <td>boolean</td>
+<td></td>
 </tr>
 <tr>
 <td><code>completion.completion_percentage</code></td>
 <td>number (double)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>completion.unanswered_required_questions</code></td>
 <td>array of anys</td>
+<td></td>
 </tr>
 <tr>
 <td><code>completion.checklist_name</code></td>
 <td>string</td>
+<td></td>
 </tr>
 <tr>
 <td><code>completion.checklist_description</code></td>
 <td>string</td>
+<td></td>
 </tr>
 <tr>
 <td><code>completion.created</code></td>
 <td>string (date-time)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>completion.modified</code></td>
 <td>string (date-time)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>answers</code></td>
+<td>array of objects</td>
+<td>The version of each answer sent, now it is saved.</td>
+</tr>
+<tr>
+<td><code>answers.question_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>answers.modified</code></td>
+<td>string (date-time)</td>
+<td>When the answer was saved, to send as expected_modified with the next change of it. Null for a cleared answer.</td>
 </tr>
 </tbody>
 </table>
@@ -470997,6 +471168,39 @@ PUT /api/user-invitations/{uuid}/  </p>
 <p><strong><code>400</code></strong> - </p>
 <hr />
 <p><strong><code>404</code></strong> - </p>
+<hr />
+<p><strong><code>409</code></strong> - </p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>detail</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>conflicts</code></td>
+<td>array of objects</td>
+<td></td>
+</tr>
+<tr>
+<td><code>conflicts.question_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>conflicts.existing_answer</code></td>
+<td>any</td>
+<td>The answer as it is now, as the checklist shows it, with who saved it. Null when it was cleared.</td>
+</tr>
+</tbody>
+</table>
 </div>
 <div class="tabbed-block">
 <p>Allow access to: 1. The offering user themselves (user == obj.user) 2. Service provider staff with UPDATE_OFFERING_USER permission.</p>
@@ -742353,7 +742557,7 @@ those agents and <code>summary.consumer_stats_available</code> is false.</p>
 <tr>
 <td style="text-align: left;"><span class="http-badge http-post">POST</span></td>
 <td style="text-align: left;"><code>/api/proposal-proposals/{uuid}/update_project_details/</code></td>
-<td style="text-align: left;"><a href="#proposals-and-calls-proposals-proposals-update-project-details-of-a-proposal">Update project details of a proposal</a></td>
+<td style="text-align: left;"><a href="#proposals-and-calls-proposals-proposals-update-project-details">Update project details</a></td>
 </tr>
 <tr>
 <td style="text-align: left;"><span class="http-badge http-delete">DELETE</span></td>
@@ -742788,7 +742992,7 @@ those agents and <code>summary.consumer_stats_available</code> is false.</p>
 <tr>
 <td style="text-align: left;"><span class="http-badge http-post">POST</span></td>
 <td style="text-align: left;"><code>/api/proposal-proposals/{uuid}/submit_answers/</code></td>
-<td style="text-align: left;"><a href="#proposals-and-calls-proposals-proposals-submit-checklist-answers">Submit checklist answers</a></td>
+<td style="text-align: left;"><a href="#proposals-and-calls-proposals-proposals-submit-answers">Submit answers</a></td>
 </tr>
 <tr>
 <td style="text-align: left;"><span class="http-badge http-post">POST</span></td>
@@ -745105,20 +745309,18 @@ those agents and <code>summary.consumer_stats_available</code> is false.</p>
 </div>
 </div>
 <hr />
-<h3 id="proposals-and-calls-proposals-proposals-update-project-details-of-a-proposal">Update project details of a proposal</h3>
-<p>Update project details of a proposal.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="4:7"><input checked="checked" id="proposals-and-calls-proposals-proposals-__tabbed_4_1" name="proposals-and-calls-proposals-proposals-__tabbed_4" type="radio" /><input id="proposals-and-calls-proposals-proposals-__tabbed_4_2" name="proposals-and-calls-proposals-proposals-__tabbed_4" type="radio" /><input id="proposals-and-calls-proposals-proposals-__tabbed_4_3" name="proposals-and-calls-proposals-proposals-__tabbed_4" type="radio" /><input id="proposals-and-calls-proposals-proposals-__tabbed_4_4" name="proposals-and-calls-proposals-proposals-__tabbed_4" type="radio" /><input id="proposals-and-calls-proposals-proposals-__tabbed_4_5" name="proposals-and-calls-proposals-proposals-__tabbed_4" type="radio" /><input id="proposals-and-calls-proposals-proposals-__tabbed_4_6" name="proposals-and-calls-proposals-proposals-__tabbed_4" type="radio" /><input id="proposals-and-calls-proposals-proposals-__tabbed_4_7" name="proposals-and-calls-proposals-proposals-__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-proposals-proposals-__tabbed_4_1">HTTPie</label><label for="proposals-and-calls-proposals-proposals-__tabbed_4_2">Python</label><label for="proposals-and-calls-proposals-proposals-__tabbed_4_3">TypeScript</label><label for="proposals-and-calls-proposals-proposals-__tabbed_4_4">Path Parameters</label><label for="proposals-and-calls-proposals-proposals-__tabbed_4_5">Request Body (required)</label><label for="proposals-and-calls-proposals-proposals-__tabbed_4_6">Responses</label><label for="proposals-and-calls-proposals-proposals-__tabbed_4_7">Authorization</label></div>
+<h3 id="proposals-and-calls-proposals-proposals-update-project-details">Update project details</h3>
+<p>Update project details of a proposal. A field named in expected is saved only if it still holds that value: otherwise nothing is saved, and the 409 names each such field with its current value.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:7"><input checked="checked" id="proposals-and-calls-proposals-proposals-__tabbed_4_1" name="proposals-and-calls-proposals-proposals-__tabbed_4" type="radio" /><input id="proposals-and-calls-proposals-proposals-__tabbed_4_2" name="proposals-and-calls-proposals-proposals-__tabbed_4" type="radio" /><input id="proposals-and-calls-proposals-proposals-__tabbed_4_3" name="proposals-and-calls-proposals-proposals-__tabbed_4" type="radio" /><input id="proposals-and-calls-proposals-proposals-__tabbed_4_4" name="proposals-and-calls-proposals-proposals-__tabbed_4" type="radio" /><input id="proposals-and-calls-proposals-proposals-__tabbed_4_5" name="proposals-and-calls-proposals-proposals-__tabbed_4" type="radio" /><input id="proposals-and-calls-proposals-proposals-__tabbed_4_6" name="proposals-and-calls-proposals-proposals-__tabbed_4" type="radio" /><input id="proposals-and-calls-proposals-proposals-__tabbed_4_7" name="proposals-and-calls-proposals-proposals-__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-proposals-proposals-__tabbed_4_1">HTTPie</label><label for="proposals-and-calls-proposals-proposals-__tabbed_4_2">Python</label><label for="proposals-and-calls-proposals-proposals-__tabbed_4_3">TypeScript</label><label for="proposals-and-calls-proposals-proposals-__tabbed_4_4">Path Parameters</label><label for="proposals-and-calls-proposals-proposals-__tabbed_4_5">Request Body</label><label for="proposals-and-calls-proposals-proposals-__tabbed_4_6">Responses</label><label for="proposals-and-calls-proposals-proposals-__tabbed_4_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
 <span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code>http<span class="w"> </span><span class="se">\</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code>http<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>POST<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>https://api.example.com/api/proposal-proposals/a1b2c3d4-e5f6-7890-abcd-ef1234567890/update_project_details/<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>Authorization:<span class="s2">&quot;Token YOUR_API_TOKEN&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span><span class="nv">name</span><span class="o">=</span><span class="s2">&quot;my-awesome-proposal-proposal&quot;</span>
+<span class="w">  </span>Authorization:<span class="s2">&quot;Token YOUR_API_TOKEN&quot;</span>
 </code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
@@ -745137,9 +745339,7 @@ those agents and <code>summary.consumer_stats_available</code> is false.</p>
 <span class="normal">13</span>
 <span class="normal">14</span>
 <span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.client</span><span class="w"> </span><span class="kn">import</span> <span class="n">AuthenticatedClient</span>
+<span class="normal">16</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.client</span><span class="w"> </span><span class="kn">import</span> <span class="n">AuthenticatedClient</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.models.proposal_update_project_details_request</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProposalUpdateProjectDetailsRequest</span> <span class="c1"># (1)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">waldur_api_client.api.proposal_proposals</span><span class="w"> </span><span class="kn">import</span> <span class="n">proposal_proposals_update_project_details</span> <span class="c1"># (2)</span>
 
@@ -745147,9 +745347,7 @@ those agents and <code>summary.consumer_stats_available</code> is false.</p>
     <span class="n">base_url</span><span class="o">=</span><span class="s2">&quot;https://api.example.com&quot;</span><span class="p">,</span> <span class="n">token</span><span class="o">=</span><span class="s2">&quot;YOUR_API_TOKEN&quot;</span>
 <span class="p">)</span>
 
-<span class="n">body_data</span> <span class="o">=</span> <span class="n">ProposalUpdateProjectDetailsRequest</span><span class="p">(</span>
-    <span class="n">name</span><span class="o">=</span><span class="s2">&quot;my-awesome-proposal-proposal&quot;</span>
-<span class="p">)</span>
+<span class="n">body_data</span> <span class="o">=</span> <span class="n">ProposalUpdateProjectDetailsRequest</span><span class="p">()</span>
 <span class="n">response</span> <span class="o">=</span> <span class="n">proposal_proposals_update_project_details</span><span class="o">.</span><span class="n">sync</span><span class="p">(</span>
     <span class="n">uuid</span><span class="o">=</span><span class="s2">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span><span class="p">,</span>
     <span class="n">client</span><span class="o">=</span><span class="n">client</span><span class="p">,</span>
@@ -745176,19 +745374,13 @@ those agents and <code>summary.consumer_stats_available</code> is false.</p>
 <span class="normal">10</span>
 <span class="normal">11</span>
 <span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">proposalProposalsUpdateProjectDetails</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">&#39;waldur-js-client&#39;</span><span class="p">;</span>
+<span class="normal">13</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">proposalProposalsUpdateProjectDetails</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">&#39;waldur-js-client&#39;</span><span class="p">;</span>
 
 <span class="k">try</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">response</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">proposalProposalsUpdateProjectDetails</span><span class="p">({</span>
 <span class="w">  </span><span class="nx">auth</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Token YOUR_API_TOKEN&quot;</span><span class="p">,</span>
 <span class="w">  </span><span class="nx">path</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="s2">&quot;uuid&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span>
-<span class="w">  </span><span class="p">},</span>
-<span class="w">  </span><span class="nx">body</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="s2">&quot;name&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;my-awesome-proposal-proposal&quot;</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">});</span>
 <span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Success:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">response</span><span class="p">);</span>
@@ -745229,7 +745421,7 @@ those agents and <code>summary.consumer_stats_available</code> is false.</p>
 <tr>
 <td><code>name</code></td>
 <td>string</td>
-<td>✓</td>
+<td></td>
 <td></td>
 </tr>
 <tr>
@@ -745274,11 +745466,55 @@ those agents and <code>summary.consumer_stats_available</code> is false.</p>
 <td></td>
 <td>Comma-separated email addresses copied on every mail to the applicant about the proposal, while its call asks for them (field_contact_emails).</td>
 </tr>
+<tr>
+<td><code>expected</code></td>
+<td>any</td>
+<td></td>
+<td>The values the sender started from, for any of the fields sent. If one of them was changed since, nothing is saved and the request is refused with 409. A field left out is replaced whatever it holds.<br><em>Constraints: write-only</em></td>
+</tr>
 </tbody>
 </table>
 </div>
 <div class="tabbed-block">
 <p><strong><code>200</code></strong> - No response body</p>
+<hr />
+<p><strong><code>409</code></strong> - </p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>detail</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>conflicts</code></td>
+<td>array of objects</td>
+<td></td>
+</tr>
+<tr>
+<td><code>conflicts.field</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>conflicts.value</code></td>
+<td>object (free-form)</td>
+<td>The field's value as it is now.</td>
+</tr>
+<tr>
+<td><code>conflicts.saved_by_name</code></td>
+<td>string</td>
+<td>Who saved it. Null when unknown or not shown to the caller.</td>
+</tr>
+</tbody>
+</table>
 </div>
 <div class="tabbed-block">
 <p>Edit a proposal's own content: its managers and administrators (PROPOSAL.UPDATE), its author while still on its team, and staff.</p>
@@ -766505,7 +766741,7 @@ those agents and <code>summary.consumer_stats_available</code> is false.</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
 <span class="normal">3</span>
-<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="s1">&#39;[{&quot;question_uuid&quot;: &quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;, &quot;answer_data&quot;: null}]&#39;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>http<span class="w"> </span><span class="se">\</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="s1">&#39;[{&quot;question_uuid&quot;: &quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;, &quot;answer_data&quot;: null, &quot;expected_modified&quot;: &quot;2023-10-01T12:00:00Z&quot;}]&#39;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>http<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>POST<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>https://api.example.com/api/proposal-proposals/string-value/resources/a1b2c3d4-e5f6-7890-abcd-ef1234567890/submit_answers/<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>Authorization:<span class="s2">&quot;Token YOUR_API_TOKEN&quot;</span>
@@ -766566,7 +766802,7 @@ those agents and <code>summary.consumer_stats_available</code> is false.</p>
 <span class="w">    </span><span class="s2">&quot;obj_uuid&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span><span class="p">,</span>
 <span class="w">    </span><span class="s2">&quot;uuid&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;string-value&quot;</span>
 <span class="w">  </span><span class="p">},</span>
-<span class="w">  </span><span class="nx">body</span><span class="o">:</span><span class="w"> </span><span class="p">[{</span><span class="s2">&quot;question_uuid&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;answer_data&quot;</span><span class="o">:</span><span class="w"> </span><span class="kc">null</span><span class="p">}]</span>
+<span class="w">  </span><span class="nx">body</span><span class="o">:</span><span class="w"> </span><span class="p">[{</span><span class="s2">&quot;question_uuid&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;answer_data&quot;</span><span class="o">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;expected_modified&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;2023-10-01T12:00:00Z&quot;</span><span class="p">}]</span>
 <span class="p">});</span>
 <span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Success:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">response</span><span class="p">);</span>
 <span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
@@ -766605,6 +766841,7 @@ those agents and <code>summary.consumer_stats_available</code> is false.</p>
 <th>Field</th>
 <th>Type</th>
 <th>Required</th>
+<th>Description</th>
 </tr>
 </thead>
 <tbody>
@@ -766612,11 +766849,19 @@ those agents and <code>summary.consumer_stats_available</code> is false.</p>
 <td><code>question_uuid</code></td>
 <td>string (uuid)</td>
 <td>✓</td>
+<td></td>
 </tr>
 <tr>
 <td><code>answer_data</code></td>
 <td>any</td>
 <td>✓</td>
+<td></td>
+</tr>
+<tr>
+<td><code>expected_modified</code></td>
+<td>string (date-time)</td>
+<td></td>
+<td>The modified time of the answer the sender started from, or null for a question that had none. If the answer was changed, cleared or first given since, nothing is saved and the request is refused with 409. Left out, the answer is replaced whatever it is.</td>
 </tr>
 </tbody>
 </table>
@@ -766628,48 +766873,74 @@ those agents and <code>summary.consumer_stats_available</code> is false.</p>
 <tr>
 <th>Field</th>
 <th>Type</th>
+<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>detail</code></td>
 <td>string</td>
+<td></td>
 </tr>
 <tr>
 <td><code>completion</code></td>
 <td>object</td>
+<td></td>
 </tr>
 <tr>
 <td><code>completion.uuid</code></td>
 <td>string (uuid)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>completion.is_completed</code></td>
 <td>boolean</td>
+<td></td>
 </tr>
 <tr>
 <td><code>completion.completion_percentage</code></td>
 <td>number (double)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>completion.unanswered_required_questions</code></td>
 <td>array of anys</td>
+<td></td>
 </tr>
 <tr>
 <td><code>completion.checklist_name</code></td>
 <td>string</td>
+<td></td>
 </tr>
 <tr>
 <td><code>completion.checklist_description</code></td>
 <td>string</td>
+<td></td>
 </tr>
 <tr>
 <td><code>completion.created</code></td>
 <td>string (date-time)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>completion.modified</code></td>
 <td>string (date-time)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>answers</code></td>
+<td>array of objects</td>
+<td>The version of each answer sent, now it is saved.</td>
+</tr>
+<tr>
+<td><code>answers.question_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>answers.modified</code></td>
+<td>string (date-time)</td>
+<td>When the answer was saved, to send as expected_modified with the next change of it. Null for a cleared answer.</td>
 </tr>
 </tbody>
 </table>
@@ -766677,6 +766948,39 @@ those agents and <code>summary.consumer_stats_available</code> is false.</p>
 <p><strong><code>400</code></strong> - </p>
 <hr />
 <p><strong><code>404</code></strong> - </p>
+<hr />
+<p><strong><code>409</code></strong> - </p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>detail</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>conflicts</code></td>
+<td>array of objects</td>
+<td></td>
+</tr>
+<tr>
+<td><code>conflicts.question_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>conflicts.existing_answer</code></td>
+<td>any</td>
+<td>The answer as it is now, as the checklist shows it, with who saved it. Null when it was cleared.</td>
+</tr>
+</tbody>
+</table>
 </div>
 <div class="tabbed-block">
 <p>Change a proposal's requested resources and documents.</p>
@@ -771530,15 +771834,15 @@ those agents and <code>summary.consumer_stats_available</code> is false.</p>
 </div>
 </div>
 <hr />
-<h3 id="proposals-and-calls-proposals-proposals-submit-checklist-answers">Submit checklist answers</h3>
-<p>Submit checklist answers.</p>
+<h3 id="proposals-and-calls-proposals-proposals-submit-answers_1">Submit answers</h3>
+<p>Submit checklist answers. An answer sent with expected_modified is saved only if nobody changed it since: otherwise nothing is saved, and the 409 names each such answer as it is now.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="89:7"><input checked="checked" id="proposals-and-calls-proposals-proposals-__tabbed_89_1" name="proposals-and-calls-proposals-proposals-__tabbed_89" type="radio" /><input id="proposals-and-calls-proposals-proposals-__tabbed_89_2" name="proposals-and-calls-proposals-proposals-__tabbed_89" type="radio" /><input id="proposals-and-calls-proposals-proposals-__tabbed_89_3" name="proposals-and-calls-proposals-proposals-__tabbed_89" type="radio" /><input id="proposals-and-calls-proposals-proposals-__tabbed_89_4" name="proposals-and-calls-proposals-proposals-__tabbed_89" type="radio" /><input id="proposals-and-calls-proposals-proposals-__tabbed_89_5" name="proposals-and-calls-proposals-proposals-__tabbed_89" type="radio" /><input id="proposals-and-calls-proposals-proposals-__tabbed_89_6" name="proposals-and-calls-proposals-proposals-__tabbed_89" type="radio" /><input id="proposals-and-calls-proposals-proposals-__tabbed_89_7" name="proposals-and-calls-proposals-proposals-__tabbed_89" type="radio" /><div class="tabbed-labels"><label for="proposals-and-calls-proposals-proposals-__tabbed_89_1">HTTPie</label><label for="proposals-and-calls-proposals-proposals-__tabbed_89_2">Python</label><label for="proposals-and-calls-proposals-proposals-__tabbed_89_3">TypeScript</label><label for="proposals-and-calls-proposals-proposals-__tabbed_89_4">Path Parameters</label><label for="proposals-and-calls-proposals-proposals-__tabbed_89_5">Request Body (required)</label><label for="proposals-and-calls-proposals-proposals-__tabbed_89_6">Responses</label><label for="proposals-and-calls-proposals-proposals-__tabbed_89_7">Authorization</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
 <span class="normal">3</span>
-<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="s1">&#39;[{&quot;question_uuid&quot;: &quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;, &quot;answer_data&quot;: null}]&#39;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>http<span class="w"> </span><span class="se">\</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="s1">&#39;[{&quot;question_uuid&quot;: &quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;, &quot;answer_data&quot;: null, &quot;expected_modified&quot;: &quot;2023-10-01T12:00:00Z&quot;}]&#39;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>http<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>POST<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>https://api.example.com/api/proposal-proposals/a1b2c3d4-e5f6-7890-abcd-ef1234567890/submit_answers/<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>Authorization:<span class="s2">&quot;Token YOUR_API_TOKEN&quot;</span>
@@ -771595,7 +771899,7 @@ those agents and <code>summary.consumer_stats_available</code> is false.</p>
 <span class="w">  </span><span class="nx">path</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="s2">&quot;uuid&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span>
 <span class="w">  </span><span class="p">},</span>
-<span class="w">  </span><span class="nx">body</span><span class="o">:</span><span class="w"> </span><span class="p">[{</span><span class="s2">&quot;question_uuid&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;answer_data&quot;</span><span class="o">:</span><span class="w"> </span><span class="kc">null</span><span class="p">}]</span>
+<span class="w">  </span><span class="nx">body</span><span class="o">:</span><span class="w"> </span><span class="p">[{</span><span class="s2">&quot;question_uuid&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;answer_data&quot;</span><span class="o">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;expected_modified&quot;</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;2023-10-01T12:00:00Z&quot;</span><span class="p">}]</span>
 <span class="p">});</span>
 <span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">&#39;Success:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">response</span><span class="p">);</span>
 <span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
@@ -771629,6 +771933,7 @@ those agents and <code>summary.consumer_stats_available</code> is false.</p>
 <th>Field</th>
 <th>Type</th>
 <th>Required</th>
+<th>Description</th>
 </tr>
 </thead>
 <tbody>
@@ -771636,11 +771941,19 @@ those agents and <code>summary.consumer_stats_available</code> is false.</p>
 <td><code>question_uuid</code></td>
 <td>string (uuid)</td>
 <td>✓</td>
+<td></td>
 </tr>
 <tr>
 <td><code>answer_data</code></td>
 <td>any</td>
 <td>✓</td>
+<td></td>
+</tr>
+<tr>
+<td><code>expected_modified</code></td>
+<td>string (date-time)</td>
+<td></td>
+<td>The modified time of the answer the sender started from, or null for a question that had none. If the answer was changed, cleared or first given since, nothing is saved and the request is refused with 409. Left out, the answer is replaced whatever it is.</td>
 </tr>
 </tbody>
 </table>
@@ -771736,12 +772049,60 @@ those agents and <code>summary.consumer_stats_available</code> is false.</p>
 <td>array of anys</td>
 <td></td>
 </tr>
+<tr>
+<td><code>answers</code></td>
+<td>array of objects</td>
+<td>The version of each answer sent, now it is saved.</td>
+</tr>
+<tr>
+<td><code>answers.question_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>answers.modified</code></td>
+<td>string (date-time)</td>
+<td>When the answer was saved, to send as expected_modified with the next change of it. Null for a cleared answer.</td>
+</tr>
 </tbody>
 </table>
 <hr />
 <p><strong><code>400</code></strong> - </p>
 <hr />
 <p><strong><code>404</code></strong> - </p>
+<hr />
+<p><strong><code>409</code></strong> - </p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>detail</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>conflicts</code></td>
+<td>array of objects</td>
+<td></td>
+</tr>
+<tr>
+<td><code>conflicts.question_uuid</code></td>
+<td>string (uuid)</td>
+<td></td>
+</tr>
+<tr>
+<td><code>conflicts.existing_answer</code></td>
+<td>any</td>
+<td>The answer as it is now, as the checklist shows it, with who saved it. Null when it was cleared.</td>
+</tr>
+</tbody>
+</table>
 </div>
 <div class="tabbed-block">
 <p>Answer a proposal's checklist: those who may edit the proposal (PROPOSAL.UPDATE), only while it is a draft or an open request for changes unlocks its compliance answers; staff at any time.</p>
