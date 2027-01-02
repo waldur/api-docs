@@ -21894,7 +21894,7 @@
 </table>
 </div>
 <div class="tabbed-block">
-<p>No sign-in. When ZAMMAD_WEBHOOK_SHARED_SECRET is set, the X-Webhook-Secret header must match it. It is empty by default, and then anyone may call.</p>
+<p>No sign-in. When ZAMMAD_WEBHOOK_SHARED_SECRET is set, the body must be signed with it (X-Hub-Signature-256 or X-Hub-Signature, as Zammad does), or the X-Webhook-Secret header must match it. It is empty by default, and then anyone may call.</p>
 </div>
 </div>
 </div>
